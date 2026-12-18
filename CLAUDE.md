@@ -128,7 +128,7 @@ player.openMenu(new WorkbenchMenuProvider(getName()));        // workbench block
 player.openMenu(new WorkbenchMenuProvider(getName(stack)));   // Saw item
 ```
 
-There's no block position, so no "standing next to the block" check. Since Chipped 3.1.0, **every workbench can craft every Chipped block**. A server-side handler can open `WorkbenchMenuProvider` directly. Check its constructor and the menu's input slot in Chipped's 1.21.1 jar. Call Chipped's API as a dependency; **never copy Chipped code or assets** (ARR).
+There's no block position, so no "standing next to the block" check. Since Chipped 3.1.0, **every workbench can craft every Chipped block**. The menu has **no input slot** (checked in 4.0.2, Dec 18, 2026): you select a stack in your own inventory, and crafting replaces it there, always 1:1. Call Chipped's API as a dependency; **never copy Chipped code or assets** (ARR).
 
 ### 4.5 Licenses
 
@@ -174,18 +174,13 @@ One mod, organized by module:
   - **Lang names:** derived from the parent's name.
 
 ### 5.5 Hotkey crafting
-- **Behavior:** works like EMI's "Show Recipes" key. In any inventory or container screen, the player hovers an item and presses the hotkey (rebindable, no default conflict with EMI). The crafting menu opens **prefilled with that item**.
-- **Client:** a keybind handled while an `AbstractContainerScreen` is open. Read the hovered slot and send a packet with the slot reference.
-- **Server:**
-  - validate the slot and stack (it must belong to the player's inventory or the open menu, and must be a supported item);
-  - open the menu;
-  - move the stack into the menu's input slot.
-- **Which menu:**
-  - **Chipped block** (an item in Chipped's recipes): open Chipped's `WorkbenchMenuProvider`.
-  - **Our variant, or a base block with variants:** open a small **shapes menu** of our own. Input slot plus a list of available shapes, like a stonecutter, using our stonecutter-style recipes.
-  - **Do not add entries to Chipped's menu.** It's already cluttered. A collapsible panel layered on Chipped's screen is a possible later polish; the separate shapes menu comes first.
-  - Open question for implementation: what happens when an item is both a Chipped block and has variants, e.g. a modifier key, or a toggle inside the menu.
-- Nothing else uses the item if the hotkey is pressed with nothing hovered.
+Decided Dec 18, 2026. It replaces the earlier plan of opening Chipped's menu plus a separate shapes menu.
+- **Behavior:** in any inventory or container screen, hover an item and press the hotkey (V by default, rebindable). Our workbench opens with that stack selected.
+- **The menu** is Chipped's workbench, extended, with a button per shape (block, slab, stairs, vertical slab). Pattern and shape are chosen in one place.
+- **Ratios:** 1 block = 2 slabs = 2 vertical slabs = 1 stairs, for every material, in both directions. Values are in `VariantShape.quarters()`, so nothing can be duplicated.
+- **The hotkey is free:** no workbench or Saw needed.
+- Chipped's own workbenches and Saw still open Chipped's menu. Decide after using the hotkey version for a while.
+- Crafting table and stonecutter recipes stay as they are.
 
 ---
 
@@ -221,7 +216,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 
 **Phase 4: Hotkey and shapes menu**
 - Keybind, packet, server validation, Chipped menu opening, the shapes menu.
-- Check:
+- Check (the design changed during the phase, see 5.5):
   - works from the player inventory and from a container (chest) screen;
   - the stack moves correctly with no duplication or loss, including stacks >1 and a full inventory on close;
   - multiplayer works on the dev server;
@@ -344,10 +339,21 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Not tested yet:** vertical slabs on a dedicated server with a client connected.
   - **Adding another shape:** the compiler doesn't point out a missing case in the block tag, item tag, loot, recipe and fuel providers. Check their output by counting.
   - **Test script lessons:** a new game folder (`-PtestDir`) opens on Distant Horizons' update screen, so don't wait for the title screen. Give every wait a time limit, and make sure a memory reading comes from the game's process, not Gradle's.
-- [ ] Phase 4: hotkey and shapes menu
+- [ ] Phase 4: hotkey and workbench with shapes (built Dec 18, 2026 on branch `feature/phase4-shapes-menu`; waiting for the developer's review and in-game test)
+  - **Where things are:** `workbench/ShapeConversion` has the rules and the inventory change, `workbench/VariantWorkbenchMenu` the menu, `workbench/WorkbenchNetwork` the two client-to-server messages. `client/workbench/` has the screen, shape buttons and hotkey. No mixins.
+  - **How it builds on Chipped:** our menu and screen are subclasses of `WorkbenchMenu` and `WorkbenchScreen`, registered as our own menu type. Patterns are read from Chipped's workbench recipes while the game runs, so there are no new data files. If a Chipped update changes those two classes, this is what breaks.
+  - **Rules to keep:**
+    - The server trusts nothing from the client: each craft request is checked from scratch. The menu never holds items, so closing it can't lose any.
+    - Opening from a chest slot does a normal shift-click first, then `broadcastChanges()`, so the client has the stack before the menu selects it. Output slots are ignored, since shift-clicking them would craft.
+    - The menu is opened after `doCloseContainer()`. Without it, items on the cursor or in the 2x2 grid stay behind in the player's inventory menu.
+  - **Adding a shape** to `VariantShape` gives it a button and ratio by itself. Its value must divide 4.
+  - **Limits:** vanilla slabs and stairs can't be used as input. A stack with no room for its result isn't converted ("No room"). Armor and offhand slots are ignored.
+  - **Checked automatically, no failures:** options for all 16,023 variants; 20,000 random crafts keep the total value; opening from the inventory, a chest, and the creative screen; items on the cursor and in the 2x2 grid; typing "v" in EMI's and the creative search; a full inventory; crafting on a dedicated server.
+  - **Not tested:** Shift-clicking Craft by hand (only its message), binding the hotkey to a mouse button, and other pack mods' screens or keys (Phase 5).
+  - **How it was tested (reuse this):** a temporary class drove the real client with real key and mouse events in a new world, then joined a server. Use a separate `-PtestDir` for each; `runServer` accepts it too now. Start the client only after the server logs "Done", and clear the player's inventory at login, because the server world is kept between runs.
 - [ ] Phase 5: pack integration
 - [ ] Steps: decide after Phase 5, with memory numbers from the full pack
-  - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. Build Phase 4's shapes menu so it accepts new shapes.
+  - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. Phase 4's workbench gives a new shape its button by itself.
   - **One block per parent, not two:** a step lies along one of the block's 12 edges (8 horizontal, 4 vertical), and one block can store all 12. With waterlogging that's 24 states: +5,341 blocks and +128,184 states, on top of 16,023 blocks and 512,736 states (stairs are 83% of those).
   - **Rough cost,** scaled from the vertical slab measurement and not tested: client +60 to 145 MB, server +19 to 46 MB. Measure before deciding.
   - **Model:** `Octants` should handle it, since a step is two octants.

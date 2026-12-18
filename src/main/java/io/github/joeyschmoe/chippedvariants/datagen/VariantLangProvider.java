@@ -41,6 +41,17 @@ public class VariantLangProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         add("itemGroup." + ChippedVariants.MOD_ID, "Chipped Variants");
+        add("key.categories.chipped_variants", "Chipped Variants");
+        add("key.chipped_variants.workbench", "Open Workbench for Hovered Item");
+        add("container.chipped_variants.workbench", "Workbench");
+        add("shape.chipped_variants.block", "Block");
+        for (VariantShape shape : VariantShape.values()) {
+            add("shape.chipped_variants." + shape.jsonName(), shapeSuffix(shape).strip());
+        }
+        add("text.chipped_variants.amounts", "%s \u2192 %s");
+        add("text.chipped_variants.pick_pattern", "Pick one");
+        add("text.chipped_variants.need", "Need %s");
+        add("text.chipped_variants.no_room", "No room");
 
         JsonObject chippedNames = readChippedLang();
         int fallbacks = 0;

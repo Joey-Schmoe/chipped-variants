@@ -16022,5 +16022,16 @@
   "block.chipped_variants.chipped_yellow_terracotta_tiles_slab": "Yellow Terracotta Tiles Slab",
   "block.chipped_variants.chipped_yellow_terracotta_tiles_stairs": "Yellow Terracotta Tiles Stairs",
   "block.chipped_variants.chipped_yellow_terracotta_tiles_vertical_slab": "Yellow Terracotta Tiles Vertical Slab",
-  "itemGroup.chipped_variants": "Chipped Variants"
+  "container.chipped_variants.workbench": "Workbench",
+  "itemGroup.chipped_variants": "Chipped Variants",
+  "key.categories.chipped_variants": "Chipped Variants",
+  "key.chipped_variants.workbench": "Open Workbench for Hovered Item",
+  "shape.chipped_variants.block": "Block",
+  "shape.chipped_variants.slab": "Slab",
+  "shape.chipped_variants.stairs": "Stairs",
+  "shape.chipped_variants.vertical_slab": "Vertical Slab",
+  "text.chipped_variants.amounts": "%s → %s",
+  "text.chipped_variants.need": "Need %s",
+  "text.chipped_variants.no_room": "No room",
+  "text.chipped_variants.pick_pattern": "Pick one"
 }

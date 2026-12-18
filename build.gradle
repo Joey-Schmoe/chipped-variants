@@ -89,6 +89,10 @@ neoForge {
 
         server {
             server()
+            // Same switch as the client. Use a different folder name for each.
+            if (providers.gradleProperty('testDir').present) {
+                gameDirectory = project.file("run/${providers.gradleProperty('testDir').get()}")
+            }
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }

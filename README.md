@@ -11,7 +11,8 @@ menu for the item under the mouse cursor.
 > tracking for other users.
 
 **Status:** early development. Slabs, stairs and vertical slabs are in, with connected
-textures and Distant Horizons LODs. The hotkey isn't built yet.
+textures and Distant Horizons LODs. So is the crafting hotkey (V by
+default, over an item in any inventory).
 
 ## Requirements
 

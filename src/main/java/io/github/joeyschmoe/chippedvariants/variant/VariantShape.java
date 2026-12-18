@@ -13,14 +13,27 @@ import net.minecraft.resources.ResourceLocation;
  * world, so never change this once a build has been on the server.
  */
 public enum VariantShape {
-    SLAB("_slab"),
-    STAIRS("_stairs"),
-    VERTICAL_SLAB("_vertical_slab");
+    SLAB("_slab", 2),
+    STAIRS("_stairs", 4),
+    VERTICAL_SLAB("_vertical_slab", 2);
+
+    /** What a full block is worth, on the same scale as {@link #quarters}. */
+    public static final int FULL_BLOCK_QUARTERS = 4;
 
     private final String suffix;
+    private final int quarters;
 
-    VariantShape(String suffix) {
+    VariantShape(String suffix, int quarters) {
         this.suffix = suffix;
+        this.quarters = quarters;
+    }
+
+    /**
+     * What one item is worth in our workbench, in quarters of a block. Stairs cost a whole
+     * block, as in the stonecutter. Must divide 4 evenly.
+     */
+    public int quarters() {
+        return quarters;
     }
 
     /** The name used in variants.json, e.g. "slab". */
