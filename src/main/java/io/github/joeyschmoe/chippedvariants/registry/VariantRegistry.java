@@ -2,7 +2,9 @@ package io.github.joeyschmoe.chippedvariants.registry;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
 import io.github.joeyschmoe.chippedvariants.variant.VariantList;
@@ -27,6 +29,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -88,6 +92,8 @@ public final class VariantRegistry {
         ITEMS.register(modBus);
         TABS.register(modBus);
         modBus.addListener(VariantRegistry::checkLootTables);
+        // ServerStartedEvent fires on NeoForge's game bus, not our mod bus.
+        NeoForge.EVENT_BUS.addListener(VariantRegistry::checkLootTablesLoaded);
     }
 
     /** Builds one variant block. Runs inside NeoForge's block registry event. */
@@ -138,6 +144,32 @@ public final class VariantRegistry {
         if (!wrong.isEmpty()) {
             throw new IllegalStateException(wrong.size() + " variants inherited a parent's loot table, e.g. "
                     + wrong.subList(0, Math.min(5, wrong.size())));
+        }
+    }
+
+    /**
+     * Second safety check, once the server has loaded its data: every variant's
+     * loot table file must actually exist. checkLootTables() only checks the
+     * name a block points at. If runDiscover added blocks and runData wasn't
+     * rerun, those blocks would have no loot file and silently drop nothing.
+     *
+     * This logs an error instead of crashing: the cause could also be a data
+     * pack, and a server that won't start is worse than a loud log line.
+     * Runs on dedicated servers and in singleplayer (which has a built-in server).
+     */
+    private static void checkLootTablesLoaded(ServerStartedEvent event) {
+        Set<ResourceLocation> loaded = new HashSet<>(
+                event.getServer().reloadableRegistries().getKeys(Registries.LOOT_TABLE));
+        List<ResourceLocation> missing = new ArrayList<>();
+        for (Registered v : VARIANTS) {
+            ResourceLocation table = v.block().get().getLootTable().location();
+            if (!loaded.contains(table)) missing.add(table);
+        }
+        if (missing.isEmpty()) {
+            ChippedVariants.LOGGER.info("All {} variant loot tables are loaded", VARIANTS.size());
+        } else {
+            ChippedVariants.LOGGER.error("{} variants have no loot table and will drop nothing when broken, e.g. {}. "
+                    + "Rerun runData after runDiscover.", missing.size(), missing.subList(0, Math.min(5, missing.size())));
         }
     }
 }
