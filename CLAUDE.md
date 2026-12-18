@@ -170,7 +170,7 @@ One mod, organized by module:
 - Datagen also produces:
   - **Loot:** slabs drop 2 when doubled.
   - **Tags:** mineable tool tags copied from the parent; vanilla slab and stair tags; Quark vertical-slab tags.
-  - **Recipes:** standard crafting (3 blocks → 6 slabs, 6 blocks → 4 stairs, 3 slabs → 3 vertical slabs and back, as Quark does), plus **stonecutter recipes for our variants only**. Never change existing recipes or stonecutter behavior.
+  - **Recipes:** standard crafting (3 blocks → 6 slabs, 6 blocks → 4 stairs, 3 slabs → 3 vertical slabs, and 1 vertical slab → 1 slab, as Quark does), plus **stonecutter recipes for our variants only**. Never change existing recipes or stonecutter behavior.
   - **Lang names:** derived from the parent's name.
 
 ### 5.5 Hotkey crafting
@@ -329,16 +329,24 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Step 6 done (Dec 18): in-game checks passed** by the developer with real Sodium 0.8.13, with Iris 1.8.14-beta.1, and with DH 3.4.1 in a separate game folder.
   - **How it was checked (reuse this).** There are no committed tests. For each step, a temporary class in `client/model/` ran once at the title screen in `runClient`, printed pass/fail lines, closed the game, and was deleted before the commit. A small fake `BlockAndTintGetter` (a map of positions to states) is enough to run Athena and face culling on any block combination, for every parent.
   - **How memory was measured:** add FerriteCore (`maven.modrinth:ferrite-core:x7kQWVju`) and ModernFix (`maven.modrinth:modernfix:ZDZENbHH`) as `localRuntime` without committing. Launch 3 times with nothing else running, wait for ModernFix's "Game took ... seconds to start" line, then `jcmd <pid> GC.run` twice and `GC.heap_info`.
-- [ ] Phase 3: vertical slabs
-  - **Not started.** The developer wants research and a short design to review before any code. Read 4.3 first. Nothing below has been tried with Quark's class yet.
-  - **Adding the shape:** start with `VERTICAL_SLAB` in `VariantShape` and `DiscoveryProvider.SHAPES`, then `runDiscover`, diff the list, and `runData`. The compiler points out `VariantRegistry`, `Octants.ofItem`, `VariantLangProvider` and `VariantModelProvider`. It does **not** point out `VariantBlockTagsProvider`, `VariantLootProvider`, `VariantRecipeProvider` or `VariantItemTagsProvider`.
-  - **The block class** needs everything `VariantSlabBlock` overrides: `getAppearance`, `skipRendering`, `hidesNeighborFace`, the three glass methods, and its own loot table.
-  - **Expected to work unchanged, to verify:** `Octants`, `Appearance` and `FaceHiding` read the shape from the block state, not the block type. Check that Quark shares `VoxelShape` objects between blocks (the caches rely on it).
-  - **Distant Horizons** only swaps `SlabBlock` to a full block, so vertical slabs may take its other path. Check LOD colors.
-  - Costs to measure: 5,341 more blocks in startup time and memory.
+- [x] Phase 3: vertical slabs (Dec 18, 2026)
+  - **Where things are:** `variant/VariantVerticalSlabBlock` extends Quark's `VerticalSlabBlock`. The research, decisions and measurements are in `docs/phase3-design.md`. The Phase 2 code needed only the item icon's shape in `Octants.ofItem`.
+  - **Current list:** 5,341 parents → 16,023 blocks, with IDs that include the parent's mod ID (5.1). About 96,400 generated files.
+  - **Found:**
+    - Quark's `type` is the side the open face looks toward: `type=north` fills the south half.
+    - Quark sets furnace fuel only for its own blocks. `VariantFuelProvider` writes NeoForge's fuel file for our 347 burnable wooden ones.
+    - Quark's tag for its vertical slabs is `quark:vertical_slab` (singular); `quark:vertical_slabs` includes it. Like Quark's, ours aren't in `minecraft:slabs`.
+  - **Recipes** match Quark's: 3 slabs → 3 vertical slabs, 1 vertical slab → 1 slab, and stone-like parents → 2 in the stonecutter.
+  - **Checked automatically, no failures:** placement against Quark's own slab (20,736 cases), rotation, water, drops, tags, fuel, 12 connected-texture scenes for all 1,269 Athena parents, and glass faces for every shape pair. Then tested in game by the developer.
+  - **Vertical Slabs Everywhere** skipped all 5,341 of our slabs with no config. Tested on a server with only Chipped and Quark; repeat with the full pack in Phase 5.
+  - **Cost of vertical slabs** (FerriteCore, ModernFix and real Sodium, average of 3 runs): client heap 644 → 704 MB, server heap 444 → 462 MB, about 1 s more startup on each.
+  - **Accepted limit:** where a west-facing slab sits on an east-facing one, the border line between them is missing (as with a bottom slab beside a top slab).
+  - **Not tested yet:** vertical slabs on a dedicated server with a client connected.
+  - **Adding another shape:** the compiler doesn't point out a missing case in the block tag, item tag, loot, recipe and fuel providers. Check their output by counting.
+  - **Test script lessons:** a new game folder (`-PtestDir`) opens on Distant Horizons' update screen, so don't wait for the title screen. Give every wait a time limit, and make sure a memory reading comes from the game's process, not Gradle's.
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration
-- [ ] Walls: revisit after Phase 3
+- [ ] Walls: not started; decide whether to add them now that Phase 3 is done
 
 ---
 

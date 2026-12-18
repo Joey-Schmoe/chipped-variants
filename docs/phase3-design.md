@@ -1,6 +1,6 @@
 # Phase 3 design: vertical slabs
 
-Written Dec 18, 2026. **Status: draft.** All decisions are made (section 7). The design comes from reading code; only the baseline (section 8) has been run. Decisions for you are in section 7.
+Written Dec 18, 2026. **Status: implemented and tested in game, Dec 18, 2026.** Sections 0-6 are the original plan, written from reading code; decisions are in section 7, results in sections 8 and 9. The two code commits in section 6 were split as handwritten and generated files.
 
 ---
 
