@@ -114,7 +114,8 @@ Because the parent never changes, the wrapper can always return real quads, even
 
 ### 4.3 Vertical slabs and Quark compatibility
 
-- Vertical Slabs Everywhere gets Quark-identical behavior by **extending Quark's vertical slab block class**. Our vertical slab does the same: subclass Quark's vertical slab block, and add our `getAppearance()` override and wrapper model. Read VSE's source for the exact class names and how it registers and tags blocks (`quark:vertical_slab`, `c:vertical_slabs`, `c:slabs`).
+- Vertical Slabs Everywhere gets Quark-identical behavior by **extending Quark's vertical slab block class**. Our vertical slab does the same: subclass Quark's vertical slab block, and add our `getAppearance()` override and wrapper model. Read VSE's source for the exact class names and how it registers and tags blocks. Quark 4.1-490 ships `quark:vertical_slab`, `quark:vertical_slabs` and `quark:wooden_vertical_slabs` (block and item); there are no `c:vertical_slabs` or `c:slabs` tags (checked Dec 18, 2026).
+- **Checked in Quark 4.1-490:** the base class `org.violetmoon.quark.content.building.block.VerticalSlabBlock(Supplier<Block> parent, Properties)` is public and needs no Zeta module; subclass it. Its subclass `QuarkVerticalSlabBlock` requires a `ZetaModule`, so avoid it. `VerticalSlabBlock` gets block colors only through Zeta's registry, so register our own block colors if any parent is tinted.
 - This makes **Quark + Zeta hard dependencies** (both already in the pack).
 - Why VSE alone isn't enough: its blocks don't override `getAppearance()`, and its models inherit the parent slab's JSON model. So Chipped vertical slabs from it would likely lose connected textures (unverified).
 
@@ -168,7 +169,7 @@ One mod, organized by module:
 - Blockstates point at the custom wrapper loader (`chipped_variants:variant`) with the parent block ID and shape as parameters. There are no texture references.
 - Datagen also produces:
   - **Loot:** slabs drop 2 when doubled.
-  - **Tags:** mineable tool tags copied from the parent; vanilla/`c:` slab and stair tags; Quark vertical-slab tags.
+  - **Tags:** mineable tool tags copied from the parent; vanilla slab and stair tags; Quark vertical-slab tags.
   - **Recipes:** standard crafting (3 blocks → 6 slabs, 6 blocks → 4 stairs, 3 slabs → 3 vertical slabs and back, as Quark does), plus **stonecutter recipes for our variants only**. Never change existing recipes or stonecutter behavior.
   - **Lang names:** derived from the parent's name.
 
@@ -297,10 +298,19 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Names** follow vanilla style ("Stone Bricks" → "Stone Brick Slab", "Oak Planks" → "Oak Slab"); names that would collide keep Chipped's wording.
   - **Tags:** NeoForge 1.21.1 has no `c:slabs` / `c:stairs` (only sandstone ones). We use `minecraft:slabs` / `stairs` / `wooden_*`. Check what `c:` tags Quark and VSE expect in Phase 3.
   - **Dev runtime** at pack versions: EMI 1.1.24, Distant Horizons 3.3.3, Sodium 0.8.15. The pack stays on DH 3.3.3 by choice. DH 3.4.0 adds "block model rendering" for LODs, which may exercise our models more directly, so test the Phase 2 wrapper on DH 3.4.x before the pack updates DH.
-  - **Jar is zip64.** About 77,000 generated files exceed the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. Loading the packaged zip64 jar in a real NeoForge instance is still untested; do it no later than Phase 5.
+  - **Jar is zip64.** About 77,000 generated files exceed the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. The built jar opens with Java's zip filesystem (which NeoForge uses to read mod jars), with all 76,762 files readable (checked Dec 18). Loading it in a real NeoForge instance is still untested; do it no later than Phase 5.
   - **Menu clutter.** `assets/emi/index/stacks/chipped_variants.json` (in `src/main/resources`) filters every `chipped_variants:` item out of EMI's item list; recipes still show under the parent's uses (U). Players can override it with a resource pack. Creative items are `PARENT_TAB_ONLY`: in our tab, not in creative search. EMI 1.1.24 has no collapsible item groups.
+  - **Pre-Phase 2 review (Dec 18, 2026)**, a cold review of Phase 1 before heavy implementation. Fixed:
+    - **Tags:** besides tool tags, variants copy `dragon_immune` (obsidian), `infiniburn_overworld` (netherrack) and `impermeable` (glass) from the parent, plus the item tag `non_flammable_wood` (crimson and warped; without it those variants burned as furnace fuel). `ParentTags` reads block or item tags. Not copied on purpose: `minecraft:ice`, `minecraft:wool`.
+    - **Loot check at server start:** logs an error if any variant's loot file didn't load (e.g. `runData` not rerun after `runDiscover`).
+    - **Glass variants** repeat vanilla `TransparentBlock`'s three overrides (skylight passes, no shading, empty visual shape). Confirmed in game.
+    - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
   - **Seen in Phase 1, expected (Phase 2 checks):** stairs don't connect their textures to each other, and double slabs don't connect to their parent blocks.
-  - **Phase 2 starting points:** replace `VariantModelProvider`'s plain models with the custom loader, and delete the temporary render-type copy in `ChippedVariantsClient` once the wrapper model provides render types. Athena's setup lives in Chipped's *blockstate* files (`athena:loader` key, 1,269 parents), with plain `cube_all` / `cube_column` models underneath. `VariantBlock` (`parent()`, `shape()`) is where `getAppearance()` goes.
+  - **Phase 2 starting points:** replace `VariantModelProvider`'s plain models with the custom loader, and delete the temporary render-type copy in `ChippedVariantsClient` once the wrapper model provides render types. Athena's setup lives in Chipped's *blockstate* files (`athena:loader` key, 1,269 parents), with plain `cube_all` / `cube_column` models underneath. `VariantBlock` (`parent()`, `shape()`) is where `getAppearance()` goes. From the review:
+    - The wrapper must pass the **parent's** block state (not the variant's) to the parent model's `getRenderTypes` and model-data calls. That is how Chipped's code-set render types are found, and it's what lets us delete the temporary render-type copy.
+    - Glass variants need face culling against neighboring glass of the same parent (vanilla `HalfTransparentBlock.skipRendering`); today two glass slabs side by side show the face between them.
+    - Idea: take the boxes to trim quads to from the variant state's own shape (`getShape(...).toAabbs()`), one code path for slabs, all 80 stair states and vertical slabs.
+    - Horizontal (`DirectionBlock`, 96) and pillar (549) parents will show only their default orientation.
 - [ ] Phase 2: wrapper models and appearance
 - [ ] Phase 3: vertical slabs
 - [ ] Phase 4: hotkey and shapes menu
