@@ -24,9 +24,9 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 | Need | Correct LOD rendering of the variants in Distant Horizons |
 | Strong want | Vertical slab variants that place, rotate, double and waterlog like Quark's vertical slabs |
 | Strong want | Craft from the inventory with a hotkey. Opens the menu prefilled with the item under the mouse cursor (see section 5.5) |
-| Revisit later | Walls. Add them if they fit the system easily; if they're hard, they're low priority |
+| Revisit after Phase 5 | Step variants (a quarter of a block, like Create's copycat step), if the memory cost is acceptable. See section 10 |
 | Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
-| Out of scope | Step variants (the Create copycat step shape) |
+| Out of scope | Walls (dropped Dec 18, 2026) |
 | Out of scope | Dynamic variant generation for any block or mod. Keep the block list in one place so it could be added later, but don't build it |
 
 ---
@@ -232,7 +232,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - Check: startup time and memory against the baseline, no log errors, LODs correct.
 - Cut a GitHub release and add it with `packwiz url add` in a pack branch.
 
-**Revisit after Phase 3: Walls.** Add `_wall` only if it fits the same pattern without much new code. Wall shapes connect differently, and the wrapper has to cut quads for posts and sides.
+**Revisit after Phase 5: Steps.** Notes in section 10. Walls were dropped (Dec 18, 2026).
 
 ---
 
@@ -346,7 +346,13 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Test script lessons:** a new game folder (`-PtestDir`) opens on Distant Horizons' update screen, so don't wait for the title screen. Give every wait a time limit, and make sure a memory reading comes from the game's process, not Gradle's.
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration
-- [ ] Walls: not started; decide whether to add them now that Phase 3 is done
+- [ ] Steps: decide after Phase 5, with memory numbers from the full pack
+  - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. Build Phase 4's shapes menu so it accepts new shapes.
+  - **One block per parent, not two:** a step lies along one of the block's 12 edges (8 horizontal, 4 vertical), and one block can store all 12. With waterlogging that's 24 states: +5,341 blocks and +128,184 states, on top of 16,023 blocks and 512,736 states (stairs are 83% of those).
+  - **Rough cost,** scaled from the vertical slab measurement and not tested: client +60 to 145 MB, server +19 to 46 MB. Measure before deciding.
+  - **Model:** `Octants` should handle it, since a step is two octants.
+  - **Connected textures:** `Appearance` probably needs to check that two edges really overlap. That should also fix the missing border line between opposite slabs.
+  - **Open questions:** how aiming picks horizontal or vertical (Quark has no step to copy), and whether two steps combine into a slab.
 
 ---
 
