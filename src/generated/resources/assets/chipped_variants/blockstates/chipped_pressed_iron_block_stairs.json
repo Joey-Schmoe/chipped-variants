@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_pressed_iron_block_stairs"
+    }
+  }
+}

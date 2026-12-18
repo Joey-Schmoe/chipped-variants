@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_roped_bone_block_slab"
+    }
+  }
+}

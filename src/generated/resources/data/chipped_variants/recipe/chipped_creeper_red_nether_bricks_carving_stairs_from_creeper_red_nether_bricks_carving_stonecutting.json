@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:creeper_red_nether_bricks_carving"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_creeper_red_nether_bricks_carving_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_fancy_shroomlight_lantern_stairs"
+    }
+  }
+}

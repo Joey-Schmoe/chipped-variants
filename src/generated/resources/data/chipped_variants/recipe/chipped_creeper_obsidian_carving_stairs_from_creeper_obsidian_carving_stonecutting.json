@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:creeper_obsidian_carving"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_creeper_obsidian_carving_stairs"
+  }
+}

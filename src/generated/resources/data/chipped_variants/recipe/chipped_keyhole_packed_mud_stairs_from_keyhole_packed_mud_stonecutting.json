@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:keyhole_packed_mud"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_keyhole_packed_mud_stairs"
+  }
+}

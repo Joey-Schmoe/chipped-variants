@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_enclosed_bamboo_planks_stairs"
+    }
+  }
+}

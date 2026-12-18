@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_edged_snow_block_bricks_stairs"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_nether_bricks_mini_tiles_slab"
+    }
+  }
+}

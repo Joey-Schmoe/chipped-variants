@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_planked_spruce_log_slab"
+    }
+  }
+}

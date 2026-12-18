@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:small_green_terracotta_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_small_green_terracotta_tiles_stairs"
+  }
+}

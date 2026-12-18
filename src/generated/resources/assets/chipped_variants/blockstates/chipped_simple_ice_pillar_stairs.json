@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_simple_ice_pillar_stairs"
+    }
+  }
+}

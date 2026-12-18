@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:smooth_bricks_column"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_smooth_bricks_column_stairs"
+  }
+}

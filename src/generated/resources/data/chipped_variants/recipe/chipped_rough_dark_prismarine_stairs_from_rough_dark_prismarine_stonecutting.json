@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:rough_dark_prismarine"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_rough_dark_prismarine_stairs"
+  }
+}

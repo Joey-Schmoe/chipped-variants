@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:curly_ancient_debris_pillar"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_curly_ancient_debris_pillar_stairs"
+  }
+}

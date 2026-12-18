@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_flat_raw_gold_block_tiles_slab"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_vertical_warped_planks_slab"
+    }
+  }
+}

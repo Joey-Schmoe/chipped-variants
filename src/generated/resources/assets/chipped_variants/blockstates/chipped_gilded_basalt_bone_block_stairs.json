@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_gilded_basalt_bone_block_stairs"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_blank_dirt_carving_slab"
+    }
+  }
+}

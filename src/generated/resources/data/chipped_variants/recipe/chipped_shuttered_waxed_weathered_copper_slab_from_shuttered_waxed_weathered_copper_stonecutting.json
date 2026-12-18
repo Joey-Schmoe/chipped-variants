@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:shuttered_waxed_weathered_copper"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_shuttered_waxed_weathered_copper_slab"
+  }
+}

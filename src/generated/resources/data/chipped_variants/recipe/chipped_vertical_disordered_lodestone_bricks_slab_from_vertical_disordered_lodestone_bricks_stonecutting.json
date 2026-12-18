@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:vertical_disordered_lodestone_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_vertical_disordered_lodestone_bricks_slab"
+  }
+}

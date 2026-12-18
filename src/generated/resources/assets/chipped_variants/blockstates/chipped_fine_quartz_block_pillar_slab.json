@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_fine_quartz_block_pillar_slab"
+    }
+  }
+}

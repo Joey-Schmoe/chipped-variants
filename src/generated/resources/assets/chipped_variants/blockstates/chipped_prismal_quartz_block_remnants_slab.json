@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_prismal_quartz_block_remnants_slab"
+    }
+  }
+}

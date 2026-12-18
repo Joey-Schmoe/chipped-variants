@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_tiny_brick_bordered_granite_slab"
+    }
+  }
+}

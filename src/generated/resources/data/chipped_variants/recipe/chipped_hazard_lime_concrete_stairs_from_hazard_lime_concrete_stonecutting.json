@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:hazard_lime_concrete"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_hazard_lime_concrete_stairs"
+  }
+}

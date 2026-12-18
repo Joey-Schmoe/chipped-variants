@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_hazard_lime_concrete_slab"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_end_stone_scales_stairs"
+    }
+  }
+}

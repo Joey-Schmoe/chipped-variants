@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_raster_black_stained_glass_slab"
+    }
+  }
+}

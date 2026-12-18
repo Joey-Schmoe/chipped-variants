@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_offset_raw_iron_block_bricks_stairs"
+    }
+  }
+}

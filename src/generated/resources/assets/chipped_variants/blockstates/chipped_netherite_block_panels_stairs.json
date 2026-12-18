@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_netherite_block_panels_stairs"
+    }
+  }
+}

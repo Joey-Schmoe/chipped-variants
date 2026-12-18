@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:inscribed_blackstone"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_inscribed_blackstone_slab"
+  }
+}

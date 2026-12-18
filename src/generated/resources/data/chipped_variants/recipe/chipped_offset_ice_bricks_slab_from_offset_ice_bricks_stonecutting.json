@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:offset_ice_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_offset_ice_bricks_slab"
+  }
+}

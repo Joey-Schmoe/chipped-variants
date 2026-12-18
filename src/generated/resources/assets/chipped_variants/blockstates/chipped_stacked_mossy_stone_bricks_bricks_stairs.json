@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_stacked_mossy_stone_bricks_bricks_stairs"
+    }
+  }
+}

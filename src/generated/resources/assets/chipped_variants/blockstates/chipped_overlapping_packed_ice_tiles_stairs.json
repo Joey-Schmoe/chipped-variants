@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_overlapping_packed_ice_tiles_stairs"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:cut_dark_prismarine_column"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_cut_dark_prismarine_column_stairs"
+  }
+}

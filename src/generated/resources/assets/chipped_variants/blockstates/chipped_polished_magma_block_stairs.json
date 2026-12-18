@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_polished_magma_block_stairs"
+    }
+  }
+}

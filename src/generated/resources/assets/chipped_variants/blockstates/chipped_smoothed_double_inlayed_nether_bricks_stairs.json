@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_smoothed_double_inlayed_nether_bricks_stairs"
+    }
+  }
+}

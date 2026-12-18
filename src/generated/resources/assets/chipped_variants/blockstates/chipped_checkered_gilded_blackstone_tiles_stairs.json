@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_checkered_gilded_blackstone_tiles_stairs"
+    }
+  }
+}

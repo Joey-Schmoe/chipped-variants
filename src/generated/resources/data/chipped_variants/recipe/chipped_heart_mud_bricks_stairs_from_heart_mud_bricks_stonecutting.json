@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:heart_mud_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_heart_mud_bricks_stairs"
+  }
+}

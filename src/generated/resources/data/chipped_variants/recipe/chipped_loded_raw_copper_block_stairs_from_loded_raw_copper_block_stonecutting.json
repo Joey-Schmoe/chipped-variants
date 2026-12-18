@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:loded_raw_copper_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_loded_raw_copper_block_stairs"
+  }
+}

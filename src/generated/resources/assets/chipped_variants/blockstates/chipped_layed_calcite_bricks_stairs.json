@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_layed_calcite_bricks_stairs"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:gold_block_panels"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_gold_block_panels_slab"
+  }
+}

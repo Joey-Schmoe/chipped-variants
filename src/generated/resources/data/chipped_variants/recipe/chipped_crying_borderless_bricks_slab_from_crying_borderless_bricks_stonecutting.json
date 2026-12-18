@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:crying_borderless_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_crying_borderless_bricks_slab"
+  }
+}

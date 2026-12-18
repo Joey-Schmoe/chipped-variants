@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_stop_white_concrete_slab"
+    }
+  }
+}

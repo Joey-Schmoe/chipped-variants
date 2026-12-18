@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_mixed_mangrove_log_stairs"
+    }
+  }
+}

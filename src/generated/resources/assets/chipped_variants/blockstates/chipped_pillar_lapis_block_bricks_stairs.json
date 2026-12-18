@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_pillar_lapis_block_bricks_stairs"
+    }
+  }
+}

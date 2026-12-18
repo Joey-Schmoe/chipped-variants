@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_ornate_borderless_bricks_pillar_slab"
+    }
+  }
+}

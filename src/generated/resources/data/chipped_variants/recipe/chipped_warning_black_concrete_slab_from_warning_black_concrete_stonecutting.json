@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:warning_black_concrete"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_warning_black_concrete_slab"
+  }
+}

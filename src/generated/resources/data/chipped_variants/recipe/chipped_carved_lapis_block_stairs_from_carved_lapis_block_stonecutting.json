@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:carved_lapis_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_carved_lapis_block_stairs"
+  }
+}

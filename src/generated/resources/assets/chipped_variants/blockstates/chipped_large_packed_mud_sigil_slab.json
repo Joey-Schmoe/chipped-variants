@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_large_packed_mud_sigil_slab"
+    }
+  }
+}

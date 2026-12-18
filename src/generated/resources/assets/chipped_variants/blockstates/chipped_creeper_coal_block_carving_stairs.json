@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_creeper_coal_block_carving_stairs"
+    }
+  }
+}

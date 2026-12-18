@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_checkered_stone_tiles_slab"
+    }
+  }
+}

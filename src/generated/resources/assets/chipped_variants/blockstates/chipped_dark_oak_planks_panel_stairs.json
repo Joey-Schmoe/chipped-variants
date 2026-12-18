@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_dark_oak_planks_panel_stairs"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:lime_concrete_pillar"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_lime_concrete_pillar_slab"
+  }
+}

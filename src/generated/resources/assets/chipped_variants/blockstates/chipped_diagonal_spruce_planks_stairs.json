@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_diagonal_spruce_planks_stairs"
+    }
+  }
+}

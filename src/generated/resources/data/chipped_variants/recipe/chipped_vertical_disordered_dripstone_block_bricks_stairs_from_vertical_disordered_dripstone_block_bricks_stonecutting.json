@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:vertical_disordered_dripstone_block_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_vertical_disordered_dripstone_block_bricks_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_large_tiled_packed_mud_stairs"
+    }
+  }
+}

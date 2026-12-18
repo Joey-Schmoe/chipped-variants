@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_creeper_quartz_block_carving_slab"
+    }
+  }
+}

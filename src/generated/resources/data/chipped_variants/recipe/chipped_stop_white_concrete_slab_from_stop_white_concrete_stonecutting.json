@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:stop_white_concrete"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_stop_white_concrete_slab"
+  }
+}

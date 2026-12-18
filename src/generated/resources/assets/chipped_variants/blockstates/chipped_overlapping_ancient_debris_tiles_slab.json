@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_overlapping_ancient_debris_tiles_slab"
+    }
+  }
+}

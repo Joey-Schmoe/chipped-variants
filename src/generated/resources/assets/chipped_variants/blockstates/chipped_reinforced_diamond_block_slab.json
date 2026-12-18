@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_reinforced_diamond_block_slab"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:runic_carved_raw_iron_block"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_runic_carved_raw_iron_block_slab"
+  }
+}

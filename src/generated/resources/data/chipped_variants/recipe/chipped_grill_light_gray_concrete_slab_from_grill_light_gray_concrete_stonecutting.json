@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:grill_light_gray_concrete"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_grill_light_gray_concrete_slab"
+  }
+}

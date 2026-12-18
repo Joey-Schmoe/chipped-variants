@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:reinforced_light_blue_concrete"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_reinforced_light_blue_concrete_stairs"
+  }
+}

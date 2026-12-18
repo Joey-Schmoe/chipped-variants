@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_runic_carved_coal_block_slab"
+    }
+  }
+}

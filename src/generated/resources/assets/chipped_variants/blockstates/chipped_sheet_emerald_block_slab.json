@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_sheet_emerald_block_slab"
+    }
+  }
+}

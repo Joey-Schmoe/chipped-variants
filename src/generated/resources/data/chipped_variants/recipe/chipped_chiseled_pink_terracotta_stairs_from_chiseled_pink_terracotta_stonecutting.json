@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:chiseled_pink_terracotta"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_chiseled_pink_terracotta_stairs"
+  }
+}

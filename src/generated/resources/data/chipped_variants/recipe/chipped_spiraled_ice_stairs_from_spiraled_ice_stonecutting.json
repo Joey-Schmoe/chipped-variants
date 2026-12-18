@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:spiraled_ice"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_spiraled_ice_stairs"
+  }
+}

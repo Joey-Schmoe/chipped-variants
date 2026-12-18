@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:layed_magma_block_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_layed_magma_block_bricks_slab"
+  }
+}

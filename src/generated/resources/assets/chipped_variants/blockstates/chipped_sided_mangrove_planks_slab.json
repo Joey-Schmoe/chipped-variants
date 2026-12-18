@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_sided_mangrove_planks_slab"
+    }
+  }
+}

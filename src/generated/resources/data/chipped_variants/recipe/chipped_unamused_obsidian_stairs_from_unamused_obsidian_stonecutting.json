@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:unamused_obsidian"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_unamused_obsidian_stairs"
+  }
+}

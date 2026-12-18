@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_small_lodestone_bricks_stairs"
+    }
+  }
+}

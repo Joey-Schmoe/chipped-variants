@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_creeper_green_concrete_slab"
+    }
+  }
+}

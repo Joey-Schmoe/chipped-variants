@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:ring_lodestone_side"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_ring_lodestone_side_stairs"
+  }
+}

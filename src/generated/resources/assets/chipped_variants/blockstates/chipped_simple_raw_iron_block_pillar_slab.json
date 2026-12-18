@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_simple_raw_iron_block_pillar_slab"
+    }
+  }
+}

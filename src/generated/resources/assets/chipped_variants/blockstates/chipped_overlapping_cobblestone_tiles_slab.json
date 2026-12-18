@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_overlapping_cobblestone_tiles_slab"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:angry_tuff"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_angry_tuff_stairs"
+  }
+}

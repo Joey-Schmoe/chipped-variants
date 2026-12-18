@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_simple_dirt_pillar_stairs"
+    }
+  }
+}

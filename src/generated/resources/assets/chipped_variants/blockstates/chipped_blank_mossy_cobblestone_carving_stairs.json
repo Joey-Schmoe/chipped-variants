@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_blank_mossy_cobblestone_carving_stairs"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_raster_yellow_stained_glass_stairs"
+    }
+  }
+}

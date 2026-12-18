@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_layed_smooth_stone_bricks_stairs"
+    }
+  }
+}

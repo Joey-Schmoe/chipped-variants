@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:light_gray_terracotta_pillar"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_light_gray_terracotta_pillar_stairs"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_smooth_coal_block_column_stairs"
+    }
+  }
+}
