@@ -60,7 +60,10 @@ public final class VariantRegistry {
                             : new ItemStack(VARIANTS.getFirst().item().get()))
                     // List order: families by ID, parents by ID, then slab before stairs.
                     // So the tab is grouped by base block, as planned.
-                    .displayItems((params, output) -> VARIANTS.forEach(v -> output.accept(v.item().get())))
+                    // PARENT_TAB_ONLY: shown in our tab but left out of the creative search
+                    // tab, so 10,682 slabs and stairs don't flood every creative search.
+                    .displayItems((params, output) -> VARIANTS.forEach(v ->
+                            output.accept(v.item().get(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY)))
                     .build());
 
     private VariantRegistry() {}
