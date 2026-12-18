@@ -47,6 +47,13 @@ repositories {
     }
 }
 
+// The jar holds ~77,000 generated files (models, loot tables, recipes), more than the
+// 65,535-entry limit of the classic zip format. zip64 is the extended format without
+// that limit; Java's zip support, which NeoForge uses to read mod jars, handles it.
+tasks.named('jar', Jar) {
+    zip64 = true
+}
+
 base {
     archivesName = mod_id
 }
