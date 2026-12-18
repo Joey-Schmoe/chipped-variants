@@ -102,9 +102,9 @@ Read in Create's source (`mc1.21.1/dev`, `content/decoration/copycat/CopycatBloc
 - `isIgnoredConnectivitySide(...)` stops faces from connecting where they shouldn't, e.g. the recessed top face of a bottom slab.
 
 **The fix, in two parts for every variant block:**
-1. **Appearance:** override `getAppearance()` to return the parent block's default state. It's simpler than copycats because the parent is fixed, with no block entity needed. Add an equivalent of `isIgnoredConnectivitySide` for faces that aren't flush with a full-block boundary.
+1. **Appearance:** override `getAppearance()` to return the parent block's default state, but **only for flush faces and matching face depths**; otherwise return air. Athena hides any face whose neighbor has the same appearance, so "always the parent" would delete a bottom slab's top face under a parent block. Exact rule: `docs/phase2-design.md` section 3.2.
 2. **Wrapper model:** a custom baked model, registered through a NeoForge custom model loader, that wraps the **parent block's baked model**:
-   - delegates `getQuads` and model data to it, using the variant's own level and position so neighbor checks run from the variant;
+   - delegates `getQuads` and model data to it, using the variant's own level and position so neighbor checks run from the variant. Pass the **variant** state to `getModelData` (so Athena asks our `getAppearance()`), and the **parent** state to `getRenderTypes` and `getQuads`;
    - trims and repositions the quads to the slab, stair or vertical-slab shape;
    - copies render type and tint from the parent.
 
@@ -307,11 +307,19 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
   - **Seen in Phase 1, expected (Phase 2 checks):** stairs don't connect their textures to each other, and double slabs don't connect to their parent blocks.
   - **Phase 2 starting points:** replace `VariantModelProvider`'s plain models with the custom loader, and delete the temporary render-type copy in `ChippedVariantsClient` once the wrapper model provides render types. Athena's setup lives in Chipped's *blockstate* files (`athena:loader` key, 1,269 parents), with plain `cube_all` / `cube_column` models underneath. `VariantBlock` (`parent()`, `shape()`) is where `getAppearance()` goes. From the review:
-    - The wrapper must pass the **parent's** block state (not the variant's) to the parent model's `getRenderTypes` and model-data calls. That is how Chipped's code-set render types are found, and it's what lets us delete the temporary render-type copy.
+    - The wrapper must pass the **parent's** block state (not the variant's) to the parent model's `getRenderTypes` and `getQuads` calls. That is how Chipped's code-set render types are found, and it's what lets us delete the temporary render-type copy. (Corrected Dec 18: `getModelData` gets the **variant** state; see `docs/phase2-design.md` 2.3.)
     - Glass variants need face culling against neighboring glass of the same parent (vanilla `HalfTransparentBlock.skipRendering`); today two glass slabs side by side show the face between them.
-    - Idea: take the boxes to trim quads to from the variant state's own shape (`getShape(...).toAabbs()`), one code path for slabs, all 80 stair states and vertical slabs.
+    - ~~Idea: trim quads to `getShape(...).toAabbs()`.~~ Replaced by octants (design note 4.1).
     - Horizontal (`DirectionBlock`, 96) and pillar (549) parents will show only their default orientation.
 - [ ] Phase 2: wrapper models and appearance
+  - **Design reviewed and accepted (Dec 18, 2026):** `docs/phase2-design.md` holds the research (Athena 4.0.6, Create copycats, NeoForge 21.1.268, DH 3.3.3 bytecode) and the six-step commit plan. Read it before writing Phase 2 code. Key points:
+    - **Octant geometry:** every shape is a set of filled eighth-blocks. The wrapper clips each parent face to 0.5 × 0.5 pieces and moves interior ones inward. One code path for slabs, stairs and Quark vertical slabs. Clipping adapts Create's `cropAndMove` (MIT, credit Create).
+    - **Cache per `VoxelShape` object, never per block state** (~460,000 variant states).
+    - **Air as the "don't connect" appearance** (decided Dec 18). Safe for Athena. If any mod misbehaves next to our variants, suspect this first; scan the pack's jars for `getAppearance` callers in Phase 5.
+    - **Accepted limits, pending in-game review:** half-height edges (a full block's side connects along its whole edge to a slab) and stair risers reusing the outer face's connections.
+    - **Plan step 3** (model data without `getAppearance()`, to see the slab-top bug) is a **local test only**, never committed.
+    - **DH 3.3.3** swaps slab states to `type=double` and calls the 3-argument `getQuads` with no level or render type. The wrapper must return quads for every layer in that call.
+    - Glass variant **items** need `getRenderTypes(ItemStack, ...)` from the parent, or they render opaque.
 - [ ] Phase 3: vertical slabs
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration
