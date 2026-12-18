@@ -136,9 +136,9 @@ Create returns the block's own state for sides that shouldn't connect. That brea
 - **Stair risers.** A stair's inner step face (the riser at depth 0.5) reuses its direction's connection result, which was worked out for the outer face. The riser may connect upward when it shouldn't. Same as copycats; check how bad it looks.
 - **Pillar parents** always show their default orientation, as noted in CLAUDE.md. The appearance is the parent's default state (axis=y), so variants of a pillar connect to *vertical* parent pillars only.
 
-### 3.5 Open problem: the top of pillar variants (found in step 1)
+### 3.5 The top of pillar variants (found in step 1, solved in step 4)
 
-Athena's `PillarBlockModel` reads the pillar's axis from *our own* appearance, asked with the neighbor in front of the face as the query. That looks like a hide check, so the rule in 3.2 answers AIR for a bottom slab's top. AIR has no axis, and Athena then draws the side texture there instead of the end texture. The pillar model has no hide check at all, so answering "the parent" would be safe for it. The rule needs to tell these parents apart. Decide how before step 4.
+Athena's `PillarBlockModel` reads the pillar's axis from *our own* appearance, asked with the neighbor in front of the face as the query. That looks like a hide check, so the rule in 3.2 answers AIR for a bottom slab's top. AIR has no axis, and Athena then draws the side texture there instead of the end texture. The pillar model has no hide check at all, so answering "the parent" would be safe for it. **Solved:** parents with an `axis` property always answer "the parent" to this question. Exactly the 248 `athena:pillar` parents have one; the other Athena parents don't.
 
 ---
 
@@ -304,3 +304,12 @@ Each step is one commit that you review, with its own check, in the spirit of CL
 - **Athena without model data (2.1):** giant, pillar and limited-pillar models return all six sides' quads for any requested side, so the wrapper filters by the quad's direction.
 - **Memory (5.4):** confirmed. Client heap went from 1,108 MB to 652 MB.
 - **Random models:** none of our 5,341 parents use them, so the wrapper doesn't handle them specially.
+
+---
+
+## 12. What steps 3 and 4 changed from this note (Dec 18)
+
+- **Where the missing-face bug shows (0, 2.3, 9):** this note expected a slab's top to vanish under a *parent block* once model data was passed. It doesn't: without our rule, a slab's appearance is itself, which never matches the parent. The faces vanish between two slabs of the *same* variant (stacked, or a bottom slab beside a top slab). The rule in 3.2 is still right, and would be needed under parent blocks as soon as slabs answer "the parent".
+- **Extra condition (3.2):** for the connect check, both shapes must also reach the edge they share. Without it, a block half a block above a bottom slab would connect down to it.
+- **No property of our own (4.4):** the wrapper returns the parent's model data as it is, and gets it back in `getQuads`.
+- **Accepted limits (3.4):** reviewed in game, and they look fine.

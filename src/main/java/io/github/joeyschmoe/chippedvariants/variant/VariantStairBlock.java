@@ -1,7 +1,9 @@
 package io.github.joeyschmoe.chippedvariants.variant;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
@@ -10,12 +12,12 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A vanilla stair that remembers its Chipped parent. Vanilla StairBlock (all
  * 80 states) was chosen after the state-count benchmark: it keeps full vanilla
  * behavior, including corner connections with other mods' stairs.
- * Phase 2 adds getAppearance() here for connected textures.
  */
 public class VariantStairBlock extends StairBlock implements VariantBlock {
     private final Block parent;
@@ -39,6 +41,13 @@ public class VariantStairBlock extends StairBlock implements VariantBlock {
     @Override
     public VariantShape shape() {
         return VariantShape.STAIRS;
+    }
+
+    /** Makes connected textures treat this block like its parent. The rules are in {@link Appearance}. */
+    @Override
+    public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
+                                    @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+        return Appearance.of(parent, state, level, pos, side, queryPos);
     }
 
     // Glass parents only; see VariantBlock.isGlass. A waterlogged variant still

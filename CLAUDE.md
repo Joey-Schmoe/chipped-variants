@@ -323,8 +323,11 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Step 1 done (Dec 18, 2026): octant wrapper model**, in `client/model/`. Datagen writes one blockstate, block model and item model per variant. In-game checks passed (shapes, glass and ice, stair icons, particles, DH 3.3.3 colors).
     - **Memory:** client heap at the title screen went from 1,108 MB to 652 MB (3 runs each, after a forced GC, with FerriteCore and ModernFix added temporarily). Don't compare with Phase 1's +228 MB: the saving is larger than that figure, and why is unexplained.
     - **Found:** with no model data, Athena's giant, pillar and limited-pillar models (373 parents) return all six sides' quads for *any* requested side. The wrapper keeps only quads facing the requested side.
-    - **Found:** Athena's no-data fallback puts a pillar's side texture on its top. Items therefore use the parent's *item* model. Placed pillar variants show the wrong top until step 4.
-    - **Open, decide before step 4:** answering AIR for a pillar slab's raised top makes Athena draw the side texture there. See `docs/phase2-design.md` 3.5.
+    - **Found:** Athena's no-data fallback puts a pillar's side texture on its top. Items therefore use the parent's *item* model.
+  - **Step 2 done (Dec 18):** deleted `ParentModels`.
+  - **Steps 3 and 4 done (Dec 18): connected textures.** The rule is in `variant/Appearance.java` (common code, no Athena). Checked with 16 block combinations run through Athena in the client, for all 1,269 connected-texture parents, and then in game by the developer, including DH colors.
+    - Parents with an `axis` property answer "the parent" even for non-flush faces: Athena reads the pillar's axis from that answer. All 248 `athena:pillar` parents have `axis`; no other Athena parent does.
+    - **Chipped bug, left alone (decided Dec 18):** the tops of placed `athena:pillar` blocks show the side texture, because Chipped lists it as `particle`, which Athena uses for the ends. The developer confirmed it in a client without our mod. Our variants match the placed parent; item icons show the proper end. A modpack resource pack correcting those 248 blockstates would fix both.
 - [ ] Phase 3: vertical slabs
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration

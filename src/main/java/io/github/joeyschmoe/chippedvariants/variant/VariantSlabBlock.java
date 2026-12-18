@@ -1,7 +1,9 @@
 package io.github.joeyschmoe.chippedvariants.variant;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -10,11 +12,11 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * A vanilla slab that remembers its Chipped parent. All placement, doubling and
  * waterlogging behavior comes from vanilla SlabBlock unchanged.
- * Phase 2 adds getAppearance() here for connected textures.
  */
 public class VariantSlabBlock extends SlabBlock implements VariantBlock {
     private final Block parent;
@@ -36,6 +38,13 @@ public class VariantSlabBlock extends SlabBlock implements VariantBlock {
     @Override
     public VariantShape shape() {
         return VariantShape.SLAB;
+    }
+
+    /** Makes connected textures treat this block like its parent. The rules are in {@link Appearance}. */
+    @Override
+    public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
+                                    @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+        return Appearance.of(parent, state, level, pos, side, queryPos);
     }
 
     // Glass parents only; see VariantBlock.isGlass. A waterlogged variant still
