@@ -30,5 +30,15 @@ public final class DataGenerators {
         // Blockstates, block models and item models (assets, so "client" data).
         generator.addProvider(event.includeClient(),
                 new VariantModelProvider(generator.getPackOutput(), event.getExistingFileHelper()));
+
+        // Loot tables and tags (data, so "server" data).
+        generator.addProvider(event.includeServer(),
+                VariantLootProvider.create(generator.getPackOutput(), event.getLookupProvider()));
+        VariantBlockTagsProvider blockTags = generator.addProvider(event.includeServer(),
+                new VariantBlockTagsProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper()));
+        // Item tags copy from the block tags, so they need the block tag provider's results.
+        generator.addProvider(event.includeServer(),
+                new VariantItemTagsProvider(generator.getPackOutput(), event.getLookupProvider(),
+                        blockTags.contentsGetter(), event.getExistingFileHelper()));
     }
 }
