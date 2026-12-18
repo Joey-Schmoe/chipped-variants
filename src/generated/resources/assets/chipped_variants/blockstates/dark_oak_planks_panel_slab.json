@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/dark_oak_planks_panel_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/dark_oak_planks_panel"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/dark_oak_planks_panel_slab_top"
     }
   }
 }

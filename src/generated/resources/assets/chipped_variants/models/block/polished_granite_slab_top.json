@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/granite/polished_granite",
-    "side": "chipped:block/granite/polished_granite",
-    "top": "chipped:block/granite/polished_granite"
-  }
-}

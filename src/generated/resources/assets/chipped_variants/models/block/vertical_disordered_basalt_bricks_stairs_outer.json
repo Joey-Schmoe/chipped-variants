@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/basalt/vertical_disordered_basalt_bricks",
-    "side": "chipped:block/basalt/vertical_disordered_basalt_bricks",
-    "top": "chipped:block/basalt/vertical_disordered_basalt_bricks"
-  }
-}

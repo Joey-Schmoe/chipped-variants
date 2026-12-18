@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/trodden_mossy_stone_bricks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/trodden_mossy_stone_bricks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/trodden_mossy_stone_bricks_slab_top"
     }
   }
 }

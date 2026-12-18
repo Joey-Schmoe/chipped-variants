@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/warped_planks/warped_planks_mosaic",
-    "side": "chipped:block/warped_planks/warped_planks_mosaic",
-    "top": "chipped:block/warped_planks/warped_planks_mosaic"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:warped_planks_mosaic",
+  "shape": "stairs"
 }

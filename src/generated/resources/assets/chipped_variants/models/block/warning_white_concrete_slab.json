@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/white_concrete/warning_white_concrete",
-    "side": "chipped:block/white_concrete/warning_white_concrete",
-    "top": "chipped:block/white_concrete/warning_white_concrete"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:warning_white_concrete",
+  "shape": "slab"
 }

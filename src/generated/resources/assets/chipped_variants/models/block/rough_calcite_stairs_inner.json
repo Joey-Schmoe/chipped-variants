@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/calcite/rough_calcite",
-    "side": "chipped:block/calcite/rough_calcite",
-    "top": "chipped:block/calcite/rough_calcite"
-  }
-}

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/edge_cut_warped_stem_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/edge_cut_warped_stem"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/edge_cut_warped_stem_slab_top"
     }
   }
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/spruce_log/bundled_spruce_log_top",
-    "side": "chipped:block/spruce_log/bundled_spruce_log",
-    "top": "chipped:block/spruce_log/bundled_spruce_log_top"
-  }
-}

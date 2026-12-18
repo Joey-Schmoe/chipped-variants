@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/granite/inscribed_granite",
-    "side": "chipped:block/granite/inscribed_granite",
-    "top": "chipped:block/granite/inscribed_granite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:inscribed_granite",
+  "shape": "slab"
 }

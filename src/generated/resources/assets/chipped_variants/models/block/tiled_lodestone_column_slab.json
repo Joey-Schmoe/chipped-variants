@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lodestone/tiled_lodestone_column",
-    "side": "chipped:block/lodestone/tiled_lodestone_column",
-    "top": "chipped:block/lodestone/tiled_lodestone_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_lodestone_column",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/clay/carved_clay",
-    "side": "chipped:block/clay/carved_clay",
-    "top": "chipped:block/clay/carved_clay"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:carved_clay",
+  "shape": "slab"
 }

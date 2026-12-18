@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/light_gray_stained_glass/arched_light_gray_stained_glass_pillar",
-    "side": "chipped:block/light_gray_stained_glass/arched_light_gray_stained_glass_pillar",
-    "top": "chipped:block/light_gray_stained_glass/arched_light_gray_stained_glass_pillar"
-  }
-}

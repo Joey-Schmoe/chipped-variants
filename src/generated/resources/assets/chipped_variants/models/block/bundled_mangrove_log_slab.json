@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mangrove_log/bundled_mangrove_log_top",
-    "side": "chipped:block/mangrove_log/bundled_mangrove_log",
-    "top": "chipped:block/mangrove_log/bundled_mangrove_log_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:bundled_mangrove_log",
+  "shape": "slab"
 }

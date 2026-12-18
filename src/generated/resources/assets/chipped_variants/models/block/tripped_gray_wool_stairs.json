@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/gray_wool/tripped_gray_wool",
-    "side": "chipped:block/gray_wool/tripped_gray_wool",
-    "top": "chipped:block/gray_wool/tripped_gray_wool"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tripped_gray_wool",
+  "shape": "stairs"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/verdant_froglight/round_verdant_froglight",
-    "side": "chipped:block/verdant_froglight/round_verdant_froglight",
-    "top": "chipped:block/verdant_froglight/round_verdant_froglight"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:round_verdant_froglight",
+  "shape": "stairs"
 }

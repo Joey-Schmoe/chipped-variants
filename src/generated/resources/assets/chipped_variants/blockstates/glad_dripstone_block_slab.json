@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/glad_dripstone_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/glad_dripstone_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/glad_dripstone_block_slab_top"
     }
   }
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/sea_lantern/broken_sea_lantern",
-    "side": "chipped:block/sea_lantern/broken_sea_lantern",
-    "top": "chipped:block/sea_lantern/broken_sea_lantern"
-  }
-}

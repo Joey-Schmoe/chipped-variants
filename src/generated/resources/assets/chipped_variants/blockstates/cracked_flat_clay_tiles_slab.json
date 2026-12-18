@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/cracked_flat_clay_tiles_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/cracked_flat_clay_tiles"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/cracked_flat_clay_tiles_slab_top"
     }
   }
 }

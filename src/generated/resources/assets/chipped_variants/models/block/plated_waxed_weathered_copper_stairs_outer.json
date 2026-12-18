@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/waxed_weathered_copper/plated_waxed_weathered_copper",
-    "side": "chipped:block/waxed_weathered_copper/plated_waxed_weathered_copper",
-    "top": "chipped:block/waxed_weathered_copper/plated_waxed_weathered_copper"
-  }
-}

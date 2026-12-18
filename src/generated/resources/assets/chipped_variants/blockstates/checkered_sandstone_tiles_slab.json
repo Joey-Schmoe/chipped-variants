@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/checkered_sandstone_tiles_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/checkered_sandstone_tiles"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/checkered_sandstone_tiles_slab_top"
     }
   }
 }

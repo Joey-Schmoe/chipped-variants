@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/waxed_oxidized_copper/stacked_waxed_oxidized_copper",
-    "side": "chipped:block/waxed_oxidized_copper/stacked_waxed_oxidized_copper",
-    "top": "chipped:block/waxed_oxidized_copper/stacked_waxed_oxidized_copper"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:stacked_waxed_oxidized_copper",
+  "shape": "slab"
 }

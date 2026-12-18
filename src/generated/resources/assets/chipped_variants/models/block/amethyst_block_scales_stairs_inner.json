@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/amethyst_block/amethyst_block_scales",
-    "side": "chipped:block/amethyst_block/amethyst_block_scales",
-    "top": "chipped:block/amethyst_block/amethyst_block_scales"
-  }
-}

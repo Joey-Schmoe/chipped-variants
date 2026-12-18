@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/quartz_block/tiny_layered_quartz_block_slabs",
-    "side": "chipped:block/quartz_block/tiny_layered_quartz_block_slabs",
-    "top": "chipped:block/quartz_block/tiny_layered_quartz_block_slabs"
-  }
-}

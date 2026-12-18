@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/lime_wool/wickered_lime_wool",
-    "side": "chipped:block/lime_wool/wickered_lime_wool",
-    "top": "chipped:block/lime_wool/wickered_lime_wool"
-  }
-}

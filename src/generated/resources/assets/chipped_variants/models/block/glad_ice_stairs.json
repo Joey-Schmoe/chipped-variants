@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/ice/glad_ice",
-    "side": "chipped:block/ice/glad_ice",
-    "top": "chipped:block/ice/glad_ice"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:glad_ice",
+  "shape": "stairs"
 }

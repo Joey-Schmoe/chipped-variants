@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/magenta_terracotta/inscribed_magenta_terracotta",
-    "side": "chipped:block/magenta_terracotta/inscribed_magenta_terracotta",
-    "top": "chipped:block/magenta_terracotta/inscribed_magenta_terracotta"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:inscribed_magenta_terracotta",
+  "shape": "stairs"
 }

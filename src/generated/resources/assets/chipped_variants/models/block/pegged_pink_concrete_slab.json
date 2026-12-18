@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/pink_concrete/pegged_pink_concrete",
-    "side": "chipped:block/pink_concrete/pegged_pink_concrete",
-    "top": "chipped:block/pink_concrete/pegged_pink_concrete"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:pegged_pink_concrete",
+  "shape": "slab"
 }

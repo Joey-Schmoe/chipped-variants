@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/calcite/spiraled_calcite",
-    "side": "chipped:block/calcite/spiraled_calcite",
-    "top": "chipped:block/calcite/spiraled_calcite"
-  }
-}

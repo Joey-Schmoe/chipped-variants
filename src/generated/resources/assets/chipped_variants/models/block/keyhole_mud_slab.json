@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mud/keyhole_mud",
-    "side": "chipped:block/mud/keyhole_mud",
-    "top": "chipped:block/mud/keyhole_mud"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:keyhole_mud",
+  "shape": "slab"
 }

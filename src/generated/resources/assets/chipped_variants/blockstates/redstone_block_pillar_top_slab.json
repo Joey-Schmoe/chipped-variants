@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/redstone_block_pillar_top_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/redstone_block_pillar_top"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/redstone_block_pillar_top_slab_top"
     }
   }
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/smooth_blue_ice_column",
-    "side": "chipped:block/blue_ice/smooth_blue_ice_column",
-    "top": "chipped:block/blue_ice/smooth_blue_ice_column"
-  }
-}

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/netherrack/vertical_cut_netherrack",
-    "side": "chipped:block/netherrack/vertical_cut_netherrack",
-    "top": "chipped:block/netherrack/vertical_cut_netherrack"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_cut_netherrack",
+  "shape": "slab"
 }

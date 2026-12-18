@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/nether_wart_block/porous_nether_wart_block",
-    "side": "chipped:block/nether_wart_block/porous_nether_wart_block",
-    "top": "chipped:block/nether_wart_block/porous_nether_wart_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:porous_nether_wart_block",
+  "shape": "slab"
 }

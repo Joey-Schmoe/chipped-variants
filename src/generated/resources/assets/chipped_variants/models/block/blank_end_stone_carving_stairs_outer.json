@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/end_stone/blank_end_stone_carving",
-    "side": "chipped:block/end_stone/blank_end_stone_carving",
-    "top": "chipped:block/end_stone/blank_end_stone_carving"
-  }
-}

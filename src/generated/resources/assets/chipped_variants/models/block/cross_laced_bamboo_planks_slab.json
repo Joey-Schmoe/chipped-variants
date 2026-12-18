@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/bamboo_planks/cross_laced_bamboo_planks",
-    "side": "chipped:block/bamboo_planks/cross_laced_bamboo_planks",
-    "top": "chipped:block/bamboo_planks/cross_laced_bamboo_planks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cross_laced_bamboo_planks",
+  "shape": "slab"
 }

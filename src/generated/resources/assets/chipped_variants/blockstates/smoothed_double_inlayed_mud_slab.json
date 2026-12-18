@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/smoothed_double_inlayed_mud_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/smoothed_double_inlayed_mud"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/smoothed_double_inlayed_mud_slab_top"
     }
   }
 }

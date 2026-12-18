@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/yellow_concrete/warning_yellow_concrete",
-    "side": "chipped:block/yellow_concrete/warning_yellow_concrete",
-    "top": "chipped:block/yellow_concrete/warning_yellow_concrete"
-  }
-}

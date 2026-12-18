@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/star_mud_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/star_mud"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/star_mud_slab_top"
     }
   }
 }

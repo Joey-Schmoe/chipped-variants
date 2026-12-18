@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/elemental_verdant_froglight_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/elemental_verdant_froglight"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/elemental_verdant_froglight_slab_top"
     }
   }
 }

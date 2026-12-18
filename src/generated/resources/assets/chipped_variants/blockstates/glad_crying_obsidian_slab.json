@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/glad_crying_obsidian_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/glad_crying_obsidian"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/glad_crying_obsidian_slab_top"
     }
   }
 }

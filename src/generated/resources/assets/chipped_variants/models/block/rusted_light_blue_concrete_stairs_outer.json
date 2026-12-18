@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/light_blue_concrete/rusted_light_blue_concrete",
-    "side": "chipped:block/light_blue_concrete/rusted_light_blue_concrete",
-    "top": "chipped:block/light_blue_concrete/rusted_light_blue_concrete"
-  }
-}

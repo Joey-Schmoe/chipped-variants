@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/jungle_planks_shavings_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/jungle_planks_shavings"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/jungle_planks_shavings_slab_top"
     }
   }
 }

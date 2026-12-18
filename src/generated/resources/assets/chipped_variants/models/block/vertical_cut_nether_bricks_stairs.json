@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/nether_bricks/vertical_cut_nether_bricks",
-    "side": "chipped:block/nether_bricks/vertical_cut_nether_bricks",
-    "top": "chipped:block/nether_bricks/vertical_cut_nether_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_cut_nether_bricks",
+  "shape": "stairs"
 }

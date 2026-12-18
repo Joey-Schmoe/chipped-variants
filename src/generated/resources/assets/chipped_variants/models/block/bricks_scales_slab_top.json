@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/bricks/bricks_scales",
-    "side": "chipped:block/bricks/bricks_scales",
-    "top": "chipped:block/bricks/bricks_scales"
-  }
-}

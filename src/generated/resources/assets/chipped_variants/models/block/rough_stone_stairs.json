@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/stone/rough_stone",
-    "side": "chipped:block/stone/rough_stone",
-    "top": "chipped:block/stone/rough_stone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:rough_stone",
+  "shape": "stairs"
 }

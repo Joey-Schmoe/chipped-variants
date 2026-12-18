@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/end_stone/polished_end_stone",
-    "side": "chipped:block/end_stone/ornate_end_stone_pillar",
-    "top": "chipped:block/end_stone/polished_end_stone"
-  }
-}

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/melon/sunny_melon_bottom",
-    "side": "chipped:block/melon/sunny_melon",
-    "top": "chipped:block/melon/sunny_melon_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sunny_melon",
+  "shape": "slab"
 }

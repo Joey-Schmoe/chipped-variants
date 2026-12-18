@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/nether_wart_block/bubbling_nether_wart_block",
-    "side": "chipped:block/nether_wart_block/bubbling_nether_wart_block",
-    "top": "chipped:block/nether_wart_block/bubbling_nether_wart_block"
-  }
-}

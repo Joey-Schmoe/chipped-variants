@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dark_prismarine/creeper_dark_prismarine_carving",
-    "side": "chipped:block/dark_prismarine/creeper_dark_prismarine_carving",
-    "top": "chipped:block/dark_prismarine/creeper_dark_prismarine_carving"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_dark_prismarine_carving",
+  "shape": "slab"
 }

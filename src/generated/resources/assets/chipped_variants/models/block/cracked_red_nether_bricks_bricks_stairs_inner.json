@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/cracked_red_nether_bricks_bricks",
-    "side": "chipped:block/red_nether_bricks/cracked_red_nether_bricks_bricks",
-    "top": "chipped:block/red_nether_bricks/cracked_red_nether_bricks_bricks"
-  }
-}

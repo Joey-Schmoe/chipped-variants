@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/sandstone/blank_sandstone_carving",
-    "side": "chipped:block/sandstone/blank_sandstone_carving",
-    "top": "chipped:block/sandstone/blank_sandstone_carving"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:blank_sandstone_carving",
+  "shape": "slab"
 }

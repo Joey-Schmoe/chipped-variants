@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/deepslate/overlapping_deepslate_tiles",
-    "side": "chipped:block/deepslate/overlapping_deepslate_tiles",
-    "top": "chipped:block/deepslate/overlapping_deepslate_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_deepslate_tiles",
+  "shape": "slab"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/glowstone/tiled_glowstone_pillar",
-    "side": "chipped:block/glowstone/tiled_glowstone_pillar",
-    "top": "chipped:block/glowstone/tiled_glowstone_pillar"
-  }
-}

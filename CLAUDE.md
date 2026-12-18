@@ -306,7 +306,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Glass variants** repeat vanilla `TransparentBlock`'s three overrides (skylight passes, no shading, empty visual shape). Confirmed in game.
     - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
   - **Seen in Phase 1, expected (Phase 2 checks):** stairs don't connect their textures to each other, and double slabs don't connect to their parent blocks.
-  - **Phase 2 starting points:** replace `VariantModelProvider`'s plain models with the custom loader, and delete the temporary render-type copy in `ChippedVariantsClient` once the wrapper model provides render types. Athena's setup lives in Chipped's *blockstate* files (`athena:loader` key, 1,269 parents), with plain `cube_all` / `cube_column` models underneath. `VariantBlock` (`parent()`, `shape()`) is where `getAppearance()` goes. From the review:
+  - **Phase 2 starting points:** ~~replace `VariantModelProvider`'s plain models with the custom loader, and delete the temporary render-type copy in `ChippedVariantsClient`~~ (done in step 1). Athena's setup lives in Chipped's *blockstate* files (`athena:loader` key, 1,269 parents), with plain `cube_all` / `cube_column` models underneath. `VariantBlock` (`parent()`, `shape()`) is where `getAppearance()` goes. From the review:
     - The wrapper must pass the **parent's** block state (not the variant's) to the parent model's `getRenderTypes` and `getQuads` calls. That is how Chipped's code-set render types are found, and it's what lets us delete the temporary render-type copy. (Corrected Dec 18: `getModelData` gets the **variant** state; see `docs/phase2-design.md` 2.3.)
     - Glass variants need face culling against neighboring glass of the same parent (vanilla `HalfTransparentBlock.skipRendering`); today two glass slabs side by side show the face between them.
     - ~~Idea: trim quads to `getShape(...).toAabbs()`.~~ Replaced by octants (design note 4.1).
@@ -320,6 +320,11 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Plan step 3** (model data without `getAppearance()`, to see the slab-top bug) is a **local test only**, never committed.
     - **DH 3.3.3** swaps slab states to `type=double` and calls the 3-argument `getQuads` with no level or render type. The wrapper must return quads for every layer in that call.
     - Glass variant **items** need `getRenderTypes(ItemStack, ...)` from the parent, or they render opaque.
+  - **Step 1 done (Dec 18, 2026): octant wrapper model**, in `client/model/`. Datagen writes one blockstate, block model and item model per variant. In-game checks passed (shapes, glass and ice, stair icons, particles, DH 3.3.3 colors).
+    - **Memory:** client heap at the title screen went from 1,108 MB to 652 MB (3 runs each, after a forced GC, with FerriteCore and ModernFix added temporarily). Don't compare with Phase 1's +228 MB: the saving is larger than that figure, and why is unexplained.
+    - **Found:** with no model data, Athena's giant, pillar and limited-pillar models (373 parents) return all six sides' quads for *any* requested side. The wrapper keeps only quads facing the requested side.
+    - **Found:** Athena's no-data fallback puts a pillar's side texture on its top. Items therefore use the parent's *item* model. Placed pillar variants show the wrong top until step 4.
+    - **Open, decide before step 4:** answering AIR for a pillar slab's raised top makes Athena draw the side texture there. See `docs/phase2-design.md` 3.5.
 - [ ] Phase 3: vertical slabs
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/raw_gold_block/tiny_layered_raw_gold_block_slabs",
-    "side": "chipped:block/raw_gold_block/tiny_layered_raw_gold_block_slabs",
-    "top": "chipped:block/raw_gold_block/tiny_layered_raw_gold_block_slabs"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_layered_raw_gold_block_slabs",
+  "shape": "slab"
 }

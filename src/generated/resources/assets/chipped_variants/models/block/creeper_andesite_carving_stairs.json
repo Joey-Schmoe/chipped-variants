@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/andesite/creeper_andesite_carving",
-    "side": "chipped:block/andesite/creeper_andesite_carving",
-    "top": "chipped:block/andesite/creeper_andesite_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_andesite_carving",
+  "shape": "stairs"
 }

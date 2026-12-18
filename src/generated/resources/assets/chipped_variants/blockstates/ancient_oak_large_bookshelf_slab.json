@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/ancient_oak_large_bookshelf_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/ancient_oak_large_bookshelf"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/ancient_oak_large_bookshelf_slab_top"
     }
   }
 }

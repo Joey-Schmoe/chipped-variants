@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/raw_gold_block/polished_raw_gold_block",
-    "side": "chipped:block/raw_gold_block/ornate_raw_gold_block_pillar",
-    "top": "chipped:block/raw_gold_block/polished_raw_gold_block"
-  }
-}

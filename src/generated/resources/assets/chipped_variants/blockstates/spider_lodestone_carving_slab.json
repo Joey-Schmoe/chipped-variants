@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/spider_lodestone_carving_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/spider_lodestone_carving"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/spider_lodestone_carving_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/emerald_block/embossed_emerald_block",
-    "side": "chipped:block/emerald_block/embossed_emerald_block",
-    "top": "chipped:block/emerald_block/embossed_emerald_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:embossed_emerald_block",
+  "shape": "slab"
 }

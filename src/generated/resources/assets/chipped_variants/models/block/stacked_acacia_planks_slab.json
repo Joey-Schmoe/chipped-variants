@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/acacia_planks/stacked_acacia_planks",
-    "side": "chipped:block/acacia_planks/stacked_acacia_planks",
-    "top": "chipped:block/acacia_planks/stacked_acacia_planks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:stacked_acacia_planks",
+  "shape": "slab"
 }

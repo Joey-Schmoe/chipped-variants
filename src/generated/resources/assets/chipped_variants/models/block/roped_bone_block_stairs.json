@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/bone_block/roped_bone_block_top",
-    "side": "chipped:block/bone_block/roped_bone_block",
-    "top": "chipped:block/bone_block/roped_bone_block_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:roped_bone_block",
+  "shape": "stairs"
 }

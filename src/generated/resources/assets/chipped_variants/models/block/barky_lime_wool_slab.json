@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lime_wool/barky_lime_wool",
-    "side": "chipped:block/lime_wool/barky_lime_wool",
-    "top": "chipped:block/lime_wool/barky_lime_wool"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:barky_lime_wool",
+  "shape": "slab"
 }

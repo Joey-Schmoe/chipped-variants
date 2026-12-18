@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/runic_carved_deepslate_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/runic_carved_deepslate"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/runic_carved_deepslate_slab_top"
     }
   }
 }

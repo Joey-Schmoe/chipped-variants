@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/rustic_melon_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/rustic_melon"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/rustic_melon_slab_top"
     }
   }
 }

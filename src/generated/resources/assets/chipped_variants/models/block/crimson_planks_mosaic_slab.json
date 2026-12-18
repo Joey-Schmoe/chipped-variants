@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/crimson_planks/crimson_planks_mosaic",
-    "side": "chipped:block/crimson_planks/crimson_planks_mosaic",
-    "top": "chipped:block/crimson_planks/crimson_planks_mosaic"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crimson_planks_mosaic",
+  "shape": "slab"
 }

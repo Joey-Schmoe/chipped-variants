@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/calcite/polished_calcite",
-    "side": "chipped:block/calcite/ornate_calcite_pillar",
-    "top": "chipped:block/calcite/polished_calcite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:ornate_calcite_pillar",
+  "shape": "slab"
 }

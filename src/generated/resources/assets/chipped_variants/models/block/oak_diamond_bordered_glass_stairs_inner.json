@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/glass/oak_diamond_bordered_glass",
-    "side": "chipped:block/glass/oak_diamond_bordered_glass",
-    "top": "chipped:block/glass/oak_diamond_bordered_glass"
-  }
-}

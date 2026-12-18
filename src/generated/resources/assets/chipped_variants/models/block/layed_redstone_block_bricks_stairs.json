@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/redstone_block/layed_redstone_block_bricks",
-    "side": "chipped:block/redstone_block/layed_redstone_block_bricks",
-    "top": "chipped:block/redstone_block/layed_redstone_block_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:layed_redstone_block_bricks",
+  "shape": "stairs"
 }

@@ -1,68 +1,62 @@
 package io.github.joeyschmoe.chippedvariants.datagen;
 
-import java.util.HashSet;
-import java.util.Set;
+import com.google.gson.JsonObject;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.client.model.VariantModelLoader;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
- * TEMPORARY (Phase 1): plain slab and stair models that point at the parent's
- * textures by ID, built on vanilla's slab/stairs model templates.
+ * Writes three small files per variant: a blockstate that uses one model for every state,
+ * that block model, and an item model that points at it.
  *
- * Phase 2 replaces these with a custom model loader that wraps the parent's
- * real baked model, which brings back connected textures and anything else
- * these plain models can't show.
- *
- * Per variant this writes: a blockstate, the block models (slab: bottom + top;
- * stairs: straight + inner + outer corner) and an item model. The double slab
- * reuses the parent's own model.
+ * The block model names no textures. It names our model loader and the parent block, and
+ * VariantBakedModel takes everything else from the parent's real model while the game runs.
  */
 public class VariantModelProvider extends BlockStateProvider {
-    private final ParentModels parents;
-
     public VariantModelProvider(PackOutput output, ExistingFileHelper files) {
         super(output, ChippedVariants.MOD_ID, files);
-        this.parents = new ParentModels(files);
     }
 
     @Override
     protected void registerStatesAndModels() {
-        Set<Block> athenaParents = new HashSet<>();
         for (VariantRegistry.Registered v : VariantRegistry.variants()) {
             Block block = v.block().get();
-            Block parent = ((VariantBlock) block).parent();
-            ParentModels.Info info = parents.get(parent);
-            String name = v.block().getId().getPath();
-            if (info.athena()) athenaParents.add(parent);
-
-            switch (v.shape()) {
-                case SLAB -> {
-                    ModelFile bottom = models().slab(name, info.side(), info.bottom(), info.top());
-                    ModelFile top = models().slabTop(name + "_top", info.side(), info.bottom(), info.top());
-                    // Unchecked: the parent model lives in Chipped's jar, which we've already read above.
-                    ModelFile full = new ModelFile.UncheckedModelFile(info.model());
-                    slabBlock((SlabBlock) block, bottom, top, full);
-                    simpleBlockItem(block, bottom);
-                }
-                case STAIRS -> {
-                    ModelFile straight = models().stairs(name, info.side(), info.bottom(), info.top());
-                    ModelFile inner = models().stairsInner(name + "_inner", info.side(), info.bottom(), info.top());
-                    ModelFile outer = models().stairsOuter(name + "_outer", info.side(), info.bottom(), info.top());
-                    stairsBlock((StairBlock) block, straight, inner, outer);
-                    simpleBlockItem(block, straight);
-                }
-            }
+            // The vanilla parent model only provides the item's display angles. Stairs have their own.
+            String display = switch (v.shape()) {
+                case SLAB -> "block/block";
+                case STAIRS -> "block/stairs";
+            };
+            BlockModelBuilder model = models().withExistingParent(v.block().getId().getPath(), mcLoc(display))
+                    .customLoader((builder, files) -> new VariantLoaderBuilder(builder, files, (VariantBlock) block))
+                    .end();
+            simpleBlockWithItem(block, model);
         }
-        ChippedVariants.LOGGER.info("Models: {} parents use Athena connected textures; "
-                + "their temporary models use the base texture until Phase 2", athenaParents.size());
+    }
+
+    /** Adds the fields that VariantModelLoader reads. */
+    private static class VariantLoaderBuilder extends CustomLoaderBuilder<BlockModelBuilder> {
+        private final VariantBlock variant;
+
+        VariantLoaderBuilder(BlockModelBuilder builder, ExistingFileHelper files, VariantBlock variant) {
+            super(VariantModelLoader.ID, builder, files, false);
+            this.variant = variant;
+        }
+
+        @Override
+        public JsonObject toJson(JsonObject json) {
+            super.toJson(json);
+            json.addProperty(VariantModelLoader.PARENT_BLOCK, BuiltInRegistries.BLOCK.getKey(variant.parent()).toString());
+            json.addProperty(VariantModelLoader.SHAPE, variant.shape().jsonName());
+            return json;
+        }
     }
 }

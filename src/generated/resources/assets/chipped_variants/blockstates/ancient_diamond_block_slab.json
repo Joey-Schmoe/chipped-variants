@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/ancient_diamond_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/ancient_diamond_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/ancient_diamond_block_slab_top"
     }
   }
 }

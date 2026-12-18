@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/cobblestone/runic_carved_cobblestone",
-    "side": "chipped:block/cobblestone/runic_carved_cobblestone",
-    "top": "chipped:block/cobblestone/runic_carved_cobblestone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:runic_carved_cobblestone",
+  "shape": "slab"
 }

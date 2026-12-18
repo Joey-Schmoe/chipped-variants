@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/purpur_block/smooth_ringed_purpur_block",
-    "side": "chipped:block/purpur_block/smooth_ringed_purpur_block",
-    "top": "chipped:block/purpur_block/smooth_ringed_purpur_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_ringed_purpur_block",
+  "shape": "slab"
 }

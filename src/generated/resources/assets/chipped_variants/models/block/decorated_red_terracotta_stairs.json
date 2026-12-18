@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_terracotta/decorated_red_terracotta",
-    "side": "chipped:block/red_terracotta/decorated_red_terracotta",
-    "top": "chipped:block/red_terracotta/decorated_red_terracotta"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:decorated_red_terracotta",
+  "shape": "stairs"
 }

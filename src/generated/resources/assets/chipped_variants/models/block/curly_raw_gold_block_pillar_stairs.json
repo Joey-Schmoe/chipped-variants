@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/raw_gold_block/polished_raw_gold_block",
-    "side": "chipped:block/raw_gold_block/curly_raw_gold_block_pillar",
-    "top": "chipped:block/raw_gold_block/polished_raw_gold_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_raw_gold_block_pillar",
+  "shape": "stairs"
 }

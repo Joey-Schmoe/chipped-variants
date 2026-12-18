@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dripstone_block/crying_dripstone_block",
-    "side": "chipped:block/dripstone_block/crying_dripstone_block",
-    "top": "chipped:block/dripstone_block/crying_dripstone_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crying_dripstone_block",
+  "shape": "slab"
 }

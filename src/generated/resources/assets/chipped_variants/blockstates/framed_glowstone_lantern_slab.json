@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/framed_glowstone_lantern_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/framed_glowstone_lantern"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/framed_glowstone_lantern_slab_top"
     }
   }
 }

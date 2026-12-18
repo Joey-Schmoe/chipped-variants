@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/lodestone/polished_lodestone",
-    "side": "chipped:block/lodestone/polished_lodestone",
-    "top": "chipped:block/lodestone/polished_lodestone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:polished_lodestone",
+  "shape": "stairs"
 }

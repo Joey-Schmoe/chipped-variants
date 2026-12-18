@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/obsidian/runic_carved_obsidian",
-    "side": "chipped:block/obsidian/runic_carved_obsidian",
-    "top": "chipped:block/obsidian/runic_carved_obsidian"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:runic_carved_obsidian",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/calcite/calcite_scales",
-    "side": "chipped:block/calcite/calcite_scales",
-    "top": "chipped:block/calcite/calcite_scales"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:calcite_scales",
+  "shape": "stairs"
 }

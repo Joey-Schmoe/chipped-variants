@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/glowstone/smooth_glowstone",
-    "side": "chipped:block/glowstone/smooth_glowstone",
-    "top": "chipped:block/glowstone/smooth_glowstone"
-  }
-}

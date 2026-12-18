@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/mangrove_planks/basket_woven_mangrove_planks",
-    "side": "chipped:block/mangrove_planks/basket_woven_mangrove_planks",
-    "top": "chipped:block/mangrove_planks/basket_woven_mangrove_planks"
-  }
-}

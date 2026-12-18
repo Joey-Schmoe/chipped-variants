@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tiled_brown_stained_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tiled_brown_stained_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tiled_brown_stained_glass_slab_top"
     }
   }
 }

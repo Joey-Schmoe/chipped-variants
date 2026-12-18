@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/smooth_ringed_red_nether_bricks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/smooth_ringed_red_nether_bricks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/smooth_ringed_red_nether_bricks_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/dirt/tiny_brick_bordered_dirt",
-    "side": "chipped:block/dirt/tiny_brick_bordered_dirt",
-    "top": "chipped:block/dirt/tiny_brick_bordered_dirt"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_brick_bordered_dirt",
+  "shape": "stairs"
 }

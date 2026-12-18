@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/mossy_stone_bricks/mossy_stone_bricks_scales",
-    "side": "chipped:block/mossy_stone_bricks/mossy_stone_bricks_scales",
-    "top": "chipped:block/mossy_stone_bricks/mossy_stone_bricks_scales"
-  }
-}

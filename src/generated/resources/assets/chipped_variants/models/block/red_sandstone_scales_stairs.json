@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_sandstone/red_sandstone_scales",
-    "side": "chipped:block/red_sandstone/red_sandstone_scales",
-    "top": "chipped:block/red_sandstone/red_sandstone_scales"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:red_sandstone_scales",
+  "shape": "stairs"
 }

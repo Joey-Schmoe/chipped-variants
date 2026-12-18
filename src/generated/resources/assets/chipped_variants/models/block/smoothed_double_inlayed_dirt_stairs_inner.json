@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/dirt/smoothed_double_inlayed_dirt",
-    "side": "chipped:block/dirt/smoothed_double_inlayed_dirt",
-    "top": "chipped:block/dirt/smoothed_double_inlayed_dirt"
-  }
-}

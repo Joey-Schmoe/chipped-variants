@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/crimson_stem/planked_crimson_stem_top",
-    "side": "chipped:block/crimson_stem/planked_crimson_stem",
-    "top": "chipped:block/crimson_stem/planked_crimson_stem_top"
-  }
-}

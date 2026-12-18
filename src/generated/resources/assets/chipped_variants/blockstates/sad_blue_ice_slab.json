@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sad_blue_ice_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sad_blue_ice"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sad_blue_ice_slab_top"
     }
   }
 }

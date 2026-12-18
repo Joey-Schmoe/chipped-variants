@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/acacia_log/center_cut_acacia_log_top",
-    "side": "chipped:block/acacia_log/center_cut_acacia_log",
-    "top": "chipped:block/acacia_log/center_cut_acacia_log_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:center_cut_acacia_log",
+  "shape": "stairs"
 }

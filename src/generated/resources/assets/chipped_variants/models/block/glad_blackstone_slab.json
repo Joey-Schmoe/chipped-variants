@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/blackstone/glad_blackstone",
-    "side": "chipped:block/blackstone/glad_blackstone",
-    "top": "chipped:block/blackstone/glad_blackstone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:glad_blackstone",
+  "shape": "slab"
 }

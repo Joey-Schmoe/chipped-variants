@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/mangrove_planks_panel_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/mangrove_planks_panel"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/mangrove_planks_panel_slab_top"
     }
   }
 }

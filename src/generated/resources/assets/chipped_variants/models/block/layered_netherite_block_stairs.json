@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/netherite_block/layered_netherite_block",
-    "side": "chipped:block/netherite_block/layered_netherite_block",
-    "top": "chipped:block/netherite_block/layered_netherite_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:layered_netherite_block",
+  "shape": "stairs"
 }

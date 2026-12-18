@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/cobblestone/polished_cobblestone",
-    "side": "chipped:block/cobblestone/ornate_cobblestone_pillar",
-    "top": "chipped:block/cobblestone/polished_cobblestone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:ornate_cobblestone_pillar",
+  "shape": "stairs"
 }

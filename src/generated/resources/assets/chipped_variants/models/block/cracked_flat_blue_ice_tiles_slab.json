@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/cracked_flat_blue_ice_tiles",
-    "side": "chipped:block/blue_ice/cracked_flat_blue_ice_tiles",
-    "top": "chipped:block/blue_ice/cracked_flat_blue_ice_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cracked_flat_blue_ice_tiles",
+  "shape": "slab"
 }

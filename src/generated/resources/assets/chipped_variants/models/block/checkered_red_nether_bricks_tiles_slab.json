@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/checkered_red_nether_bricks_tiles",
-    "side": "chipped:block/red_nether_bricks/checkered_red_nether_bricks_tiles",
-    "top": "chipped:block/red_nether_bricks/checkered_red_nether_bricks_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:checkered_red_nether_bricks_tiles",
+  "shape": "slab"
 }

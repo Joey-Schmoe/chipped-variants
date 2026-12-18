@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/magenta_concrete/magenta_concrete_tiles",
-    "side": "chipped:block/magenta_concrete/magenta_concrete_tiles",
-    "top": "chipped:block/magenta_concrete/magenta_concrete_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:magenta_concrete_tiles",
+  "shape": "stairs"
 }

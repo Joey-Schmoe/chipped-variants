@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/nether_bricks/prismal_nether_bricks_remnants",
-    "side": "chipped:block/nether_bricks/prismal_nether_bricks_remnants",
-    "top": "chipped:block/nether_bricks/prismal_nether_bricks_remnants"
-  }
-}

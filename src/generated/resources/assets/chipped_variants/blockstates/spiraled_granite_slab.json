@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/spiraled_granite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/spiraled_granite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/spiraled_granite_slab_top"
     }
   }
 }

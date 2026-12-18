@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/striped_white_concrete_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/striped_white_concrete"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/striped_white_concrete_slab_top"
     }
   }
 }

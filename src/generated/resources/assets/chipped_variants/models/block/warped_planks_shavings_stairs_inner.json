@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/warped_planks/warped_planks_shavings",
-    "side": "chipped:block/warped_planks/warped_planks_shavings",
-    "top": "chipped:block/warped_planks/warped_planks_shavings"
-  }
-}

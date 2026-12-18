@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/cracked_bone_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/cracked_bone_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/cracked_bone_block_slab_top"
     }
   }
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/crying_obsidian/prismal_crying_obsidian_remnants",
-    "side": "chipped:block/crying_obsidian/prismal_crying_obsidian_remnants",
-    "top": "chipped:block/crying_obsidian/prismal_crying_obsidian_remnants"
-  }
-}

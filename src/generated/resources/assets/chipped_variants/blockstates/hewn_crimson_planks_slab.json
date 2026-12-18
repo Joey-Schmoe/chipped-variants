@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/hewn_crimson_planks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/hewn_crimson_planks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/hewn_crimson_planks_slab_top"
     }
   }
 }

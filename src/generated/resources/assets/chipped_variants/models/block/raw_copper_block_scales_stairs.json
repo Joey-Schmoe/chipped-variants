@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/raw_copper_block/raw_copper_block_scales",
-    "side": "chipped:block/raw_copper_block/raw_copper_block_scales",
-    "top": "chipped:block/raw_copper_block/raw_copper_block_scales"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:raw_copper_block_scales",
+  "shape": "stairs"
 }

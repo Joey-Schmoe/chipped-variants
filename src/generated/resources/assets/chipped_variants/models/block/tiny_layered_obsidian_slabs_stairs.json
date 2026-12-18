@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/obsidian/tiny_layered_obsidian_slabs",
-    "side": "chipped:block/obsidian/tiny_layered_obsidian_slabs",
-    "top": "chipped:block/obsidian/tiny_layered_obsidian_slabs"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_layered_obsidian_slabs",
+  "shape": "stairs"
 }

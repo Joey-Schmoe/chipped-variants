@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glass/oak_snowflake_glass",
-    "side": "chipped:block/glass/oak_snowflake_glass",
-    "top": "chipped:block/glass/oak_snowflake_glass"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:oak_snowflake_glass",
+  "shape": "stairs"
 }

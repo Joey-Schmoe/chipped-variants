@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/acacia_planks/herringbone_acacia_planks",
-    "side": "chipped:block/acacia_planks/herringbone_acacia_planks",
-    "top": "chipped:block/acacia_planks/herringbone_acacia_planks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:herringbone_acacia_planks",
+  "shape": "stairs"
 }

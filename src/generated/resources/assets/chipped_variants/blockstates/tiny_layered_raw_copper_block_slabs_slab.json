@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tiny_layered_raw_copper_block_slabs_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tiny_layered_raw_copper_block_slabs"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tiny_layered_raw_copper_block_slabs_slab_top"
     }
   }
 }

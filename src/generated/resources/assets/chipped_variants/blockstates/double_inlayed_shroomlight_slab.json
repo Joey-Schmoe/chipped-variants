@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/double_inlayed_shroomlight_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/double_inlayed_shroomlight"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/double_inlayed_shroomlight_slab_top"
     }
   }
 }

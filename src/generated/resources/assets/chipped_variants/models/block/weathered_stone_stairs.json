@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/stone/weathered_stone",
-    "side": "chipped:block/stone/weathered_stone",
-    "top": "chipped:block/stone/weathered_stone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:weathered_stone",
+  "shape": "stairs"
 }

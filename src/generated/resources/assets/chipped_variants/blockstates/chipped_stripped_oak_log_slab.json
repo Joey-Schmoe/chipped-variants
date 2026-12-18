@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/chipped_stripped_oak_log_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/chipped_stripped_oak_log"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/chipped_stripped_oak_log_slab_top"
     }
   }
 }

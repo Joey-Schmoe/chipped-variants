@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/light_blue_terracotta/light_blue_terracotta_tiles",
-    "side": "chipped:block/light_blue_terracotta/light_blue_terracotta_tiles",
-    "top": "chipped:block/light_blue_terracotta/light_blue_terracotta_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:light_blue_terracotta_tiles",
+  "shape": "stairs"
 }

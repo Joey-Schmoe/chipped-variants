@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lime_stained_glass/tiled_lime_stained_glass",
-    "side": "chipped:block/lime_stained_glass/tiled_lime_stained_glass",
-    "top": "chipped:block/lime_stained_glass/tiled_lime_stained_glass"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_lime_stained_glass",
+  "shape": "slab"
 }

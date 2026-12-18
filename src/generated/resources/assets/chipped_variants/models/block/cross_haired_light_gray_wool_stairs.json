@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/light_gray_wool/cross_haired_light_gray_wool",
-    "side": "chipped:block/light_gray_wool/cross_haired_light_gray_wool",
-    "top": "chipped:block/light_gray_wool/cross_haired_light_gray_wool"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cross_haired_light_gray_wool",
+  "shape": "stairs"
 }

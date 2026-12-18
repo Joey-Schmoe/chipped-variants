@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/crimson_planks/crimson_planks_panel",
-    "side": "chipped:block/crimson_planks/crimson_planks_panel",
-    "top": "chipped:block/crimson_planks/crimson_planks_panel"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crimson_planks_panel",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/deepslate/prismal_deepslate_remnants",
-    "side": "chipped:block/deepslate/prismal_deepslate_remnants",
-    "top": "chipped:block/deepslate/prismal_deepslate_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_deepslate_remnants",
+  "shape": "stairs"
 }

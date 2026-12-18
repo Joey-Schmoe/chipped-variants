@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/obsidian/obsidian_scales",
-    "side": "chipped:block/obsidian/obsidian_scales",
-    "top": "chipped:block/obsidian/obsidian_scales"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:obsidian_scales",
+  "shape": "slab"
 }

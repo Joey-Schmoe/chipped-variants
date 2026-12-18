@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dirt/trodden_dirt",
-    "side": "chipped:block/dirt/trodden_dirt",
-    "top": "chipped:block/dirt/trodden_dirt"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:trodden_dirt",
+  "shape": "slab"
 }

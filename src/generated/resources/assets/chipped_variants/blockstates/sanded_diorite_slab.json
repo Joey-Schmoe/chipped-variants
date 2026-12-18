@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sanded_diorite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sanded_diorite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sanded_diorite_slab_top"
     }
   }
 }

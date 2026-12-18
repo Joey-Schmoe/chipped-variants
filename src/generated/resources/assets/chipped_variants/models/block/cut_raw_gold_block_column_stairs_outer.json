@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/raw_gold_block/cut_raw_gold_block_column",
-    "side": "chipped:block/raw_gold_block/cut_raw_gold_block_column",
-    "top": "chipped:block/raw_gold_block/cut_raw_gold_block_column"
-  }
-}

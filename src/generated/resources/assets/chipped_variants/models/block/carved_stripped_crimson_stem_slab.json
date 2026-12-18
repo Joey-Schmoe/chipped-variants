@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/stripped_crimson_stem/carved_stripped_crimson_stem_top",
-    "side": "chipped:block/stripped_crimson_stem/carved_stripped_crimson_stem",
-    "top": "chipped:block/stripped_crimson_stem/carved_stripped_crimson_stem_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:carved_stripped_crimson_stem",
+  "shape": "slab"
 }

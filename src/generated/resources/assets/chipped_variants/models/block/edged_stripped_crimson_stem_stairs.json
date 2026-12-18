@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/stripped_crimson_stem/edged_stripped_crimson_stem_top",
-    "side": "chipped:block/stripped_crimson_stem/edged_stripped_crimson_stem",
-    "top": "chipped:block/stripped_crimson_stem/edged_stripped_crimson_stem_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:edged_stripped_crimson_stem",
+  "shape": "stairs"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/magenta_concrete/grill_magenta_concrete",
-    "side": "chipped:block/magenta_concrete/grill_magenta_concrete",
-    "top": "chipped:block/magenta_concrete/grill_magenta_concrete"
-  }
-}

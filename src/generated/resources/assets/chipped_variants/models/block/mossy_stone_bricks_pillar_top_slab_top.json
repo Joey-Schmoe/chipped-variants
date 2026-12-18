@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/mossy_stone_bricks/mossy_stone_bricks_pillar_top",
-    "side": "chipped:block/mossy_stone_bricks/mossy_stone_bricks_pillar_top",
-    "top": "chipped:block/mossy_stone_bricks/mossy_stone_bricks_pillar_top"
-  }
-}

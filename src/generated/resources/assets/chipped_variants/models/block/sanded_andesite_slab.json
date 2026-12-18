@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/andesite/sanded_andesite",
-    "side": "chipped:block/andesite/sanded_andesite",
-    "top": "chipped:block/andesite/sanded_andesite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sanded_andesite",
+  "shape": "slab"
 }

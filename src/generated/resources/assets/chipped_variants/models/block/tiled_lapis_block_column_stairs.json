@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/lapis_block/tiled_lapis_block_column",
-    "side": "chipped:block/lapis_block/tiled_lapis_block_column",
-    "top": "chipped:block/lapis_block/tiled_lapis_block_column"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_lapis_block_column",
+  "shape": "stairs"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/mushroom_stem/smooth_mushroom_stem",
-    "side": "chipped:block/mushroom_stem/broken_mushroom_stem",
-    "top": "chipped:block/mushroom_stem/smooth_mushroom_stem"
-  }
-}

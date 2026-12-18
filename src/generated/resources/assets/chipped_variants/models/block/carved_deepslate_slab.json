@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/deepslate/carved_deepslate",
-    "side": "chipped:block/deepslate/carved_deepslate",
-    "top": "chipped:block/deepslate/carved_deepslate"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:carved_deepslate",
+  "shape": "slab"
 }

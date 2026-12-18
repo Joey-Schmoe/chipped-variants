@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/packed_ice/packed_ice_scales",
-    "side": "chipped:block/packed_ice/packed_ice_scales",
-    "top": "chipped:block/packed_ice/packed_ice_scales"
-  }
-}

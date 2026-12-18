@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/lead_woven_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/lead_woven_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/lead_woven_glass_slab_top"
     }
   }
 }

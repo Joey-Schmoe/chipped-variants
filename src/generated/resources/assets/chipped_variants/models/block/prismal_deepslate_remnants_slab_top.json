@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/deepslate/prismal_deepslate_remnants",
-    "side": "chipped:block/deepslate/prismal_deepslate_remnants",
-    "top": "chipped:block/deepslate/prismal_deepslate_remnants"
-  }
-}

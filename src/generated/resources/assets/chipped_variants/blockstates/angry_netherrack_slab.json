@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/angry_netherrack_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/angry_netherrack"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/angry_netherrack_slab_top"
     }
   }
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/netherrack/loded_netherrack",
-    "side": "chipped:block/netherrack/loded_netherrack",
-    "top": "chipped:block/netherrack/loded_netherrack"
-  }
-}

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/wise_stripped_spruce_log_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/wise_stripped_spruce_log"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/wise_stripped_spruce_log_slab_top"
     }
   }
 }

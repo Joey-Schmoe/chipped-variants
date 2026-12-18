@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/orange_concrete/rusted_orange_concrete",
-    "side": "chipped:block/orange_concrete/rusted_orange_concrete",
-    "top": "chipped:block/orange_concrete/rusted_orange_concrete"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:rusted_orange_concrete",
+  "shape": "slab"
 }

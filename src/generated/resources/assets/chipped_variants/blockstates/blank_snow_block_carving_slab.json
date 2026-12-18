@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/blank_snow_block_carving_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/blank_snow_block_carving"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/blank_snow_block_carving_slab_top"
     }
   }
 }

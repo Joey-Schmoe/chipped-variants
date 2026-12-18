@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/arched_pink_stained_glass_pillar_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/arched_pink_stained_glass_pillar"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/arched_pink_stained_glass_pillar_slab_top"
     }
   }
 }

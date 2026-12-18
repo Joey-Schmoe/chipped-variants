@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/amethyst_block/prismal_amethyst_block_remnants",
-    "side": "chipped:block/amethyst_block/prismal_amethyst_block_remnants",
-    "top": "chipped:block/amethyst_block/prismal_amethyst_block_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_amethyst_block_remnants",
+  "shape": "stairs"
 }

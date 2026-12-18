@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/netherite_block/embossed_netherite_block",
-    "side": "chipped:block/netherite_block/embossed_netherite_block",
-    "top": "chipped:block/netherite_block/embossed_netherite_block"
-  }
-}

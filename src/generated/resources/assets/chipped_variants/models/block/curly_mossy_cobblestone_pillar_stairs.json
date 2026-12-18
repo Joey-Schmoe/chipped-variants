@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/mossy_cobblestone/polished_mossy_cobblestone",
-    "side": "chipped:block/mossy_cobblestone/curly_mossy_cobblestone_pillar",
-    "top": "chipped:block/mossy_cobblestone/polished_mossy_cobblestone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_mossy_cobblestone_pillar",
+  "shape": "stairs"
 }

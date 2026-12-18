@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/ancient_debris/ancient_debris_mini_tiles",
-    "side": "chipped:block/ancient_debris/ancient_debris_mini_tiles",
-    "top": "chipped:block/ancient_debris/ancient_debris_mini_tiles"
-  }
-}

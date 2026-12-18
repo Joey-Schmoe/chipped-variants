@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/acacia_planks/natural_acacia_planks",
-    "side": "chipped:block/acacia_planks/natural_acacia_planks",
-    "top": "chipped:block/acacia_planks/natural_acacia_planks"
-  }
-}

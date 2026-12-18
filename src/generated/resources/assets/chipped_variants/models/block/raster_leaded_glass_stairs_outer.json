@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/glass/raster_leaded_glass",
-    "side": "chipped:block/glass/raster_leaded_glass",
-    "top": "chipped:block/glass/raster_leaded_glass"
-  }
-}

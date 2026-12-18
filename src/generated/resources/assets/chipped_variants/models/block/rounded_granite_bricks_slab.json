@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/granite/rounded_granite_bricks",
-    "side": "chipped:block/granite/rounded_granite_bricks",
-    "top": "chipped:block/granite/rounded_granite_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:rounded_granite_bricks",
+  "shape": "slab"
 }

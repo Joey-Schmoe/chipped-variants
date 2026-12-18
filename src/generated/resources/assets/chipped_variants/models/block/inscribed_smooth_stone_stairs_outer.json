@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/smooth_stone/inscribed_smooth_stone",
-    "side": "chipped:block/smooth_stone/inscribed_smooth_stone",
-    "top": "chipped:block/smooth_stone/inscribed_smooth_stone"
-  }
-}

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/gilded_blackstone/prismal_gilded_blackstone_remnants",
-    "side": "chipped:block/gilded_blackstone/prismal_gilded_blackstone_remnants",
-    "top": "chipped:block/gilded_blackstone/prismal_gilded_blackstone_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_gilded_blackstone_remnants",
+  "shape": "stairs"
 }

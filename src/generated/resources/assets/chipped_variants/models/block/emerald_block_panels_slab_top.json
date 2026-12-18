@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/emerald_block/emerald_block_panels",
-    "side": "chipped:block/emerald_block/emerald_block_panels",
-    "top": "chipped:block/emerald_block/emerald_block_panels"
-  }
-}

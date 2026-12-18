@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/basalt/creeper_basalt_carving",
-    "side": "chipped:block/basalt/creeper_basalt_carving",
-    "top": "chipped:block/basalt/creeper_basalt_carving"
-  }
-}

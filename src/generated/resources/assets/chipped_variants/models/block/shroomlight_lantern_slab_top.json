@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/shroomlight/shroomlight_lantern",
-    "side": "chipped:block/shroomlight/shroomlight_lantern",
-    "top": "chipped:block/shroomlight/shroomlight_lantern"
-  }
-}

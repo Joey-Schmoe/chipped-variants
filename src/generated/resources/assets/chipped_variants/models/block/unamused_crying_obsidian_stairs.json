@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/crying_obsidian/unamused_crying_obsidian",
-    "side": "chipped:block/crying_obsidian/unamused_crying_obsidian",
-    "top": "chipped:block/crying_obsidian/unamused_crying_obsidian"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:unamused_crying_obsidian",
+  "shape": "stairs"
 }

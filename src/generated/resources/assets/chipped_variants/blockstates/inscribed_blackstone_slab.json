@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/inscribed_blackstone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/inscribed_blackstone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/inscribed_blackstone_slab_top"
     }
   }
 }

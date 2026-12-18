@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/vertical_disordered_blue_ice_bricks",
-    "side": "chipped:block/blue_ice/vertical_disordered_blue_ice_bricks",
-    "top": "chipped:block/blue_ice/vertical_disordered_blue_ice_bricks"
-  }
-}

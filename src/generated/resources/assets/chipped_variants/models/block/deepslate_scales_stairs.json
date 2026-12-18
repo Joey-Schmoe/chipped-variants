@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/deepslate/deepslate_scales",
-    "side": "chipped:block/deepslate/deepslate_scales",
-    "top": "chipped:block/deepslate/deepslate_scales"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:deepslate_scales",
+  "shape": "stairs"
 }

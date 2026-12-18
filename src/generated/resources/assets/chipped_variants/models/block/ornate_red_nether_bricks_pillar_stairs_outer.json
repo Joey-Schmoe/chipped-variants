@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/polished_red_nether_bricks",
-    "side": "chipped:block/red_nether_bricks/ornate_red_nether_bricks_pillar",
-    "top": "chipped:block/red_nether_bricks/polished_red_nether_bricks"
-  }
-}

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dripstone_block/spider_dripstone_block_carving",
-    "side": "chipped:block/dripstone_block/spider_dripstone_block_carving",
-    "top": "chipped:block/dripstone_block/spider_dripstone_block_carving"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spider_dripstone_block_carving",
+  "shape": "slab"
 }

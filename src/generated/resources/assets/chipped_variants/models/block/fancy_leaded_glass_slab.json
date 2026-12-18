@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/glass/fancy_leaded_glass",
-    "side": "chipped:block/glass/fancy_leaded_glass",
-    "top": "chipped:block/glass/fancy_leaded_glass"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:fancy_leaded_glass",
+  "shape": "slab"
 }

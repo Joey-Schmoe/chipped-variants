@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/glowstone/glowstone_lantern",
-    "side": "chipped:block/glowstone/glowstone_lantern",
-    "top": "chipped:block/glowstone/glowstone_lantern"
-  }
-}

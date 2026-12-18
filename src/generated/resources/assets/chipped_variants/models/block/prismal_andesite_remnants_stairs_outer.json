@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/andesite/prismal_andesite_remnants",
-    "side": "chipped:block/andesite/prismal_andesite_remnants",
-    "top": "chipped:block/andesite/prismal_andesite_remnants"
-  }
-}

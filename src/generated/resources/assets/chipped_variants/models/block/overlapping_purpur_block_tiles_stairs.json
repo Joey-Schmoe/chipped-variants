@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/purpur_block/overlapping_purpur_block_tiles",
-    "side": "chipped:block/purpur_block/overlapping_purpur_block_tiles",
-    "top": "chipped:block/purpur_block/overlapping_purpur_block_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_purpur_block_tiles",
+  "shape": "stairs"
 }

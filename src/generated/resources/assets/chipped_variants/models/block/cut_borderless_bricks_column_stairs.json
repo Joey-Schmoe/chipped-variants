@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/borderless_bricks/cut_borderless_bricks_column",
-    "side": "chipped:block/borderless_bricks/cut_borderless_bricks_column",
-    "top": "chipped:block/borderless_bricks/cut_borderless_bricks_column"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_borderless_bricks_column",
+  "shape": "stairs"
 }

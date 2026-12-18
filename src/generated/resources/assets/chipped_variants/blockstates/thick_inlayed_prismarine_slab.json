@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/thick_inlayed_prismarine_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/thick_inlayed_prismarine"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/thick_inlayed_prismarine_slab_top"
     }
   }
 }

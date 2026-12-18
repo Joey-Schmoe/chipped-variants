@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/light_blue_concrete/creeper_light_blue_concrete",
-    "side": "chipped:block/light_blue_concrete/creeper_light_blue_concrete",
-    "top": "chipped:block/light_blue_concrete/creeper_light_blue_concrete"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_light_blue_concrete",
+  "shape": "stairs"
 }

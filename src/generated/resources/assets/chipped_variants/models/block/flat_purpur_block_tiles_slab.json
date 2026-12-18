@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/purpur_block/flat_purpur_block_tiles",
-    "side": "chipped:block/purpur_block/flat_purpur_block_tiles",
-    "top": "chipped:block/purpur_block/flat_purpur_block_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:flat_purpur_block_tiles",
+  "shape": "slab"
 }

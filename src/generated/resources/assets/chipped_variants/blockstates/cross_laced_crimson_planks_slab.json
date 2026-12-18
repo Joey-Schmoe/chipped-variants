@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/cross_laced_crimson_planks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/cross_laced_crimson_planks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/cross_laced_crimson_planks_slab_top"
     }
   }
 }

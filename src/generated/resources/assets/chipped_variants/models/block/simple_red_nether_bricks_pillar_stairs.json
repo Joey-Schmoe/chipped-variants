@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/polished_red_nether_bricks",
-    "side": "chipped:block/red_nether_bricks/simple_red_nether_bricks_pillar",
-    "top": "chipped:block/red_nether_bricks/polished_red_nether_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:simple_red_nether_bricks_pillar",
+  "shape": "stairs"
 }

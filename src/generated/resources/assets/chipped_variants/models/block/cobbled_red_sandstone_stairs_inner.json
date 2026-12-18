@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/red_sandstone/cobbled_red_sandstone",
-    "side": "chipped:block/red_sandstone/cobbled_red_sandstone",
-    "top": "chipped:block/red_sandstone/cobbled_red_sandstone"
-  }
-}

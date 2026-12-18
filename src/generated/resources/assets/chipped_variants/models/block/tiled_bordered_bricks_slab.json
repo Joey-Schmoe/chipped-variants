@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/bricks/tiled_bordered_bricks",
-    "side": "chipped:block/bricks/tiled_bordered_bricks",
-    "top": "chipped:block/bricks/tiled_bordered_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_bordered_bricks",
+  "shape": "slab"
 }

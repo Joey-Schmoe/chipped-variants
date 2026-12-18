@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/iron_block/pressed_iron_block",
-    "side": "chipped:block/iron_block/pressed_iron_block",
-    "top": "chipped:block/iron_block/pressed_iron_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:pressed_iron_block",
+  "shape": "stairs"
 }

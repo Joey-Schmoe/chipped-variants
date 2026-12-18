@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/dirt/cut_dirt_column",
-    "side": "chipped:block/dirt/cut_dirt_column",
-    "top": "chipped:block/dirt/cut_dirt_column"
-  }
-}

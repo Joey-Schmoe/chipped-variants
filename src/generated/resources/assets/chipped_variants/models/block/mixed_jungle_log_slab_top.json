@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/jungle_log/mixed_jungle_log_top",
-    "side": "chipped:block/jungle_log/mixed_jungle_log",
-    "top": "chipped:block/jungle_log/mixed_jungle_log_top"
-  }
-}

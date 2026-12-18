@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/green_concrete/mosaic_green_concrete",
-    "side": "chipped:block/green_concrete/mosaic_green_concrete",
-    "top": "chipped:block/green_concrete/mosaic_green_concrete"
-  }
-}

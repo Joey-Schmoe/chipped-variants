@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/white_concrete/hazard_white_concrete",
-    "side": "chipped:block/white_concrete/hazard_white_concrete",
-    "top": "chipped:block/white_concrete/hazard_white_concrete"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:hazard_white_concrete",
+  "shape": "stairs"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/brown_stained_glass/tiled_brown_stained_glass",
-    "side": "chipped:block/brown_stained_glass/tiled_brown_stained_glass",
-    "top": "chipped:block/brown_stained_glass/tiled_brown_stained_glass"
-  }
-}

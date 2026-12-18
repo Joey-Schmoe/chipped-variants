@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/vertical_disordered_blue_ice_bricks",
-    "side": "chipped:block/blue_ice/vertical_disordered_blue_ice_bricks",
-    "top": "chipped:block/blue_ice/vertical_disordered_blue_ice_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_disordered_blue_ice_bricks",
+  "shape": "stairs"
 }

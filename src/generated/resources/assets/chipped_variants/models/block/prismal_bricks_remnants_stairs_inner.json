@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/bricks/prismal_bricks_remnants",
-    "side": "chipped:block/bricks/prismal_bricks_remnants",
-    "top": "chipped:block/bricks/prismal_bricks_remnants"
-  }
-}

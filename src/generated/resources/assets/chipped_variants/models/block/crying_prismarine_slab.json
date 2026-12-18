@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/prismarine/crying_prismarine",
-    "side": "chipped:block/prismarine/crying_prismarine",
-    "top": "chipped:block/prismarine/crying_prismarine"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crying_prismarine",
+  "shape": "slab"
 }

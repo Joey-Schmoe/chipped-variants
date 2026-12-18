@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/amethyst_block/vertical_cut_amethyst_block",
-    "side": "chipped:block/amethyst_block/vertical_cut_amethyst_block",
-    "top": "chipped:block/amethyst_block/vertical_cut_amethyst_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_cut_amethyst_block",
+  "shape": "stairs"
 }

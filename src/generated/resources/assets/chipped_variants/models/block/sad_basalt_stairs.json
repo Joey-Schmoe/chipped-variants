@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/basalt/sad_basalt",
-    "side": "chipped:block/basalt/sad_basalt",
-    "top": "chipped:block/basalt/sad_basalt"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sad_basalt",
+  "shape": "stairs"
 }

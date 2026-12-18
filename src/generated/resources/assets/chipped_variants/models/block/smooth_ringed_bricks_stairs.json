@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/bricks/smooth_ringed_bricks",
-    "side": "chipped:block/bricks/smooth_ringed_bricks",
-    "top": "chipped:block/bricks/smooth_ringed_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_ringed_bricks",
+  "shape": "stairs"
 }

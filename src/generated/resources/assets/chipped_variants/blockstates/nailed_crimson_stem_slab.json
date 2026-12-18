@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/nailed_crimson_stem_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/nailed_crimson_stem"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/nailed_crimson_stem_slab_top"
     }
   }
 }

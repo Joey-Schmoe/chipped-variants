@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/circular_light_blue_stained_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/circular_light_blue_stained_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/circular_light_blue_stained_glass_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/cyan_wool/bundled_cyan_wool",
-    "side": "chipped:block/cyan_wool/bundled_cyan_wool",
-    "top": "chipped:block/cyan_wool/bundled_cyan_wool"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:bundled_cyan_wool",
+  "shape": "slab"
 }

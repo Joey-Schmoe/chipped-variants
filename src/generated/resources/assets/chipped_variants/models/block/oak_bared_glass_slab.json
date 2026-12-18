@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/glass/oak_bared_glass",
-    "side": "chipped:block/glass/oak_bared_glass",
-    "top": "chipped:block/glass/oak_bared_glass"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:oak_bared_glass",
+  "shape": "slab"
 }

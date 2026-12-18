@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/gray_concrete_tiles_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/gray_concrete_tiles"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/gray_concrete_tiles_slab_top"
     }
   }
 }

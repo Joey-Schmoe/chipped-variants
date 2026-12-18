@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/engraved_packed_mud_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/engraved_packed_mud"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/engraved_packed_mud_slab_top"
     }
   }
 }

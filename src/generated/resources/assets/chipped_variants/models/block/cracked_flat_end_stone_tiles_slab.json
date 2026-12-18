@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/end_stone/cracked_flat_end_stone_tiles",
-    "side": "chipped:block/end_stone/cracked_flat_end_stone_tiles",
-    "top": "chipped:block/end_stone/cracked_flat_end_stone_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cracked_flat_end_stone_tiles",
+  "shape": "slab"
 }

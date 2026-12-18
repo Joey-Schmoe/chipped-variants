@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/packed_ice/overlapping_packed_ice_tiles",
-    "side": "chipped:block/packed_ice/overlapping_packed_ice_tiles",
-    "top": "chipped:block/packed_ice/overlapping_packed_ice_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_packed_ice_tiles",
+  "shape": "slab"
 }

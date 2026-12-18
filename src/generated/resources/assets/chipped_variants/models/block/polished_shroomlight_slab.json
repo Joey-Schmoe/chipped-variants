@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/shroomlight/polished_shroomlight",
-    "side": "chipped:block/shroomlight/polished_shroomlight",
-    "top": "chipped:block/shroomlight/polished_shroomlight"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:polished_shroomlight",
+  "shape": "slab"
 }

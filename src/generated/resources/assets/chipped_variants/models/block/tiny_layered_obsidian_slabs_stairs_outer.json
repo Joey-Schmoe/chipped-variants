@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/obsidian/tiny_layered_obsidian_slabs",
-    "side": "chipped:block/obsidian/tiny_layered_obsidian_slabs",
-    "top": "chipped:block/obsidian/tiny_layered_obsidian_slabs"
-  }
-}

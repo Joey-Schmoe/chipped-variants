@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glowstone/smooth_glowstone",
-    "side": "chipped:block/glowstone/smooth_glowstone",
-    "top": "chipped:block/glowstone/smooth_glowstone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_glowstone",
+  "shape": "stairs"
 }

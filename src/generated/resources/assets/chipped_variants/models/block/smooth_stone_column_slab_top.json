@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/stone/smooth_stone_column",
-    "side": "chipped:block/stone/smooth_stone_column",
-    "top": "chipped:block/stone/smooth_stone_column"
-  }
-}

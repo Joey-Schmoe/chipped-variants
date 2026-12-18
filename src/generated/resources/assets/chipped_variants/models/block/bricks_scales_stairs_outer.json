@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/bricks/bricks_scales",
-    "side": "chipped:block/bricks/bricks_scales",
-    "top": "chipped:block/bricks/bricks_scales"
-  }
-}

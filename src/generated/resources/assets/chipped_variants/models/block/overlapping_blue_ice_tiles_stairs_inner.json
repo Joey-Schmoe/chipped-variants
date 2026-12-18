@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/overlapping_blue_ice_tiles",
-    "side": "chipped:block/blue_ice/overlapping_blue_ice_tiles",
-    "top": "chipped:block/blue_ice/overlapping_blue_ice_tiles"
-  }
-}

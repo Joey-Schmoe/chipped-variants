@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/granite/smooth_inlayed_granite",
-    "side": "chipped:block/granite/smooth_inlayed_granite",
-    "top": "chipped:block/granite/smooth_inlayed_granite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_inlayed_granite",
+  "shape": "slab"
 }

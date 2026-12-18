@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/pink_concrete/pink_concrete_panel",
-    "side": "chipped:block/pink_concrete/pink_concrete_panel",
-    "top": "chipped:block/pink_concrete/pink_concrete_panel"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:pink_concrete_panel",
+  "shape": "stairs"
 }

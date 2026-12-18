@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/brick_bordered_mossy_cobblestone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/brick_bordered_mossy_cobblestone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/brick_bordered_mossy_cobblestone_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/ancient_debris/prismal_ancient_debris_remnants",
-    "side": "chipped:block/ancient_debris/prismal_ancient_debris_remnants",
-    "top": "chipped:block/ancient_debris/prismal_ancient_debris_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_ancient_debris_remnants",
+  "shape": "stairs"
 }

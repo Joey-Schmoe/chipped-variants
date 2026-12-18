@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/raw_copper_block/spiraled_raw_copper_block",
-    "side": "chipped:block/raw_copper_block/spiraled_raw_copper_block",
-    "top": "chipped:block/raw_copper_block/spiraled_raw_copper_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spiraled_raw_copper_block",
+  "shape": "slab"
 }

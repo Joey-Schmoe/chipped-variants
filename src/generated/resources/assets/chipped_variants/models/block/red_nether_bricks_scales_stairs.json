@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/red_nether_bricks_scales",
-    "side": "chipped:block/red_nether_bricks/red_nether_bricks_scales",
-    "top": "chipped:block/red_nether_bricks/red_nether_bricks_scales"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:red_nether_bricks_scales",
+  "shape": "stairs"
 }

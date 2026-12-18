@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/deepslate/creeper_deepslate_carving",
-    "side": "chipped:block/deepslate/creeper_deepslate_carving",
-    "top": "chipped:block/deepslate/creeper_deepslate_carving"
-  }
-}

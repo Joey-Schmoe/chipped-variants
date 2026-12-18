@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/gray_wool/crafted_gray_wool",
-    "side": "chipped:block/gray_wool/crafted_gray_wool",
-    "top": "chipped:block/gray_wool/crafted_gray_wool"
-  }
-}

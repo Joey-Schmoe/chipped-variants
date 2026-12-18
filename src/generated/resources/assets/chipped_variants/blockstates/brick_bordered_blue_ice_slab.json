@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/brick_bordered_blue_ice_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/brick_bordered_blue_ice"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/brick_bordered_blue_ice_slab_top"
     }
   }
 }

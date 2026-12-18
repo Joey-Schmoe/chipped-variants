@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/brown_mushroom_block/dark_sprinkled_brown_mushroom_block",
-    "side": "chipped:block/brown_mushroom_block/dark_sprinkled_brown_mushroom_block",
-    "top": "chipped:block/brown_mushroom_block/dark_sprinkled_brown_mushroom_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:dark_sprinkled_brown_mushroom_block",
+  "shape": "stairs"
 }

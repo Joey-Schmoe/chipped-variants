@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/stone/engraved_stone",
-    "side": "chipped:block/stone/engraved_stone",
-    "top": "chipped:block/stone/engraved_stone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:engraved_stone",
+  "shape": "stairs"
 }

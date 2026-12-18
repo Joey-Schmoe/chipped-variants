@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/blackstone_scales_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/blackstone_scales"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/blackstone_scales_slab_top"
     }
   }
 }

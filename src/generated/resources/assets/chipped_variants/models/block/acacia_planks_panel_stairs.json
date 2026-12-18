@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/acacia_planks/acacia_planks_panel",
-    "side": "chipped:block/acacia_planks/acacia_planks_panel",
-    "top": "chipped:block/acacia_planks/acacia_planks_panel"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:acacia_planks_panel",
+  "shape": "stairs"
 }

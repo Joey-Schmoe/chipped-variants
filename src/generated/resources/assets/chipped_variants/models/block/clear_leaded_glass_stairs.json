@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glass/clear_leaded_glass",
-    "side": "chipped:block/glass/clear_leaded_glass",
-    "top": "chipped:block/glass/clear_leaded_glass"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:clear_leaded_glass",
+  "shape": "stairs"
 }

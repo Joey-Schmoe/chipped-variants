@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/yellow_stained_glass/woven_yellow_stained_glass",
-    "side": "chipped:block/yellow_stained_glass/woven_yellow_stained_glass",
-    "top": "chipped:block/yellow_stained_glass/woven_yellow_stained_glass"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:woven_yellow_stained_glass",
+  "shape": "stairs"
 }

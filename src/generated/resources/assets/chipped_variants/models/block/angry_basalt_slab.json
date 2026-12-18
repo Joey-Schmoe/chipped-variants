@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/basalt/angry_basalt",
-    "side": "chipped:block/basalt/angry_basalt",
-    "top": "chipped:block/basalt/angry_basalt"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:angry_basalt",
+  "shape": "slab"
 }

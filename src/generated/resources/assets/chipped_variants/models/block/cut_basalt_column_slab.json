@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/basalt/cut_basalt_column",
-    "side": "chipped:block/basalt/cut_basalt_column",
-    "top": "chipped:block/basalt/cut_basalt_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_basalt_column",
+  "shape": "slab"
 }

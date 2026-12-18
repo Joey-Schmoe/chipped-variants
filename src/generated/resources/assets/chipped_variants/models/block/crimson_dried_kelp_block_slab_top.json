@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/dried_kelp_block/crimson_dried_kelp_block_top",
-    "side": "chipped:block/dried_kelp_block/crimson_dried_kelp_block",
-    "top": "chipped:block/dried_kelp_block/crimson_dried_kelp_block_top"
-  }
-}

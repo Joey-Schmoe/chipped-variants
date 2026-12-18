@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/sea_lantern/tiled_sea_lantern_pillar",
-    "side": "chipped:block/sea_lantern/tiled_sea_lantern_pillar",
-    "top": "chipped:block/sea_lantern/tiled_sea_lantern_pillar"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_sea_lantern_pillar",
+  "shape": "slab"
 }

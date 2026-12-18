@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/mossy_stone_bricks/small_mossy_stone_bricks_bricks",
-    "side": "chipped:block/mossy_stone_bricks/small_mossy_stone_bricks_bricks",
-    "top": "chipped:block/mossy_stone_bricks/small_mossy_stone_bricks_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:small_mossy_stone_bricks_bricks",
+  "shape": "stairs"
 }

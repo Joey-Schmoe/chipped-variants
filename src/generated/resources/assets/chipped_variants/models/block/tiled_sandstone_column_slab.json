@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/sandstone/tiled_sandstone_column",
-    "side": "chipped:block/sandstone/tiled_sandstone_column",
-    "top": "chipped:block/sandstone/tiled_sandstone_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_sandstone_column",
+  "shape": "slab"
 }

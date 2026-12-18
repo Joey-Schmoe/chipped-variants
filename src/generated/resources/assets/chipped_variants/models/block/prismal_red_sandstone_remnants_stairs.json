@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_sandstone/prismal_red_sandstone_remnants",
-    "side": "chipped:block/red_sandstone/prismal_red_sandstone_remnants",
-    "top": "chipped:block/red_sandstone/prismal_red_sandstone_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_red_sandstone_remnants",
+  "shape": "stairs"
 }

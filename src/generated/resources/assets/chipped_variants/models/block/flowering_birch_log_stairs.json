@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/birch_log/flowering_birch_log_top",
-    "side": "chipped:block/birch_log/flowering_birch_log",
-    "top": "chipped:block/birch_log/flowering_birch_log_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:flowering_birch_log",
+  "shape": "stairs"
 }

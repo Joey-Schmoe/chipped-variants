@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/cyan_stained_glass/fancy_cyan_stained_glass",
-    "side": "chipped:block/cyan_stained_glass/fancy_cyan_stained_glass",
-    "top": "chipped:block/cyan_stained_glass/fancy_cyan_stained_glass"
-  }
-}

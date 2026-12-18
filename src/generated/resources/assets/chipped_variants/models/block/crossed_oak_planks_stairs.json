@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/oak_planks/crossed_oak_planks",
-    "side": "chipped:block/oak_planks/crossed_oak_planks",
-    "top": "chipped:block/oak_planks/crossed_oak_planks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crossed_oak_planks",
+  "shape": "stairs"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glowstone/nether_engraved_glowstone",
-    "side": "chipped:block/glowstone/nether_engraved_glowstone",
-    "top": "chipped:block/glowstone/nether_engraved_glowstone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:nether_engraved_glowstone",
+  "shape": "stairs"
 }

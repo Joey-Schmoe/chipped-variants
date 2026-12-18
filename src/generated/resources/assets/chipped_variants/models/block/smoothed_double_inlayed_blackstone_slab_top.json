@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/blackstone/smoothed_double_inlayed_blackstone",
-    "side": "chipped:block/blackstone/smoothed_double_inlayed_blackstone",
-    "top": "chipped:block/blackstone/smoothed_double_inlayed_blackstone"
-  }
-}

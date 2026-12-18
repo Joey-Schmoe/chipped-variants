@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/obsidian/cut_obsidian_column",
-    "side": "chipped:block/obsidian/cut_obsidian_column",
-    "top": "chipped:block/obsidian/cut_obsidian_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_obsidian_column",
+  "shape": "slab"
 }

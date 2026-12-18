@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/dirt/overlapping_dirt_tiles",
-    "side": "chipped:block/dirt/overlapping_dirt_tiles",
-    "top": "chipped:block/dirt/overlapping_dirt_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_dirt_tiles",
+  "shape": "stairs"
 }

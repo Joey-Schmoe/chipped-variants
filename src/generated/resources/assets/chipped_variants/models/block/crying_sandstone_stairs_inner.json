@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/sandstone/crying_sandstone",
-    "side": "chipped:block/sandstone/crying_sandstone",
-    "top": "chipped:block/sandstone/crying_sandstone"
-  }
-}

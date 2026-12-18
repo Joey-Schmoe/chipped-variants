@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/light_gray_stained_glass/circular_light_gray_stained_glass",
-    "side": "chipped:block/light_gray_stained_glass/circular_light_gray_stained_glass",
-    "top": "chipped:block/light_gray_stained_glass/circular_light_gray_stained_glass"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:circular_light_gray_stained_glass",
+  "shape": "stairs"
 }

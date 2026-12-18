@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/coal_block/coal_block_scales",
-    "side": "chipped:block/coal_block/coal_block_scales",
-    "top": "chipped:block/coal_block/coal_block_scales"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:coal_block_scales",
+  "shape": "slab"
 }

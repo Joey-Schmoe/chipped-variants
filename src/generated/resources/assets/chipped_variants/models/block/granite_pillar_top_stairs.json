@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/granite/granite_pillar_top",
-    "side": "chipped:block/granite/granite_pillar_top",
-    "top": "chipped:block/granite/granite_pillar_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:granite_pillar_top",
+  "shape": "stairs"
 }

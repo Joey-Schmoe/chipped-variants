@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/clear_leaded_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/clear_leaded_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/clear_leaded_glass_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/packed_ice/cut_packed_ice_column",
-    "side": "chipped:block/packed_ice/cut_packed_ice_column",
-    "top": "chipped:block/packed_ice/cut_packed_ice_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_packed_ice_column",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dark_prismarine/prismal_dark_prismarine_remnants",
-    "side": "chipped:block/dark_prismarine/prismal_dark_prismarine_remnants",
-    "top": "chipped:block/dark_prismarine/prismal_dark_prismarine_remnants"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_dark_prismarine_remnants",
+  "shape": "slab"
 }

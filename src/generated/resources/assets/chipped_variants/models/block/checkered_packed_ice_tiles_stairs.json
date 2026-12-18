@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/packed_ice/checkered_packed_ice_tiles",
-    "side": "chipped:block/packed_ice/checkered_packed_ice_tiles",
-    "top": "chipped:block/packed_ice/checkered_packed_ice_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:checkered_packed_ice_tiles",
+  "shape": "stairs"
 }

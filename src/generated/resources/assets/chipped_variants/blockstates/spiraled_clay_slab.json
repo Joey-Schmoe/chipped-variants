@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/spiraled_clay_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/spiraled_clay"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/spiraled_clay_slab_top"
     }
   }
 }

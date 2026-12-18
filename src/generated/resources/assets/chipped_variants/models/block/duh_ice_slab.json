@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/ice/duh_ice",
-    "side": "chipped:block/ice/duh_ice",
-    "top": "chipped:block/ice/duh_ice"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:duh_ice",
+  "shape": "slab"
 }

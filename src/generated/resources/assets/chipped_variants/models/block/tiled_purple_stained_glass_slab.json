@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/purple_stained_glass/tiled_purple_stained_glass",
-    "side": "chipped:block/purple_stained_glass/tiled_purple_stained_glass",
-    "top": "chipped:block/purple_stained_glass/tiled_purple_stained_glass"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_purple_stained_glass",
+  "shape": "slab"
 }

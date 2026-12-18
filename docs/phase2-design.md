@@ -1,6 +1,6 @@
 # Phase 2 design: wrapper models and appearance
 
-Written Dec 18, 2026, overnight, without supervision. **Status: reviewed and accepted Dec 18, 2026** (decisions in section 8). Nothing here is implemented, and the files in `src/` are unchanged. Everything below comes from reading source code. None of it has been tested in game, and the sections say where something is a guess.
+Written Dec 18, 2026, overnight, without supervision. **Status: reviewed and accepted Dec 18, 2026** (decisions in section 8). Everything below was written from reading source code, before any implementation. **Step 1 is implemented**; section 11 lists where it differs from this note.
 
 ---
 
@@ -135,6 +135,10 @@ Create returns the block's own state for sides that shouldn't connect. That brea
 - **Half-height edges.** A bottom slab next to a full parent block: the block's side face connects toward the slab along its *whole* edge, but the slab only covers the lower half. The block's upper quarter then has no border line where it meets air. The other choice (don't connect) puts a seam on the lower half instead. Athena keeps one yes/no per edge, so one of the two looks off. I picked "connect"; judge it in game.
 - **Stair risers.** A stair's inner step face (the riser at depth 0.5) reuses its direction's connection result, which was worked out for the outer face. The riser may connect upward when it shouldn't. Same as copycats; check how bad it looks.
 - **Pillar parents** always show their default orientation, as noted in CLAUDE.md. The appearance is the parent's default state (axis=y), so variants of a pillar connect to *vertical* parent pillars only.
+
+### 3.5 Open problem: the top of pillar variants (found in step 1)
+
+Athena's `PillarBlockModel` reads the pillar's axis from *our own* appearance, asked with the neighbor in front of the face as the query. That looks like a hide check, so the rule in 3.2 answers AIR for a bottom slab's top. AIR has no axis, and Athena then draws the side texture there instead of the end texture. The pillar model has no hide check at all, so answering "the parent" would be safe for it. The rule needs to tell these parents apart. Decide how before step 4.
 
 ---
 
@@ -288,3 +292,15 @@ Each step is one commit that you review, with its own check, in the spirit of CL
 - Section 4.2 and the "Phase 2 starting points": the parent state goes to `getRenderTypes` / `getQuads`; the **variant** state goes to `getModelData` (2.3).
 - Section 4.2, point 1: `getAppearance()` returns the parent only for flush faces and matching depths, not always (3.2). Without that, Athena deletes non-flush faces.
 - Swap the `toAabbs()` idea for octants (4.1).
+
+---
+
+## 11. What step 1 changed from this note (Dec 18)
+
+- **Clipping (4.3):** our own math, not an adaptation of `cropAndMove`. Create rounds the texture scale to a whole number, which is wrong for a face that shows only part of a texture. We interpolate from the quad's corners instead, which also covers rotated textures.
+- **Merged pieces (4.5):** neighboring quarters are cut as one bigger piece, so a slab has 6 quads (plain parents), not about 16.
+- **Parent model lookup (4.4):** looked up on every use, not kept in a field. It's only a map lookup, and a field could remember the "missing" model if asked too early.
+- **Items (4.4, 5.1):** drawn from the parent's *item* model. Stair items use the east-facing stair and `minecraft:block/stairs` display angles, like vanilla. The model JSON has a `shape` field for this.
+- **Athena without model data (2.1):** giant, pillar and limited-pillar models return all six sides' quads for any requested side, so the wrapper filters by the quad's direction.
+- **Memory (5.4):** confirmed. Client heap went from 1,108 MB to 652 MB.
+- **Random models:** none of our 5,341 parents use them, so the wrapper doesn't handle them specially.

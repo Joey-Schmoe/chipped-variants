@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/smooth_ringed_smooth_stone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/smooth_ringed_smooth_stone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/smooth_ringed_smooth_stone_slab_top"
     }
   }
 }

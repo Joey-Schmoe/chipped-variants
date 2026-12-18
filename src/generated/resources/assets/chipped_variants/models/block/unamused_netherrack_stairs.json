@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/netherrack/unamused_netherrack",
-    "side": "chipped:block/netherrack/unamused_netherrack",
-    "top": "chipped:block/netherrack/unamused_netherrack"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:unamused_netherrack",
+  "shape": "stairs"
 }

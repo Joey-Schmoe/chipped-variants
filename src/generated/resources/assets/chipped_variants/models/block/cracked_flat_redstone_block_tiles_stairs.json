@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/redstone_block/cracked_flat_redstone_block_tiles",
-    "side": "chipped:block/redstone_block/cracked_flat_redstone_block_tiles",
-    "top": "chipped:block/redstone_block/cracked_flat_redstone_block_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cracked_flat_redstone_block_tiles",
+  "shape": "stairs"
 }

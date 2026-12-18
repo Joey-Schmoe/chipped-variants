@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/glowing_lodestone_side_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/glowing_lodestone_side"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/glowing_lodestone_side_slab_top"
     }
   }
 }

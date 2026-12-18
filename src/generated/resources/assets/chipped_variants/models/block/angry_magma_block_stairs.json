@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/magma_block/angry_magma_block",
-    "side": "chipped:block/magma_block/angry_magma_block",
-    "top": "chipped:block/magma_block/angry_magma_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:angry_magma_block",
+  "shape": "stairs"
 }

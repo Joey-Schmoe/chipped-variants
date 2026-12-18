@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/red_wool/windmill_red_wool",
-    "side": "chipped:block/red_wool/windmill_red_wool",
-    "top": "chipped:block/red_wool/windmill_red_wool"
-  }
-}

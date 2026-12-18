@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/orange_wool/tiled_orange_wool",
-    "side": "chipped:block/orange_wool/tiled_orange_wool",
-    "top": "chipped:block/orange_wool/tiled_orange_wool"
-  }
-}

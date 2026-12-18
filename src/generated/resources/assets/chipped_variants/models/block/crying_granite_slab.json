@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/granite/crying_granite",
-    "side": "chipped:block/granite/crying_granite",
-    "top": "chipped:block/granite/crying_granite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crying_granite",
+  "shape": "slab"
 }

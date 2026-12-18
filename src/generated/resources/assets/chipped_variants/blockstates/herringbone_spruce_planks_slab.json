@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/herringbone_spruce_planks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/herringbone_spruce_planks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/herringbone_spruce_planks_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/redstone_block/small_redstone_block_bricks",
-    "side": "chipped:block/redstone_block/small_redstone_block_bricks",
-    "top": "chipped:block/redstone_block/small_redstone_block_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:small_redstone_block_bricks",
+  "shape": "slab"
 }

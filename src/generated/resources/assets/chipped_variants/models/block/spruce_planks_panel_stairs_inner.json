@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/spruce_planks/spruce_planks_panel",
-    "side": "chipped:block/spruce_planks/spruce_planks_panel",
-    "top": "chipped:block/spruce_planks/spruce_planks_panel"
-  }
-}

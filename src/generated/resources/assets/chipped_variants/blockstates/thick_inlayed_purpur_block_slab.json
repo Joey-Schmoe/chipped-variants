@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/thick_inlayed_purpur_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/thick_inlayed_purpur_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/thick_inlayed_purpur_block_slab_top"
     }
   }
 }

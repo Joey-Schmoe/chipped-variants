@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/gold_block/gold_block_panels",
-    "side": "chipped:block/gold_block/gold_block_panels",
-    "top": "chipped:block/gold_block/gold_block_panels"
-  }
-}

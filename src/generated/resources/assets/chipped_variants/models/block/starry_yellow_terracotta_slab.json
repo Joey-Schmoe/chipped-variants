@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/yellow_terracotta/starry_yellow_terracotta",
-    "side": "chipped:block/yellow_terracotta/starry_yellow_terracotta",
-    "top": "chipped:block/yellow_terracotta/starry_yellow_terracotta"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:starry_yellow_terracotta",
+  "shape": "slab"
 }

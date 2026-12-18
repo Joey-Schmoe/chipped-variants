@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/mossy_stone_bricks/tiny_layered_mossy_stone_bricks_bricks",
-    "side": "chipped:block/mossy_stone_bricks/tiny_layered_mossy_stone_bricks_bricks",
-    "top": "chipped:block/mossy_stone_bricks/tiny_layered_mossy_stone_bricks_bricks"
-  }
-}

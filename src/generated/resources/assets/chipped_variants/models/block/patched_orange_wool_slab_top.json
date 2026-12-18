@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/orange_wool/patched_orange_wool",
-    "side": "chipped:block/orange_wool/patched_orange_wool",
-    "top": "chipped:block/orange_wool/patched_orange_wool"
-  }
-}

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tiny_layered_bricks_slabs_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tiny_layered_bricks_slabs"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tiny_layered_bricks_slabs_slab_top"
     }
   }
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sanded_blackstone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sanded_blackstone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sanded_blackstone_slab_top"
     }
   }
 }

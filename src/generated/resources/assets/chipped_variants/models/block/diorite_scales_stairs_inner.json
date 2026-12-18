@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/diorite/diorite_scales",
-    "side": "chipped:block/diorite/diorite_scales",
-    "top": "chipped:block/diorite/diorite_scales"
-  }
-}

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/diorite_scales_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/diorite_scales"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/diorite_scales_slab_top"
     }
   }
 }

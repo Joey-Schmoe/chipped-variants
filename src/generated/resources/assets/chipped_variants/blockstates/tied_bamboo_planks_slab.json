@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tied_bamboo_planks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tied_bamboo_planks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tied_bamboo_planks_slab_top"
     }
   }
 }

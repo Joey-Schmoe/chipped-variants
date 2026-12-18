@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sanded_basalt_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sanded_basalt"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sanded_basalt_slab_top"
     }
   }
 }

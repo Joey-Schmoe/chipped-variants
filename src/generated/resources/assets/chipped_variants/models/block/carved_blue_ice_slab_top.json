@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/carved_blue_ice",
-    "side": "chipped:block/blue_ice/carved_blue_ice",
-    "top": "chipped:block/blue_ice/carved_blue_ice"
-  }
-}

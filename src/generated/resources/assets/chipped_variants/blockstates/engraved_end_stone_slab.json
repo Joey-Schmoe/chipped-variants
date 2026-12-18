@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/engraved_end_stone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/engraved_end_stone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/engraved_end_stone_slab_top"
     }
   }
 }

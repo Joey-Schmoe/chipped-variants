@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/diamond_block/stacked_diamond_block",
-    "side": "chipped:block/diamond_block/stacked_diamond_block",
-    "top": "chipped:block/diamond_block/stacked_diamond_block"
-  }
-}

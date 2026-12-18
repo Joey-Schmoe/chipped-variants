@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/andesite/spiraled_andesite",
-    "side": "chipped:block/andesite/spiraled_andesite",
-    "top": "chipped:block/andesite/spiraled_andesite"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spiraled_andesite",
+  "shape": "stairs"
 }

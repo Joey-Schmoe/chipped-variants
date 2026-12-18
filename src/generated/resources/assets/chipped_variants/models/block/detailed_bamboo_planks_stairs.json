@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/bamboo_planks/detailed_bamboo_planks",
-    "side": "chipped:block/bamboo_planks/detailed_bamboo_planks",
-    "top": "chipped:block/bamboo_planks/detailed_bamboo_planks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:detailed_bamboo_planks",
+  "shape": "stairs"
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/large_packed_mud_sigil_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/large_packed_mud_sigil"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/large_packed_mud_sigil_slab_top"
     }
   }
 }

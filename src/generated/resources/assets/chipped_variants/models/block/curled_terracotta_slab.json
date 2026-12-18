@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/terracotta/curled_terracotta",
-    "side": "chipped:block/terracotta/curled_terracotta",
-    "top": "chipped:block/terracotta/curled_terracotta"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curled_terracotta",
+  "shape": "slab"
 }

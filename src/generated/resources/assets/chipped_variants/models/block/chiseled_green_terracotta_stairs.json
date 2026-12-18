@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/green_terracotta/chiseled_green_terracotta",
-    "side": "chipped:block/green_terracotta/chiseled_green_terracotta",
-    "top": "chipped:block/green_terracotta/chiseled_green_terracotta"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:chiseled_green_terracotta",
+  "shape": "stairs"
 }

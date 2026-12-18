@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/borderless_bricks/prismal_borderless_bricks_remnants",
-    "side": "chipped:block/borderless_bricks/prismal_borderless_bricks_remnants",
-    "top": "chipped:block/borderless_bricks/prismal_borderless_bricks_remnants"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_borderless_bricks_remnants",
+  "shape": "slab"
 }

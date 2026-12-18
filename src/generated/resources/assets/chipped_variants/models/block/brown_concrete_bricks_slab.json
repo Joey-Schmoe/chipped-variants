@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/brown_concrete/brown_concrete_bricks",
-    "side": "chipped:block/brown_concrete/brown_concrete_bricks",
-    "top": "chipped:block/brown_concrete/brown_concrete_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:brown_concrete_bricks",
+  "shape": "slab"
 }

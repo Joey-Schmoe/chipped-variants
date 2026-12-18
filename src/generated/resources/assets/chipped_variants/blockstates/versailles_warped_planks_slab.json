@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/versailles_warped_planks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/versailles_warped_planks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/versailles_warped_planks_slab_top"
     }
   }
 }

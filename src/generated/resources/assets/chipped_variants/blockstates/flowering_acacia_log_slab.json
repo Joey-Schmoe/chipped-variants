@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/flowering_acacia_log_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/flowering_acacia_log"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/flowering_acacia_log_slab_top"
     }
   }
 }

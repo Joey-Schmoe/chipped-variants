@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/quartz_block/blank_quartz_block_carving",
-    "side": "chipped:block/quartz_block/blank_quartz_block_carving",
-    "top": "chipped:block/quartz_block/blank_quartz_block_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:blank_quartz_block_carving",
+  "shape": "stairs"
 }

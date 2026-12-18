@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/orange_concrete/orange_concrete_tiles",
-    "side": "chipped:block/orange_concrete/orange_concrete_tiles",
-    "top": "chipped:block/orange_concrete/orange_concrete_tiles"
-  }
-}

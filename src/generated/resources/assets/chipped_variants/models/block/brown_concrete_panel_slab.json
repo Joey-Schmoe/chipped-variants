@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/brown_concrete/brown_concrete_panel",
-    "side": "chipped:block/brown_concrete/brown_concrete_panel",
-    "top": "chipped:block/brown_concrete/brown_concrete_panel"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:brown_concrete_panel",
+  "shape": "slab"
 }

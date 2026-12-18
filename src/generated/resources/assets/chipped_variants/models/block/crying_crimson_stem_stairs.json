@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/crimson_stem/crying_crimson_stem_top",
-    "side": "chipped:block/crimson_stem/crying_crimson_stem",
-    "top": "chipped:block/crimson_stem/crying_crimson_stem_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crying_crimson_stem",
+  "shape": "stairs"
 }

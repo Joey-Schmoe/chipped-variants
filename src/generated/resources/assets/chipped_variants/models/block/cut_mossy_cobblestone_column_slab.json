@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mossy_cobblestone/cut_mossy_cobblestone_column",
-    "side": "chipped:block/mossy_cobblestone/cut_mossy_cobblestone_column",
-    "top": "chipped:block/mossy_cobblestone/cut_mossy_cobblestone_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_mossy_cobblestone_column",
+  "shape": "slab"
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/light_blue_terracotta_tile_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/light_blue_terracotta_tile"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/light_blue_terracotta_tile_slab_top"
     }
   }
 }

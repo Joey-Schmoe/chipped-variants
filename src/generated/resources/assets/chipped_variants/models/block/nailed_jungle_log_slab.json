@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/jungle_log/nailed_jungle_log_top",
-    "side": "chipped:block/jungle_log/nailed_jungle_log",
-    "top": "chipped:block/jungle_log/nailed_jungle_log_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:nailed_jungle_log",
+  "shape": "slab"
 }

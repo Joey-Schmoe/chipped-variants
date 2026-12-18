@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/blackstone/creeper_blackstone_carving",
-    "side": "chipped:block/blackstone/creeper_blackstone_carving",
-    "top": "chipped:block/blackstone/creeper_blackstone_carving"
-  }
-}

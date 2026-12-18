@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/dried_kelp_block/rough_crimson_dried_kelp_block_top",
-    "side": "chipped:block/dried_kelp_block/rough_crimson_dried_kelp_block",
-    "top": "chipped:block/dried_kelp_block/rough_crimson_dried_kelp_block_top"
-  }
-}

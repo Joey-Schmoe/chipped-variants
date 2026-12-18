@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/diorite/rough_diorite",
-    "side": "chipped:block/diorite/rough_diorite",
-    "top": "chipped:block/diorite/rough_diorite"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:rough_diorite",
+  "shape": "stairs"
 }

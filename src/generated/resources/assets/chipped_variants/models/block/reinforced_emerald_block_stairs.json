@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/emerald_block/reinforced_emerald_block",
-    "side": "chipped:block/emerald_block/reinforced_emerald_block",
-    "top": "chipped:block/emerald_block/reinforced_emerald_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:reinforced_emerald_block",
+  "shape": "stairs"
 }

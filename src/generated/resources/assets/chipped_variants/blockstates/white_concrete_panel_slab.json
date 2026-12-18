@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/white_concrete_panel_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/white_concrete_panel"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/white_concrete_panel_slab_top"
     }
   }
 }

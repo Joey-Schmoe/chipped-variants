@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/shuttered_iron_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/shuttered_iron_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/shuttered_iron_block_slab_top"
     }
   }
 }

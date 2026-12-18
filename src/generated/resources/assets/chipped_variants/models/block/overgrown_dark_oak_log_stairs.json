@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/dark_oak_log/overgrown_dark_oak_log_top",
-    "side": "chipped:block/dark_oak_log/overgrown_dark_oak_log",
-    "top": "chipped:block/dark_oak_log/overgrown_dark_oak_log_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overgrown_dark_oak_log",
+  "shape": "stairs"
 }

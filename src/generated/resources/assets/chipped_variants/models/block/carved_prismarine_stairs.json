@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/prismarine/carved_prismarine",
-    "side": "chipped:block/prismarine/carved_prismarine",
-    "top": "chipped:block/prismarine/carved_prismarine"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:carved_prismarine",
+  "shape": "stairs"
 }

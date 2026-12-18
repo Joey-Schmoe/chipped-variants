@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/mud/angry_mud",
-    "side": "chipped:block/mud/angry_mud",
-    "top": "chipped:block/mud/angry_mud"
-  }
-}

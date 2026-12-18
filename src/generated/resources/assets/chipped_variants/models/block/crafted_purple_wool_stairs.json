@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/purple_wool/crafted_purple_wool",
-    "side": "chipped:block/purple_wool/crafted_purple_wool",
-    "top": "chipped:block/purple_wool/crafted_purple_wool"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crafted_purple_wool",
+  "shape": "stairs"
 }

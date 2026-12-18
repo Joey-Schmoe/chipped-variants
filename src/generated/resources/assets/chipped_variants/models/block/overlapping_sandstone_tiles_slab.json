@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/sandstone/overlapping_sandstone_tiles",
-    "side": "chipped:block/sandstone/overlapping_sandstone_tiles",
-    "top": "chipped:block/sandstone/overlapping_sandstone_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_sandstone_tiles",
+  "shape": "slab"
 }

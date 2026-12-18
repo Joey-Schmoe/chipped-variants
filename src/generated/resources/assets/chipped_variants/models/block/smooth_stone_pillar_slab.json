@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/smooth_stone/smooth_stone_pillar",
-    "side": "chipped:block/smooth_stone/smooth_stone_pillar",
-    "top": "chipped:block/smooth_stone/smooth_stone_pillar"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_stone_pillar",
+  "shape": "slab"
 }

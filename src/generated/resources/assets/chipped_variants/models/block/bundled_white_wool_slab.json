@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/white_wool/bundled_white_wool",
-    "side": "chipped:block/white_wool/bundled_white_wool",
-    "top": "chipped:block/white_wool/bundled_white_wool"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:bundled_white_wool",
+  "shape": "slab"
 }

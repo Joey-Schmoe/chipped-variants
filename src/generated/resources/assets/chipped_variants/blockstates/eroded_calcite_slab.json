@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/eroded_calcite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/eroded_calcite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/eroded_calcite_slab_top"
     }
   }
 }

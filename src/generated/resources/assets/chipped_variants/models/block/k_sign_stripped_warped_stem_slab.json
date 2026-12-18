@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/stripped_warped_stem/k_sign_stripped_warped_stem_top",
-    "side": "chipped:block/stripped_warped_stem/k_sign_stripped_warped_stem",
-    "top": "chipped:block/stripped_warped_stem/k_sign_stripped_warped_stem_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:k_sign_stripped_warped_stem",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/end_stone/blank_end_stone_carving",
-    "side": "chipped:block/end_stone/blank_end_stone_carving",
-    "top": "chipped:block/end_stone/blank_end_stone_carving"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:blank_end_stone_carving",
+  "shape": "slab"
 }

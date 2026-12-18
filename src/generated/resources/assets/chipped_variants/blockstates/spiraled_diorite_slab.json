@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/spiraled_diorite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/spiraled_diorite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/spiraled_diorite_slab_top"
     }
   }
 }

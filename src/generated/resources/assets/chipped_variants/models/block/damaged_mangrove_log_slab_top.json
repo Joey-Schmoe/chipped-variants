@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/mangrove_log/damaged_mangrove_log_top",
-    "side": "chipped:block/mangrove_log/damaged_mangrove_log",
-    "top": "chipped:block/mangrove_log/damaged_mangrove_log_top"
-  }
-}

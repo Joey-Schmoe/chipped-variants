@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/waxed_oxidized_copper/chipped_waxed_oxidized_copper",
-    "side": "chipped:block/waxed_oxidized_copper/chipped_waxed_oxidized_copper",
-    "top": "chipped:block/waxed_oxidized_copper/chipped_waxed_oxidized_copper"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:chipped_waxed_oxidized_copper",
+  "shape": "stairs"
 }

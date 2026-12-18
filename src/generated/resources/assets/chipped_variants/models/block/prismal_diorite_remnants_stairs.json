@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/diorite/prismal_diorite_remnants",
-    "side": "chipped:block/diorite/prismal_diorite_remnants",
-    "top": "chipped:block/diorite/prismal_diorite_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_diorite_remnants",
+  "shape": "stairs"
 }

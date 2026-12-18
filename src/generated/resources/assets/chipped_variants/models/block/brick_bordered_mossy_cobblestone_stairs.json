@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/mossy_cobblestone/brick_bordered_mossy_cobblestone",
-    "side": "chipped:block/mossy_cobblestone/brick_bordered_mossy_cobblestone",
-    "top": "chipped:block/mossy_cobblestone/brick_bordered_mossy_cobblestone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:brick_bordered_mossy_cobblestone",
+  "shape": "stairs"
 }

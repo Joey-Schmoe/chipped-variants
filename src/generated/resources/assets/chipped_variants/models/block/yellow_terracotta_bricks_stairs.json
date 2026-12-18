@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/yellow_terracotta/yellow_terracotta_bricks",
-    "side": "chipped:block/yellow_terracotta/yellow_terracotta_bricks",
-    "top": "chipped:block/yellow_terracotta/yellow_terracotta_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:yellow_terracotta_bricks",
+  "shape": "stairs"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/birch_planks/whirlwind_birch_planks",
-    "side": "chipped:block/birch_planks/whirlwind_birch_planks",
-    "top": "chipped:block/birch_planks/whirlwind_birch_planks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:whirlwind_birch_planks",
+  "shape": "stairs"
 }

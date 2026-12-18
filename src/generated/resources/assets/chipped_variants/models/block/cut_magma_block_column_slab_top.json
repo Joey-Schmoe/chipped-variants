@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/magma_block/cut_magma_block_column",
-    "side": "chipped:block/magma_block/cut_magma_block_column",
-    "top": "chipped:block/magma_block/cut_magma_block_column"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/ice/overlapping_ice_tiles",
-    "side": "chipped:block/ice/overlapping_ice_tiles",
-    "top": "chipped:block/ice/overlapping_ice_tiles"
-  }
-}

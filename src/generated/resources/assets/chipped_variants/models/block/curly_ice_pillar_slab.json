@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/ice/polished_ice",
-    "side": "chipped:block/ice/curly_ice_pillar",
-    "top": "chipped:block/ice/polished_ice"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_ice_pillar",
+  "shape": "slab"
 }

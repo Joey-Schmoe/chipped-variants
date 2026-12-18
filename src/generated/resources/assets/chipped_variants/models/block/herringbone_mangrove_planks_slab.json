@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mangrove_planks/herringbone_mangrove_planks",
-    "side": "chipped:block/mangrove_planks/herringbone_mangrove_planks",
-    "top": "chipped:block/mangrove_planks/herringbone_mangrove_planks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:herringbone_mangrove_planks",
+  "shape": "slab"
 }

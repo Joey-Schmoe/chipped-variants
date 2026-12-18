@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/ancient_debris/cracked_flat_ancient_debris_tiles",
-    "side": "chipped:block/ancient_debris/cracked_flat_ancient_debris_tiles",
-    "top": "chipped:block/ancient_debris/cracked_flat_ancient_debris_tiles"
-  }
-}

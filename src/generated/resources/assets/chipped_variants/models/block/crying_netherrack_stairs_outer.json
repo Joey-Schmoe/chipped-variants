@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/netherrack/crying_netherrack",
-    "side": "chipped:block/netherrack/crying_netherrack",
-    "top": "chipped:block/netherrack/crying_netherrack"
-  }
-}

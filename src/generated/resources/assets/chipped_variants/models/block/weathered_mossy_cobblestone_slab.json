@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mossy_cobblestone/weathered_mossy_cobblestone",
-    "side": "chipped:block/mossy_cobblestone/weathered_mossy_cobblestone",
-    "top": "chipped:block/mossy_cobblestone/weathered_mossy_cobblestone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:weathered_mossy_cobblestone",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/crying_obsidian/eroded_crying_obsidian",
-    "side": "chipped:block/crying_obsidian/eroded_crying_obsidian",
-    "top": "chipped:block/crying_obsidian/eroded_crying_obsidian"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:eroded_crying_obsidian",
+  "shape": "slab"
 }

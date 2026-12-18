@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/large_diamond_red_stained_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/large_diamond_red_stained_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/large_diamond_red_stained_glass_slab_top"
     }
   }
 }

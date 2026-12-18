@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/diamond_block/reinforced_diamond_block",
-    "side": "chipped:block/diamond_block/reinforced_diamond_block",
-    "top": "chipped:block/diamond_block/reinforced_diamond_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:reinforced_diamond_block",
+  "shape": "stairs"
 }

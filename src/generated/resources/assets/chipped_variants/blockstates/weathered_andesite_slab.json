@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/weathered_andesite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/weathered_andesite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/weathered_andesite_slab_top"
     }
   }
 }

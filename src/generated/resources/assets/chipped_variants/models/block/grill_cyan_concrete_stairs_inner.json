@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/cyan_concrete/grill_cyan_concrete",
-    "side": "chipped:block/cyan_concrete/grill_cyan_concrete",
-    "top": "chipped:block/cyan_concrete/grill_cyan_concrete"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/lapis_block/offset_lapis_block_bricks",
-    "side": "chipped:block/lapis_block/offset_lapis_block_bricks",
-    "top": "chipped:block/lapis_block/offset_lapis_block_bricks"
-  }
-}

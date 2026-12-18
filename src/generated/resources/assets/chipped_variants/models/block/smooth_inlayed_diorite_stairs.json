@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/diorite/smooth_inlayed_diorite",
-    "side": "chipped:block/diorite/smooth_inlayed_diorite",
-    "top": "chipped:block/diorite/smooth_inlayed_diorite"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_inlayed_diorite",
+  "shape": "stairs"
 }

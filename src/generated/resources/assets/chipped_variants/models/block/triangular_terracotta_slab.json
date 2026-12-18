@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/terracotta/triangular_terracotta",
-    "side": "chipped:block/terracotta/triangular_terracotta",
-    "top": "chipped:block/terracotta/triangular_terracotta"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:triangular_terracotta",
+  "shape": "slab"
 }

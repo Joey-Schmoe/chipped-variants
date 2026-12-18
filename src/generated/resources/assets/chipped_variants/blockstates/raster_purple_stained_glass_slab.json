@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/raster_purple_stained_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/raster_purple_stained_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/raster_purple_stained_glass_slab_top"
     }
   }
 }

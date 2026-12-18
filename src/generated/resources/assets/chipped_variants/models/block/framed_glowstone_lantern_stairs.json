@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glowstone/framed_glowstone_lantern",
-    "side": "chipped:block/glowstone/framed_glowstone_lantern",
-    "top": "chipped:block/glowstone/framed_glowstone_lantern"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:framed_glowstone_lantern",
+  "shape": "stairs"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/birch_planks/birch_planks_panel",
-    "side": "chipped:block/birch_planks/birch_planks_panel",
-    "top": "chipped:block/birch_planks/birch_planks_panel"
-  }
-}

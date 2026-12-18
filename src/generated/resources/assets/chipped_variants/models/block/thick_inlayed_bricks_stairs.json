@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/bricks/thick_inlayed_bricks",
-    "side": "chipped:block/bricks/thick_inlayed_bricks",
-    "top": "chipped:block/bricks/thick_inlayed_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:thick_inlayed_bricks",
+  "shape": "stairs"
 }

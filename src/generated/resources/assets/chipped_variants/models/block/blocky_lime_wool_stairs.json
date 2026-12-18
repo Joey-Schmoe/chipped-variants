@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/lime_wool/blocky_lime_wool",
-    "side": "chipped:block/lime_wool/blocky_lime_wool",
-    "top": "chipped:block/lime_wool/blocky_lime_wool"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:blocky_lime_wool",
+  "shape": "stairs"
 }

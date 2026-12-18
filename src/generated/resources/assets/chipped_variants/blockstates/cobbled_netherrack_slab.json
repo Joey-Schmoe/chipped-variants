@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/cobbled_netherrack_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/cobbled_netherrack"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/cobbled_netherrack_slab_top"
     }
   }
 }

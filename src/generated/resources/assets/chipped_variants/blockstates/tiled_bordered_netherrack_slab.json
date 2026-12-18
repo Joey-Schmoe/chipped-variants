@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tiled_bordered_netherrack_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tiled_bordered_netherrack"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tiled_bordered_netherrack_slab_top"
     }
   }
 }

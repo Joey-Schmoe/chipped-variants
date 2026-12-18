@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/light_gray_concrete/light_gray_concrete_tiles",
-    "side": "chipped:block/light_gray_concrete/light_gray_concrete_tiles",
-    "top": "chipped:block/light_gray_concrete/light_gray_concrete_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:light_gray_concrete_tiles",
+  "shape": "stairs"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/end_stone/overlapping_end_stone_tiles",
-    "side": "chipped:block/end_stone/overlapping_end_stone_tiles",
-    "top": "chipped:block/end_stone/overlapping_end_stone_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_end_stone_tiles",
+  "shape": "stairs"
 }

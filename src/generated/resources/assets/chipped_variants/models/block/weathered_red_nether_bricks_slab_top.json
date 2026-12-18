@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/weathered_red_nether_bricks",
-    "side": "chipped:block/red_nether_bricks/weathered_red_nether_bricks",
-    "top": "chipped:block/red_nether_bricks/weathered_red_nether_bricks"
-  }
-}

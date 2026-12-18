@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/cobblestone/tiny_cobblestone_bricks",
-    "side": "chipped:block/cobblestone/tiny_cobblestone_bricks",
-    "top": "chipped:block/cobblestone/tiny_cobblestone_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_cobblestone_bricks",
+  "shape": "slab"
 }

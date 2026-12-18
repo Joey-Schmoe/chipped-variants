@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/mossy_cobblestone/tiny_layered_mossy_cobblestone_slabs",
-    "side": "chipped:block/mossy_cobblestone/tiny_layered_mossy_cobblestone_slabs",
-    "top": "chipped:block/mossy_cobblestone/tiny_layered_mossy_cobblestone_slabs"
-  }
-}

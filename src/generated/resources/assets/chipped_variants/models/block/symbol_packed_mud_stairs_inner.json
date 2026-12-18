@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/packed_mud/symbol_packed_mud",
-    "side": "chipped:block/packed_mud/symbol_packed_mud",
-    "top": "chipped:block/packed_mud/symbol_packed_mud"
-  }
-}

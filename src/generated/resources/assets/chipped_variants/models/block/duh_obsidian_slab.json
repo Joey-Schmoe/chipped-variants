@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/obsidian/duh_obsidian",
-    "side": "chipped:block/obsidian/duh_obsidian",
-    "top": "chipped:block/obsidian/duh_obsidian"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:duh_obsidian",
+  "shape": "slab"
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/reinforced_shroomlight_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/reinforced_shroomlight"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/reinforced_shroomlight_slab_top"
     }
   }
 }

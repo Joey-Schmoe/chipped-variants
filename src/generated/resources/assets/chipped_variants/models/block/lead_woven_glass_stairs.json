@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glass/lead_woven_glass",
-    "side": "chipped:block/glass/lead_woven_glass",
-    "top": "chipped:block/glass/lead_woven_glass"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:lead_woven_glass",
+  "shape": "stairs"
 }

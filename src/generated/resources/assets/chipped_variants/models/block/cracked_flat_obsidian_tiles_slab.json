@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/obsidian/cracked_flat_obsidian_tiles",
-    "side": "chipped:block/obsidian/cracked_flat_obsidian_tiles",
-    "top": "chipped:block/obsidian/cracked_flat_obsidian_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cracked_flat_obsidian_tiles",
+  "shape": "slab"
 }

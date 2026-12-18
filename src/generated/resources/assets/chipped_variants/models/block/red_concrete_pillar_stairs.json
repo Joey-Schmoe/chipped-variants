@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_concrete/smooth_red_concrete",
-    "side": "chipped:block/red_concrete/red_concrete_pillar",
-    "top": "chipped:block/red_concrete/smooth_red_concrete"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:red_concrete_pillar",
+  "shape": "stairs"
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/glad_calcite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/glad_calcite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/glad_calcite_slab_top"
     }
   }
 }

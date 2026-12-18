@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/netherrack/prismal_netherrack_remnants",
-    "side": "chipped:block/netherrack/prismal_netherrack_remnants",
-    "top": "chipped:block/netherrack/prismal_netherrack_remnants"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_netherrack_remnants",
+  "shape": "slab"
 }

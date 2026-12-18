@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/purple_terracotta/purple_terracotta_tile",
-    "side": "chipped:block/purple_terracotta/purple_terracotta_column",
-    "top": "chipped:block/purple_terracotta/purple_terracotta_tile"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:purple_terracotta_column",
+  "shape": "slab"
 }

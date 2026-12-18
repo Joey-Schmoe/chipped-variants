@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lodestone/watching_lodestone",
-    "side": "chipped:block/lodestone/watching_lodestone",
-    "top": "chipped:block/lodestone/watching_lodestone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:watching_lodestone",
+  "shape": "slab"
 }

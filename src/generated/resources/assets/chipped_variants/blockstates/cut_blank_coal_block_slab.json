@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/cut_blank_coal_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/cut_blank_coal_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/cut_blank_coal_block_slab_top"
     }
   }
 }

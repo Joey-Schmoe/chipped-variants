@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/nether_wart_block/semi_spongy_nether_wart_block",
-    "side": "chipped:block/nether_wart_block/semi_spongy_nether_wart_block",
-    "top": "chipped:block/nether_wart_block/semi_spongy_nether_wart_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:semi_spongy_nether_wart_block",
+  "shape": "stairs"
 }

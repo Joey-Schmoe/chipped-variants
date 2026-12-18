@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/magma_block/flat_magma_block_tiles",
-    "side": "chipped:block/magma_block/flat_magma_block_tiles",
-    "top": "chipped:block/magma_block/flat_magma_block_tiles"
-  }
-}

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/jungle_planks/jungle_planks_panel",
-    "side": "chipped:block/jungle_planks/jungle_planks_panel",
-    "top": "chipped:block/jungle_planks/jungle_planks_panel"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:jungle_planks_panel",
+  "shape": "stairs"
 }

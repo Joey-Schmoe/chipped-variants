@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/prismal_dirt_remnants_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/prismal_dirt_remnants"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/prismal_dirt_remnants_slab_top"
     }
   }
 }

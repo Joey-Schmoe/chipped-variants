@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/raw_gold_block/spider_raw_gold_block_carving",
-    "side": "chipped:block/raw_gold_block/spider_raw_gold_block_carving",
-    "top": "chipped:block/raw_gold_block/spider_raw_gold_block_carving"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spider_raw_gold_block_carving",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/shroomlight/double_inlayed_shroomlight",
-    "side": "chipped:block/shroomlight/double_inlayed_shroomlight",
-    "top": "chipped:block/shroomlight/double_inlayed_shroomlight"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:double_inlayed_shroomlight",
+  "shape": "slab"
 }

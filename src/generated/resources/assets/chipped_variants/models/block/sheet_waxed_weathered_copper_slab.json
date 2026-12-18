@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/waxed_weathered_copper/sheet_waxed_weathered_copper",
-    "side": "chipped:block/waxed_weathered_copper/sheet_waxed_weathered_copper",
-    "top": "chipped:block/waxed_weathered_copper/sheet_waxed_weathered_copper"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sheet_waxed_weathered_copper",
+  "shape": "slab"
 }

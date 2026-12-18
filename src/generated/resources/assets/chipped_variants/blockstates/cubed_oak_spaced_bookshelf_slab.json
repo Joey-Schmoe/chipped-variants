@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/cubed_oak_spaced_bookshelf_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/cubed_oak_spaced_bookshelf"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/cubed_oak_spaced_bookshelf_slab_top"
     }
   }
 }

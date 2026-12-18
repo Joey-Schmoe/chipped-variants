@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/brown_terracotta/crossed_brown_terracotta",
-    "side": "chipped:block/brown_terracotta/crossed_brown_terracotta",
-    "top": "chipped:block/brown_terracotta/crossed_brown_terracotta"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crossed_brown_terracotta",
+  "shape": "slab"
 }

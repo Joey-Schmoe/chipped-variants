@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/warped_stem/bundled_warped_stem_top",
-    "side": "chipped:block/warped_stem/bundled_warped_stem",
-    "top": "chipped:block/warped_stem/bundled_warped_stem_top"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/deepslate/deepslate_mini_tiles",
-    "side": "chipped:block/deepslate/deepslate_mini_tiles",
-    "top": "chipped:block/deepslate/deepslate_mini_tiles"
-  }
-}

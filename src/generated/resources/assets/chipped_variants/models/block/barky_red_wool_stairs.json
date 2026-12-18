@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/red_wool/barky_red_wool",
-    "side": "chipped:block/red_wool/barky_red_wool",
-    "top": "chipped:block/red_wool/barky_red_wool"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:barky_red_wool",
+  "shape": "stairs"
 }

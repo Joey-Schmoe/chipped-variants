@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/trodden_stone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/trodden_stone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/trodden_stone_slab_top"
     }
   }
 }

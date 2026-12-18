@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/black_stained_glass/tiled_black_stained_glass",
-    "side": "chipped:block/black_stained_glass/tiled_black_stained_glass",
-    "top": "chipped:block/black_stained_glass/tiled_black_stained_glass"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_black_stained_glass",
+  "shape": "slab"
 }

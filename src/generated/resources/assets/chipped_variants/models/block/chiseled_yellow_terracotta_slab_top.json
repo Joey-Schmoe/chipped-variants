@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/yellow_terracotta/chiseled_yellow_terracotta",
-    "side": "chipped:block/yellow_terracotta/chiseled_yellow_terracotta",
-    "top": "chipped:block/yellow_terracotta/chiseled_yellow_terracotta"
-  }
-}

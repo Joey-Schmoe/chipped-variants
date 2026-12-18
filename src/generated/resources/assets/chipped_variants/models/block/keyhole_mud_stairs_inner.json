@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/mud/keyhole_mud",
-    "side": "chipped:block/mud/keyhole_mud",
-    "top": "chipped:block/mud/keyhole_mud"
-  }
-}

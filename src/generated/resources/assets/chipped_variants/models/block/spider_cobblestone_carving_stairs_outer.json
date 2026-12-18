@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/cobblestone/spider_cobblestone_carving",
-    "side": "chipped:block/cobblestone/spider_cobblestone_carving",
-    "top": "chipped:block/cobblestone/spider_cobblestone_carving"
-  }
-}

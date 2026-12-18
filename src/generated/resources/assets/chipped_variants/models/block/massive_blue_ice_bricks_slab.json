@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/massive_blue_ice_bricks",
-    "side": "chipped:block/blue_ice/massive_blue_ice_bricks",
-    "top": "chipped:block/blue_ice/massive_blue_ice_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:massive_blue_ice_bricks",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dark_prismarine/flat_dark_prismarine_tiles",
-    "side": "chipped:block/dark_prismarine/flat_dark_prismarine_tiles",
-    "top": "chipped:block/dark_prismarine/flat_dark_prismarine_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:flat_dark_prismarine_tiles",
+  "shape": "slab"
 }

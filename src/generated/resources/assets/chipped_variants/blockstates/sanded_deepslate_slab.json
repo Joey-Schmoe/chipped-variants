@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sanded_deepslate_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sanded_deepslate"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sanded_deepslate_slab_top"
     }
   }
 }

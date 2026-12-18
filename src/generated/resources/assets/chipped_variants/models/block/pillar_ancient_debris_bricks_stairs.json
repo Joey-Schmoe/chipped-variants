@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/ancient_debris/pillar_ancient_debris_bricks",
-    "side": "chipped:block/ancient_debris/pillar_ancient_debris_bricks",
-    "top": "chipped:block/ancient_debris/pillar_ancient_debris_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:pillar_ancient_debris_bricks",
+  "shape": "stairs"
 }

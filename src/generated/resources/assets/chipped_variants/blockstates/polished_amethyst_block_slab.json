@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/polished_amethyst_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/polished_amethyst_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/polished_amethyst_block_slab_top"
     }
   }
 }

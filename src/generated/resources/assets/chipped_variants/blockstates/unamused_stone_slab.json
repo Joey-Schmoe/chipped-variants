@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/unamused_stone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/unamused_stone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/unamused_stone_slab_top"
     }
   }
 }

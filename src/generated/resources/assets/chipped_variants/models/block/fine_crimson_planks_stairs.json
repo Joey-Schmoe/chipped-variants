@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/crimson_planks/fine_crimson_planks",
-    "side": "chipped:block/crimson_planks/fine_crimson_planks",
-    "top": "chipped:block/crimson_planks/fine_crimson_planks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:fine_crimson_planks",
+  "shape": "stairs"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/yellow_concrete/yellow_concrete_tiles",
-    "side": "chipped:block/yellow_concrete/yellow_concrete_tiles",
-    "top": "chipped:block/yellow_concrete/yellow_concrete_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:yellow_concrete_tiles",
+  "shape": "slab"
 }

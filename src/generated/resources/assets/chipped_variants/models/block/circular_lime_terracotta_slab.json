@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lime_terracotta/circular_lime_terracotta",
-    "side": "chipped:block/lime_terracotta/circular_lime_terracotta",
-    "top": "chipped:block/lime_terracotta/circular_lime_terracotta"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:circular_lime_terracotta",
+  "shape": "slab"
 }

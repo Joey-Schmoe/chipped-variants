@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/cobblestone/blank_cobblestone_carving",
-    "side": "chipped:block/cobblestone/blank_cobblestone_carving",
-    "top": "chipped:block/cobblestone/blank_cobblestone_carving"
-  }
-}

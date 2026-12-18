@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/shroomlight/shroomlight_lodestone_side",
-    "side": "chipped:block/shroomlight/shroomlight_lodestone_side",
-    "top": "chipped:block/shroomlight/shroomlight_lodestone_side"
-  }
-}

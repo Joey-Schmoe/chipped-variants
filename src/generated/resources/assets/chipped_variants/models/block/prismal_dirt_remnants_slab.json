@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dirt/prismal_dirt_remnants",
-    "side": "chipped:block/dirt/prismal_dirt_remnants",
-    "top": "chipped:block/dirt/prismal_dirt_remnants"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_dirt_remnants",
+  "shape": "slab"
 }

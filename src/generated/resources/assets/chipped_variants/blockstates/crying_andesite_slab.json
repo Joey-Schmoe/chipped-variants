@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/crying_andesite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/crying_andesite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/crying_andesite_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/obsidian/prismal_obsidian_remnants",
-    "side": "chipped:block/obsidian/prismal_obsidian_remnants",
-    "top": "chipped:block/obsidian/prismal_obsidian_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_obsidian_remnants",
+  "shape": "stairs"
 }

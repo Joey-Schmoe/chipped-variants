@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/lime_concrete/hazard_lime_concrete",
-    "side": "chipped:block/lime_concrete/hazard_lime_concrete",
-    "top": "chipped:block/lime_concrete/hazard_lime_concrete"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:hazard_lime_concrete",
+  "shape": "stairs"
 }

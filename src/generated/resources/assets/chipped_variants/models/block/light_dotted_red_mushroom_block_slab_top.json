@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/red_mushroom_block/light_dotted_red_mushroom_block",
-    "side": "chipped:block/red_mushroom_block/light_dotted_red_mushroom_block",
-    "top": "chipped:block/red_mushroom_block/light_dotted_red_mushroom_block"
-  }
-}

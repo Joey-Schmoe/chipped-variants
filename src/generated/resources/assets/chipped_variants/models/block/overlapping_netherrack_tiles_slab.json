@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/netherrack/overlapping_netherrack_tiles",
-    "side": "chipped:block/netherrack/overlapping_netherrack_tiles",
-    "top": "chipped:block/netherrack/overlapping_netherrack_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_netherrack_tiles",
+  "shape": "slab"
 }

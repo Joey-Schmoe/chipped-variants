@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/oak_large_diamond_glass_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/oak_large_diamond_glass"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/oak_large_diamond_glass_slab_top"
     }
   }
 }

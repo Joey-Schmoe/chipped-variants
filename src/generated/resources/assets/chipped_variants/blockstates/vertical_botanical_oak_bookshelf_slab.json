@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/vertical_botanical_oak_bookshelf_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/vertical_botanical_oak_bookshelf"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/vertical_botanical_oak_bookshelf_slab_top"
     }
   }
 }

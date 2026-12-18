@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/patterned_glowstone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/patterned_glowstone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/patterned_glowstone_slab_top"
     }
   }
 }

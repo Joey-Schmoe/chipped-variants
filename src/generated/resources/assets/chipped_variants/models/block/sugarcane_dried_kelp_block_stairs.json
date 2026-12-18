@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/dried_kelp_block/sugarcane_dried_kelp_block_top",
-    "side": "chipped:block/dried_kelp_block/sugarcane_dried_kelp_block",
-    "top": "chipped:block/dried_kelp_block/sugarcane_dried_kelp_block_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sugarcane_dried_kelp_block",
+  "shape": "stairs"
 }

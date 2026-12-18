@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/engraved_dark_prismarine_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/engraved_dark_prismarine"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/engraved_dark_prismarine_slab_top"
     }
   }
 }

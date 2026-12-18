@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/magenta_stained_glass/small_magenta_stained_glass",
-    "side": "chipped:block/magenta_stained_glass/small_magenta_stained_glass",
-    "top": "chipped:block/magenta_stained_glass/small_magenta_stained_glass"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:small_magenta_stained_glass",
+  "shape": "stairs"
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/prismarine/cut_prismarine_column",
-    "side": "chipped:block/prismarine/cut_prismarine_column",
-    "top": "chipped:block/prismarine/cut_prismarine_column"
-  }
-}

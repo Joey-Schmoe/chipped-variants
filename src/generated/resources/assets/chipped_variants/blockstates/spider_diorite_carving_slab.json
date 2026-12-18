@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/spider_diorite_carving_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/spider_diorite_carving"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/spider_diorite_carving_slab_top"
     }
   }
 }

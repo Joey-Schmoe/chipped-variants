@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/granite/cracked_flat_granite_tiles",
-    "side": "chipped:block/granite/cracked_flat_granite_tiles",
-    "top": "chipped:block/granite/cracked_flat_granite_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cracked_flat_granite_tiles",
+  "shape": "slab"
 }

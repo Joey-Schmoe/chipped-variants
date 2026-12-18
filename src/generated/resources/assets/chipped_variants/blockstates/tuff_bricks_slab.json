@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tuff_bricks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tuff_bricks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tuff_bricks_slab_top"
     }
   }
 }

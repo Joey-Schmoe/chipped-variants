@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/spruce_planks/spruce_planks_panel",
-    "side": "chipped:block/spruce_planks/spruce_planks_panel",
-    "top": "chipped:block/spruce_planks/spruce_planks_panel"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spruce_planks_panel",
+  "shape": "slab"
 }

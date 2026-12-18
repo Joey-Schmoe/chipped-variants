@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/obsidian_scales_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/obsidian_scales"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/obsidian_scales_slab_top"
     }
   }
 }

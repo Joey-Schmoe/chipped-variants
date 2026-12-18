@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/overgrown_cherry_log_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/overgrown_cherry_log"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/overgrown_cherry_log_slab_top"
     }
   }
 }

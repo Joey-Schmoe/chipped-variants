@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/dirt/unamused_dirt",
-    "side": "chipped:block/dirt/unamused_dirt",
-    "top": "chipped:block/dirt/unamused_dirt"
-  }
-}

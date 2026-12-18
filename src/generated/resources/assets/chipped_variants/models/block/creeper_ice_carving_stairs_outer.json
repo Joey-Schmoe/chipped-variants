@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/ice/creeper_ice_carving",
-    "side": "chipped:block/ice/creeper_ice_carving",
-    "top": "chipped:block/ice/creeper_ice_carving"
-  }
-}

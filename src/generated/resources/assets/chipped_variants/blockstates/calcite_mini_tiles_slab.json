@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/calcite_mini_tiles_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/calcite_mini_tiles"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/calcite_mini_tiles_slab_top"
     }
   }
 }

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/magma_block/small_magma_block_bricks",
-    "side": "chipped:block/magma_block/small_magma_block_bricks",
-    "top": "chipped:block/magma_block/small_magma_block_bricks"
-  }
-}

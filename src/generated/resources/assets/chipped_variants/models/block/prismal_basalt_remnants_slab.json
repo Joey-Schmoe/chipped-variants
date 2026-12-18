@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/basalt/prismal_basalt_remnants",
-    "side": "chipped:block/basalt/prismal_basalt_remnants",
-    "top": "chipped:block/basalt/prismal_basalt_remnants"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_basalt_remnants",
+  "shape": "slab"
 }

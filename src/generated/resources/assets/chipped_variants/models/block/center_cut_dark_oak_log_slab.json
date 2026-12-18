@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dark_oak_log/center_cut_dark_oak_log_top",
-    "side": "chipped:block/dark_oak_log/center_cut_dark_oak_log",
-    "top": "chipped:block/dark_oak_log/center_cut_dark_oak_log_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:center_cut_dark_oak_log",
+  "shape": "slab"
 }

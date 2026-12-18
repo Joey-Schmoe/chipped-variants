@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/tuff/offset_tuff_bricks",
-    "side": "chipped:block/tuff/offset_tuff_bricks",
-    "top": "chipped:block/tuff/offset_tuff_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:offset_tuff_bricks",
+  "shape": "slab"
 }

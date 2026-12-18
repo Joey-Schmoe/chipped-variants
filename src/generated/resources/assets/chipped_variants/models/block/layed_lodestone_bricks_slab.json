@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lodestone/layed_lodestone_bricks",
-    "side": "chipped:block/lodestone/layed_lodestone_bricks",
-    "top": "chipped:block/lodestone/layed_lodestone_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:layed_lodestone_bricks",
+  "shape": "slab"
 }

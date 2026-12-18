@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mud/cut_blank_mud",
-    "side": "chipped:block/mud/cut_blank_mud",
-    "top": "chipped:block/mud/cut_blank_mud"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_blank_mud",
+  "shape": "slab"
 }

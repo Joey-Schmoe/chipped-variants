@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/quartz_block/glad_quartz_block",
-    "side": "chipped:block/quartz_block/glad_quartz_block",
-    "top": "chipped:block/quartz_block/glad_quartz_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:glad_quartz_block",
+  "shape": "stairs"
 }

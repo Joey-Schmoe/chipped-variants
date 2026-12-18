@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/amethyst_block/polished_amethyst_block",
-    "side": "chipped:block/amethyst_block/curly_amethyst_block_pillar",
-    "top": "chipped:block/amethyst_block/polished_amethyst_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_amethyst_block_pillar",
+  "shape": "slab"
 }

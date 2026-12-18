@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/ochre_froglight/reinforced_ochre_froglight",
-    "side": "chipped:block/ochre_froglight/reinforced_ochre_froglight",
-    "top": "chipped:block/ochre_froglight/reinforced_ochre_froglight"
-  }
-}

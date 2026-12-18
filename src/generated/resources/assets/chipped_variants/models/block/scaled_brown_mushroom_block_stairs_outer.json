@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/brown_mushroom_block/scaled_brown_mushroom_block",
-    "side": "chipped:block/brown_mushroom_block/scaled_brown_mushroom_block",
-    "top": "chipped:block/brown_mushroom_block/scaled_brown_mushroom_block"
-  }
-}

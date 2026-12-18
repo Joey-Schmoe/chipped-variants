@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/hived_sea_lantern_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/hived_sea_lantern"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/hived_sea_lantern_slab_top"
     }
   }
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/ochre_froglight/barred_ochre_froglight",
-    "side": "chipped:block/ochre_froglight/barred_ochre_froglight",
-    "top": "chipped:block/ochre_froglight/barred_ochre_froglight"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:barred_ochre_froglight",
+  "shape": "stairs"
 }

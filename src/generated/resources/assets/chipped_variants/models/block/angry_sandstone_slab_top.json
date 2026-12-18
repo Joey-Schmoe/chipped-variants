@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/sandstone/angry_sandstone",
-    "side": "chipped:block/sandstone/angry_sandstone",
-    "top": "chipped:block/sandstone/angry_sandstone"
-  }
-}

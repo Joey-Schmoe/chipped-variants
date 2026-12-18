@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/jungle_planks/vertically_railed_jungle_planks",
-    "side": "chipped:block/jungle_planks/vertically_railed_jungle_planks",
-    "top": "chipped:block/jungle_planks/vertically_railed_jungle_planks"
-  }
-}

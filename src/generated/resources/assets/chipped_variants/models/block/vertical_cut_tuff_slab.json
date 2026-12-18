@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/tuff/vertical_cut_tuff",
-    "side": "chipped:block/tuff/vertical_cut_tuff",
-    "top": "chipped:block/tuff/vertical_cut_tuff"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_cut_tuff",
+  "shape": "slab"
 }

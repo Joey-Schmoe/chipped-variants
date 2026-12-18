@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/brown_terracotta/brown_terracotta_tile",
-    "side": "chipped:block/brown_terracotta/brown_terracotta_column",
-    "top": "chipped:block/brown_terracotta/brown_terracotta_tile"
-  }
-}

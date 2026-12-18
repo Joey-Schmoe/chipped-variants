@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/deepslate/rounded_deepslate_bricks",
-    "side": "chipped:block/deepslate/rounded_deepslate_bricks",
-    "top": "chipped:block/deepslate/rounded_deepslate_bricks"
-  }
-}

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/woved_light_gray_wool_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/woved_light_gray_wool"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/woved_light_gray_wool_slab_top"
     }
   }
 }

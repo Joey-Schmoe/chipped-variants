@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/blackstone/tiny_brick_bordered_blackstone",
-    "side": "chipped:block/blackstone/tiny_brick_bordered_blackstone",
-    "top": "chipped:block/blackstone/tiny_brick_bordered_blackstone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_brick_bordered_blackstone",
+  "shape": "slab"
 }

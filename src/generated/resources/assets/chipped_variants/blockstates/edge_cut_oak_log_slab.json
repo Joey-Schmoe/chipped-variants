@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/edge_cut_oak_log_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/edge_cut_oak_log"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/edge_cut_oak_log_slab_top"
     }
   }
 }

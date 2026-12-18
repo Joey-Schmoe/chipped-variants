@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/cherry_log/firewood_cherry_log_top",
-    "side": "chipped:block/cherry_log/firewood_cherry_log",
-    "top": "chipped:block/cherry_log/firewood_cherry_log_top"
-  }
-}

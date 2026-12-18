@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/nether_bricks/checkered_nether_bricks_tiles",
-    "side": "chipped:block/nether_bricks/checkered_nether_bricks_tiles",
-    "top": "chipped:block/nether_bricks/checkered_nether_bricks_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:checkered_nether_bricks_tiles",
+  "shape": "stairs"
 }

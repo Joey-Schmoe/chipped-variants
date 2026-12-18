@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/packed_mud/large_packed_mud_sigil",
-    "side": "chipped:block/packed_mud/large_packed_mud_sigil",
-    "top": "chipped:block/packed_mud/large_packed_mud_sigil"
-  }
-}

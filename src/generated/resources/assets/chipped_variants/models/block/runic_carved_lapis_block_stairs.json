@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/lapis_block/runic_carved_lapis_block",
-    "side": "chipped:block/lapis_block/runic_carved_lapis_block",
-    "top": "chipped:block/lapis_block/runic_carved_lapis_block"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:runic_carved_lapis_block",
+  "shape": "stairs"
 }

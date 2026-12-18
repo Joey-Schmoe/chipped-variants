@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/ice/creeper_ice_carving",
-    "side": "chipped:block/ice/creeper_ice_carving",
-    "top": "chipped:block/ice/creeper_ice_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_ice_carving",
+  "shape": "stairs"
 }

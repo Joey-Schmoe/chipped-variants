@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/ochre_froglight/ad_astra_ochre_froglight",
-    "side": "chipped:block/ochre_froglight/ad_astra_ochre_froglight",
-    "top": "chipped:block/ochre_froglight/ad_astra_ochre_froglight"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:ad_astra_ochre_froglight",
+  "shape": "slab"
 }

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_concrete/smooth_red_concrete",
-    "side": "chipped:block/red_concrete/red_concrete_pillar",
-    "top": "chipped:block/red_concrete/smooth_red_concrete"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:red_concrete_pillar",
+  "shape": "slab"
 }

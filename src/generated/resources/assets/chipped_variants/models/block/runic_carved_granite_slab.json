@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/granite/runic_carved_granite",
-    "side": "chipped:block/granite/runic_carved_granite",
-    "top": "chipped:block/granite/runic_carved_granite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:runic_carved_granite",
+  "shape": "slab"
 }

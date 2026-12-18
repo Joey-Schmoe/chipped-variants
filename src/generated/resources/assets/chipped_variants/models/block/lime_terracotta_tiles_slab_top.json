@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/lime_terracotta/lime_terracotta_tiles",
-    "side": "chipped:block/lime_terracotta/lime_terracotta_tiles",
-    "top": "chipped:block/lime_terracotta/lime_terracotta_tiles"
-  }
-}

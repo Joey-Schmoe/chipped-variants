@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sweet_melon_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sweet_melon"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sweet_melon_slab_top"
     }
   }
 }

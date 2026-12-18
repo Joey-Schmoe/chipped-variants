@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/netherite_block/netherite_block_panels",
-    "side": "chipped:block/netherite_block/netherite_block_panels",
-    "top": "chipped:block/netherite_block/netherite_block_panels"
-  }
-}

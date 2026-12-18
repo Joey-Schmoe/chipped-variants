@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/shroomlight/reinforced_shroomlight",
-    "side": "chipped:block/shroomlight/reinforced_shroomlight",
-    "top": "chipped:block/shroomlight/reinforced_shroomlight"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:reinforced_shroomlight",
+  "shape": "stairs"
 }

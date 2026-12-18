@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/warped_stem/nailed_warped_stem_top",
-    "side": "chipped:block/warped_stem/nailed_warped_stem",
-    "top": "chipped:block/warped_stem/nailed_warped_stem_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:nailed_warped_stem",
+  "shape": "stairs"
 }

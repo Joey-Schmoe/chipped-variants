@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/netherrack/polished_netherrack",
-    "side": "chipped:block/netherrack/curly_netherrack_pillar",
-    "top": "chipped:block/netherrack/polished_netherrack"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_netherrack_pillar",
+  "shape": "slab"
 }

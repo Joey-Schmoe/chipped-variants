@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/cherry_planks/cherry_planks_shavings",
-    "side": "chipped:block/cherry_planks/cherry_planks_shavings",
-    "top": "chipped:block/cherry_planks/cherry_planks_shavings"
-  }
-}

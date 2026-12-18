@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/mud_bricks/large_mud_bricks_sigil",
-    "side": "chipped:block/mud_bricks/large_mud_bricks_sigil",
-    "top": "chipped:block/mud_bricks/large_mud_bricks_sigil"
-  }
-}

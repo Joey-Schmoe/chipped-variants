@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/smooth_stone/prismal_smooth_stone_remnants",
-    "side": "chipped:block/smooth_stone/prismal_smooth_stone_remnants",
-    "top": "chipped:block/smooth_stone/prismal_smooth_stone_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_smooth_stone_remnants",
+  "shape": "stairs"
 }

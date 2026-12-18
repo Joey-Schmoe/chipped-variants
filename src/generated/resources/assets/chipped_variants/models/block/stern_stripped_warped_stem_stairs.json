@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/stripped_warped_stem/stern_stripped_warped_stem_top",
-    "side": "chipped:block/stripped_warped_stem/stern_stripped_warped_stem",
-    "top": "chipped:block/stripped_warped_stem/stern_stripped_warped_stem_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:stern_stripped_warped_stem",
+  "shape": "stairs"
 }

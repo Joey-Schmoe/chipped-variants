@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/stone/etched_stone_bricks",
-    "side": "chipped:block/stone/etched_stone_bricks",
-    "top": "chipped:block/stone/etched_stone_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:etched_stone_bricks",
+  "shape": "slab"
 }

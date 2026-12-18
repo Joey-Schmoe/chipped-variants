@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/reinforced_pearlescent_froglight_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/reinforced_pearlescent_froglight"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/reinforced_pearlescent_froglight_slab_top"
     }
   }
 }

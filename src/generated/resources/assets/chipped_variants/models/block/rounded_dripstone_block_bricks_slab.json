@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dripstone_block/rounded_dripstone_block_bricks",
-    "side": "chipped:block/dripstone_block/rounded_dripstone_block_bricks",
-    "top": "chipped:block/dripstone_block/rounded_dripstone_block_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:rounded_dripstone_block_bricks",
+  "shape": "slab"
 }

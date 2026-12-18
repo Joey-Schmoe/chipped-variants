@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mud/heart_mud",
-    "side": "chipped:block/mud/heart_mud",
-    "top": "chipped:block/mud/heart_mud"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:heart_mud",
+  "shape": "slab"
 }

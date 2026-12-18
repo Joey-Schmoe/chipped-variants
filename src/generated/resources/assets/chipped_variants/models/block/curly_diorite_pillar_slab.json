@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/diorite/polished_diorite",
-    "side": "chipped:block/diorite/curly_diorite_pillar",
-    "top": "chipped:block/diorite/polished_diorite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_diorite_pillar",
+  "shape": "slab"
 }

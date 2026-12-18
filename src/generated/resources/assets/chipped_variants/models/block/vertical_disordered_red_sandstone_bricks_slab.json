@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_sandstone/vertical_disordered_red_sandstone_bricks",
-    "side": "chipped:block/red_sandstone/vertical_disordered_red_sandstone_bricks",
-    "top": "chipped:block/red_sandstone/vertical_disordered_red_sandstone_bricks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_disordered_red_sandstone_bricks",
+  "shape": "slab"
 }

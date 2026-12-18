@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/orange_stained_glass/large_diamond_orange_stained_glass",
-    "side": "chipped:block/orange_stained_glass/large_diamond_orange_stained_glass",
-    "top": "chipped:block/orange_stained_glass/large_diamond_orange_stained_glass"
-  }
-}

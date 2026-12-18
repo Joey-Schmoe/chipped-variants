@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/black_wool/harsh_quilted_black_wool",
-    "side": "chipped:block/black_wool/harsh_quilted_black_wool",
-    "top": "chipped:block/black_wool/harsh_quilted_black_wool"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:harsh_quilted_black_wool",
+  "shape": "slab"
 }

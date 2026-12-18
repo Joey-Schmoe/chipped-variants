@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/obsidian/massive_obsidian_bricks",
-    "side": "chipped:block/obsidian/massive_obsidian_bricks",
-    "top": "chipped:block/obsidian/massive_obsidian_bricks"
-  }
-}

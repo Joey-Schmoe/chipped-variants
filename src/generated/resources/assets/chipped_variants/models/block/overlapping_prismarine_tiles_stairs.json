@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/prismarine/overlapping_prismarine_tiles",
-    "side": "chipped:block/prismarine/overlapping_prismarine_tiles",
-    "top": "chipped:block/prismarine/overlapping_prismarine_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_prismarine_tiles",
+  "shape": "stairs"
 }

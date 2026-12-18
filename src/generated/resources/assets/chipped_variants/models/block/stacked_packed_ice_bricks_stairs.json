@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/packed_ice/stacked_packed_ice_bricks",
-    "side": "chipped:block/packed_ice/stacked_packed_ice_bricks",
-    "top": "chipped:block/packed_ice/stacked_packed_ice_bricks"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:stacked_packed_ice_bricks",
+  "shape": "stairs"
 }

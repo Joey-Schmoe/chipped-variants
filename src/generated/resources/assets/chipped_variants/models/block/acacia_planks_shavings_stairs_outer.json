@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/acacia_planks/acacia_planks_shavings",
-    "side": "chipped:block/acacia_planks/acacia_planks_shavings",
-    "top": "chipped:block/acacia_planks/acacia_planks_shavings"
-  }
-}

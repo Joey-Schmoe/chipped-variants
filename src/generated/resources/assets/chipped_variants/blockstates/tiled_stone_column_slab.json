@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/tiled_stone_column_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/tiled_stone_column"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/tiled_stone_column_slab_top"
     }
   }
 }

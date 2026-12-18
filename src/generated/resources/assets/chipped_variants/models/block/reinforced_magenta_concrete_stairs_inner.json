@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/magenta_concrete/reinforced_magenta_concrete",
-    "side": "chipped:block/magenta_concrete/reinforced_magenta_concrete",
-    "top": "chipped:block/magenta_concrete/reinforced_magenta_concrete"
-  }
-}

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/glowstone/thick_inlayed_glowstone",
-    "side": "chipped:block/glowstone/thick_inlayed_glowstone",
-    "top": "chipped:block/glowstone/thick_inlayed_glowstone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:thick_inlayed_glowstone",
+  "shape": "stairs"
 }

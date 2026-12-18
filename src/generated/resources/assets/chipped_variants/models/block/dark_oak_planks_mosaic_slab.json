@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/dark_oak_planks/dark_oak_planks_mosaic",
-    "side": "chipped:block/dark_oak_planks/dark_oak_planks_mosaic",
-    "top": "chipped:block/dark_oak_planks/dark_oak_planks_mosaic"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:dark_oak_planks_mosaic",
+  "shape": "slab"
 }

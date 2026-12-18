@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/smoothed_double_inlayed_lapis_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/smoothed_double_inlayed_lapis_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/smoothed_double_inlayed_lapis_block_slab_top"
     }
   }
 }

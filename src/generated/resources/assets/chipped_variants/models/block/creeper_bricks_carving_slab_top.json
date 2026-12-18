@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/bricks/creeper_bricks_carving",
-    "side": "chipped:block/bricks/creeper_bricks_carving",
-    "top": "chipped:block/bricks/creeper_bricks_carving"
-  }
-}

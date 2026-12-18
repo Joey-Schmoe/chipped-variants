@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/packed_ice/prismal_packed_ice_remnants",
-    "side": "chipped:block/packed_ice/prismal_packed_ice_remnants",
-    "top": "chipped:block/packed_ice/prismal_packed_ice_remnants"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_packed_ice_remnants",
+  "shape": "slab"
 }

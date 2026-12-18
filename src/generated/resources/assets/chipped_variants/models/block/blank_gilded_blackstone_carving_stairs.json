@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/gilded_blackstone/blank_gilded_blackstone_carving",
-    "side": "chipped:block/gilded_blackstone/blank_gilded_blackstone_carving",
-    "top": "chipped:block/gilded_blackstone/blank_gilded_blackstone_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:blank_gilded_blackstone_carving",
+  "shape": "stairs"
 }

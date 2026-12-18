@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_nether_bricks/spider_red_nether_bricks_carving",
-    "side": "chipped:block/red_nether_bricks/spider_red_nether_bricks_carving",
-    "top": "chipped:block/red_nether_bricks/spider_red_nether_bricks_carving"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spider_red_nether_bricks_carving",
+  "shape": "slab"
 }

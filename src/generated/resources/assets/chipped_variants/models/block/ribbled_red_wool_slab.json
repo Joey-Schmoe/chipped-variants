@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_wool/ribbled_red_wool",
-    "side": "chipped:block/red_wool/ribbled_red_wool",
-    "top": "chipped:block/red_wool/ribbled_red_wool"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:ribbled_red_wool",
+  "shape": "slab"
 }

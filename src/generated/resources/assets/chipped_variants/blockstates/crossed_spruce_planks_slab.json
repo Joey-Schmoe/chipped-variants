@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/crossed_spruce_planks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/crossed_spruce_planks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/crossed_spruce_planks_slab_top"
     }
   }
 }

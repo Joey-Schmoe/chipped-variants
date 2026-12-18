@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/obsidian/obsidian_mini_tiles",
-    "side": "chipped:block/obsidian/obsidian_mini_tiles",
-    "top": "chipped:block/obsidian/obsidian_mini_tiles"
-  }
-}

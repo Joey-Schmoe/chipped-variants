@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/small_brown_terracotta_tiles_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/small_brown_terracotta_tiles"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/small_brown_terracotta_tiles_slab_top"
     }
   }
 }

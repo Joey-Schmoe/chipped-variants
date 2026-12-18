@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/cobblestone/spider_cobblestone_carving",
-    "side": "chipped:block/cobblestone/spider_cobblestone_carving",
-    "top": "chipped:block/cobblestone/spider_cobblestone_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spider_cobblestone_carving",
+  "shape": "stairs"
 }

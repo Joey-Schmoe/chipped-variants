@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/lodestone/sea_lantern_lodestone",
-    "side": "chipped:block/lodestone/sea_lantern_lodestone",
-    "top": "chipped:block/lodestone/sea_lantern_lodestone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sea_lantern_lodestone",
+  "shape": "slab"
 }

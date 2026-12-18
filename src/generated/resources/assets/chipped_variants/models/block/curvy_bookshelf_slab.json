@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "minecraft:block/oak_planks",
-    "side": "chipped:block/bookshelf/curvy_bookshelf",
-    "top": "minecraft:block/oak_planks"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curvy_bookshelf",
+  "shape": "slab"
 }

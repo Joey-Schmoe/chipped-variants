@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/diorite/cut_blank_diorite",
-    "side": "chipped:block/diorite/cut_blank_diorite",
-    "top": "chipped:block/diorite/cut_blank_diorite"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_blank_diorite",
+  "shape": "slab"
 }

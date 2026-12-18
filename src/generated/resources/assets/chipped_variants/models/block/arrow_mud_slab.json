@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/mud/arrow_mud",
-    "side": "chipped:block/mud/arrow_mud",
-    "top": "chipped:block/mud/arrow_mud"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:arrow_mud",
+  "shape": "slab"
 }

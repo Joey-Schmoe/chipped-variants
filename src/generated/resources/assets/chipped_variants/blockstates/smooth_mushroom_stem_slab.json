@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/smooth_mushroom_stem_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/smooth_mushroom_stem"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/smooth_mushroom_stem_slab_top"
     }
   }
 }

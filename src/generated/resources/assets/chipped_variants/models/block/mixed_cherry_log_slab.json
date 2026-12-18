@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/cherry_log/mixed_cherry_log_top",
-    "side": "chipped:block/cherry_log/mixed_cherry_log",
-    "top": "chipped:block/cherry_log/mixed_cherry_log_top"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:mixed_cherry_log",
+  "shape": "slab"
 }

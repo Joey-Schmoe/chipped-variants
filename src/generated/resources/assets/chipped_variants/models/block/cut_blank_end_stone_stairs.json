@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/end_stone/cut_blank_end_stone",
-    "side": "chipped:block/end_stone/cut_blank_end_stone",
-    "top": "chipped:block/end_stone/cut_blank_end_stone"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:cut_blank_end_stone",
+  "shape": "stairs"
 }

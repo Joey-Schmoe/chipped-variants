@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/smooth_obsidian_column_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/smooth_obsidian_column"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/smooth_obsidian_column_slab_top"
     }
   }
 }

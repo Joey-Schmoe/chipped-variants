@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/prismal_nether_bricks_remnants_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/prismal_nether_bricks_remnants"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/prismal_nether_bricks_remnants_slab_top"
     }
   }
 }

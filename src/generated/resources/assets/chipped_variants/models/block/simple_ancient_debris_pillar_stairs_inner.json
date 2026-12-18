@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/ancient_debris/polished_ancient_debris",
-    "side": "chipped:block/ancient_debris/simple_ancient_debris_pillar",
-    "top": "chipped:block/ancient_debris/polished_ancient_debris"
-  }
-}

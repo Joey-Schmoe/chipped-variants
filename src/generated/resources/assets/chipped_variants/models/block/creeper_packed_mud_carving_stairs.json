@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/packed_mud/creeper_packed_mud_carving",
-    "side": "chipped:block/packed_mud/creeper_packed_mud_carving",
-    "top": "chipped:block/packed_mud/creeper_packed_mud_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_packed_mud_carving",
+  "shape": "stairs"
 }

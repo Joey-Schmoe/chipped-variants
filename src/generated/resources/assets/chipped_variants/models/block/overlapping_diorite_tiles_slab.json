@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/diorite/overlapping_diorite_tiles",
-    "side": "chipped:block/diorite/overlapping_diorite_tiles",
-    "top": "chipped:block/diorite/overlapping_diorite_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:overlapping_diorite_tiles",
+  "shape": "slab"
 }

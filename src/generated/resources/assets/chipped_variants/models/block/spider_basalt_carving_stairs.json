@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/basalt/spider_basalt_carving",
-    "side": "chipped:block/basalt/spider_basalt_carving",
-    "top": "chipped:block/basalt/spider_basalt_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:spider_basalt_carving",
+  "shape": "stairs"
 }

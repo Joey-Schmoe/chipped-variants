@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/quartz_block/eroded_quartz_block",
-    "side": "chipped:block/quartz_block/eroded_quartz_block",
-    "top": "chipped:block/quartz_block/eroded_quartz_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:eroded_quartz_block",
+  "shape": "slab"
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/gold_block_panels_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/gold_block_panels"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/gold_block_panels_slab_top"
     }
   }
 }

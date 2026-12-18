@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/pearlescent_froglight/exposed_pearlescent_froglight",
-    "side": "chipped:block/pearlescent_froglight/exposed_pearlescent_froglight",
-    "top": "chipped:block/pearlescent_froglight/exposed_pearlescent_froglight"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:exposed_pearlescent_froglight",
+  "shape": "slab"
 }

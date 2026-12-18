@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/mushroom_stem/smooth_mushroom_stem",
-    "side": "chipped:block/mushroom_stem/poisonous_mushroom_stem",
-    "top": "chipped:block/mushroom_stem/smooth_mushroom_stem"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:poisonous_mushroom_stem",
+  "shape": "stairs"
 }

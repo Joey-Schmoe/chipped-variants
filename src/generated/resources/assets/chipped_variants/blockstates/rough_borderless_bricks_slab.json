@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/rough_borderless_bricks_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/rough_borderless_bricks"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/rough_borderless_bricks_slab_top"
     }
   }
 }

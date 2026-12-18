@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/dirt/vertical_cut_dirt",
-    "side": "chipped:block/dirt/vertical_cut_dirt",
-    "top": "chipped:block/dirt/vertical_cut_dirt"
-  }
-}

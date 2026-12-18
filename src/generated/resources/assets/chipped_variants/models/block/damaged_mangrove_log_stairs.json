@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/mangrove_log/damaged_mangrove_log_top",
-    "side": "chipped:block/mangrove_log/damaged_mangrove_log",
-    "top": "chipped:block/mangrove_log/damaged_mangrove_log_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:damaged_mangrove_log",
+  "shape": "stairs"
 }

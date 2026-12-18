@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/raw_iron_block/tiny_brick_bordered_raw_iron_block",
-    "side": "chipped:block/raw_iron_block/tiny_brick_bordered_raw_iron_block",
-    "top": "chipped:block/raw_iron_block/tiny_brick_bordered_raw_iron_block"
-  }
-}

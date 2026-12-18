@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/sandstone/sandstone_mini_tiles",
-    "side": "chipped:block/sandstone/sandstone_mini_tiles",
-    "top": "chipped:block/sandstone/sandstone_mini_tiles"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sandstone_mini_tiles",
+  "shape": "stairs"
 }

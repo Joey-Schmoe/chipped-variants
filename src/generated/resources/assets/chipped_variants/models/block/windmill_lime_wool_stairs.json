@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/lime_wool/windmill_lime_wool",
-    "side": "chipped:block/lime_wool/windmill_lime_wool",
-    "top": "chipped:block/lime_wool/windmill_lime_wool"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:windmill_lime_wool",
+  "shape": "stairs"
 }

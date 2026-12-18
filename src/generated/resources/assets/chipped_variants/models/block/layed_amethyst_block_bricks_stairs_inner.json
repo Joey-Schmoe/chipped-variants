@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/amethyst_block/layed_amethyst_block_bricks",
-    "side": "chipped:block/amethyst_block/layed_amethyst_block_bricks",
-    "top": "chipped:block/amethyst_block/layed_amethyst_block_bricks"
-  }
-}

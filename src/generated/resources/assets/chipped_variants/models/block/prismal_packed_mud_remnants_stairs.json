@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/packed_mud/prismal_packed_mud_remnants",
-    "side": "chipped:block/packed_mud/prismal_packed_mud_remnants",
-    "top": "chipped:block/packed_mud/prismal_packed_mud_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_packed_mud_remnants",
+  "shape": "stairs"
 }

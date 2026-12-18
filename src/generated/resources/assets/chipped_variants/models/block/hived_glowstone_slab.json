@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/glowstone/hived_glowstone",
-    "side": "chipped:block/glowstone/hived_glowstone",
-    "top": "chipped:block/glowstone/hived_glowstone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:hived_glowstone",
+  "shape": "slab"
 }

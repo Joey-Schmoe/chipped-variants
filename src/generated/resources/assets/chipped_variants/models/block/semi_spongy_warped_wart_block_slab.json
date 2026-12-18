@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/warped_wart_block/semi_spongy_warped_wart_block",
-    "side": "chipped:block/warped_wart_block/semi_spongy_warped_wart_block",
-    "top": "chipped:block/warped_wart_block/semi_spongy_warped_wart_block"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:semi_spongy_warped_wart_block",
+  "shape": "slab"
 }

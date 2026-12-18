@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/basalt/unamused_basalt",
-    "side": "chipped:block/basalt/unamused_basalt",
-    "top": "chipped:block/basalt/unamused_basalt"
-  }
-}

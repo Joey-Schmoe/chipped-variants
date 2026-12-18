@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/melon/sweet_melon_bottom",
-    "side": "chipped:block/melon/sweet_melon",
-    "top": "chipped:block/melon/sweet_melon_top"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:sweet_melon",
+  "shape": "stairs"
 }

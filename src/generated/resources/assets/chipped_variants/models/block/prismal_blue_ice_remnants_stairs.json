@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/blue_ice/prismal_blue_ice_remnants",
-    "side": "chipped:block/blue_ice/prismal_blue_ice_remnants",
-    "top": "chipped:block/blue_ice/prismal_blue_ice_remnants"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_blue_ice_remnants",
+  "shape": "stairs"
 }

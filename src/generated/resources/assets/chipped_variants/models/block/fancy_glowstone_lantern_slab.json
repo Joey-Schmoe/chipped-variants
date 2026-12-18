@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/glowstone/fancy_glowstone_lantern",
-    "side": "chipped:block/glowstone/fancy_glowstone_lantern",
-    "top": "chipped:block/glowstone/fancy_glowstone_lantern"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:fancy_glowstone_lantern",
+  "shape": "slab"
 }

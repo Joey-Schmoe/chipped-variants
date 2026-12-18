@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "chipped:block/jungle_planks/jungle_planks_mosaic",
-    "side": "chipped:block/jungle_planks/jungle_planks_mosaic",
-    "top": "chipped:block/jungle_planks/jungle_planks_mosaic"
-  }
-}

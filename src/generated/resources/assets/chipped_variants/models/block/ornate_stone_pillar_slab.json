@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/stone/polished_stone",
-    "side": "chipped:block/stone/ornate_stone_pillar",
-    "top": "chipped:block/stone/polished_stone"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:ornate_stone_pillar",
+  "shape": "slab"
 }

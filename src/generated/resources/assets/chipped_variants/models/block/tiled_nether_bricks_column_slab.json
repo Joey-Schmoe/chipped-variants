@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/nether_bricks/tiled_nether_bricks_column",
-    "side": "chipped:block/nether_bricks/tiled_nether_bricks_column",
-    "top": "chipped:block/nether_bricks/tiled_nether_bricks_column"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiled_nether_bricks_column",
+  "shape": "slab"
 }

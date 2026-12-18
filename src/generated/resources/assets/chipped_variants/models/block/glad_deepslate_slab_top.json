@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "chipped:block/deepslate/glad_deepslate",
-    "side": "chipped:block/deepslate/glad_deepslate",
-    "top": "chipped:block/deepslate/glad_deepslate"
-  }
-}

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/ancient_debris/smooth_ringed_ancient_debris",
-    "side": "chipped:block/ancient_debris/smooth_ringed_ancient_debris",
-    "top": "chipped:block/ancient_debris/smooth_ringed_ancient_debris"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_ringed_ancient_debris",
+  "shape": "slab"
 }

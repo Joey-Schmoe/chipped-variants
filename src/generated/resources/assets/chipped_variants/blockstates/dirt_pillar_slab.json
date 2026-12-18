@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/dirt_pillar_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/dirt_pillar"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/dirt_pillar_slab_top"
     }
   }
 }

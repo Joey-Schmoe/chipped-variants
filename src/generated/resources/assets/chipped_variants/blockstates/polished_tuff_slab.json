@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/polished_tuff_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/polished_tuff"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/polished_tuff_slab_top"
     }
   }
 }

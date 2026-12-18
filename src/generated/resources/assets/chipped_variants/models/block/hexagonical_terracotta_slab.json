@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/terracotta/hexagonical_terracotta",
-    "side": "chipped:block/terracotta/hexagonical_terracotta",
-    "top": "chipped:block/terracotta/hexagonical_terracotta"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:hexagonical_terracotta",
+  "shape": "slab"
 }

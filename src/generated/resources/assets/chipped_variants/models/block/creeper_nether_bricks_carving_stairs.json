@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/nether_bricks/creeper_nether_bricks_carving",
-    "side": "chipped:block/nether_bricks/creeper_nether_bricks_carving",
-    "top": "chipped:block/nether_bricks/creeper_nether_bricks_carving"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_nether_bricks_carving",
+  "shape": "stairs"
 }

@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/mangrove_planks/mangrove_planks_shavings",
-    "side": "chipped:block/mangrove_planks/mangrove_planks_shavings",
-    "top": "chipped:block/mangrove_planks/mangrove_planks_shavings"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:mangrove_planks_shavings",
+  "shape": "stairs"
 }

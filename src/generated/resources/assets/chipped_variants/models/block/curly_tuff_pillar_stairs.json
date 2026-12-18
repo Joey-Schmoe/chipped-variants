@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/tuff/polished_tuff",
-    "side": "chipped:block/tuff/curly_tuff_pillar",
-    "top": "chipped:block/tuff/polished_tuff"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_tuff_pillar",
+  "shape": "stairs"
 }

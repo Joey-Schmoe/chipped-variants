@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/mossy_stone_bricks_pillar_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/mossy_stone_bricks_pillar"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/mossy_stone_bricks_pillar_slab_top"
     }
   }
 }

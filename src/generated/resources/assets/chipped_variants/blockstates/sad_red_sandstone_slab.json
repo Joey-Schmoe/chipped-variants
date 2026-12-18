@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/sad_red_sandstone_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/sad_red_sandstone"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/sad_red_sandstone_slab_top"
     }
   }
 }

@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/dark_scaled_brown_mushroom_block_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/dark_scaled_brown_mushroom_block"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/dark_scaled_brown_mushroom_block_slab_top"
     }
   }
 }

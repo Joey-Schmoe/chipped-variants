@@ -1,13 +1,7 @@
 {
   "variants": {
-    "type=bottom": {
+    "": {
       "model": "chipped_variants:block/trodden_calcite_slab"
-    },
-    "type=double": {
-      "model": "chipped:block/trodden_calcite"
-    },
-    "type=top": {
-      "model": "chipped_variants:block/trodden_calcite_slab_top"
     }
   }
 }

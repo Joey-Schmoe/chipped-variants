@@ -1,8 +1,6 @@
 {
   "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "chipped:block/dirt/duh_dirt",
-    "side": "chipped:block/dirt/duh_dirt",
-    "top": "chipped:block/dirt/duh_dirt"
-  }
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:duh_dirt",
+  "shape": "stairs"
 }

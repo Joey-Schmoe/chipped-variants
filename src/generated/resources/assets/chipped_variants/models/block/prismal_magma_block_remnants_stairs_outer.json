@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/magma_block/prismal_magma_block_remnants",
-    "side": "chipped:block/magma_block/prismal_magma_block_remnants",
-    "top": "chipped:block/magma_block/prismal_magma_block_remnants"
-  }
-}

@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_stained_glass/ornate_red_stained_glass",
-    "side": "chipped:block/red_stained_glass/ornate_red_stained_glass",
-    "top": "chipped:block/red_stained_glass/ornate_red_stained_glass"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:ornate_red_stained_glass",
+  "shape": "slab"
 }

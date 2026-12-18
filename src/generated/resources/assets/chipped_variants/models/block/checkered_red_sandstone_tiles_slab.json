@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "chipped:block/red_sandstone/checkered_red_sandstone_tiles",
-    "side": "chipped:block/red_sandstone/checkered_red_sandstone_tiles",
-    "top": "chipped:block/red_sandstone/checkered_red_sandstone_tiles"
-  }
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:checkered_red_sandstone_tiles",
+  "shape": "slab"
 }

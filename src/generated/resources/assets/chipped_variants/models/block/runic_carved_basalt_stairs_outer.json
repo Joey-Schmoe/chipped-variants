@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "chipped:block/basalt/runic_carved_basalt",
-    "side": "chipped:block/basalt/runic_carved_basalt",
-    "top": "chipped:block/basalt/runic_carved_basalt"
-  }
-}
