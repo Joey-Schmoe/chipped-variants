@@ -160,6 +160,13 @@ dependencies {
     // installs it on clients, so it must not be a compile dependency.
     localRuntime "maven.modrinth:athena-ctm:${athena_version}"
 
+    // Dev-runtime only, to test against what players run: EMI (recipes), Distant Horizons
+    // (LOD rendering, the reason this mod exists) and Sodium (the pack's renderer).
+    // Same versions as the pack. None of them are referenced by our code.
+    localRuntime "maven.modrinth:emi:${emi_version}"
+    localRuntime "maven.modrinth:distanthorizons:${distanthorizons_version}"
+    localRuntime "maven.modrinth:sodium:${sodium_version}"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
