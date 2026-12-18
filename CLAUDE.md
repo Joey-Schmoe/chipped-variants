@@ -283,7 +283,20 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Athena is client-only in the pack** (`side = "client"`), so it isn't on the server. It's `localRuntime` here, never a compile dependency. Server-side code must not reference Athena classes.
   - Expected harmless dev-log warnings: missing Quark/Zeta mixin refmaps, Quark's optional Lootr mixin, vanilla teleport-command ambiguity.
   - The dev machine has no Python; use PowerShell or Bash for scripting.
-- [ ] Phase 1: slabs and stairs
+- [ ] Phase 1: slabs and stairs. Steps 1–5 committed (Dec 17–18, 2026); the in-game checks are pending.
+  - **Workflow.** `runDiscover` scans Chipped's palette families (public `ModBlocks` fields, via reflection) and writes `src/discovery/resources/chipped_variants/variants.json`, which is committed and read at startup, plus `src/discovery/report.txt`, which is committed for review. `runData` (with `--existing-mod chipped`) generates models, loot, tags, recipes and lang into `src/generated/resources`, also committed. After changing `DiscoveryRules`, run `runDiscover`, diff the list, then run `runData`.
+  - **Current list:** 5,341 parents in 168 families → 10,682 blocks. Capability filter: no block entity, full cube, model render shape, class `Block` / `RotatedPillarBlock` / Chipped `DirectionBlock` / `TransparentBlock`. Rejected by class, possible later additions: glazed terracotta (176), hay (8), falling sand/gravel (19).
+  - **Stairs are vanilla `StairBlock` (80 states)**, decided Dec 17 after a benchmark with FerriteCore + ModernFix (pack defaults). The full plan costs +228 MB client heap, +3.5 s client startup, +140 MB server heap. A 16-state stair that computes its corners from neighbors would save ~100 MB but breaks vanilla stair compatibility. Revisit only if Phase 5 shows memory trouble. The benchmark lives on local branch `experiment/state-cost` (worktree `../chipped_variants_statetest`); delete both at the end of Phase 1.
+  - **Chipped facts found:**
+    - Every Chipped block uses `noLootTable()`; a Chipped mixin makes `chipped:` blocks drop themselves. `ofFullCopy` copies that, so variants set their own loot table, and a startup check fails if any variant doesn't use `chipped_variants:blocks/<id>`.
+    - Copied map-color and light functions can read parent-only properties (logs read `axis`), so both are frozen to the parent's default state.
+    - Chipped sets render types in code, per family: glass, stained glass and ice are translucent. The client copies each parent's render type at load time (temporary until Phase 2). Read it with `ItemBlockRenderTypes.getRenderLayers`, not `getChunkRenderType`.
+    - Chipped's tool tags are family tags (`#chipped:stone`) inside vanilla `mineable/*.json`. Chipped only uses `needs_diamond_tool`.
+  - **Recipes:** crafting for every variant. Stonecutter only for `mineable/pickaxe` parents, ice included (decided Dec 18; revisit in Phase 4). No recipe-book advancements: 21k would be re-checked on every inventory change. Vanilla's `stonecutterResultFromBase` defaults to the `minecraft:` namespace, so we use explicit IDs.
+  - **Names** follow vanilla style ("Stone Bricks" → "Stone Brick Slab", "Oak Planks" → "Oak Slab"); names that would collide keep Chipped's wording.
+  - **Tags:** NeoForge 1.21.1 has no `c:slabs` / `c:stairs` (only sandstone ones). We use `minecraft:slabs` / `stairs` / `wooden_*`. Check what `c:` tags Quark and VSE expect in Phase 3.
+  - **Dev runtime** at pack versions: EMI 1.1.24, Distant Horizons 3.3.3, Sodium 0.8.15. The pack stays on DH 3.3.3 by choice. DH 3.4.0 adds "block model rendering" for LODs, which may exercise our models more directly, so test the Phase 2 wrapper on DH 3.4.x before the pack updates DH.
+  - **Seen in Phase 1, expected (Phase 2 checks):** stairs don't connect their textures to each other, and double slabs don't connect to their parent blocks.
 - [ ] Phase 2: wrapper models and appearance
 - [ ] Phase 3: vertical slabs
 - [ ] Phase 4: hotkey and shapes menu
