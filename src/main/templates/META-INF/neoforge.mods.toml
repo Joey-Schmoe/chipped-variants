@@ -87,6 +87,30 @@ Personal, unsupported, not affiliated with Chipped or ChippedExtras.
     ordering="NONE"
     side="BOTH"
 
+# Chipped: provides every parent block. "AFTER" makes our mod load after Chipped,
+# so Chipped's blocks already exist when we look them up.
+[[dependencies.${mod_id}]]
+    modId="chipped"
+    type="required"
+    versionRange="[4.0.2,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Quark + Zeta: our vertical slabs extend Quark's vertical slab block.
+[[dependencies.${mod_id}]]
+    modId="quark"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="zeta"
+    type="required"
+    versionRange="*"
+    ordering="AFTER"
+    side="BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.

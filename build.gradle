@@ -27,7 +27,19 @@ sourceSets.main.resources {
 }
 
 repositories {
-    // Add here additional repositories if required by some of the dependencies below.
+    // Modrinth's Maven repository: any Modrinth file as maven.modrinth:<project>:<version id>.
+    // The content filter means Gradle only asks Modrinth for maven.modrinth artifacts.
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
 }
 
 base {
@@ -116,6 +128,20 @@ configurations {
 }
 
 dependencies {
+    // Mods we compile against and that load in our dev runs.
+    // Chipped: the parent blocks, and its workbench menu for the hotkey (Phase 4).
+    implementation "maven.modrinth:chipped:${chipped_version}"
+    // Resourceful Lib: Chipped's library; Chipped's API uses its types.
+    implementation "maven.modrinth:resourceful-lib:${resourcefullib_version}"
+    // Quark + Zeta: our vertical slab subclasses Quark's vertical slab block (Phase 3).
+    implementation "maven.modrinth:quark:${quark_version}"
+    implementation "maven.modrinth:zeta:${zeta_version}"
+
+    // Athena: loaded in dev runs only, so we can see connected textures. Our code never
+    // calls Athena directly (it reads NeoForge's getAppearance()), and the pack only
+    // installs it on clients, so it must not be a compile dependency.
+    localRuntime "maven.modrinth:athena-ctm:${athena_version}"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
