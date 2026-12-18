@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:polished_prismarine"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:polished_prismarine_stairs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:bordered_dripstone_block"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:bordered_dripstone_block_slab"
+  }
+}

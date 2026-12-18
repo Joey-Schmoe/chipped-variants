@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:starry_brown_terracotta"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:starry_brown_terracotta_slab"
+  }
+}

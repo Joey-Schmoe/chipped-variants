@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:plated_gold_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:plated_gold_block_stairs"
+  }
+}

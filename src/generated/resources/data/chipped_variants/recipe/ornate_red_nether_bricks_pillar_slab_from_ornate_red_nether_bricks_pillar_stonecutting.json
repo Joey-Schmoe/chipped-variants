@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:ornate_red_nether_bricks_pillar"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:ornate_red_nether_bricks_pillar_slab"
+  }
+}

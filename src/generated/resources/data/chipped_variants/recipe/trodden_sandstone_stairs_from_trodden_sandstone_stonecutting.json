@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:trodden_sandstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:trodden_sandstone_stairs"
+  }
+}

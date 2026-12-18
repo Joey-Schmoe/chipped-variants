@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:eroded_cobblestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:eroded_cobblestone_stairs"
+  }
+}

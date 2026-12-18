@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:blue_terracotta_column"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:blue_terracotta_column_stairs"
+  }
+}

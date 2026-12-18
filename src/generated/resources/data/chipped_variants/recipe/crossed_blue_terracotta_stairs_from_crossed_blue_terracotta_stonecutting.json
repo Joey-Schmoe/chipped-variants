@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:crossed_blue_terracotta"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:crossed_blue_terracotta_stairs"
+  }
+}

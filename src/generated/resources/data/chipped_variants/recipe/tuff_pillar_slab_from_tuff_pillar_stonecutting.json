@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:tuff_pillar"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:tuff_pillar_slab"
+  }
+}

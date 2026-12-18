@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:flat_dark_prismarine_tiles"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:flat_dark_prismarine_tiles_stairs"
+  }
+}

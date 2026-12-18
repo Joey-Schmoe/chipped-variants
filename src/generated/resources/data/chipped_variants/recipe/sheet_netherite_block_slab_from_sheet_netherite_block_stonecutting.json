@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:sheet_netherite_block"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:sheet_netherite_block_slab"
+  }
+}

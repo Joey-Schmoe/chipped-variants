@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:gilded_blackstone_mini_tiles"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:gilded_blackstone_mini_tiles_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:ornate_raw_copper_block_pillar"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:ornate_raw_copper_block_pillar_stairs"
+  }
+}

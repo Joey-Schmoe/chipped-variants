@@ -30,6 +30,12 @@ public final class DataGenerators {
         // Blockstates, block models and item models (assets, so "client" data).
         generator.addProvider(event.includeClient(),
                 new VariantModelProvider(generator.getPackOutput(), event.getExistingFileHelper()));
+        // English names (assets, so "client" data).
+        generator.addProvider(event.includeClient(),
+                new VariantLangProvider(generator.getPackOutput(), event.getExistingFileHelper()));
+        // Crafting and stonecutter recipes (data, so "server" data).
+        generator.addProvider(event.includeServer(),
+                new VariantRecipeProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper()));
 
         // Loot tables and tags (data, so "server" data).
         generator.addProvider(event.includeServer(),

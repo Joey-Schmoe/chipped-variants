@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:weathered_cobblestone"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:weathered_cobblestone_slab"
+  }
+}

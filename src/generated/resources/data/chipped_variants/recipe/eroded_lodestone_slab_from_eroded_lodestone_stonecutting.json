@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:eroded_lodestone"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:eroded_lodestone_slab"
+  }
+}

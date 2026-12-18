@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:cracked_disordered_raw_copper_block_bricks"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:cracked_disordered_raw_copper_block_bricks_stairs"
+  }
+}

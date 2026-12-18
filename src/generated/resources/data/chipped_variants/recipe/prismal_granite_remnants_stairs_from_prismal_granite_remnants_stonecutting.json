@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:prismal_granite_remnants"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:prismal_granite_remnants_stairs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:polished_deepslate"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:polished_deepslate_stairs"
+  }
+}

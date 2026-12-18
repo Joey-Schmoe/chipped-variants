@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:large_packed_mud_sigil"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:large_packed_mud_sigil_slab"
+  }
+}

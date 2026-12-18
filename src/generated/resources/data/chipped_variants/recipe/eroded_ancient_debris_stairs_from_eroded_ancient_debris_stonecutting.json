@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:eroded_ancient_debris"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:eroded_ancient_debris_stairs"
+  }
+}

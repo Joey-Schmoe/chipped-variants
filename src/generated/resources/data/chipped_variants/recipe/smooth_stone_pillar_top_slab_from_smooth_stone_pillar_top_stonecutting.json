@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:smooth_stone_pillar_top"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:smooth_stone_pillar_top_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:cracked_disordered_deepslate_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:cracked_disordered_deepslate_bricks_slab"
+  }
+}

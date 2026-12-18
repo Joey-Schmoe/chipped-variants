@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:polished_crying_obsidian"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:polished_crying_obsidian_stairs"
+  }
+}

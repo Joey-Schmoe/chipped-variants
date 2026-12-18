@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:edged_coal_block_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:edged_coal_block_bricks_slab"
+  }
+}

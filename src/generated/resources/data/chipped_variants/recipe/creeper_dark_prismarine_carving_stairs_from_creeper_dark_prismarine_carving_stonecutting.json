@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:creeper_dark_prismarine_carving"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:creeper_dark_prismarine_carving_stairs"
+  }
+}

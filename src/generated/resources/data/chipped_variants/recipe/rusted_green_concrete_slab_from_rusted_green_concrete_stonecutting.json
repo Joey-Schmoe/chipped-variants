@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:rusted_green_concrete"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:rusted_green_concrete_slab"
+  }
+}

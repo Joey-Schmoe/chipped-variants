@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:tiny_layered_dark_prismarine_slabs"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:tiny_layered_dark_prismarine_slabs_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:panelled_mud_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:panelled_mud_bricks_slab"
+  }
+}

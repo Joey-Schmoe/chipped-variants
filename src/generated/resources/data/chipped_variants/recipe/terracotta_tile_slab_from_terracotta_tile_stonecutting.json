@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:terracotta_tile"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:terracotta_tile_slab"
+  }
+}

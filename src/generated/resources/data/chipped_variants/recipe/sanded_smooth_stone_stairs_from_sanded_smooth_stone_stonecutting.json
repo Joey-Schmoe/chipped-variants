@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:sanded_smooth_stone"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:sanded_smooth_stone_stairs"
+  }
+}

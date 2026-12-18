@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:placed_packed_mud"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:placed_packed_mud_slab"
+  }
+}

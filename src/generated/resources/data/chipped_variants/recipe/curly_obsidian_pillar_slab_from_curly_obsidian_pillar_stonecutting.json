@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:curly_obsidian_pillar"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:curly_obsidian_pillar_slab"
+  }
+}

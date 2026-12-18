@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:tiled_prismarine_column"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:tiled_prismarine_column_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:rough_raw_copper_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:rough_raw_copper_block_stairs"
+  }
+}

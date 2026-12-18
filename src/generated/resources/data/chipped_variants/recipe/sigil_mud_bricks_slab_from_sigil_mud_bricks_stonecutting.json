@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:sigil_mud_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:sigil_mud_bricks_slab"
+  }
+}

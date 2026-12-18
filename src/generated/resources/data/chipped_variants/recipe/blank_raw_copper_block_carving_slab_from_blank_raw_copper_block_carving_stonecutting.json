@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:blank_raw_copper_block_carving"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:blank_raw_copper_block_carving_slab"
+  }
+}

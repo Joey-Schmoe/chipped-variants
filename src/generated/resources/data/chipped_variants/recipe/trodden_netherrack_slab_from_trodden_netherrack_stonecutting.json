@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:trodden_netherrack"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:trodden_netherrack_slab"
+  }
+}

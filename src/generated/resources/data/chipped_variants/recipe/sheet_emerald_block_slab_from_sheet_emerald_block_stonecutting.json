@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:sheet_emerald_block"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:sheet_emerald_block_slab"
+  }
+}

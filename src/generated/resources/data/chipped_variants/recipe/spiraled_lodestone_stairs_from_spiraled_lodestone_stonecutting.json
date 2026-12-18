@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:spiraled_lodestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:spiraled_lodestone_stairs"
+  }
+}

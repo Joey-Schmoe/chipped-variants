@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:andesite_pillar_top"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:andesite_pillar_top_stairs"
+  }
+}

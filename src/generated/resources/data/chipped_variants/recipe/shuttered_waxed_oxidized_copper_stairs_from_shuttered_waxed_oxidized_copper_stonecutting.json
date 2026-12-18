@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:shuttered_waxed_oxidized_copper"
+  },
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:shuttered_waxed_oxidized_copper_stairs"
+  }
+}
