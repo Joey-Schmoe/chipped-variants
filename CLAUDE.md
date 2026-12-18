@@ -34,7 +34,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 ## 2. Project facts
 
 - **Mod ID:** `chipped_variants` (decided Dec 17, 2026). NeoForge mod IDs must match `[a-z][a-z0-9_]{1,63}`, so no hyphens. The repo and display name can be `chipped-variants`. The name may change later. Changing the **mod ID** after blocks are placed in the world deletes them, so settle it before the first build goes on the server.
-- **Repo:** meant to be public on GitHub under `Joey-Schmoe`, MIT license. **Not there yet (Dec 18, 2026):** this clone has no git remote, so the history exists only on the dev machine. The developer creates the repo.
+- **Repo:** https://github.com/Joey-Schmoe/chipped-variants (public, MIT license), remote `origin`, branch `main`. First pushed Dec 18, 2026.
 - **Distribution:** GitHub releases, added to the pack with `packwiz url add`. **Never** publish to CurseForge or Modrinth, and never open PRs on other people's projects (ChippedExtras, Vertical Slabs Everywhere, etc.). Mark the README as *personal, unsupported, not affiliated with Chipped or ChippedExtras*.
 - **Developer:** a hobbyist with basic programming knowledge. Learning matters as much as the result. They have built one NeoForge 1.21.1 mod before (Create: Resource Tweaks, a data-only mod), so the MDK workflow is familiar.
 - **Dev machine:** Windows desktop with an RTX 5070, running Claude Code locally. It can build with Gradle and launch the real client.
