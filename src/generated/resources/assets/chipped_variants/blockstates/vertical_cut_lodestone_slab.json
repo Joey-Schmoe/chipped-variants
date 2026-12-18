@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/vertical_cut_lodestone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/vertical_cut_lodestone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/vertical_cut_lodestone_slab_top"
+    }
+  }
+}

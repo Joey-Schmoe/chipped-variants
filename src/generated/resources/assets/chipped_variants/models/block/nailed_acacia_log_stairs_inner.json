@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/acacia_log/nailed_acacia_log_top",
+    "side": "chipped:block/acacia_log/nailed_acacia_log",
+    "top": "chipped:block/acacia_log/nailed_acacia_log_top"
+  }
+}

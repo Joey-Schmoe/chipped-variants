@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/smooth_stone/polished_smooth_stone",
+    "side": "chipped:block/smooth_stone/curly_smooth_stone_pillar",
+    "top": "chipped:block/smooth_stone/polished_smooth_stone"
+  }
+}

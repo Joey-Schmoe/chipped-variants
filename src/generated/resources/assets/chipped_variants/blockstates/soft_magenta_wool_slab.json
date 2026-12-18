@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/soft_magenta_wool_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/soft_magenta_wool"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/soft_magenta_wool_slab_top"
+    }
+  }
+}

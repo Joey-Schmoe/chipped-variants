@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/dark_prismarine/cracked_dark_prismarine_bricks",
+    "side": "chipped:block/dark_prismarine/cracked_dark_prismarine_bricks",
+    "top": "chipped:block/dark_prismarine/cracked_dark_prismarine_bricks"
+  }
+}

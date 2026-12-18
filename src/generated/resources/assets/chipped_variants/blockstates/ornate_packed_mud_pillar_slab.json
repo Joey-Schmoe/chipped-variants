@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/ornate_packed_mud_pillar_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/ornate_packed_mud_pillar"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/ornate_packed_mud_pillar_slab_top"
+    }
+  }
+}

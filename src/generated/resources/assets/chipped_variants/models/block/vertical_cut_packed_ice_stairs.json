@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/packed_ice/vertical_cut_packed_ice",
+    "side": "chipped:block/packed_ice/vertical_cut_packed_ice",
+    "top": "chipped:block/packed_ice/vertical_cut_packed_ice"
+  }
+}

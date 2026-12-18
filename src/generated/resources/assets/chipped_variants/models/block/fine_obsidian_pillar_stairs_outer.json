@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/obsidian/polished_obsidian",
+    "side": "chipped:block/obsidian/fine_obsidian_pillar",
+    "top": "chipped:block/obsidian/polished_obsidian"
+  }
+}

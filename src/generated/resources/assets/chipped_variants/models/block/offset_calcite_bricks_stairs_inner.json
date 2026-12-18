@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/calcite/offset_calcite_bricks",
+    "side": "chipped:block/calcite/offset_calcite_bricks",
+    "top": "chipped:block/calcite/offset_calcite_bricks"
+  }
+}

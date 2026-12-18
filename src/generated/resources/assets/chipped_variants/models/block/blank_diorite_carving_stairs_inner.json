@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/diorite/blank_diorite_carving",
+    "side": "chipped:block/diorite/blank_diorite_carving",
+    "top": "chipped:block/diorite/blank_diorite_carving"
+  }
+}

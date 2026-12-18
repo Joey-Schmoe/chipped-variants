@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/mossy_cobblestone/prismal_mossy_cobblestone_remnants",
+    "side": "chipped:block/mossy_cobblestone/prismal_mossy_cobblestone_remnants",
+    "top": "chipped:block/mossy_cobblestone/prismal_mossy_cobblestone_remnants"
+  }
+}

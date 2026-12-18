@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/gilded_blackstone/spider_gilded_blackstone_carving",
+    "side": "chipped:block/gilded_blackstone/spider_gilded_blackstone_carving",
+    "top": "chipped:block/gilded_blackstone/spider_gilded_blackstone_carving"
+  }
+}

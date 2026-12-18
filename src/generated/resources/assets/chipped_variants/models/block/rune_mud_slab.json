@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/mud/rune_mud",
+    "side": "chipped:block/mud/rune_mud",
+    "top": "chipped:block/mud/rune_mud"
+  }
+}

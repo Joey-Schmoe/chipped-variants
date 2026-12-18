@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/prismarine/sanded_prismarine",
+    "side": "chipped:block/prismarine/sanded_prismarine",
+    "top": "chipped:block/prismarine/sanded_prismarine"
+  }
+}

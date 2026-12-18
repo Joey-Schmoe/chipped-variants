@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/waxed_exposed_copper/shuttered_waxed_exposed_copper",
+    "side": "chipped:block/waxed_exposed_copper/shuttered_waxed_exposed_copper",
+    "top": "chipped:block/waxed_exposed_copper/shuttered_waxed_exposed_copper"
+  }
+}

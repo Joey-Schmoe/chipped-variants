@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/cubed_light_blue_wool_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/cubed_light_blue_wool"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/cubed_light_blue_wool_slab_top"
+    }
+  }
+}

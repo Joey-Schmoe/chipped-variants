@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/woven_light_blue_stained_glass_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/woven_light_blue_stained_glass"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/woven_light_blue_stained_glass_slab_top"
+    }
+  }
+}

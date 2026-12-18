@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/lodestone/unamused_lodestone",
+    "side": "chipped:block/lodestone/unamused_lodestone",
+    "top": "chipped:block/lodestone/unamused_lodestone"
+  }
+}

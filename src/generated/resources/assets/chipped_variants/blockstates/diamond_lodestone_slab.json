@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/diamond_lodestone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/diamond_lodestone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/diamond_lodestone_slab_top"
+    }
+  }
+}

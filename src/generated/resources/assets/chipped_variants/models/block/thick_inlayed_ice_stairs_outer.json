@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/ice/thick_inlayed_ice",
+    "side": "chipped:block/ice/thick_inlayed_ice",
+    "top": "chipped:block/ice/thick_inlayed_ice"
+  }
+}

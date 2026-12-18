@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/basket_woven_mangrove_planks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/basket_woven_mangrove_planks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/basket_woven_mangrove_planks_slab_top"
+    }
+  }
+}

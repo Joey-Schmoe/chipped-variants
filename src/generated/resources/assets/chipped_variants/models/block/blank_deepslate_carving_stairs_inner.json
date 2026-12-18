@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/deepslate/blank_deepslate_carving",
+    "side": "chipped:block/deepslate/blank_deepslate_carving",
+    "top": "chipped:block/deepslate/blank_deepslate_carving"
+  }
+}

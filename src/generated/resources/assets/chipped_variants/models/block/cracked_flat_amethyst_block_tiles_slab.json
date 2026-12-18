@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/amethyst_block/cracked_flat_amethyst_block_tiles",
+    "side": "chipped:block/amethyst_block/cracked_flat_amethyst_block_tiles",
+    "top": "chipped:block/amethyst_block/cracked_flat_amethyst_block_tiles"
+  }
+}

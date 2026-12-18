@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/raw_copper_block/etched_raw_copper_block_bricks",
+    "side": "chipped:block/raw_copper_block/etched_raw_copper_block_bricks",
+    "top": "chipped:block/raw_copper_block/etched_raw_copper_block_bricks"
+  }
+}

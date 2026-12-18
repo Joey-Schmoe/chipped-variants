@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/wickered_warped_planks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/wickered_warped_planks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/wickered_warped_planks_slab_top"
+    }
+  }
+}

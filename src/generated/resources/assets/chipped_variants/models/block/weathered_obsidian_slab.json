@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/obsidian/weathered_obsidian",
+    "side": "chipped:block/obsidian/weathered_obsidian",
+    "top": "chipped:block/obsidian/weathered_obsidian"
+  }
+}

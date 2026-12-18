@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/andesite/smooth_ringed_andesite",
+    "side": "chipped:block/andesite/smooth_ringed_andesite",
+    "top": "chipped:block/andesite/smooth_ringed_andesite"
+  }
+}

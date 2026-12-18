@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/flat_calcite_tiles_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/flat_calcite_tiles"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/flat_calcite_tiles_slab_top"
+    }
+  }
+}

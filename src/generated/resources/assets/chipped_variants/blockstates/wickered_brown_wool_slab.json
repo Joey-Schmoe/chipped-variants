@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/wickered_brown_wool_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/wickered_brown_wool"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/wickered_brown_wool_slab_top"
+    }
+  }
+}

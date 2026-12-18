@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/gold_block/reinforced_gold_block",
+    "side": "chipped:block/gold_block/reinforced_gold_block",
+    "top": "chipped:block/gold_block/reinforced_gold_block"
+  }
+}

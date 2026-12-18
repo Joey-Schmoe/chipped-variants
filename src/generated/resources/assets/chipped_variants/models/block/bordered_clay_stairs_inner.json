@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/clay/bordered_clay",
+    "side": "chipped:block/clay/bordered_clay",
+    "top": "chipped:block/clay/bordered_clay"
+  }
+}

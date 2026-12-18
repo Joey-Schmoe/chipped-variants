@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/packed_ice/creeper_packed_ice_carving",
+    "side": "chipped:block/packed_ice/creeper_packed_ice_carving",
+    "top": "chipped:block/packed_ice/creeper_packed_ice_carving"
+  }
+}

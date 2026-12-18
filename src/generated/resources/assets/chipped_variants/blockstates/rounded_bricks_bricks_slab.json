@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/rounded_bricks_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/rounded_bricks_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/rounded_bricks_bricks_slab_top"
+    }
+  }
+}

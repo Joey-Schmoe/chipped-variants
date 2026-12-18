@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/smooth_stone/overlapping_smooth_stone_tiles",
+    "side": "chipped:block/smooth_stone/overlapping_smooth_stone_tiles",
+    "top": "chipped:block/smooth_stone/overlapping_smooth_stone_tiles"
+  }
+}

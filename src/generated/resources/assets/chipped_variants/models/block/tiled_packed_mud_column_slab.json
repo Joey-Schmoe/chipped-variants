@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/packed_mud/tiled_packed_mud_column",
+    "side": "chipped:block/packed_mud/tiled_packed_mud_column",
+    "top": "chipped:block/packed_mud/tiled_packed_mud_column"
+  }
+}

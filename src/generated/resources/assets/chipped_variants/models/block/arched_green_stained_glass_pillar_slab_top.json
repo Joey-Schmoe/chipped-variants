@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/green_stained_glass/arched_green_stained_glass_pillar",
+    "side": "chipped:block/green_stained_glass/arched_green_stained_glass_pillar",
+    "top": "chipped:block/green_stained_glass/arched_green_stained_glass_pillar"
+  }
+}

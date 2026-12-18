@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/light_blue_stained_glass/woven_light_blue_stained_glass",
+    "side": "chipped:block/light_blue_stained_glass/woven_light_blue_stained_glass",
+    "top": "chipped:block/light_blue_stained_glass/woven_light_blue_stained_glass"
+  }
+}

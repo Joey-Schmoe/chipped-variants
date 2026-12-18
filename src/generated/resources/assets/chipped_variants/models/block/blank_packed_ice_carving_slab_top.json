@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/packed_ice/blank_packed_ice_carving",
+    "side": "chipped:block/packed_ice/blank_packed_ice_carving",
+    "top": "chipped:block/packed_ice/blank_packed_ice_carving"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/redstone_block/massive_redstone_block_bricks",
+    "side": "chipped:block/redstone_block/massive_redstone_block_bricks",
+    "top": "chipped:block/redstone_block/massive_redstone_block_bricks"
+  }
+}

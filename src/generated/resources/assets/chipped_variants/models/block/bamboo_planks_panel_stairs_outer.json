@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/bamboo_planks/bamboo_planks_panel",
+    "side": "chipped:block/bamboo_planks/bamboo_planks_panel",
+    "top": "chipped:block/bamboo_planks/bamboo_planks_panel"
+  }
+}

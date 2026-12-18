@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/lodestone/spider_lodestone_carving",
+    "side": "chipped:block/lodestone/spider_lodestone_carving",
+    "top": "chipped:block/lodestone/spider_lodestone_carving"
+  }
+}

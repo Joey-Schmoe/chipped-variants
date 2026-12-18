@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/oak_planks/framed_oak_planks",
+    "side": "chipped:block/oak_planks/framed_oak_planks",
+    "top": "chipped:block/oak_planks/framed_oak_planks"
+  }
+}

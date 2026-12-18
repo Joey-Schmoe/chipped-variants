@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/eroded_sandstone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/eroded_sandstone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/eroded_sandstone_slab_top"
+    }
+  }
+}

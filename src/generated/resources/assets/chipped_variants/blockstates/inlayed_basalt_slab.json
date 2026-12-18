@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/inlayed_basalt_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/inlayed_basalt"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/inlayed_basalt_slab_top"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/sticky_melon_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/sticky_melon"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/sticky_melon_slab_top"
+    }
+  }
+}

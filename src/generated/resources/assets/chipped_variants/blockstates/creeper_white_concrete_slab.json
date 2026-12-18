@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/creeper_white_concrete_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/creeper_white_concrete"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/creeper_white_concrete_slab_top"
+    }
+  }
+}

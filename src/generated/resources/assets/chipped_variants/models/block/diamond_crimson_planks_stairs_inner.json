@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/crimson_planks/diamond_crimson_planks",
+    "side": "chipped:block/crimson_planks/diamond_crimson_planks",
+    "top": "chipped:block/crimson_planks/diamond_crimson_planks"
+  }
+}

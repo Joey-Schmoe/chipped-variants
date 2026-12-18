@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/mud/thick_inlayed_mud",
+    "side": "chipped:block/mud/thick_inlayed_mud",
+    "top": "chipped:block/mud/thick_inlayed_mud"
+  }
+}

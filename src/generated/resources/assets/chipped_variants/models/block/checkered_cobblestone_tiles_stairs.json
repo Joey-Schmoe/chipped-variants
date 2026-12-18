@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/cobblestone/checkered_cobblestone_tiles",
+    "side": "chipped:block/cobblestone/checkered_cobblestone_tiles",
+    "top": "chipped:block/cobblestone/checkered_cobblestone_tiles"
+  }
+}

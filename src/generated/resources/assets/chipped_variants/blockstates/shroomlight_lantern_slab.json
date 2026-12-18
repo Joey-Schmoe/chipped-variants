@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/shroomlight_lantern_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/shroomlight_lantern"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/shroomlight_lantern_slab_top"
+    }
+  }
+}

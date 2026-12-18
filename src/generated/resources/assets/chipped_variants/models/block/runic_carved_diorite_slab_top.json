@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/diorite/runic_carved_diorite",
+    "side": "chipped:block/diorite/runic_carved_diorite",
+    "top": "chipped:block/diorite/runic_carved_diorite"
+  }
+}

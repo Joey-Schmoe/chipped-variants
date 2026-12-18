@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/dripstone_block/dripstone_block_mini_tiles",
+    "side": "chipped:block/dripstone_block/dripstone_block_mini_tiles",
+    "top": "chipped:block/dripstone_block/dripstone_block_mini_tiles"
+  }
+}

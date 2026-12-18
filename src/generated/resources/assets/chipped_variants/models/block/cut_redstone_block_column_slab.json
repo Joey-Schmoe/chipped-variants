@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/redstone_block/cut_redstone_block_column",
+    "side": "chipped:block/redstone_block/cut_redstone_block_column",
+    "top": "chipped:block/redstone_block/cut_redstone_block_column"
+  }
+}

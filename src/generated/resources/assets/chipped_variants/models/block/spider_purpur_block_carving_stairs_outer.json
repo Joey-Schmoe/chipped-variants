@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/purpur_block/spider_purpur_block_carving",
+    "side": "chipped:block/purpur_block/spider_purpur_block_carving",
+    "top": "chipped:block/purpur_block/spider_purpur_block_carving"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/calcite/stacked_calcite_bricks",
+    "side": "chipped:block/calcite/stacked_calcite_bricks",
+    "top": "chipped:block/calcite/stacked_calcite_bricks"
+  }
+}

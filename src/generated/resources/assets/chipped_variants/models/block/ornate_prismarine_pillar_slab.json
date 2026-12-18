@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/prismarine/polished_prismarine",
+    "side": "chipped:block/prismarine/ornate_prismarine_pillar",
+    "top": "chipped:block/prismarine/polished_prismarine"
+  }
+}

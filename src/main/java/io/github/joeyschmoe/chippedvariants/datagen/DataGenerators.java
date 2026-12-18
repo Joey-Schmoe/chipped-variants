@@ -27,6 +27,8 @@ public final class DataGenerators {
             generator.addProvider(true, new DiscoveryProvider(generator.getPackOutput()));
             return;
         }
-        // Normal runData providers are added here in later steps.
+        // Blockstates, block models and item models (assets, so "client" data).
+        generator.addProvider(event.includeClient(),
+                new VariantModelProvider(generator.getPackOutput(), event.getExistingFileHelper()));
     }
 }

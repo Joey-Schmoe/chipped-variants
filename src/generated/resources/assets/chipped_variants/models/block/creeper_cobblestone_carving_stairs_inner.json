@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/cobblestone/creeper_cobblestone_carving",
+    "side": "chipped:block/cobblestone/creeper_cobblestone_carving",
+    "top": "chipped:block/cobblestone/creeper_cobblestone_carving"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/mangrove_log/center_cut_mangrove_log_top",
+    "side": "chipped:block/mangrove_log/center_cut_mangrove_log",
+    "top": "chipped:block/mangrove_log/center_cut_mangrove_log_top"
+  }
+}

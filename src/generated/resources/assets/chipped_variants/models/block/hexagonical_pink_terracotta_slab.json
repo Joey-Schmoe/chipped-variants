@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/pink_terracotta/hexagonical_pink_terracotta",
+    "side": "chipped:block/pink_terracotta/hexagonical_pink_terracotta",
+    "top": "chipped:block/pink_terracotta/hexagonical_pink_terracotta"
+  }
+}

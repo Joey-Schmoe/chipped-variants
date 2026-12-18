@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/stone/sad_stone",
+    "side": "chipped:block/stone/sad_stone",
+    "top": "chipped:block/stone/sad_stone"
+  }
+}

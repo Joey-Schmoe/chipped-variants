@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/curly_smooth_stone_pillar_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/curly_smooth_stone_pillar"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/curly_smooth_stone_pillar_slab_top"
+    }
+  }
+}

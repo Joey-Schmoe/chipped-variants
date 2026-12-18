@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/sandstone/smooth_inlayed_sandstone",
+    "side": "chipped:block/sandstone/smooth_inlayed_sandstone",
+    "top": "chipped:block/sandstone/smooth_inlayed_sandstone"
+  }
+}

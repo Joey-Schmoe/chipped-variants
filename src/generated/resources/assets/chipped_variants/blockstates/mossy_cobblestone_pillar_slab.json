@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/mossy_cobblestone_pillar_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/mossy_cobblestone_pillar"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/mossy_cobblestone_pillar_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/birch_planks/shifted_birch_planks",
+    "side": "chipped:block/birch_planks/shifted_birch_planks",
+    "top": "chipped:block/birch_planks/shifted_birch_planks"
+  }
+}

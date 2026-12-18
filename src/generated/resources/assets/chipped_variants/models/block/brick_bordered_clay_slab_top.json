@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/clay/brick_bordered_clay",
+    "side": "chipped:block/clay/brick_bordered_clay",
+    "top": "chipped:block/clay/brick_bordered_clay"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/swampy_melon_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/swampy_melon"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/swampy_melon_slab_top"
+    }
+  }
+}

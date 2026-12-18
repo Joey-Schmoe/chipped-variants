@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/creeper_calcite_carving_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/creeper_calcite_carving"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/creeper_calcite_carving_slab_top"
+    }
+  }
+}

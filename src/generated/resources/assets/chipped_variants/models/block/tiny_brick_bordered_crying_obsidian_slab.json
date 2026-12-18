@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/crying_obsidian/tiny_brick_bordered_crying_obsidian",
+    "side": "chipped:block/crying_obsidian/tiny_brick_bordered_crying_obsidian",
+    "top": "chipped:block/crying_obsidian/tiny_brick_bordered_crying_obsidian"
+  }
+}

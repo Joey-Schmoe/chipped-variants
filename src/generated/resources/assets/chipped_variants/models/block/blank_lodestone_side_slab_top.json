@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/lodestone/blank_lodestone_side",
+    "side": "chipped:block/lodestone/blank_lodestone_side",
+    "top": "chipped:block/lodestone/blank_lodestone_side"
+  }
+}

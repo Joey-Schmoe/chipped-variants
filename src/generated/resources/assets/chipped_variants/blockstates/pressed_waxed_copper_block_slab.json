@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/pressed_waxed_copper_block_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/pressed_waxed_copper_block"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/pressed_waxed_copper_block_slab_top"
+    }
+  }
+}

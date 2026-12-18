@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/unamused_tuff_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/unamused_tuff"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/unamused_tuff_slab_top"
+    }
+  }
+}

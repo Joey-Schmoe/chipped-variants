@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/bamboo_planks/cross_laced_bamboo_planks",
+    "side": "chipped:block/bamboo_planks/cross_laced_bamboo_planks",
+    "top": "chipped:block/bamboo_planks/cross_laced_bamboo_planks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/netherrack_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/netherrack_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/netherrack_bricks_slab_top"
+    }
+  }
+}

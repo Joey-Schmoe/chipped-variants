@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/dirt/stacked_dirt_bricks",
+    "side": "chipped:block/dirt/stacked_dirt_bricks",
+    "top": "chipped:block/dirt/stacked_dirt_bricks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/purple_concrete/bolted_purple_concrete",
+    "side": "chipped:block/purple_concrete/bolted_purple_concrete",
+    "top": "chipped:block/purple_concrete/bolted_purple_concrete"
+  }
+}

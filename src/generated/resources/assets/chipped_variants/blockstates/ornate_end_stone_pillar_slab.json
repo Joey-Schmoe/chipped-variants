@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/ornate_end_stone_pillar_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/ornate_end_stone_pillar"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/ornate_end_stone_pillar_slab_top"
+    }
+  }
+}

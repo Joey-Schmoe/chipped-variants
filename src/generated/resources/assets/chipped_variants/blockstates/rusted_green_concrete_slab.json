@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/rusted_green_concrete_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/rusted_green_concrete"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/rusted_green_concrete_slab_top"
+    }
+  }
+}

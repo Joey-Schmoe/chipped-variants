@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/diorite/brick_bordered_diorite",
+    "side": "chipped:block/diorite/brick_bordered_diorite",
+    "top": "chipped:block/diorite/brick_bordered_diorite"
+  }
+}

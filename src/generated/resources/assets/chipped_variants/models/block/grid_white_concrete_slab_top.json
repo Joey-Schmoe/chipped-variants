@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/white_concrete/grid_white_concrete",
+    "side": "chipped:block/white_concrete/grid_white_concrete",
+    "top": "chipped:block/white_concrete/grid_white_concrete"
+  }
+}

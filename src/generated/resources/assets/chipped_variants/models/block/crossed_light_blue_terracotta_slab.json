@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/light_blue_terracotta/crossed_light_blue_terracotta",
+    "side": "chipped:block/light_blue_terracotta/crossed_light_blue_terracotta",
+    "top": "chipped:block/light_blue_terracotta/crossed_light_blue_terracotta"
+  }
+}

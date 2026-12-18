@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/smooth_inlayed_mossy_stone_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/smooth_inlayed_mossy_stone_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/smooth_inlayed_mossy_stone_bricks_slab_top"
+    }
+  }
+}

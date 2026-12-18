@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/sanded_tuff_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/sanded_tuff"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/sanded_tuff_slab_top"
+    }
+  }
+}

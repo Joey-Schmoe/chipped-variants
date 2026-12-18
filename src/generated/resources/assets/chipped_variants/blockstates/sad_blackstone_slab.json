@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/sad_blackstone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/sad_blackstone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/sad_blackstone_slab_top"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/glad_prismarine_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/glad_prismarine"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/glad_prismarine_slab_top"
+    }
+  }
+}

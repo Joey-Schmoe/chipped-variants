@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/magenta_concrete/smooth_magenta_concrete",
+    "side": "chipped:block/magenta_concrete/smooth_magenta_concrete",
+    "top": "chipped:block/magenta_concrete/smooth_magenta_concrete"
+  }
+}

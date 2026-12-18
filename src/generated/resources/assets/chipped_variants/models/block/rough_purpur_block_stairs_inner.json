@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/purpur_block/rough_purpur_block",
+    "side": "chipped:block/purpur_block/rough_purpur_block",
+    "top": "chipped:block/purpur_block/rough_purpur_block"
+  }
+}

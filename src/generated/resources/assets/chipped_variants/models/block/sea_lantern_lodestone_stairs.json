@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/lodestone/sea_lantern_lodestone",
+    "side": "chipped:block/lodestone/sea_lantern_lodestone",
+    "top": "chipped:block/lodestone/sea_lantern_lodestone"
+  }
+}

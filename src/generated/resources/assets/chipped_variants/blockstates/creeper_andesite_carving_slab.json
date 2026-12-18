@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/creeper_andesite_carving_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/creeper_andesite_carving"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/creeper_andesite_carving_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/warped_planks/fine_vertical_warped_planks",
+    "side": "chipped:block/warped_planks/fine_vertical_warped_planks",
+    "top": "chipped:block/warped_planks/fine_vertical_warped_planks"
+  }
+}

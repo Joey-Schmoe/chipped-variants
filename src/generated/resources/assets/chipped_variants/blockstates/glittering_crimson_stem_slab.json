@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/glittering_crimson_stem_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/glittering_crimson_stem"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/glittering_crimson_stem_slab_top"
+    }
+  }
+}

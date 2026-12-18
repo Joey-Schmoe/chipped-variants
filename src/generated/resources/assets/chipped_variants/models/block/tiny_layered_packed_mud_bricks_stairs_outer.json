@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/packed_mud/tiny_layered_packed_mud_bricks",
+    "side": "chipped:block/packed_mud/tiny_layered_packed_mud_bricks",
+    "top": "chipped:block/packed_mud/tiny_layered_packed_mud_bricks"
+  }
+}

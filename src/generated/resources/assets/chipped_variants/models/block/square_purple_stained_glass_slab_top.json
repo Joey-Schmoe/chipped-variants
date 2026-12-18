@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/purple_stained_glass/square_purple_stained_glass",
+    "side": "chipped:block/purple_stained_glass/square_purple_stained_glass",
+    "top": "chipped:block/purple_stained_glass/square_purple_stained_glass"
+  }
+}

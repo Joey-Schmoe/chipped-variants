@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/red_concrete_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/red_concrete_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/red_concrete_bricks_slab_top"
+    }
+  }
+}

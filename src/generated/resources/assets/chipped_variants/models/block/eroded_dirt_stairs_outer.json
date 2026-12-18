@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/dirt/eroded_dirt",
+    "side": "chipped:block/dirt/eroded_dirt",
+    "top": "chipped:block/dirt/eroded_dirt"
+  }
+}

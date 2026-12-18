@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/inscribed_smooth_stone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/inscribed_smooth_stone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/inscribed_smooth_stone_slab_top"
+    }
+  }
+}

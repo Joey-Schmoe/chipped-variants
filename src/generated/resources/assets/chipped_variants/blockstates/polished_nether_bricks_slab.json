@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/polished_nether_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/polished_nether_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/polished_nether_bricks_slab_top"
+    }
+  }
+}

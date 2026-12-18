@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/rough_granite_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/rough_granite"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/rough_granite_slab_top"
+    }
+  }
+}

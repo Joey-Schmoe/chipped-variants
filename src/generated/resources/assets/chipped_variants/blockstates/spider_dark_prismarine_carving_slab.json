@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/spider_dark_prismarine_carving_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/spider_dark_prismarine_carving"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/spider_dark_prismarine_carving_slab_top"
+    }
+  }
+}

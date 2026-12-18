@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/mossy_cobblestone/angry_mossy_cobblestone",
+    "side": "chipped:block/mossy_cobblestone/angry_mossy_cobblestone",
+    "top": "chipped:block/mossy_cobblestone/angry_mossy_cobblestone"
+  }
+}

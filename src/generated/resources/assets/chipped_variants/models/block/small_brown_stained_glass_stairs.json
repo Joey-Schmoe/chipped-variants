@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/brown_stained_glass/small_brown_stained_glass",
+    "side": "chipped:block/brown_stained_glass/small_brown_stained_glass",
+    "top": "chipped:block/brown_stained_glass/small_brown_stained_glass"
+  }
+}

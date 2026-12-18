@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/lodestone/creeper_lodestone_carving",
+    "side": "chipped:block/lodestone/creeper_lodestone_carving",
+    "top": "chipped:block/lodestone/creeper_lodestone_carving"
+  }
+}

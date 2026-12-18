@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/creeper_coal_block_carving_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/creeper_coal_block_carving"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/creeper_coal_block_carving_slab_top"
+    }
+  }
+}

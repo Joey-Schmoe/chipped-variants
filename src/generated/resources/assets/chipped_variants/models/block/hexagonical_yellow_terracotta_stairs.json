@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/yellow_terracotta/hexagonical_yellow_terracotta",
+    "side": "chipped:block/yellow_terracotta/hexagonical_yellow_terracotta",
+    "top": "chipped:block/yellow_terracotta/hexagonical_yellow_terracotta"
+  }
+}

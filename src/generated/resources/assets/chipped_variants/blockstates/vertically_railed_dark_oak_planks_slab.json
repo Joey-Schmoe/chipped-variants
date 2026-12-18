@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/vertically_railed_dark_oak_planks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/vertically_railed_dark_oak_planks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/vertically_railed_dark_oak_planks_slab_top"
+    }
+  }
+}

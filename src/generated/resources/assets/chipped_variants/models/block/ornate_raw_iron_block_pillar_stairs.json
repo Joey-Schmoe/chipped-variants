@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/raw_iron_block/polished_raw_iron_block",
+    "side": "chipped:block/raw_iron_block/ornate_raw_iron_block_pillar",
+    "top": "chipped:block/raw_iron_block/polished_raw_iron_block"
+  }
+}

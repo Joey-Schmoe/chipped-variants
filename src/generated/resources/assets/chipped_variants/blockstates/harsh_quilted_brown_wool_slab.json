@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/harsh_quilted_brown_wool_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/harsh_quilted_brown_wool"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/harsh_quilted_brown_wool_slab_top"
+    }
+  }
+}

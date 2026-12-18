@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/bricks/tiled_bricks_column",
+    "side": "chipped:block/bricks/tiled_bricks_column",
+    "top": "chipped:block/bricks/tiled_bricks_column"
+  }
+}

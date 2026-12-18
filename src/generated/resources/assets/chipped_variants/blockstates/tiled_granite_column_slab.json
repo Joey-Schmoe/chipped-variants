@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/tiled_granite_column_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/tiled_granite_column"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/tiled_granite_column_slab_top"
+    }
+  }
+}

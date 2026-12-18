@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/diorite/diorite_pillar",
+    "side": "chipped:block/diorite/diorite_pillar",
+    "top": "chipped:block/diorite/diorite_pillar"
+  }
+}

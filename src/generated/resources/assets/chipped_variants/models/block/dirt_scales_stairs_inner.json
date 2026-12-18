@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/dirt/dirt_scales",
+    "side": "chipped:block/dirt/dirt_scales",
+    "top": "chipped:block/dirt/dirt_scales"
+  }
+}

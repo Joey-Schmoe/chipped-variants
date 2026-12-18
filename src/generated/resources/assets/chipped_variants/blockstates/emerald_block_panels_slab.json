@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/emerald_block_panels_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/emerald_block_panels"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/emerald_block_panels_slab_top"
+    }
+  }
+}

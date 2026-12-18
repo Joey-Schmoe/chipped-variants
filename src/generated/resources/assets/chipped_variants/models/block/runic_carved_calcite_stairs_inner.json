@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/calcite/runic_carved_calcite",
+    "side": "chipped:block/calcite/runic_carved_calcite",
+    "top": "chipped:block/calcite/runic_carved_calcite"
+  }
+}

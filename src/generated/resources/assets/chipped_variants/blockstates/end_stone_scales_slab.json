@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/end_stone_scales_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/end_stone_scales"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/end_stone_scales_slab_top"
+    }
+  }
+}

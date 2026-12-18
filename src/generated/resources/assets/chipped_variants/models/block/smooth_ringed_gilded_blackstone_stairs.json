@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/gilded_blackstone/smooth_ringed_gilded_blackstone",
+    "side": "chipped:block/gilded_blackstone/smooth_ringed_gilded_blackstone",
+    "top": "chipped:block/gilded_blackstone/smooth_ringed_gilded_blackstone"
+  }
+}

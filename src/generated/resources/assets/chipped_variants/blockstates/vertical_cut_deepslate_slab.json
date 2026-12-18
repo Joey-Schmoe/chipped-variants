@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/vertical_cut_deepslate_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/vertical_cut_deepslate"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/vertical_cut_deepslate_slab_top"
+    }
+  }
+}

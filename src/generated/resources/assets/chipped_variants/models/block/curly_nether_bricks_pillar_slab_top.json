@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/nether_bricks/polished_nether_bricks",
+    "side": "chipped:block/nether_bricks/curly_nether_bricks_pillar",
+    "top": "chipped:block/nether_bricks/polished_nether_bricks"
+  }
+}

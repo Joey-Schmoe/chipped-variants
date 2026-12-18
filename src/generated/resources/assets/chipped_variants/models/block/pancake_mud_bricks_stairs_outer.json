@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/mud_bricks/pancake_mud_bricks",
+    "side": "chipped:block/mud_bricks/pancake_mud_bricks",
+    "top": "chipped:block/mud_bricks/pancake_mud_bricks"
+  }
+}

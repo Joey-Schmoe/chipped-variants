@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/clay/duh_clay",
+    "side": "chipped:block/clay/duh_clay",
+    "top": "chipped:block/clay/duh_clay"
+  }
+}

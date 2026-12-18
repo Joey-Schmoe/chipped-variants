@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/k_sign_stripped_dark_oak_log_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/k_sign_stripped_dark_oak_log"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/k_sign_stripped_dark_oak_log_slab_top"
+    }
+  }
+}

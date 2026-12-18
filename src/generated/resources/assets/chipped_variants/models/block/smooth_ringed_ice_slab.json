@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/ice/smooth_ringed_ice",
+    "side": "chipped:block/ice/smooth_ringed_ice",
+    "top": "chipped:block/ice/smooth_ringed_ice"
+  }
+}

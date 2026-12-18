@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/raw_gold_block/cracked_flat_raw_gold_block_tiles",
+    "side": "chipped:block/raw_gold_block/cracked_flat_raw_gold_block_tiles",
+    "top": "chipped:block/raw_gold_block/cracked_flat_raw_gold_block_tiles"
+  }
+}

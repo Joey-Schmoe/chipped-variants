@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/coal_block/smoothed_double_inlayed_coal_block",
+    "side": "chipped:block/coal_block/smoothed_double_inlayed_coal_block",
+    "top": "chipped:block/coal_block/smoothed_double_inlayed_coal_block"
+  }
+}

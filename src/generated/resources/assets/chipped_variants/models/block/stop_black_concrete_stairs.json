@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/black_concrete/stop_black_concrete",
+    "side": "chipped:block/black_concrete/stop_black_concrete",
+    "top": "chipped:block/black_concrete/stop_black_concrete"
+  }
+}

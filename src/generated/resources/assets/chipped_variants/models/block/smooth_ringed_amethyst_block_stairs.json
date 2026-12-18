@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/amethyst_block/smooth_ringed_amethyst_block",
+    "side": "chipped:block/amethyst_block/smooth_ringed_amethyst_block",
+    "top": "chipped:block/amethyst_block/smooth_ringed_amethyst_block"
+  }
+}

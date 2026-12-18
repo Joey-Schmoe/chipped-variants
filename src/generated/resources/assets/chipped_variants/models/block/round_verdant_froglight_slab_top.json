@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/verdant_froglight/round_verdant_froglight",
+    "side": "chipped:block/verdant_froglight/round_verdant_froglight",
+    "top": "chipped:block/verdant_froglight/round_verdant_froglight"
+  }
+}

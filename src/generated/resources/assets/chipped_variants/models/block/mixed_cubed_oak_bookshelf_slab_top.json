@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "minecraft:block/oak_planks",
+    "side": "chipped:block/bookshelf/mixed_cubed_oak_bookshelf",
+    "top": "minecraft:block/oak_planks"
+  }
+}

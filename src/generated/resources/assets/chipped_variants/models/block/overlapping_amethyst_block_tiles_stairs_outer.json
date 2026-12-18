@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/amethyst_block/overlapping_amethyst_block_tiles",
+    "side": "chipped:block/amethyst_block/overlapping_amethyst_block_tiles",
+    "top": "chipped:block/amethyst_block/overlapping_amethyst_block_tiles"
+  }
+}

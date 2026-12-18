@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/blackstone/vertical_cut_blackstone",
+    "side": "chipped:block/blackstone/vertical_cut_blackstone",
+    "top": "chipped:block/blackstone/vertical_cut_blackstone"
+  }
+}

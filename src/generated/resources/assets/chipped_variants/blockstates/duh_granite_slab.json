@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/duh_granite_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/duh_granite"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/duh_granite_slab_top"
+    }
+  }
+}

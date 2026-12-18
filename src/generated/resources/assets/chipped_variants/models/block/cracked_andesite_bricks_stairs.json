@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/andesite/cracked_andesite_bricks",
+    "side": "chipped:block/andesite/cracked_andesite_bricks",
+    "top": "chipped:block/andesite/cracked_andesite_bricks"
+  }
+}

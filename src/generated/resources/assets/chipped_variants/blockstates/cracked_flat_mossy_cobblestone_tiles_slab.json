@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/cracked_flat_mossy_cobblestone_tiles_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/cracked_flat_mossy_cobblestone_tiles"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/cracked_flat_mossy_cobblestone_tiles_slab_top"
+    }
+  }
+}

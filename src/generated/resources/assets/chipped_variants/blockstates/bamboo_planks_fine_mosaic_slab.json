@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/bamboo_planks_fine_mosaic_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/bamboo_planks_fine_mosaic"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/bamboo_planks_fine_mosaic_slab_top"
+    }
+  }
+}

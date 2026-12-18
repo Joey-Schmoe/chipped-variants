@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/netherrack/weathered_netherrack",
+    "side": "chipped:block/netherrack/weathered_netherrack",
+    "top": "chipped:block/netherrack/weathered_netherrack"
+  }
+}

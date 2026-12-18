@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/brown_mushroom_block/light_scaled_brown_mushroom_block",
+    "side": "chipped:block/brown_mushroom_block/light_scaled_brown_mushroom_block",
+    "top": "chipped:block/brown_mushroom_block/light_scaled_brown_mushroom_block"
+  }
+}

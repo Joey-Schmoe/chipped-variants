@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/redstone_block/engraved_redstone_block",
+    "side": "chipped:block/redstone_block/engraved_redstone_block",
+    "top": "chipped:block/redstone_block/engraved_redstone_block"
+  }
+}

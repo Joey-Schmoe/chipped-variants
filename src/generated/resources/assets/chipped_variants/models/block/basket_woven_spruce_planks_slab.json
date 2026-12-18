@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/spruce_planks/basket_woven_spruce_planks",
+    "side": "chipped:block/spruce_planks/basket_woven_spruce_planks",
+    "top": "chipped:block/spruce_planks/basket_woven_spruce_planks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/coal_block/tiny_layered_coal_block_slabs",
+    "side": "chipped:block/coal_block/tiny_layered_coal_block_slabs",
+    "top": "chipped:block/coal_block/tiny_layered_coal_block_slabs"
+  }
+}

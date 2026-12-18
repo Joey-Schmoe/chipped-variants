@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/bolted_black_concrete_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/bolted_black_concrete"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/bolted_black_concrete_slab_top"
+    }
+  }
+}

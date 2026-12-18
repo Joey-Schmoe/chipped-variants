@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/mossy_cobblestone/spider_mossy_cobblestone_carving",
+    "side": "chipped:block/mossy_cobblestone/spider_mossy_cobblestone_carving",
+    "top": "chipped:block/mossy_cobblestone/spider_mossy_cobblestone_carving"
+  }
+}

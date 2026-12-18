@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/crying_obsidian/tiny_layered_crying_obsidian_slabs",
+    "side": "chipped:block/crying_obsidian/tiny_layered_crying_obsidian_slabs",
+    "top": "chipped:block/crying_obsidian/tiny_layered_crying_obsidian_slabs"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/reinforced_yellow_concrete_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/reinforced_yellow_concrete"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/reinforced_yellow_concrete_slab_top"
+    }
+  }
+}

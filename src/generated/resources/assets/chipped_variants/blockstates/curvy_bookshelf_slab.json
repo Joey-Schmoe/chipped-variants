@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/curvy_bookshelf_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/curvy_bookshelf"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/curvy_bookshelf_slab_top"
+    }
+  }
+}

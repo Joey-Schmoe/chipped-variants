@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/quartz_block/prismal_quartz_block_remnants",
+    "side": "chipped:block/quartz_block/prismal_quartz_block_remnants",
+    "top": "chipped:block/quartz_block/prismal_quartz_block_remnants"
+  }
+}

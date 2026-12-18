@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/bone_block/weaved_bone_block_top",
+    "side": "chipped:block/bone_block/weaved_bone_block",
+    "top": "chipped:block/bone_block/weaved_bone_block_top"
+  }
+}

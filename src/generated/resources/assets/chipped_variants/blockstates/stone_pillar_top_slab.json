@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/stone_pillar_top_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/stone_pillar_top"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/stone_pillar_top_slab_top"
+    }
+  }
+}

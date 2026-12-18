@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/crated_birch_planks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/crated_birch_planks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/crated_birch_planks_slab_top"
+    }
+  }
+}

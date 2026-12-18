@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/smooth_stone/vertical_disordered_smooth_stone_bricks",
+    "side": "chipped:block/smooth_stone/vertical_disordered_smooth_stone_bricks",
+    "top": "chipped:block/smooth_stone/vertical_disordered_smooth_stone_bricks"
+  }
+}

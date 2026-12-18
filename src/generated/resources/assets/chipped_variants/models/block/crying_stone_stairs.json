@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/stone/crying_stone",
+    "side": "chipped:block/stone/crying_stone",
+    "top": "chipped:block/stone/crying_stone"
+  }
+}

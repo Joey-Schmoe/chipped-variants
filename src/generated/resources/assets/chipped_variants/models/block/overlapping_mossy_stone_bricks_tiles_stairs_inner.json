@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/mossy_stone_bricks/overlapping_mossy_stone_bricks_tiles",
+    "side": "chipped:block/mossy_stone_bricks/overlapping_mossy_stone_bricks_tiles",
+    "top": "chipped:block/mossy_stone_bricks/overlapping_mossy_stone_bricks_tiles"
+  }
+}

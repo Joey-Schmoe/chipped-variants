@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/light_gray_concrete/pegged_light_gray_concrete",
+    "side": "chipped:block/light_gray_concrete/pegged_light_gray_concrete",
+    "top": "chipped:block/light_gray_concrete/pegged_light_gray_concrete"
+  }
+}

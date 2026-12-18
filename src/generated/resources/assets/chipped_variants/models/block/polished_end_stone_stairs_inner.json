@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/end_stone/polished_end_stone",
+    "side": "chipped:block/end_stone/polished_end_stone",
+    "top": "chipped:block/end_stone/polished_end_stone"
+  }
+}

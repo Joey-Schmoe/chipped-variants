@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/checkered_deepslate_tiles_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/checkered_deepslate_tiles"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/checkered_deepslate_tiles_slab_top"
+    }
+  }
+}

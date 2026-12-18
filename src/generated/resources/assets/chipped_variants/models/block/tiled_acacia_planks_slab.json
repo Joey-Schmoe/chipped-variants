@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/acacia_planks/tiled_acacia_planks",
+    "side": "chipped:block/acacia_planks/tiled_acacia_planks",
+    "top": "chipped:block/acacia_planks/tiled_acacia_planks"
+  }
+}

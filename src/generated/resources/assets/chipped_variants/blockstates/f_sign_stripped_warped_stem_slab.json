@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/f_sign_stripped_warped_stem_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/f_sign_stripped_warped_stem"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/f_sign_stripped_warped_stem_slab_top"
+    }
+  }
+}

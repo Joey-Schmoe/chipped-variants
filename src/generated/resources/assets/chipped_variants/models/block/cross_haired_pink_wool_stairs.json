@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/pink_wool/cross_haired_pink_wool",
+    "side": "chipped:block/pink_wool/cross_haired_pink_wool",
+    "top": "chipped:block/pink_wool/cross_haired_pink_wool"
+  }
+}

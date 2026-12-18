@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/lodestone/duh_lodestone",
+    "side": "chipped:block/lodestone/duh_lodestone",
+    "top": "chipped:block/lodestone/duh_lodestone"
+  }
+}

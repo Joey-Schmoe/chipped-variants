@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/yellow_wool/cross_haired_yellow_wool",
+    "side": "chipped:block/yellow_wool/cross_haired_yellow_wool",
+    "top": "chipped:block/yellow_wool/cross_haired_yellow_wool"
+  }
+}

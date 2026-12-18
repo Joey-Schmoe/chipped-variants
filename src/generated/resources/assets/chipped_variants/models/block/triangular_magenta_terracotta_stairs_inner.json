@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/magenta_terracotta/triangular_magenta_terracotta",
+    "side": "chipped:block/magenta_terracotta/triangular_magenta_terracotta",
+    "top": "chipped:block/magenta_terracotta/triangular_magenta_terracotta"
+  }
+}

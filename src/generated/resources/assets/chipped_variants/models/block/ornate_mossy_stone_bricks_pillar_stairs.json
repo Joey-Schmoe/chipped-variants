@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/mossy_stone_bricks/polished_mossy_stone_bricks",
+    "side": "chipped:block/mossy_stone_bricks/ornate_mossy_stone_bricks_pillar",
+    "top": "chipped:block/mossy_stone_bricks/polished_mossy_stone_bricks"
+  }
+}

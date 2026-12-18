@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/loded_obsidian_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/loded_obsidian"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/loded_obsidian_slab_top"
+    }
+  }
+}

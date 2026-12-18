@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/gray_concrete_pillar_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/gray_concrete_pillar"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/gray_concrete_pillar_slab_top"
+    }
+  }
+}

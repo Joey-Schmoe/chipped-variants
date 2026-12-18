@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/bulbed_glowstone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/bulbed_glowstone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/bulbed_glowstone_slab_top"
+    }
+  }
+}

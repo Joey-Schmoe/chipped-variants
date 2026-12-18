@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/jungle_planks/jungle_planks_shavings",
+    "side": "chipped:block/jungle_planks/jungle_planks_shavings",
+    "top": "chipped:block/jungle_planks/jungle_planks_shavings"
+  }
+}

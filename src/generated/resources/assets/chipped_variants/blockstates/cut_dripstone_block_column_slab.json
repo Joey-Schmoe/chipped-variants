@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/cut_dripstone_block_column_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/cut_dripstone_block_column"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/cut_dripstone_block_column_slab_top"
+    }
+  }
+}

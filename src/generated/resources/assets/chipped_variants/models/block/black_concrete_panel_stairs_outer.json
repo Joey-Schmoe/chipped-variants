@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/black_concrete/black_concrete_panel",
+    "side": "chipped:block/black_concrete/black_concrete_panel",
+    "top": "chipped:block/black_concrete/black_concrete_panel"
+  }
+}

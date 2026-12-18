@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/oak_woven_glass_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/oak_woven_glass"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/oak_woven_glass_slab_top"
+    }
+  }
+}

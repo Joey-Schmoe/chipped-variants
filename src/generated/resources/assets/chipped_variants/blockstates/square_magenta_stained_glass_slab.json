@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/square_magenta_stained_glass_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/square_magenta_stained_glass"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/square_magenta_stained_glass_slab_top"
+    }
+  }
+}

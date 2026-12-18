@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/yellow_stained_glass/circular_yellow_stained_glass",
+    "side": "chipped:block/yellow_stained_glass/circular_yellow_stained_glass",
+    "top": "chipped:block/yellow_stained_glass/circular_yellow_stained_glass"
+  }
+}

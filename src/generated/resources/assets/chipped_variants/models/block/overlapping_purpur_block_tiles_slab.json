@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/purpur_block/overlapping_purpur_block_tiles",
+    "side": "chipped:block/purpur_block/overlapping_purpur_block_tiles",
+    "top": "chipped:block/purpur_block/overlapping_purpur_block_tiles"
+  }
+}

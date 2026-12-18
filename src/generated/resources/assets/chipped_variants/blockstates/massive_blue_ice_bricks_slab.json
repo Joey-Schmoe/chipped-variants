@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/massive_blue_ice_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/massive_blue_ice_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/massive_blue_ice_bricks_slab_top"
+    }
+  }
+}

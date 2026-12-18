@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/nether_bricks/runic_carved_nether_bricks",
+    "side": "chipped:block/nether_bricks/runic_carved_nether_bricks",
+    "top": "chipped:block/nether_bricks/runic_carved_nether_bricks"
+  }
+}

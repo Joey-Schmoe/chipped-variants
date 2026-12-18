@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/nether_bricks/cut_nether_bricks_column",
+    "side": "chipped:block/nether_bricks/cut_nether_bricks_column",
+    "top": "chipped:block/nether_bricks/cut_nether_bricks_column"
+  }
+}

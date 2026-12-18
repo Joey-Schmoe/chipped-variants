@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/dripstone_block/prismal_dripstone_block_remnants",
+    "side": "chipped:block/dripstone_block/prismal_dripstone_block_remnants",
+    "top": "chipped:block/dripstone_block/prismal_dripstone_block_remnants"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/glad_purpur_block_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/glad_purpur_block"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/glad_purpur_block_slab_top"
+    }
+  }
+}

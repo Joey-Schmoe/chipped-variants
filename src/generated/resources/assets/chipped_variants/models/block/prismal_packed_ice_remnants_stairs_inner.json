@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/packed_ice/prismal_packed_ice_remnants",
+    "side": "chipped:block/packed_ice/prismal_packed_ice_remnants",
+    "top": "chipped:block/packed_ice/prismal_packed_ice_remnants"
+  }
+}

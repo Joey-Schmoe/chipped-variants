@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/deepslate/vertical_disordered_deepslate_bricks",
+    "side": "chipped:block/deepslate/vertical_disordered_deepslate_bricks",
+    "top": "chipped:block/deepslate/vertical_disordered_deepslate_bricks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/netherrack/smoothed_double_inlayed_netherrack",
+    "side": "chipped:block/netherrack/smoothed_double_inlayed_netherrack",
+    "top": "chipped:block/netherrack/smoothed_double_inlayed_netherrack"
+  }
+}

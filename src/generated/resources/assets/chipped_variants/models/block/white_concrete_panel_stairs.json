@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/white_concrete/white_concrete_panel",
+    "side": "chipped:block/white_concrete/white_concrete_panel",
+    "top": "chipped:block/white_concrete/white_concrete_panel"
+  }
+}

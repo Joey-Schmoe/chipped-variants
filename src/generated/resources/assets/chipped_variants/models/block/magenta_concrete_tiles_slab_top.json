@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/magenta_concrete/magenta_concrete_tiles",
+    "side": "chipped:block/magenta_concrete/magenta_concrete_tiles",
+    "top": "chipped:block/magenta_concrete/magenta_concrete_tiles"
+  }
+}

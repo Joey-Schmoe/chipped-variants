@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/double_herringbone_bamboo_planks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/double_herringbone_bamboo_planks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/double_herringbone_bamboo_planks_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/cobblestone/tiled_bordered_cobblestone",
+    "side": "chipped:block/cobblestone/tiled_bordered_cobblestone",
+    "top": "chipped:block/cobblestone/tiled_bordered_cobblestone"
+  }
+}

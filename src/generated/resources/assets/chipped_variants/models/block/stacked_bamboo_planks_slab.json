@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/bamboo_planks/stacked_bamboo_planks",
+    "side": "chipped:block/bamboo_planks/stacked_bamboo_planks",
+    "top": "chipped:block/bamboo_planks/stacked_bamboo_planks"
+  }
+}

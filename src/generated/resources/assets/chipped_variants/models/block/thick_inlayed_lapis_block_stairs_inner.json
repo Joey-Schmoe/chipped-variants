@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/lapis_block/thick_inlayed_lapis_block",
+    "side": "chipped:block/lapis_block/thick_inlayed_lapis_block",
+    "top": "chipped:block/lapis_block/thick_inlayed_lapis_block"
+  }
+}

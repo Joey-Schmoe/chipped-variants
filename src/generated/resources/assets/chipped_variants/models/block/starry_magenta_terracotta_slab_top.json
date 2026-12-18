@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/magenta_terracotta/starry_magenta_terracotta",
+    "side": "chipped:block/magenta_terracotta/starry_magenta_terracotta",
+    "top": "chipped:block/magenta_terracotta/starry_magenta_terracotta"
+  }
+}

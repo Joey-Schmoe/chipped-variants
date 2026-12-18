@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/stone/spider_stone_carving",
+    "side": "chipped:block/stone/spider_stone_carving",
+    "top": "chipped:block/stone/spider_stone_carving"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/coal_block/coal_block_pillar_top",
+    "side": "chipped:block/coal_block/coal_block_pillar_top",
+    "top": "chipped:block/coal_block/coal_block_pillar_top"
+  }
+}

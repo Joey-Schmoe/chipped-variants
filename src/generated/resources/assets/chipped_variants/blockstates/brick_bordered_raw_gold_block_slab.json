@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/brick_bordered_raw_gold_block_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/brick_bordered_raw_gold_block"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/brick_bordered_raw_gold_block_slab_top"
+    }
+  }
+}

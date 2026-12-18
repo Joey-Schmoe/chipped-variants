@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/white_terracotta/white_terracotta_tiles",
+    "side": "chipped:block/white_terracotta/white_terracotta_tiles",
+    "top": "chipped:block/white_terracotta/white_terracotta_tiles"
+  }
+}

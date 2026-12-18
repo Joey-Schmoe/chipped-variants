@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/granite/loded_granite",
+    "side": "chipped:block/granite/loded_granite",
+    "top": "chipped:block/granite/loded_granite"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/overlapping_dark_prismarine_tiles_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/overlapping_dark_prismarine_tiles"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/overlapping_dark_prismarine_tiles_slab_top"
+    }
+  }
+}

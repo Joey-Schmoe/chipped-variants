@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/edge_cut_birch_log_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/edge_cut_birch_log"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/edge_cut_birch_log_slab_top"
+    }
+  }
+}

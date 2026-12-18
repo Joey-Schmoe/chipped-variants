@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/thick_inlayed_diorite_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/thick_inlayed_diorite"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/thick_inlayed_diorite_slab_top"
+    }
+  }
+}

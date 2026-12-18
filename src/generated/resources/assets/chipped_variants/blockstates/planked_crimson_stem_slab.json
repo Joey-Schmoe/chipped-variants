@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/planked_crimson_stem_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/planked_crimson_stem"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/planked_crimson_stem_slab_top"
+    }
+  }
+}

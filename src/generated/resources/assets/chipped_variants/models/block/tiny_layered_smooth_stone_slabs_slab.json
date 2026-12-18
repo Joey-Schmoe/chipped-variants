@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/smooth_stone/tiny_layered_smooth_stone_slabs",
+    "side": "chipped:block/smooth_stone/tiny_layered_smooth_stone_slabs",
+    "top": "chipped:block/smooth_stone/tiny_layered_smooth_stone_slabs"
+  }
+}

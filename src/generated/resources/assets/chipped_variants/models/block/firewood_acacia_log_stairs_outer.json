@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/acacia_log/firewood_acacia_log_top",
+    "side": "chipped:block/acacia_log/firewood_acacia_log",
+    "top": "chipped:block/acacia_log/firewood_acacia_log_top"
+  }
+}

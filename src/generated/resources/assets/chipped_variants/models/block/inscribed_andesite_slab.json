@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/andesite/inscribed_andesite",
+    "side": "chipped:block/andesite/inscribed_andesite",
+    "top": "chipped:block/andesite/inscribed_andesite"
+  }
+}

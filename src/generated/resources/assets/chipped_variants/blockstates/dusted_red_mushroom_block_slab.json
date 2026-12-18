@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/dusted_red_mushroom_block_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/dusted_red_mushroom_block"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/dusted_red_mushroom_block_slab_top"
+    }
+  }
+}

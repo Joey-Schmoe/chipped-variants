@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/dripstone_block/engraved_dripstone_block",
+    "side": "chipped:block/dripstone_block/engraved_dripstone_block",
+    "top": "chipped:block/dripstone_block/engraved_dripstone_block"
+  }
+}

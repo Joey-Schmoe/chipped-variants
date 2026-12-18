@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/crimson_planks/cornered_crimson_planks",
+    "side": "chipped:block/crimson_planks/cornered_crimson_planks",
+    "top": "chipped:block/crimson_planks/cornered_crimson_planks"
+  }
+}

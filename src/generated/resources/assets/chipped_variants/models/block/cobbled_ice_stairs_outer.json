@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/ice/cobbled_ice",
+    "side": "chipped:block/ice/cobbled_ice",
+    "top": "chipped:block/ice/cobbled_ice"
+  }
+}

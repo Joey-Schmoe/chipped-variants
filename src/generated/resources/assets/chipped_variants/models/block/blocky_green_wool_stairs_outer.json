@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/green_wool/blocky_green_wool",
+    "side": "chipped:block/green_wool/blocky_green_wool",
+    "top": "chipped:block/green_wool/blocky_green_wool"
+  }
+}

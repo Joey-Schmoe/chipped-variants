@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/lime_concrete/lime_concrete_panel",
+    "side": "chipped:block/lime_concrete/lime_concrete_panel",
+    "top": "chipped:block/lime_concrete/lime_concrete_panel"
+  }
+}

@@ -95,7 +95,9 @@ neoForge {
             // gameDirectory = project.file('run-data')
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            // --existing-mod chipped lets datagen read Chipped's blockstates and models (to find parent
+            // textures) and check that every texture we reference exists.
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing-mod', 'chipped'
         }
 
         // Scans Chipped and writes the block list (src/discovery/resources/chipped_variants/variants.json)

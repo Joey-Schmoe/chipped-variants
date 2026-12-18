@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/amethyst_block/tiny_layered_amethyst_block_slabs",
+    "side": "chipped:block/amethyst_block/tiny_layered_amethyst_block_slabs",
+    "top": "chipped:block/amethyst_block/tiny_layered_amethyst_block_slabs"
+  }
+}

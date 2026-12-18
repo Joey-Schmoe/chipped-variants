@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/curly_calcite_pillar_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/curly_calcite_pillar"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/curly_calcite_pillar_slab_top"
+    }
+  }
+}

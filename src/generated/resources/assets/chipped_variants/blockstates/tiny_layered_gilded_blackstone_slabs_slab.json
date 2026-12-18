@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/tiny_layered_gilded_blackstone_slabs_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/tiny_layered_gilded_blackstone_slabs"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/tiny_layered_gilded_blackstone_slabs_slab_top"
+    }
+  }
+}

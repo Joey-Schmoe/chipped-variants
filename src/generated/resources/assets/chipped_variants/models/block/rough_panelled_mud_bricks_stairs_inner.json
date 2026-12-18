@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/mud_bricks/rough_panelled_mud_bricks",
+    "side": "chipped:block/mud_bricks/rough_panelled_mud_bricks",
+    "top": "chipped:block/mud_bricks/rough_panelled_mud_bricks"
+  }
+}

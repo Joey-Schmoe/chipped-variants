@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/prismarine/smoothed_double_inlayed_prismarine",
+    "side": "chipped:block/prismarine/smoothed_double_inlayed_prismarine",
+    "top": "chipped:block/prismarine/smoothed_double_inlayed_prismarine"
+  }
+}

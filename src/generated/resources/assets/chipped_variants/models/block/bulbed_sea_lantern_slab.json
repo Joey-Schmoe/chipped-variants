@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/sea_lantern/bulbed_sea_lantern",
+    "side": "chipped:block/sea_lantern/bulbed_sea_lantern",
+    "top": "chipped:block/sea_lantern/bulbed_sea_lantern"
+  }
+}

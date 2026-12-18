@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/inlayed_granite_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/inlayed_granite"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/inlayed_granite_slab_top"
+    }
+  }
+}

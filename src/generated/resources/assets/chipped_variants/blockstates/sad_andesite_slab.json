@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/sad_andesite_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/sad_andesite"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/sad_andesite_slab_top"
+    }
+  }
+}

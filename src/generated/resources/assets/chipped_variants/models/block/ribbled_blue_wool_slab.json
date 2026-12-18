@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/blue_wool/ribbled_blue_wool",
+    "side": "chipped:block/blue_wool/ribbled_blue_wool",
+    "top": "chipped:block/blue_wool/ribbled_blue_wool"
+  }
+}

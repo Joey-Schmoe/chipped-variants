@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/acacia_planks/vertically_railed_acacia_planks",
+    "side": "chipped:block/acacia_planks/vertically_railed_acacia_planks",
+    "top": "chipped:block/acacia_planks/vertically_railed_acacia_planks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/snow_block/vertical_disordered_snow_block_bricks",
+    "side": "chipped:block/snow_block/vertical_disordered_snow_block_bricks",
+    "top": "chipped:block/snow_block/vertical_disordered_snow_block_bricks"
+  }
+}

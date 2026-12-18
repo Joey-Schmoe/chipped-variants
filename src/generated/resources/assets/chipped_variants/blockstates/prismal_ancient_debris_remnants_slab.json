@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/prismal_ancient_debris_remnants_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/prismal_ancient_debris_remnants"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/prismal_ancient_debris_remnants_slab_top"
+    }
+  }
+}

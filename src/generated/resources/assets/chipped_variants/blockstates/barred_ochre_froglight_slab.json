@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/barred_ochre_froglight_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/barred_ochre_froglight"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/barred_ochre_froglight_slab_top"
+    }
+  }
+}

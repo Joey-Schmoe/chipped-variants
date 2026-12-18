@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/jungle_log/nailed_jungle_log_top",
+    "side": "chipped:block/jungle_log/nailed_jungle_log",
+    "top": "chipped:block/jungle_log/nailed_jungle_log_top"
+  }
+}

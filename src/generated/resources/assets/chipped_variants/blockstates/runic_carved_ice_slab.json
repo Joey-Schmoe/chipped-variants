@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/runic_carved_ice_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/runic_carved_ice"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/runic_carved_ice_slab_top"
+    }
+  }
+}

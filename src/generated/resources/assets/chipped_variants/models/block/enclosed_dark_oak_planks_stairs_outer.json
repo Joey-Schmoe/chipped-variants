@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/dark_oak_planks/enclosed_dark_oak_planks",
+    "side": "chipped:block/dark_oak_planks/enclosed_dark_oak_planks",
+    "top": "chipped:block/dark_oak_planks/enclosed_dark_oak_planks"
+  }
+}

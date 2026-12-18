@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/red_nether_bricks/cut_red_nether_bricks_column",
+    "side": "chipped:block/red_nether_bricks/cut_red_nether_bricks_column",
+    "top": "chipped:block/red_nether_bricks/cut_red_nether_bricks_column"
+  }
+}

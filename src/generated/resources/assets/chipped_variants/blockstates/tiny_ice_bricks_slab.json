@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/tiny_ice_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/tiny_ice_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/tiny_ice_bricks_slab_top"
+    }
+  }
+}

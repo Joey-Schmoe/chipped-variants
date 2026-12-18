@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/quartz_block/small_quartz_block_bricks",
+    "side": "chipped:block/quartz_block/small_quartz_block_bricks",
+    "top": "chipped:block/quartz_block/small_quartz_block_bricks"
+  }
+}

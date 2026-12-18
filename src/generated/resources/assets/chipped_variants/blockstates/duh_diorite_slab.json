@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/duh_diorite_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/duh_diorite"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/duh_diorite_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/redstone_block/blank_redstone_block_carving",
+    "side": "chipped:block/redstone_block/blank_redstone_block_carving",
+    "top": "chipped:block/redstone_block/blank_redstone_block_carving"
+  }
+}

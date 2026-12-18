@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "chipped:block/granite/sanded_granite",
+    "side": "chipped:block/granite/sanded_granite",
+    "top": "chipped:block/granite/sanded_granite"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/tuff/tuff_pillar",
+    "side": "chipped:block/tuff/tuff_pillar",
+    "top": "chipped:block/tuff/tuff_pillar"
+  }
+}

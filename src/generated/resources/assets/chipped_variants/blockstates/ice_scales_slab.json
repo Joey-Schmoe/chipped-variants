@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/ice_scales_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/ice_scales"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/ice_scales_slab_top"
+    }
+  }
+}

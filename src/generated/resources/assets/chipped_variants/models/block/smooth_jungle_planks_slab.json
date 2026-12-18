@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/jungle_planks/smooth_jungle_planks",
+    "side": "chipped:block/jungle_planks/smooth_jungle_planks",
+    "top": "chipped:block/jungle_planks/smooth_jungle_planks"
+  }
+}

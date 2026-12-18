@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/deepslate/tiny_layered_deepslate_slabs",
+    "side": "chipped:block/deepslate/tiny_layered_deepslate_slabs",
+    "top": "chipped:block/deepslate/tiny_layered_deepslate_slabs"
+  }
+}

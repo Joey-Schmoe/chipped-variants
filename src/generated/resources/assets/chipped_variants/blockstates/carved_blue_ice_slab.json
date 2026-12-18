@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/carved_blue_ice_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/carved_blue_ice"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/carved_blue_ice_slab_top"
+    }
+  }
+}

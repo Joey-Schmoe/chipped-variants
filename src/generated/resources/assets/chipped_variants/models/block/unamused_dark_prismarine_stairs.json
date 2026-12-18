@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/dark_prismarine/unamused_dark_prismarine",
+    "side": "chipped:block/dark_prismarine/unamused_dark_prismarine",
+    "top": "chipped:block/dark_prismarine/unamused_dark_prismarine"
+  }
+}

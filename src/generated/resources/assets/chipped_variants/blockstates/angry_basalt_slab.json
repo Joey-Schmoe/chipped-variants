@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/angry_basalt_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/angry_basalt"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/angry_basalt_slab_top"
+    }
+  }
+}

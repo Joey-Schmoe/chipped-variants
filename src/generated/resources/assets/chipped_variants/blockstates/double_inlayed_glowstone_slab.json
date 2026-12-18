@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/double_inlayed_glowstone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/double_inlayed_glowstone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/double_inlayed_glowstone_slab_top"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/tuff/polished_tuff",
+    "side": "chipped:block/tuff/fine_tuff_pillar",
+    "top": "chipped:block/tuff/polished_tuff"
+  }
+}

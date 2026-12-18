@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/borderless_bricks/angry_borderless_bricks",
+    "side": "chipped:block/borderless_bricks/angry_borderless_bricks",
+    "top": "chipped:block/borderless_bricks/angry_borderless_bricks"
+  }
+}

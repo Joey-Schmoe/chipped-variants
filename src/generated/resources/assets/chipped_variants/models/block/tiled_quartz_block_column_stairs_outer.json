@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/quartz_block/tiled_quartz_block_column",
+    "side": "chipped:block/quartz_block/tiled_quartz_block_column",
+    "top": "chipped:block/quartz_block/tiled_quartz_block_column"
+  }
+}

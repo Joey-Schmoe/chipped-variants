@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/knotted_stripped_warped_stem_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/knotted_stripped_warped_stem"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/knotted_stripped_warped_stem_slab_top"
+    }
+  }
+}

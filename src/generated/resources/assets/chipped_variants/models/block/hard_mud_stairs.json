@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/mud/hard_mud",
+    "side": "chipped:block/mud/hard_mud",
+    "top": "chipped:block/mud/hard_mud"
+  }
+}

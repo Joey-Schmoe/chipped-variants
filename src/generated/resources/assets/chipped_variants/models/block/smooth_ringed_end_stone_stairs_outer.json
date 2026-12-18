@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/end_stone/smooth_ringed_end_stone",
+    "side": "chipped:block/end_stone/smooth_ringed_end_stone",
+    "top": "chipped:block/end_stone/smooth_ringed_end_stone"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/lodestone/smooth_lodestone_column",
+    "side": "chipped:block/lodestone/smooth_lodestone_column",
+    "top": "chipped:block/lodestone/smooth_lodestone_column"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/spruce_log/edge_cut_spruce_log_top",
+    "side": "chipped:block/spruce_log/edge_cut_spruce_log",
+    "top": "chipped:block/spruce_log/edge_cut_spruce_log_top"
+  }
+}

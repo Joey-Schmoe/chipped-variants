@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/verdant_froglight/reinforced_verdant_froglight",
+    "side": "chipped:block/verdant_froglight/reinforced_verdant_froglight",
+    "top": "chipped:block/verdant_froglight/reinforced_verdant_froglight"
+  }
+}

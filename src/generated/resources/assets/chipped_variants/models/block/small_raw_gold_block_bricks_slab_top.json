@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/raw_gold_block/small_raw_gold_block_bricks",
+    "side": "chipped:block/raw_gold_block/small_raw_gold_block_bricks",
+    "top": "chipped:block/raw_gold_block/small_raw_gold_block_bricks"
+  }
+}

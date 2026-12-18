@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/ice/polished_ice",
+    "side": "chipped:block/ice/ornate_ice_pillar",
+    "top": "chipped:block/ice/polished_ice"
+  }
+}

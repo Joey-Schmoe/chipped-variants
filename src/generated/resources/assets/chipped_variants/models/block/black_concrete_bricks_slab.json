@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/black_concrete/black_concrete_bricks",
+    "side": "chipped:block/black_concrete/black_concrete_bricks",
+    "top": "chipped:block/black_concrete/black_concrete_bricks"
+  }
+}

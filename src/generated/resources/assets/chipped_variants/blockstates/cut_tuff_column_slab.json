@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/cut_tuff_column_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/cut_tuff_column"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/cut_tuff_column_slab_top"
+    }
+  }
+}

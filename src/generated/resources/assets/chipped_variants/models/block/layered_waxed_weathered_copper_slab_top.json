@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/waxed_weathered_copper/layered_waxed_weathered_copper",
+    "side": "chipped:block/waxed_weathered_copper/layered_waxed_weathered_copper",
+    "top": "chipped:block/waxed_weathered_copper/layered_waxed_weathered_copper"
+  }
+}

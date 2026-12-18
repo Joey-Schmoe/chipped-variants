@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/chipped_waxed_oxidized_copper_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/chipped_waxed_oxidized_copper"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/chipped_waxed_oxidized_copper_slab_top"
+    }
+  }
+}

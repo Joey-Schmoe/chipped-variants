@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/calcite/etched_calcite_bricks",
+    "side": "chipped:block/calcite/etched_calcite_bricks",
+    "top": "chipped:block/calcite/etched_calcite_bricks"
+  }
+}

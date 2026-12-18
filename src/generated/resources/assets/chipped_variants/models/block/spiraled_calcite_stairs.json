@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/calcite/spiraled_calcite",
+    "side": "chipped:block/calcite/spiraled_calcite",
+    "top": "chipped:block/calcite/spiraled_calcite"
+  }
+}

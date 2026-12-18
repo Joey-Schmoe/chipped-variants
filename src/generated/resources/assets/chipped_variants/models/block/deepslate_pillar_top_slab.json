@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/deepslate/deepslate_pillar_top",
+    "side": "chipped:block/deepslate/deepslate_pillar_top",
+    "top": "chipped:block/deepslate/deepslate_pillar_top"
+  }
+}

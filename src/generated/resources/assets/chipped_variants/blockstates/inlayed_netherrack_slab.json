@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/inlayed_netherrack_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/inlayed_netherrack"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/inlayed_netherrack_slab_top"
+    }
+  }
+}

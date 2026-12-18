@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/small_diamond_leaded_glass_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/small_diamond_leaded_glass"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/small_diamond_leaded_glass_slab_top"
+    }
+  }
+}

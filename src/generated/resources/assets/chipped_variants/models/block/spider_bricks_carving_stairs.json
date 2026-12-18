@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/bricks/spider_bricks_carving",
+    "side": "chipped:block/bricks/spider_bricks_carving",
+    "top": "chipped:block/bricks/spider_bricks_carving"
+  }
+}

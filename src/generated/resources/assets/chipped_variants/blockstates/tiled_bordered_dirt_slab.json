@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/tiled_bordered_dirt_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/tiled_bordered_dirt"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/tiled_bordered_dirt_slab_top"
+    }
+  }
+}

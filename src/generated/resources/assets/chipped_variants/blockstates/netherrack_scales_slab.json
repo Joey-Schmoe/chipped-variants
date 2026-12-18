@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/netherrack_scales_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/netherrack_scales"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/netherrack_scales_slab_top"
+    }
+  }
+}

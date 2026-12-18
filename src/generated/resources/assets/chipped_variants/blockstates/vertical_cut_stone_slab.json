@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/vertical_cut_stone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/vertical_cut_stone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/vertical_cut_stone_slab_top"
+    }
+  }
+}

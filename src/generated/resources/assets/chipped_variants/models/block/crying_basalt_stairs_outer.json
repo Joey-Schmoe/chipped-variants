@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/basalt/crying_basalt",
+    "side": "chipped:block/basalt/crying_basalt",
+    "top": "chipped:block/basalt/crying_basalt"
+  }
+}

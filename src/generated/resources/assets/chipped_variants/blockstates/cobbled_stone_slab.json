@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/cobbled_stone_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/cobbled_stone"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/cobbled_stone_slab_top"
+    }
+  }
+}

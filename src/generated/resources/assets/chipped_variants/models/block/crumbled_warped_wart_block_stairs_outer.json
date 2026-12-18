@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "chipped:block/warped_wart_block/crumbled_warped_wart_block",
+    "side": "chipped:block/warped_wart_block/crumbled_warped_wart_block",
+    "top": "chipped:block/warped_wart_block/crumbled_warped_wart_block"
+  }
+}

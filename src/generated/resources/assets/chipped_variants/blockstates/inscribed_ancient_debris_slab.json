@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/inscribed_ancient_debris_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/inscribed_ancient_debris"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/inscribed_ancient_debris_slab_top"
+    }
+  }
+}

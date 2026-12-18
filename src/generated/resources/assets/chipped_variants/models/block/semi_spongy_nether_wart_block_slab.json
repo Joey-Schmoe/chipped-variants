@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/nether_wart_block/semi_spongy_nether_wart_block",
+    "side": "chipped:block/nether_wart_block/semi_spongy_nether_wart_block",
+    "top": "chipped:block/nether_wart_block/semi_spongy_nether_wart_block"
+  }
+}

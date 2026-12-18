@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "chipped:block/ancient_debris/polished_ancient_debris",
+    "side": "chipped:block/ancient_debris/fine_ancient_debris_pillar",
+    "top": "chipped:block/ancient_debris/polished_ancient_debris"
+  }
+}

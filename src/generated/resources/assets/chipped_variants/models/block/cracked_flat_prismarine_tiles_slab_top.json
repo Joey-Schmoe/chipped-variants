@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/prismarine/cracked_flat_prismarine_tiles",
+    "side": "chipped:block/prismarine/cracked_flat_prismarine_tiles",
+    "top": "chipped:block/prismarine/cracked_flat_prismarine_tiles"
+  }
+}

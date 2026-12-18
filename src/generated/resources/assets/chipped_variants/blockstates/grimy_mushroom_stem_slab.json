@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/grimy_mushroom_stem_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/grimy_mushroom_stem"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/grimy_mushroom_stem_slab_top"
+    }
+  }
+}

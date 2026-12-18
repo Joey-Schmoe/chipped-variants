@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/borderless_bricks_mini_tiles_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/borderless_bricks_mini_tiles"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/borderless_bricks_mini_tiles_slab_top"
+    }
+  }
+}

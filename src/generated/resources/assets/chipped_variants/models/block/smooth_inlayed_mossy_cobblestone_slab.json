@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/mossy_cobblestone/smooth_inlayed_mossy_cobblestone",
+    "side": "chipped:block/mossy_cobblestone/smooth_inlayed_mossy_cobblestone",
+    "top": "chipped:block/mossy_cobblestone/smooth_inlayed_mossy_cobblestone"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/ribbled_black_wool_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/ribbled_black_wool"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/ribbled_black_wool_slab_top"
+    }
+  }
+}

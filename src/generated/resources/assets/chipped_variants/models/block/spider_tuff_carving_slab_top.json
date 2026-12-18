@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "chipped:block/tuff/spider_tuff_carving",
+    "side": "chipped:block/tuff/spider_tuff_carving",
+    "top": "chipped:block/tuff/spider_tuff_carving"
+  }
+}

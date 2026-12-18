@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "chipped:block/terracotta/circular_terracotta",
+    "side": "chipped:block/terracotta/circular_terracotta",
+    "top": "chipped:block/terracotta/circular_terracotta"
+  }
+}

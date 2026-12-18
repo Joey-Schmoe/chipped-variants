@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chipped_variants:block/rounded_ancient_debris_bricks_slab"
+    },
+    "type=double": {
+      "model": "chipped:block/rounded_ancient_debris_bricks"
+    },
+    "type=top": {
+      "model": "chipped_variants:block/rounded_ancient_debris_bricks_slab_top"
+    }
+  }
+}
