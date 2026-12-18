@@ -198,3 +198,18 @@ Dev setup with FerriteCore and ModernFix, Sodium 0.8.13 active on the client. He
 | Client startup | 30.9 s | 29.4 s | 31.1 s |
 | Server heap | 443 MB | 444 MB | 444 MB |
 | Server startup | 30.4 s | 31.6 s | 31.5 s |
+
+## 9. With vertical slabs (Dec 18, 16,023 variants)
+
+Same setup, and the client heap read at the same moment as in section 8: when the loading threads shut down, about 58 s after the game is ready.
+
+| | Run 1 | Run 2 | Run 3 | Average change |
+|---|---|---|---|---|
+| Client heap | 703 MB | 703 MB | 705 MB | +60 MB |
+| Client startup | 31.4 s | 31.9 s | 32.3 s | +1.4 s |
+| Server heap | 462 MB | 463 MB | 462 MB | +19 MB |
+| Server startup | 33.9 s | 31.8 s | 30.6 s | +1.0 s, within the spread between runs |
+
+Placement, drops, tags, fuel, the scenes in 3.1, glass faces and the VSE test were all checked automatically, with no failures. The VSE test had only Chipped and Quark installed.
+
+**When measuring or testing again:** a new game folder (`-PtestDir`) opens on Distant Horizons' update screen, so a check must not wait for the title screen. The normal `run` folder has DH's updater turned off.

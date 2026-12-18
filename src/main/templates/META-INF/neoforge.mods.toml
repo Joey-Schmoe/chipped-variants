@@ -100,7 +100,8 @@ Personal, unsupported, not affiliated with Chipped or ChippedExtras.
 [[dependencies.${mod_id}]]
     modId="quark"
     type="required"
-    versionRange="*"
+    # The version we extend and test against.
+    versionRange="[4.1-490,)"
     ordering="AFTER"
     side="BOTH"
 

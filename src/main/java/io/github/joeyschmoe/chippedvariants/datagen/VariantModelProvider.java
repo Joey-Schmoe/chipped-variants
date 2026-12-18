@@ -32,7 +32,7 @@ public class VariantModelProvider extends BlockStateProvider {
             Block block = v.block().get();
             // The vanilla parent model only provides the item's display angles. Stairs have their own.
             String display = switch (v.shape()) {
-                case SLAB -> "block/block";
+                case SLAB, VERTICAL_SLAB -> "block/block";
                 case STAIRS -> "block/stairs";
             };
             BlockModelBuilder model = models().withExistingParent(v.block().getId().getPath(), mcLoc(display))

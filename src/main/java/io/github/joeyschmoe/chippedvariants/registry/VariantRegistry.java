@@ -11,6 +11,7 @@ import io.github.joeyschmoe.chippedvariants.variant.VariantList;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import io.github.joeyschmoe.chippedvariants.variant.VariantSlabBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantStairBlock;
+import io.github.joeyschmoe.chippedvariants.variant.VariantVerticalSlabBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -62,10 +63,10 @@ public final class VariantRegistry {
                     .icon(() -> VARIANTS.isEmpty()
                             ? new ItemStack(Items.STONE_SLAB)
                             : new ItemStack(VARIANTS.getFirst().item().get()))
-                    // List order: families by ID, parents by ID, then slab before stairs.
+                    // List order: families by ID, parents by ID, then slab, stairs, vertical slab.
                     // So the tab is grouped by base block, as planned.
                     // PARENT_TAB_ONLY: shown in our tab but left out of the creative search
-                    // tab, so 10,682 slabs and stairs don't flood every creative search.
+                    // tab, so thousands of variants don't flood every creative search.
                     .displayItems((params, output) -> VARIANTS.forEach(v ->
                             output.accept(v.item().get(), CreativeModeTab.TabVisibility.PARENT_TAB_ONLY)))
                     .build());
@@ -125,6 +126,7 @@ public final class VariantRegistry {
         return switch (shape) {
             case SLAB -> new VariantSlabBlock(parent, props, lootTable);
             case STAIRS -> new VariantStairBlock(parent, props, lootTable);
+            case VERTICAL_SLAB -> new VariantVerticalSlabBlock(parent, props, lootTable);
         };
     }
 

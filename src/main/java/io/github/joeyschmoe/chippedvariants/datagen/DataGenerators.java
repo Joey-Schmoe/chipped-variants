@@ -46,5 +46,8 @@ public final class DataGenerators {
         generator.addProvider(event.includeServer(),
                 new VariantItemTagsProvider(generator.getPackOutput(), event.getLookupProvider(),
                         blockTags.contentsGetter(), event.getExistingFileHelper()));
+        // Furnace fuel values for wooden vertical slabs (data, so "server" data).
+        generator.addProvider(event.includeServer(),
+                new VariantFuelProvider(generator.getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper()));
     }
 }

@@ -1,0 +1,80 @@
+package io.github.joeyschmoe.chippedvariants.variant;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
+import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
+
+/**
+ * Quark's vertical slab that remembers its Chipped parent. All placement, rotation, doubling
+ * and waterlogging behavior comes from Quark's class unchanged.
+ *
+ * Quark's "type" property is the side the open face looks toward: type=north fills the
+ * south half of the block.
+ */
+public class VariantVerticalSlabBlock extends VerticalSlabBlock implements VariantBlock {
+    private final boolean glass;
+
+    public VariantVerticalSlabBlock(Block parent, Properties properties, ResourceKey<LootTable> lootTable) {
+        // Quark's class stores the parent, as a function that returns it.
+        super(() -> parent, properties);
+        this.glass = VariantBlock.isGlass(parent);
+        // Our own loot table, chipped_variants:blocks/<id>. See VariantRegistry.create().
+        this.drops = lootTable;
+    }
+
+    @Override
+    public Block parent() {
+        return parent.get();
+    }
+
+    @Override
+    public VariantShape shape() {
+        return VariantShape.VERTICAL_SLAB;
+    }
+
+    /** Makes connected textures treat this block like its parent. The rules are in {@link Appearance}. */
+    @Override
+    public BlockState getAppearance(BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
+                                    @Nullable BlockState queryState, @Nullable BlockPos queryPos) {
+        return Appearance.of(parent(), state, level, pos, side, queryPos);
+    }
+
+    /** Hides our face if a neighbor of the same glass covers it. See {@link FaceHiding}. */
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState neighborState, Direction side) {
+        return FaceHiding.isHidden(state, neighborState, side) || super.skipRendering(state, neighborState, side);
+    }
+
+    /** The same the other way around: hides the neighbor's face, which may belong to Chipped's full block. */
+    @Override
+    public boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState neighborState, Direction side) {
+        return FaceHiding.isHidden(neighborState, state, side.getOpposite());
+    }
+
+    // Glass parents only; see VariantBlock.isGlass. A waterlogged variant still
+    // blocks skylight, because water does.
+    @Override
+    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        return glass ? state.getFluidState().isEmpty() : super.propagatesSkylightDown(state, level, pos);
+    }
+
+    @Override
+    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return glass ? 1.0F : super.getShadeBrightness(state, level, pos);
+    }
+
+    @Override
+    protected VoxelShape getVisualShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return glass ? Shapes.empty() : super.getVisualShape(state, level, pos, context);
+    }
+}

@@ -30,7 +30,8 @@ import net.minecraft.data.PackOutput;
  */
 public class DiscoveryProvider implements DataProvider {
     /** Shapes every accepted parent gets for now. */
-    private static final List<VariantShape> SHAPES = List.of(VariantShape.SLAB, VariantShape.STAIRS);
+    private static final List<VariantShape> SHAPES =
+            List.of(VariantShape.SLAB, VariantShape.STAIRS, VariantShape.VERTICAL_SLAB);
 
     private final PackOutput output;
 

@@ -86,6 +86,7 @@ public class VariantLangProvider extends LanguageProvider {
         return switch (shape) {
             case SLAB -> " Slab";
             case STAIRS -> " Stairs";
+            case VERTICAL_SLAB -> " Vertical Slab";
         };
     }
 

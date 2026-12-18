@@ -23,6 +23,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  * Block tags for the variants:
  *  - minecraft:slabs / minecraft:stairs for every variant (vanilla and other mods
  *    use these to recognize slabs and stairs);
+ *  - quark:vertical_slab and quark:wooden_vertical_slabs for vertical slabs. Quark's walls and
+ *    panes use these to connect to them. Like Quark's own, they're not in minecraft:slabs;
  *  - minecraft:wooden_slabs / wooden_stairs when the parent is in minecraft:planks
  *    (Chipped adds its plank variants there); this gives furnace fuel and
  *    other wood behavior;
@@ -46,6 +48,11 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
             BlockTags.NEEDS_STONE_TOOL, BlockTags.NEEDS_IRON_TOOL, BlockTags.NEEDS_DIAMOND_TOOL,
             BlockTags.SWORD_EFFICIENT,
             BlockTags.DRAGON_IMMUNE, BlockTags.INFINIBURN_OVERWORLD, BlockTags.IMPERMEABLE);
+
+    /** Quark's tag for every vertical slab. Its quark:vertical_slabs tag includes this one. */
+    static final TagKey<Block> VERTICAL_SLABS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "vertical_slab"));
+    static final TagKey<Block> WOODEN_VERTICAL_SLABS =
+            BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "wooden_vertical_slabs"));
 
     private final ParentTags parentTags;
 
@@ -71,6 +78,10 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
                 case STAIRS -> {
                     tag(BlockTags.STAIRS).add(block);
                     if (wooden) tag(BlockTags.WOODEN_STAIRS).add(block);
+                }
+                case VERTICAL_SLAB -> {
+                    tag(VERTICAL_SLABS).add(block);
+                    if (wooden) tag(WOODEN_VERTICAL_SLABS).add(block);
                 }
             }
 

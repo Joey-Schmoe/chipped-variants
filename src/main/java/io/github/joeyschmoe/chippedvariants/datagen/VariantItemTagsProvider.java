@@ -35,6 +35,10 @@ public class VariantItemTagsProvider extends net.minecraft.data.tags.ItemTagsPro
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
+        // Quark's item tags have the same names as its block tags.
+        copy(VariantBlockTagsProvider.VERTICAL_SLABS, ItemTags.create(VariantBlockTagsProvider.VERTICAL_SLABS.location()));
+        copy(VariantBlockTagsProvider.WOODEN_VERTICAL_SLABS,
+                ItemTags.create(VariantBlockTagsProvider.WOODEN_VERTICAL_SLABS.location()));
 
         int nonFlammable = 0;
         for (VariantRegistry.Registered v : VariantRegistry.variants()) {

@@ -15,7 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Describes a block shape as eight "octants": the 0.5 x 0.5 x 0.5 cubes you get by
- * cutting a block in half along x, y and z. Every slab and stair is a set of filled octants.
+ * cutting a block in half along x, y and z. Every variant is a set of filled octants.
  *
  * A set is stored in one int, one bit per octant (a "bit mask"). The octant at
  * (x, y, z), each 0 for the low half or 1 for the high half, is bit number x + 2y + 4z.
@@ -48,15 +48,18 @@ final class Octants {
     /**
      * The filled octants to draw for an item, which has no block state. Vanilla's stair item
      * shows the stair that rises toward east (+x), and its display angles are made for that.
+     * Quark's vertical slab item fills the south half (+z).
      */
     static int ofItem(VariantShape shape) {
         int filled = 0;
         for (int octant = 0; octant < 8; octant++) {
             boolean lowerHalf = (octant & 2) == 0;
             boolean eastHalf = (octant & 1) != 0;
+            boolean southHalf = (octant & 4) != 0;
             boolean isFilled = switch (shape) {
                 case SLAB -> lowerHalf;
                 case STAIRS -> lowerHalf || eastHalf;
+                case VERTICAL_SLAB -> southHalf;
             };
             if (isFilled) filled |= 1 << octant;
         }

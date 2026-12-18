@@ -14,8 +14,8 @@ import net.minecraft.resources.ResourceLocation;
  */
 public enum VariantShape {
     SLAB("_slab"),
-    STAIRS("_stairs");
-    // VERTICAL_SLAB("_vertical_slab") arrives in Phase 3.
+    STAIRS("_stairs"),
+    VERTICAL_SLAB("_vertical_slab");
 
     private final String suffix;
 
