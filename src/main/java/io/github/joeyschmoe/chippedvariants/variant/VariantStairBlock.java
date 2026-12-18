@@ -50,6 +50,18 @@ public class VariantStairBlock extends StairBlock implements VariantBlock {
         return Appearance.of(parent, state, level, pos, side, queryPos);
     }
 
+    /** Hides our face if a neighbor of the same glass covers it. See {@link FaceHiding}. */
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState neighborState, Direction side) {
+        return FaceHiding.isHidden(state, neighborState, side) || super.skipRendering(state, neighborState, side);
+    }
+
+    /** The same the other way around: hides the neighbor's face, which may belong to Chipped's full block. */
+    @Override
+    public boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState neighborState, Direction side) {
+        return FaceHiding.isHidden(neighborState, state, side.getOpposite());
+    }
+
     // Glass parents only; see VariantBlock.isGlass. A waterlogged variant still
     // blocks skylight, because water does.
     @Override

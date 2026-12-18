@@ -21,7 +21,7 @@ public interface VariantBlock {
      *  - getShadeBrightness: no ambient-occlusion darkening;
      *  - getVisualShape: empty, so it doesn't count as blocking the view.
      * Without them a double glass slab dims the light under it like a solid block.
-     * (Hiding the faces between neighboring glass variants is a model job: Phase 2.)
+     * (Hiding the faces between neighboring glass variants is in {@link FaceHiding}.)
      */
     static boolean isGlass(Block parent) {
         return parent instanceof TransparentBlock;

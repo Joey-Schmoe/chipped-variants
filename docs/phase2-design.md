@@ -313,3 +313,11 @@ Each step is one commit that you review, with its own check, in the spirit of CL
 - **Extra condition (3.2):** for the connect check, both shapes must also reach the edge they share. Without it, a block half a block above a bottom slab would connect down to it.
 - **No property of our own (4.4):** the wrapper returns the parent's model data as it is, and gets it back in `getQuads`.
 - **Accepted limits (3.4):** reviewed in game, and they look fine.
+
+---
+
+## 13. What step 5 added to this note (Dec 18)
+
+- Section 7 only covered `skipRendering`, which hides *our* faces. The full glass block beside a variant is Chipped's class, so its face is hidden through NeoForge's `hidesNeighborFace` on our block.
+- The rule doesn't test for a glass class. It asks whether the parent hides faces between two of itself, so variants always match their parent (Chipped's ice doesn't).
+- A face is hidden completely or not at all: a full block beside a bottom slab keeps its whole side face.

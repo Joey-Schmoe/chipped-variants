@@ -328,6 +328,8 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Steps 3 and 4 done (Dec 18): connected textures.** The rule is in `variant/Appearance.java` (common code, no Athena). Checked with 16 block combinations run through Athena in the client, for all 1,269 connected-texture parents, and then in game by the developer, including DH colors.
     - Parents with an `axis` property answer "the parent" even for non-flush faces: Athena reads the pillar's axis from that answer. All 248 `athena:pillar` parents have `axis`; no other Athena parent does.
     - **Chipped bug, left alone (decided Dec 18):** the tops of placed `athena:pillar` blocks show the side texture, because Chipped lists it as `particle`, which Athena uses for the ends. The developer confirmed it in a client without our mod. Our variants match the placed parent; item icons show the proper end. A modpack resource pack correcting those 248 blockstates would fix both.
+  - **Step 5 done (Dec 18): faces between glass variants are hidden**, in `variant/FaceHiding.java`. Two hooks share one rule: `skipRendering` hides our face, and NeoForge's `hidesNeighborFace` hides the face of the full Chipped block next to us. Vanilla and Sodium use both. Checked for every slab and stair shape pair of the 197 glass parents, and in game on Sodium 0.8.12.
+    - 66 translucent parents (by the counts, the `minecraft:ice` family) don't hide faces between their own full blocks in Chipped. Our variants match that.
 - [ ] Phase 3: vertical slabs
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration
