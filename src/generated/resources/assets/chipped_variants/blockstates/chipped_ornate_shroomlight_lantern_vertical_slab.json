@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_ornate_shroomlight_lantern_vertical_slab"
+    }
+  }
+}

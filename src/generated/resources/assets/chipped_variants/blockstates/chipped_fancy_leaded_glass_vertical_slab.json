@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_fancy_leaded_glass_vertical_slab"
+    }
+  }
+}

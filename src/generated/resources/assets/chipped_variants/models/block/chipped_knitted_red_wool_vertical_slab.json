@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:knitted_red_wool",
+  "shape": "vertical_slab"
+}

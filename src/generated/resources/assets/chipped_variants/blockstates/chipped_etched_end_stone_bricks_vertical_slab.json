@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_etched_end_stone_bricks_vertical_slab"
+    }
+  }
+}

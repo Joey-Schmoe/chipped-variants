@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:vertical_spruce_planks",
+  "shape": "vertical_slab"
+}

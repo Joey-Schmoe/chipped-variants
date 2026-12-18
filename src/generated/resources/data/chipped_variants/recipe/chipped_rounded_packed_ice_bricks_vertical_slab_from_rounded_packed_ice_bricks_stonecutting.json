@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:rounded_packed_ice_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_rounded_packed_ice_bricks_vertical_slab"
+  }
+}

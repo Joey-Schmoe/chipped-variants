@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:smooth_ringed_snow_block",
+  "shape": "vertical_slab"
+}

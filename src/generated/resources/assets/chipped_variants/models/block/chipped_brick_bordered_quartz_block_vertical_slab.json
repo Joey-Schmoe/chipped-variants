@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:brick_bordered_quartz_block",
+  "shape": "vertical_slab"
+}

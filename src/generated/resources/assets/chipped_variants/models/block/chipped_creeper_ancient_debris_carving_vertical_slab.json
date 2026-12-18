@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:creeper_ancient_debris_carving",
+  "shape": "vertical_slab"
+}

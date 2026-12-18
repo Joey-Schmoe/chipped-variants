@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_purple_concrete_panel_vertical_slab"
+    }
+  }
+}

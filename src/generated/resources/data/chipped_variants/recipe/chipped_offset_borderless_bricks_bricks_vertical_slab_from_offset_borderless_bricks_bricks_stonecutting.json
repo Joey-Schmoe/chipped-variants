@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:offset_borderless_bricks_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_offset_borderless_bricks_bricks_vertical_slab"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:shuttered_waxed_exposed_copper",
+  "shape": "vertical_slab"
+}

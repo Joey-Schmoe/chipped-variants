@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_creeper_end_stone_carving_vertical_slab"
+    }
+  }
+}

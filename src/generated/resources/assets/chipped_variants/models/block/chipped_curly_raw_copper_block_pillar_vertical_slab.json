@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:curly_raw_copper_block_pillar",
+  "shape": "vertical_slab"
+}

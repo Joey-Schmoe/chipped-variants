@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_thick_inlayed_lodestone_vertical_slab"
+    }
+  }
+}

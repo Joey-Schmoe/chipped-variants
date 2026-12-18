@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_layered_blue_ice_slabs",
+  "shape": "vertical_slab"
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_angry_magma_block_vertical_slab"
+    }
+  }
+}

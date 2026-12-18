@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:tiny_layered_dark_prismarine_slabs",
+  "shape": "vertical_slab"
+}

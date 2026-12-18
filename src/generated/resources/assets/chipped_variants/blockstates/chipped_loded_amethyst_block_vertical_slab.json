@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_loded_amethyst_block_vertical_slab"
+    }
+  }
+}

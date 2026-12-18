@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:flat_ice_tiles"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_flat_ice_tiles_vertical_slab"
+  }
+}

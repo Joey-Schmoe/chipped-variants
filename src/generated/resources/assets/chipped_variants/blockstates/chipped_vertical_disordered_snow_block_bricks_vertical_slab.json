@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_vertical_disordered_snow_block_bricks_vertical_slab"
+    }
+  }
+}

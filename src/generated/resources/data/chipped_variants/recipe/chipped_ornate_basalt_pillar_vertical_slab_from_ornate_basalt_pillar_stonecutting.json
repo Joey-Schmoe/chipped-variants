@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:ornate_basalt_pillar"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_ornate_basalt_pillar_vertical_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:brick_bordered_calcite"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_brick_bordered_calcite_vertical_slab"
+  }
+}

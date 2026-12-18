@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_bordered_purpur_block_vertical_slab"
+    }
+  }
+}

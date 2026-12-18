@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_creeper_nether_bricks_carving_vertical_slab"
+    }
+  }
+}

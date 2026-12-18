@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:glad_dark_prismarine"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_glad_dark_prismarine_vertical_slab"
+  }
+}

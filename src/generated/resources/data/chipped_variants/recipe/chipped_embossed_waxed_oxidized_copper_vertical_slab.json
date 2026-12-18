@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "chipped_variants:chipped_embossed_waxed_oxidized_copper_slab"
+    }
+  },
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "chipped_variants:chipped_embossed_waxed_oxidized_copper_vertical_slab"
+  }
+}

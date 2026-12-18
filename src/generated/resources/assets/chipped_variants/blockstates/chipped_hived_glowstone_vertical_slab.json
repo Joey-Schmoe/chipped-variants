@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_hived_glowstone_vertical_slab"
+    }
+  }
+}

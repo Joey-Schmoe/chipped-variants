@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:edged_diorite_bricks",
+  "shape": "vertical_slab"
+}

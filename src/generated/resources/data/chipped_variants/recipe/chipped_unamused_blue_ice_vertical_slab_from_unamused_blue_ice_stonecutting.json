@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:unamused_blue_ice"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_unamused_blue_ice_vertical_slab"
+  }
+}

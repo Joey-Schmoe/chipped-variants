@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:reinforced_waxed_oxidized_copper",
+  "shape": "vertical_slab"
+}

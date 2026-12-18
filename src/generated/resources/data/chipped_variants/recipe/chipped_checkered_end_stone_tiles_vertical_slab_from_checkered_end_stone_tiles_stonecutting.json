@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:checkered_end_stone_tiles"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_checkered_end_stone_tiles_vertical_slab"
+  }
+}

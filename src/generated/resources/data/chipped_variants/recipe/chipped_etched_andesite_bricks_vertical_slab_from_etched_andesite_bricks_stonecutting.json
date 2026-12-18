@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:etched_andesite_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_etched_andesite_bricks_vertical_slab"
+  }
+}

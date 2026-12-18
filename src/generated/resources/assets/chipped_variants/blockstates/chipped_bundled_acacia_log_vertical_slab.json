@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_bundled_acacia_log_vertical_slab"
+    }
+  }
+}

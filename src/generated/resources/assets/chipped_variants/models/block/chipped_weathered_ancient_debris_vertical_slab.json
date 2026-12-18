@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:weathered_ancient_debris",
+  "shape": "vertical_slab"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:magenta_terracotta_tile",
+  "shape": "vertical_slab"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "chipped_variants:chipped_smooth_inlayed_mossy_cobblestone_slab"
+    }
+  },
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "chipped_variants:chipped_smooth_inlayed_mossy_cobblestone_vertical_slab"
+  }
+}

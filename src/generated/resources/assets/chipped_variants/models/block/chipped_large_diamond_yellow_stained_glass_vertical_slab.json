@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:large_diamond_yellow_stained_glass",
+  "shape": "vertical_slab"
+}

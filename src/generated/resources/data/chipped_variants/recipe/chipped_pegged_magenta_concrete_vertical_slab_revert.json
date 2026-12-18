@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_pegged_magenta_concrete_vertical_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_pegged_magenta_concrete_slab"
+  }
+}

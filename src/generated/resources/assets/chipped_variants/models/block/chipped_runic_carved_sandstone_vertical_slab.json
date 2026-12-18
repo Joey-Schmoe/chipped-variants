@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:runic_carved_sandstone",
+  "shape": "vertical_slab"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "chipped_variants:chipped_tiny_brick_bordered_purpur_block_slab"
+    }
+  },
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 3,
+    "id": "chipped_variants:chipped_tiny_brick_bordered_purpur_block_vertical_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:smooth_ringed_andesite"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_smooth_ringed_andesite_vertical_slab"
+  }
+}

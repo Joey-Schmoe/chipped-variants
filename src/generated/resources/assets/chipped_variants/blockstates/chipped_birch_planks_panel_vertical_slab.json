@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_birch_planks_panel_vertical_slab"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:basalt_scales"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_basalt_scales_vertical_slab"
+  }
+}

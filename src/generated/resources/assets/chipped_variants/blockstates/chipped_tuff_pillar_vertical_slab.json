@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_tuff_pillar_vertical_slab"
+    }
+  }
+}

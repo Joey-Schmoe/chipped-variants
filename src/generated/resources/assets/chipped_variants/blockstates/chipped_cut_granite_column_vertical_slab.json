@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_cut_granite_column_vertical_slab"
+    }
+  }
+}

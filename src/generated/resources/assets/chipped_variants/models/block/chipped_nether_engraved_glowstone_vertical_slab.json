@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:nether_engraved_glowstone",
+  "shape": "vertical_slab"
+}

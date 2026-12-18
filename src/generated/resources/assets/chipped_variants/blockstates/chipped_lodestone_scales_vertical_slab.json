@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_lodestone_scales_vertical_slab"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_white_concrete_tiles_vertical_slab"
+    }
+  }
+}

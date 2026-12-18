@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_bordered_mossy_cobblestone_vertical_slab"
+    }
+  }
+}

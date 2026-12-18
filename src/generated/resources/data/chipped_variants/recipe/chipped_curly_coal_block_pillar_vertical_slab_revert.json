@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_curly_coal_block_pillar_vertical_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped_variants:chipped_curly_coal_block_pillar_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:creeper_blackstone_carving"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_creeper_blackstone_carving_vertical_slab"
+  }
+}

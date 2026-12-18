@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:stacked_cyan_concrete"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_stacked_cyan_concrete_vertical_slab"
+  }
+}

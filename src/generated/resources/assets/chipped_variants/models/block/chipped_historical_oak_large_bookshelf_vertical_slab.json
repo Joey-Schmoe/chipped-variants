@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:historical_oak_large_bookshelf",
+  "shape": "vertical_slab"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:tiny_brick_bordered_purpur_block"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_tiny_brick_bordered_purpur_block_vertical_slab"
+  }
+}

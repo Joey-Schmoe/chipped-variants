@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:polished_mossy_cobblestone"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_polished_mossy_cobblestone_vertical_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:cut_obsidian_column"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_cut_obsidian_column_vertical_slab"
+  }
+}

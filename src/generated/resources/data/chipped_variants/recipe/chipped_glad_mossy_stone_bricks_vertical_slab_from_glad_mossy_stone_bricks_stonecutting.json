@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:glad_mossy_stone_bricks"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_glad_mossy_stone_bricks_vertical_slab"
+  }
+}

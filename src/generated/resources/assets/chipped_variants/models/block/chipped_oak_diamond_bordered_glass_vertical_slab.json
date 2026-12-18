@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:oak_diamond_bordered_glass",
+  "shape": "vertical_slab"
+}

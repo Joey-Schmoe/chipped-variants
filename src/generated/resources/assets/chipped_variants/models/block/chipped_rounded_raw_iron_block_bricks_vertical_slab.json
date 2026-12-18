@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:rounded_raw_iron_block_bricks",
+  "shape": "vertical_slab"
+}

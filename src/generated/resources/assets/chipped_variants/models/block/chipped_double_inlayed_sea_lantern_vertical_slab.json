@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:double_inlayed_sea_lantern",
+  "shape": "vertical_slab"
+}

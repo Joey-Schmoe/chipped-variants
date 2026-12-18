@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_offset_ice_bricks_vertical_slab"
+    }
+  }
+}

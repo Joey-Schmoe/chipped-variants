@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:l_sign_stripped_acacia_log",
+  "shape": "vertical_slab"
+}

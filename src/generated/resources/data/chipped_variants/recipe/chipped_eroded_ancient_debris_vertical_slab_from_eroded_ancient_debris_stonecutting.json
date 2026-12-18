@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:eroded_ancient_debris"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_eroded_ancient_debris_vertical_slab"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:angry_granite"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_angry_granite_vertical_slab"
+  }
+}

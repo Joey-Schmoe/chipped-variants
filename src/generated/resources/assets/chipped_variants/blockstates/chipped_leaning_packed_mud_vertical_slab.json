@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_leaning_packed_mud_vertical_slab"
+    }
+  }
+}

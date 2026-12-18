@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_weathered_ancient_debris_vertical_slab"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:smooth_purpur_block_column"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_smooth_purpur_block_column_vertical_slab"
+  }
+}

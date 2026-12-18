@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:fancy_purple_stained_glass",
+  "shape": "vertical_slab"
+}

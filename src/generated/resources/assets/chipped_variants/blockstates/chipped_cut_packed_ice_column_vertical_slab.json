@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_cut_packed_ice_column_vertical_slab"
+    }
+  }
+}

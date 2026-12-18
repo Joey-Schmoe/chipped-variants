@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:thick_inlayed_packed_ice",
+  "shape": "vertical_slab"
+}

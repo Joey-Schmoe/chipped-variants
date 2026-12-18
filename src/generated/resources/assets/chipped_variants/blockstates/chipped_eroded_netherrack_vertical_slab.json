@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_eroded_netherrack_vertical_slab"
+    }
+  }
+}

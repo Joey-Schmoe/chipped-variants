@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:center_cut_crimson_stem",
+  "shape": "vertical_slab"
+}

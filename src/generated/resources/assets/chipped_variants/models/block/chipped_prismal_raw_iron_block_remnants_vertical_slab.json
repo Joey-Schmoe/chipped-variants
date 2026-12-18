@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:prismal_raw_iron_block_remnants",
+  "shape": "vertical_slab"
+}

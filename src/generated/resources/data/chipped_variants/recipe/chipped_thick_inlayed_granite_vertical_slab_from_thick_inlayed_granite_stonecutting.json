@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:thick_inlayed_granite"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_thick_inlayed_granite_vertical_slab"
+  }
+}

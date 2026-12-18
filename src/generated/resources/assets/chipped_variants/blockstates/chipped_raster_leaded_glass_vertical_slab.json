@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_raster_leaded_glass_vertical_slab"
+    }
+  }
+}
