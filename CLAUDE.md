@@ -34,7 +34,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 ## 2. Project facts
 
 - **Mod ID:** `chipped_variants` (decided Dec 17, 2026). NeoForge mod IDs must match `[a-z][a-z0-9_]{1,63}`, so no hyphens. The repo and display name can be `chipped-variants`. The name may change later. Changing the **mod ID** after blocks are placed in the world deletes them, so settle it before the first build goes on the server.
-- **Repo:** public on GitHub under `Joey-Schmoe`, MIT license.
+- **Repo:** meant to be public on GitHub under `Joey-Schmoe`, MIT license. **Not there yet (Dec 18, 2026):** this clone has no git remote, so the history exists only on the dev machine. The developer creates the repo.
 - **Distribution:** GitHub releases, added to the pack with `packwiz url add`. **Never** publish to CurseForge or Modrinth, and never open PRs on other people's projects (ChippedExtras, Vertical Slabs Everywhere, etc.). Mark the README as *personal, unsupported, not affiliated with Chipped or ChippedExtras*.
 - **Developer:** a hobbyist with basic programming knowledge. Learning matters as much as the result. They have built one NeoForge 1.21.1 mod before (Create: Resource Tweaks, a data-only mod), so the MDK workflow is familiar.
 - **Dev machine:** Windows desktop with an RTX 5070, running Claude Code locally. It can build with Gradle and launch the real client.
@@ -110,7 +110,7 @@ Read in Create's source (`mc1.21.1/dev`, `content/decoration/copycat/CopycatBloc
 
    Create's copycat model classes are the reference. **Create is MIT-licensed**, so adapting its code is allowed with attribution.
 
-Because the parent never changes, the wrapper can always return real quads, even when no level data is available. That's also why it should work in **Distant Horizons**, where copycats render magenta because they have no visible model until block data supplies one. This is an inference; it must be tested (phase checks below).
+Because the parent never changes, the wrapper can always return real quads, even when no level data is available. That's also why it should work in **Distant Horizons**, where copycats render magenta because they have no visible model until block data supplies one. Confirmed in game on DH 3.3.3 and 3.4.1 (Phase 2).
 
 ### 4.3 Vertical slabs and Quark compatibility
 
@@ -292,49 +292,50 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Chipped facts found:**
     - Every Chipped block uses `noLootTable()`; a Chipped mixin makes `chipped:` blocks drop themselves. `ofFullCopy` copies that, so variants set their own loot table, and a startup check fails if any variant doesn't use `chipped_variants:blocks/<id>`.
     - Copied map-color and light functions can read parent-only properties (logs read `axis`), so both are frozen to the parent's default state.
-    - Chipped sets render types in code, per family: glass, stained glass and ice are translucent. The client copies each parent's render type at load time (temporary until Phase 2). Read it with `ItemBlockRenderTypes.getRenderLayers`, not `getChunkRenderType`.
+    - Chipped sets render types in code, per family: glass, stained glass and ice are translucent. The wrapper model gets them by asking the parent's model with the parent's state. In code, read them with `ItemBlockRenderTypes.getRenderLayers`, not `getChunkRenderType`.
     - Chipped's tool tags are family tags (`#chipped:stone`) inside vanilla `mineable/*.json`. Chipped only uses `needs_diamond_tool`.
   - **Recipes:** crafting for every variant. Stonecutter only for `mineable/pickaxe` parents, ice included (decided Dec 18; revisit in Phase 4). No recipe-book advancements: 21k would be re-checked on every inventory change. Vanilla's `stonecutterResultFromBase` defaults to the `minecraft:` namespace, so we use explicit IDs.
   - **Names** follow vanilla style ("Stone Bricks" → "Stone Brick Slab", "Oak Planks" → "Oak Slab"); names that would collide keep Chipped's wording.
-  - **Tags:** NeoForge 1.21.1 has no `c:slabs` / `c:stairs` (only sandstone ones). We use `minecraft:slabs` / `stairs` / `wooden_*`. Check what `c:` tags Quark and VSE expect in Phase 3.
+  - **Tags:** NeoForge 1.21.1 has no `c:slabs` / `c:stairs` (only sandstone ones). We use `minecraft:slabs` / `stairs` / `wooden_*`. For Quark's vertical slab tags, see 4.3.
   - **Dev runtime** at pack versions: EMI 1.1.24, Distant Horizons 3.3.3, Sodium 0.8.13. **Sodium is held at 0.8.13 (Dec 18, pinned in the pack):** 0.8.15 needs a newer Veil than the one the current Sable release bundles. Update it together with the pack once Sable ships a fixed release.
     - **Sodium wasn't really active in dev runs until Dec 18 (Phase 2 step 6).** Its jar is a starter with the real mod inside. As a `localRuntime` dependency only the starter loaded: the mod list showed Sodium, but vanilla's renderer drew everything. All in-game checks before that, including Phase 1, used vanilla's renderer. It's now on `clientAdditionalRuntimeClasspath`. To check that it's active, look for "Loaded configuration file for Sodium" in the log.
     - **Test switches:** `-Piris` adds Iris. `-PtestDir=<name>` uses the game folder `run/<name>`, for trying other mod versions, e.g. `-PtestDir=dh34 -Pdistanthorizons_version=BoqqUsRP` (DH 3.4.1).
     The pack stays on DH 3.3.3 by choice. DH 3.4.0 adds "block model rendering" for LODs, which may exercise our models more directly; the Phase 2 wrapper passed the in-game test on DH 3.4.1 (Dec 18).
-  - **Jar is zip64.** About 77,000 generated files exceed the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. The built jar opens with Java's zip filesystem (which NeoForge uses to read mod jars), with all 76,762 files readable (checked Dec 18). Loading it in a real NeoForge instance is still untested; do it no later than Phase 5.
+  - **Jar is zip64.** Phase 1's ~77,000 generated files exceeded the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Phase 2 brought it down to 60,704, but vertical slabs will cross the limit again, so keep it. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. The built jar opens with Java's zip filesystem (which NeoForge uses to read mod jars), with all files readable (checked on the Phase 1 jar, Dec 18). Loading it in a real NeoForge instance is still untested; do it no later than Phase 5.
   - **Menu clutter.** `assets/emi/index/stacks/chipped_variants.json` (in `src/main/resources`) filters every `chipped_variants:` item out of EMI's item list; recipes still show under the parent's uses (U). Players can override it with a resource pack. Creative items are `PARENT_TAB_ONLY`: in our tab, not in creative search. EMI 1.1.24 has no collapsible item groups.
   - **Pre-Phase 2 review (Dec 18, 2026)**, a cold review of Phase 1 before heavy implementation. Fixed:
     - **Tags:** besides tool tags, variants copy `dragon_immune` (obsidian), `infiniburn_overworld` (netherrack) and `impermeable` (glass) from the parent, plus the item tag `non_flammable_wood` (crimson and warped; without it those variants burned as furnace fuel). `ParentTags` reads block or item tags. Not copied on purpose: `minecraft:ice`, `minecraft:wool`.
     - **Loot check at server start:** logs an error if any variant's loot file didn't load (e.g. `runData` not rerun after `runDiscover`).
     - **Glass variants** repeat vanilla `TransparentBlock`'s three overrides (skylight passes, no shading, empty visual shape). Confirmed in game.
     - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
-  - **Seen in Phase 1, expected (Phase 2 checks):** stairs don't connect their textures to each other, and double slabs don't connect to their parent blocks.
-  - **Phase 2 starting points:** ~~replace `VariantModelProvider`'s plain models with the custom loader, and delete the temporary render-type copy in `ChippedVariantsClient`~~ (done in step 1). Athena's setup lives in Chipped's *blockstate* files (`athena:loader` key, 1,269 parents), with plain `cube_all` / `cube_column` models underneath. `VariantBlock` (`parent()`, `shape()`) is where `getAppearance()` goes. From the review:
-    - The wrapper must pass the **parent's** block state (not the variant's) to the parent model's `getRenderTypes` and `getQuads` calls. That is how Chipped's code-set render types are found, and it's what lets us delete the temporary render-type copy. (Corrected Dec 18: `getModelData` gets the **variant** state; see `docs/phase2-design.md` 2.3.)
-    - Glass variants need face culling against neighboring glass of the same parent (vanilla `HalfTransparentBlock.skipRendering`); today two glass slabs side by side show the face between them.
-    - ~~Idea: trim quads to `getShape(...).toAabbs()`.~~ Replaced by octants (design note 4.1).
-    - Horizontal (`DirectionBlock`, 96) and pillar (549) parents will show only their default orientation.
+  - **Known limit:** variants of horizontal (`DirectionBlock`, 96) and pillar (549) parents only show the parent's default orientation.
 - [x] Phase 2: wrapper models and appearance (Dec 18, 2026)
-  - **Design reviewed and accepted (Dec 18, 2026):** `docs/phase2-design.md` holds the research (Athena 4.0.6, Create copycats, NeoForge 21.1.268, DH 3.3.3 bytecode) and the six-step commit plan. Read it before writing Phase 2 code. Key points:
-    - **Octant geometry:** every shape is a set of filled eighth-blocks. The wrapper clips each parent face to 0.5 × 0.5 pieces and moves interior ones inward. One code path for slabs, stairs and Quark vertical slabs. The idea comes from Create's `cropAndMove` (MIT, credited); the clipping math is our own.
-    - **Cache per `VoxelShape` object, never per block state** (~460,000 variant states).
-    - **Air as the "don't connect" appearance** (decided Dec 18). Safe for Athena. If any mod misbehaves next to our variants, suspect this first; scan the pack's jars for `getAppearance` callers in Phase 5.
-    - **Accepted limits, pending in-game review:** half-height edges (a full block's side connects along its whole edge to a slab) and stair risers reusing the outer face's connections.
-    - **Plan step 3** (model data without `getAppearance()`, to see the slab-top bug) is a **local test only**, never committed.
-    - **DH 3.3.3** swaps slab states to `type=double` and calls the 3-argument `getQuads` with no level or render type. The wrapper must return quads for every layer in that call.
-    - Glass variant **items** need `getRenderTypes(ItemStack, ...)` from the parent, or they render opaque.
+  - **Where things are:** `client/model/` has the wrapper (`VariantBakedModel`), shapes as eighth-blocks (`Octants`), face cutting (`QuadClipper`) and the model file reader (`VariantModelLoader`). `variant/` has the connection rule (`Appearance`) and glass face hiding (`FaceHiding`); both run on the server too. The reasons are in `docs/phase2-design.md`; its sections 11-13 say where the code differs from the plan.
+  - **Rules to keep:**
+    - The parent model gets the **parent's** state in `getQuads` and `getRenderTypes`, and the **variant's** state in `getModelData`.
+    - Cache per `VoxelShape` object, never per block state (~460,000 variant states).
+    - DH 3.3.3 swaps slab states to `type=double` and asks for quads with no level or render type. The wrapper must return quads for every layer in that call.
+    - **Air is the "don't connect" appearance** (decided Dec 18). Safe for Athena. If any mod misbehaves next to our variants, suspect this first; scan the pack's jars for `getAppearance` callers in Phase 5.
+  - **Accepted limits:** a full block's side connects along its whole edge to a slab, and a stair's inner step face reuses the outer face's connections. Both looked fine in game.
   - **Step 1 done (Dec 18, 2026): octant wrapper model**, in `client/model/`. Datagen writes one blockstate, block model and item model per variant. In-game checks passed (shapes, glass and ice, stair icons, particles, DH 3.3.3 colors).
-    - **Memory:** client heap at the title screen went from 1,108 MB to 652 MB (3 runs each, after a forced GC, with FerriteCore and ModernFix added temporarily). Don't compare with Phase 1's +228 MB: the saving is larger than that figure, and why is unexplained.
+    - **Memory:** client heap at the title screen went from 1,108 MB to 652 MB (3 runs each, after a forced GC, with FerriteCore and ModernFix added temporarily). Don't compare with Phase 1's +228 MB: the saving is larger than that figure, and why is unexplained. Both runs were before Sodium was really active, so **Phase 3 needs a fresh baseline**.
     - **Found:** with no model data, Athena's giant, pillar and limited-pillar models (373 parents) return all six sides' quads for *any* requested side. The wrapper keeps only quads facing the requested side.
     - **Found:** Athena's no-data fallback puts a pillar's side texture on its top. Items therefore use the parent's *item* model.
-  - **Step 2 done (Dec 18):** deleted `ParentModels`.
   - **Steps 3 and 4 done (Dec 18): connected textures.** The rule is in `variant/Appearance.java` (common code, no Athena). Checked with 16 block combinations run through Athena in the client, for all 1,269 connected-texture parents, and then in game by the developer, including DH colors.
     - Parents with an `axis` property answer "the parent" even for non-flush faces: Athena reads the pillar's axis from that answer. All 248 `athena:pillar` parents have `axis`; no other Athena parent does.
     - **Chipped bug, left alone (decided Dec 18):** the tops of placed `athena:pillar` blocks show the side texture, because Chipped lists it as `particle`, which Athena uses for the ends. The developer confirmed it in a client without our mod. Our variants match the placed parent; item icons show the proper end. A modpack resource pack correcting those 248 blockstates would fix both.
   - **Step 5 done (Dec 18): faces between glass variants are hidden**, in `variant/FaceHiding.java`. Two hooks share one rule: `skipRendering` hides our face, and NeoForge's `hidesNeighborFace` hides the face of the full Chipped block next to us. Vanilla and Sodium use both. Checked for every slab and stair shape pair of the 197 glass parents, and in game with vanilla's renderer.
     - 66 translucent parents (by the counts, the `minecraft:ice` family) don't hide faces between their own full blocks in Chipped. Our variants match that.
   - **Step 6 done (Dec 18): in-game checks passed** by the developer with real Sodium 0.8.13, with Iris 1.8.14-beta.1, and with DH 3.4.1 in a separate game folder.
+  - **How it was checked (reuse this).** There are no committed tests. For each step, a temporary class in `client/model/` ran once at the title screen in `runClient`, printed pass/fail lines, closed the game, and was deleted before the commit. A small fake `BlockAndTintGetter` (a map of positions to states) is enough to run Athena and face culling on any block combination, for every parent.
+  - **How memory was measured:** add FerriteCore (`maven.modrinth:ferrite-core:x7kQWVju`) and ModernFix (`maven.modrinth:modernfix:ZDZENbHH`) as `localRuntime` without committing. Launch 3 times with nothing else running, wait for ModernFix's "Game took ... seconds to start" line, then `jcmd <pid> GC.run` twice and `GC.heap_info`.
 - [ ] Phase 3: vertical slabs
+  - **Not started.** The developer wants research and a short design to review before any code. Read 4.3 first. Nothing below has been tried with Quark's class yet.
+  - **Adding the shape:** start with `VERTICAL_SLAB` in `VariantShape` and `DiscoveryProvider.SHAPES`, then `runDiscover`, diff the list, and `runData`. The compiler points out `VariantRegistry`, `Octants.ofItem`, `VariantLangProvider` and `VariantModelProvider`. It does **not** point out `VariantBlockTagsProvider`, `VariantLootProvider`, `VariantRecipeProvider` or `VariantItemTagsProvider`.
+  - **The block class** needs everything `VariantSlabBlock` overrides: `getAppearance`, `skipRendering`, `hidesNeighborFace`, the three glass methods, and its own loot table.
+  - **Expected to work unchanged, to verify:** `Octants`, `Appearance` and `FaceHiding` read the shape from the block state, not the block type. Check that Quark shares `VoxelShape` objects between blocks (the caches rely on it).
+  - **Distant Horizons** only swaps `SlabBlock` to a full block, so vertical slabs may take its other path. Check LOD colors.
+  - Costs to measure: 5,341 more blocks in startup time and memory.
 - [ ] Phase 4: hotkey and shapes menu
 - [ ] Phase 5: pack integration
 - [ ] Walls: revisit after Phase 3

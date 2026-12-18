@@ -11,7 +11,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
  * Two run configs share this event:
  *  - runDiscover sets the system property below and only scans Chipped,
  *    writing the block list into src/discovery/.
- *  - runData (Phase 1 step 3 onward) generates models, loot, tags, recipes and
+ *  - runData generates models, loot, tags, recipes and
  *    lang for the blocks in that list, into src/generated/resources/.
  */
 public final class DataGenerators {

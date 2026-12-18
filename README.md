@@ -10,7 +10,8 @@ menu for the item under the mouse cursor.
 > published on CurseForge or Modrinth, and there's no support or issue
 > tracking for other users.
 
-**Status:** early development, not usable yet.
+**Status:** early development. Slabs and stairs work, with connected textures and
+Distant Horizons LODs. Vertical slabs and the hotkey aren't built yet.
 
 ## Requirements
 

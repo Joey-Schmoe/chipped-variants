@@ -1,6 +1,6 @@
 # Phase 2 design: wrapper models and appearance
 
-Written Dec 18, 2026, overnight, without supervision. **Status: reviewed and accepted Dec 18, 2026** (decisions in section 8). Everything below was written from reading source code, before any implementation. **Step 1 is implemented**; section 11 lists where it differs from this note.
+Written Dec 18, 2026, overnight, without supervision. **Status: reviewed and accepted Dec 18, 2026** (decisions in section 8). Everything below was written from reading source code, before any implementation. **Implemented and tested in game, Dec 18, 2026.** Sections 0-10 are the original plan, kept as a record. Where the code differs, sections 11-13 say so, and they win.
 
 ---
 
