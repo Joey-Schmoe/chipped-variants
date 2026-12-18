@@ -57,7 +57,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 ### Planned companion mod (separate jar, unmodified)
 
 - **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (not yet in the pack), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register. It's optional and covers non-Chipped slabs. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
-  - VSE skips any material that already has a block ending in `_vertical_slab`. **Name our vertical slabs `<base>_vertical_slab`** so VSE skips them. Also add `chipped_variants` to VSE's `skipped_mods` config as a backstop.
+  - VSE skips any material that already has a block ending in `_vertical_slab`. **Name our vertical slabs `<base>_vertical_slab`** so VSE skips them, with the same `<base>` as our normal slab (ID scheme: section 5.1). No VSE config should be needed.
 
 ### Rejected alternatives (don't re-propose without a new reason)
 
@@ -154,7 +154,7 @@ One mod, organized by module:
   - exclude workbenches, lamps, lanterns, torches, bars, panes, doors, trapdoors, plants, leaves and anything already slab- or stair-shaped;
   - plus a small explicit include/exclude list for edge cases.
 - Log counts per family at datagen. The list is reviewed by a human before shipping.
-- IDs are deterministic and never change: `chipped_variants:<chipped_path>_slab`, `_stairs`, `_vertical_slab`.
+- IDs are deterministic and never change: `chipped_variants:<parent mod ID>_<parent path>_slab`, `_stairs`, `_vertical_slab`, e.g. `chipped_variants:chipped_cracked_stone_slab`. The parent's mod ID was added Dec 18, 2026, before any server build: Vertical Slabs Everywhere compares block names without the mod ID, so a generic name of ours would stop it from making another mod's vertical slab. It also keeps parents from different mods apart.
 
 ### 5.2 Registration
 - Read the generated list at startup and register blocks and items with NeoForge 1.21.1 APIs (`DeferredRegister.createBlocks/createItems`, `DeferredBlock`).

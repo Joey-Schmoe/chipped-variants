@@ -8,9 +8,9 @@ import net.minecraft.resources.ResourceLocation;
 /**
  * The shapes this mod can make from a parent block.
  *
- * The suffix decides the registered ID: chipped:cracked_stone + SLAB becomes
- * chipped_variants:cracked_stone_slab. Registered IDs are permanent in a world,
- * so never change a suffix once a build has been on the server.
+ * The parent's ID and the suffix decide the registered ID: chipped:cracked_stone + SLAB
+ * becomes chipped_variants:chipped_cracked_stone_slab. Registered IDs are permanent in a
+ * world, so never change this once a build has been on the server.
  */
 public enum VariantShape {
     SLAB("_slab"),
@@ -28,9 +28,16 @@ public enum VariantShape {
         return name().toLowerCase(Locale.ROOT);
     }
 
-    /** The registered ID of this shape for a given parent block. */
+    /**
+     * The registered ID of this shape for a given parent block.
+     *
+     * It includes the parent's mod ID because some mods compare block names without looking at
+     * which mod they're from. Vertical Slabs Everywhere would see our "polished_andesite_vertical_slab"
+     * and then skip any other mod's "polished_andesite_slab".
+     */
     public ResourceLocation idFor(ResourceLocation parent) {
-        return ResourceLocation.fromNamespaceAndPath(ChippedVariants.MOD_ID, parent.getPath() + suffix);
+        return ResourceLocation.fromNamespaceAndPath(ChippedVariants.MOD_ID,
+                parent.getNamespace() + "_" + parent.getPath() + suffix);
     }
 
     public static VariantShape fromJsonName(String name) {
