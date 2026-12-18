@@ -1,0 +1,140 @@
+package io.github.joeyschmoe.chippedvariants.registry;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.variant.VariantList;
+import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
+import io.github.joeyschmoe.chippedvariants.variant.VariantSlabBlock;
+import io.github.joeyschmoe.chippedvariants.variant.VariantStairBlock;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Registers every variant block, its item, and the creative tab.
+ *
+ * How DeferredRegister works: register(...) here only records a name and a
+ * "supplier" (a function that builds the block later). NeoForge calls the
+ * suppliers during its registry event. Our mod loads AFTER Chipped
+ * (neoforge.mods.toml), so by then every Chipped parent block exists.
+ */
+public final class VariantRegistry {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ChippedVariants.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ChippedVariants.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ChippedVariants.MOD_ID);
+
+    /** One registered variant: where it came from, its shape, and handles to its block and item. */
+    public record Registered(VariantList.Entry entry, VariantShape shape,
+                             DeferredBlock<Block> block, DeferredItem<BlockItem> item) {}
+
+    private static final List<Registered> VARIANTS = new ArrayList<>();
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("variants",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup." + ChippedVariants.MOD_ID))
+                    .icon(() -> VARIANTS.isEmpty()
+                            ? new ItemStack(Items.STONE_SLAB)
+                            : new ItemStack(VARIANTS.getFirst().item().get()))
+                    // List order: families by ID, parents by ID, then slab before stairs.
+                    // So the tab is grouped by base block, as planned.
+                    .displayItems((params, output) -> VARIANTS.forEach(v -> output.accept(v.item().get())))
+                    .build());
+
+    private VariantRegistry() {}
+
+    /** Every registered variant, in list order. */
+    public static List<Registered> variants() {
+        return Collections.unmodifiableList(VARIANTS);
+    }
+
+    public static void register(IEventBus modBus, boolean allowMissingList) {
+        for (VariantList.Entry entry : VariantList.load(allowMissingList)) {
+            for (VariantShape shape : entry.shapes()) {
+                ResourceLocation id = shape.idFor(entry.parent());
+                DeferredBlock<Block> block = BLOCKS.register(id.getPath(), () -> create(id, entry.parent(), shape));
+                DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(block);
+                VARIANTS.add(new Registered(entry, shape, block, item));
+            }
+        }
+        ChippedVariants.LOGGER.info("Registering {} variant blocks", VARIANTS.size());
+
+        BLOCKS.register(modBus);
+        ITEMS.register(modBus);
+        TABS.register(modBus);
+        modBus.addListener(VariantRegistry::checkLootTables);
+    }
+
+    /** Builds one variant block. Runs inside NeoForge's block registry event. */
+    private static Block create(ResourceLocation id, ResourceLocation parentId, VariantShape shape) {
+        Block parent = BuiltInRegistries.BLOCK.getOptional(parentId).orElseThrow(() ->
+                new IllegalStateException("Parent block " + parentId + " doesn't exist. Did Chipped change? Rerun runDiscover."));
+
+        // Copy everything from the parent: hardness, blast resistance, sound, light,
+        // map color, tool requirement, transparency flags.
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.ofFullCopy(parent);
+
+        // ofFullCopy also copies the parent's loot-table override, and every Chipped
+        // block uses noLootTable() (Chipped makes its blocks drop themselves with a
+        // mixin that only covers the "chipped" namespace). Copied as-is, our variants
+        // would drop nothing. Properties has no public way to clear it in 1.21.1,
+        // so the block classes set their own table, chipped_variants:blocks/<id>.
+        ResourceKey<LootTable> lootTable = ResourceKey.create(Registries.LOOT_TABLE, id.withPrefix("blocks/"));
+
+        // Map color and light level are functions of the block state, and Minecraft
+        // runs them while building each of our states. A parent's function can read
+        // its own properties: logs pick their map color from "axis". Our slab has no
+        // "axis", so the copied function would crash. Freeze both to the values of
+        // the parent's default state instead.
+        BlockState parentState = parent.defaultBlockState();
+        MapColor mapColor = parentState.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
+        int light = parentState.getLightEmission();
+        props.mapColor(mapColor).lightLevel(state -> light);
+
+        return switch (shape) {
+            case SLAB -> new VariantSlabBlock(parent, props, lootTable);
+            case STAIRS -> new VariantStairBlock(parent, props, lootTable);
+        };
+    }
+
+    /**
+     * Safety check: every variant must use its own loot table
+     * (chipped_variants:blocks/<id>). The first test run without the fix in
+     * create() failed here for all 10,682 variants, so this guards a real trap:
+     * we find out at startup instead of from players losing blocks.
+     */
+    private static void checkLootTables(FMLCommonSetupEvent event) {
+        List<String> wrong = new ArrayList<>();
+        for (Registered v : VARIANTS) {
+            ResourceLocation expected = v.block().getId().withPrefix("blocks/");
+            ResourceLocation actual = v.block().get().getLootTable().location();
+            if (!actual.equals(expected)) wrong.add(v.block().getId() + " -> " + actual);
+        }
+        if (!wrong.isEmpty()) {
+            throw new IllegalStateException(wrong.size() + " variants inherited a parent's loot table, e.g. "
+                    + wrong.subList(0, Math.min(5, wrong.size())));
+        }
+    }
+}

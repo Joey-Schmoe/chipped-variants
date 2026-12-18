@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import io.github.joeyschmoe.chippedvariants.datagen.DataGenerators;
+import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -21,7 +22,9 @@ public class ChippedVariants {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public ChippedVariants(IEventBus modEventBus, ModContainer modContainer) {
-        // Block, item and creative-tab registration is added here in Phase 1.
+        // Variant blocks, items and the creative tab, from variants.json.
+        // runDiscover may run before the list exists, so only it tolerates a missing list.
+        VariantRegistry.register(modEventBus, Boolean.getBoolean(DataGenerators.DISCOVER_PROPERTY));
 
         // Data generation (runDiscover / runData only; never fires in a normal game).
         modEventBus.addListener(DataGenerators::gatherData);
