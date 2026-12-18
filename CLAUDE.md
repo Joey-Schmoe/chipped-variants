@@ -1,0 +1,297 @@
+# chipped-variants — Project Handover
+
+Handover from the planning session (Dec 17, 2026) to the development sessions. Read all of it before writing code. Sections 9 and 10 are rules, not suggestions.
+
+---
+
+## 1. Goal
+
+Build a **personal-use NeoForge 1.21.1 mod** that adds **slab, stair and vertical-slab variants of Chipped blocks**. The variants must:
+
+- render **Athena connected textures** correctly, and connect to their parent blocks;
+- render correctly in **Distant Horizons LODs**;
+- place vertical slabs **exactly like Quark's vertical slabs**.
+
+The mod also adds a **hotkey that opens a crafting menu for the item under the mouse cursor**, for both Chipped blocks and the new variants.
+
+It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed because copycat blocks render wrong in Distant Horizons (magenta / missing textures) and because of crash and server issues on its tracker. Removing it is a separate modpack task, not part of this repo.
+
+### Requirements
+
+| Priority | Requirement |
+|---|---|
+| Need | Stair and slab variants of Chipped blocks |
+| Need | Correct LOD rendering of the variants in Distant Horizons |
+| Strong want | Vertical slab variants that place, rotate, double and waterlog like Quark's vertical slabs |
+| Strong want | Craft from the inventory with a hotkey. Opens the menu prefilled with the item under the mouse cursor (see section 5.5) |
+| Revisit later | Walls. Add them if they fit the system easily; if they're hard, they're low priority |
+| Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
+| Out of scope | Step variants (the Create copycat step shape) |
+| Out of scope | Dynamic variant generation for any block or mod. Keep the block list in one place so it could be added later, but don't build it |
+
+---
+
+## 2. Project facts
+
+- **Mod ID:** `chipped_variants` (decided Dec 17, 2026). NeoForge mod IDs must match `[a-z][a-z0-9_]{1,63}`, so no hyphens. The repo and display name can be `chipped-variants`. The name may change later. Changing the **mod ID** after blocks are placed in the world deletes them, so settle it before the first build goes on the server.
+- **Repo:** public on GitHub under `Joey-Schmoe`, MIT license.
+- **Distribution:** GitHub releases, added to the pack with `packwiz url add`. **Never** publish to CurseForge or Modrinth, and never open PRs on other people's projects (ChippedExtras, Vertical Slabs Everywhere, etc.). Mark the README as *personal, unsupported, not affiliated with Chipped or ChippedExtras*.
+- **Developer:** a hobbyist with basic programming knowledge. Learning matters as much as the result. They have built one NeoForge 1.21.1 mod before (Create: Resource Tweaks, a data-only mod), so the MDK workflow is familiar.
+- **Dev machine:** Windows desktop with an RTX 5070, running Claude Code locally. It can build with Gradle and launch the real client.
+
+---
+
+## 3. Modpack context (SchmoeCraft)
+
+- Repo: https://github.com/Joey-Schmoe/SchmoeCraft. packwiz, Modrinth-first. It runs on Unraid in `itzg/minecraft-server`, with players connecting over Tailscale.
+- **NeoForge 1.21.1.** Relevant mods already in the pack:
+  - **Chipped 4.0.2**, with Resourceful Lib and Athena. Chipped is All Rights Reserved and hasn't been updated since Oct 2024, so it's a stable target.
+  - **Quark + Zeta.** The vertical slabs module **is enabled**.
+  - **Create 6.0.10** (still has its own copycats).
+  - **Distant Horizons.**
+  - EMI with TooManyRecipeViewers, Sodium 0.8.12+, Iris (optional), Create Aeronautics / Sable.
+- **The server world is permanent.** Anything that requires a new world is a last resort. Every block this mod registers becomes a permanent part of that world: removing the mod, or removing a block from the mod, deletes every placed copy.
+- Backups: Simple Backups (3 rotating) plus manual downloads. There's no test server yet; it's an open task in the pack's `decisions.md`.
+- The pack's `decisions.md` direction applies: Vanilla+ around Create, and mods that do one specific thing.
+
+### Planned companion mod (separate jar, unmodified)
+
+- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (not yet in the pack), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register. It's optional and covers non-Chipped slabs. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
+  - VSE skips any material that already has a block ending in `_vertical_slab`. **Name our vertical slabs `<base>_vertical_slab`** so VSE skips them. Also add `chipped_variants` to VSE's `skipped_mods` config as a backstop.
+
+### Rejected alternatives (don't re-propose without a new reason)
+
+- **ShapeGen:** it brings unwanted global changes (recipe rebalancing, stonecutter overhaul).
+- **Keeping Copycats+ and writing a DH compat:** that leaves the crash issues in place, and copycats aren't real variant items.
+- **Publicly porting ChippedExtras:** the developer doesn't want to maintain a public port or submit PRs.
+- **Double Slabs:** GPL-3.0, looks unmaintained on NeoForge 1.21.1, and slab stacking was dropped from scope.
+
+---
+
+## 4. Technical findings from planning
+
+### 4.1 ChippedExtras: the reference implementation
+
+Source: https://github.com/puredoom/ChippedExtras. It's Forge 1.20.1, ForgeGradle 6, Java 17, about 1,000 lines in 13 Java files.
+
+How it works:
+1. A **datagen** step, `ChippedDiscoveryProvider`, scans the block registry for `chipped:*` blocks and writes `assets/chippedexttras/generated/registry.json` (base, slab, stairs, wall IDs).
+2. The same datagen run produces models, blockstates, recipes, loot tables, block tags and lang entries.
+3. At startup, `GeneratedRegistry.bootstrapFromJson()` reads `registry.json` and registers `FixedSlabBlock`, `FixedStairBlock` and `FixedWallBlock`, plus their BlockItems.
+4. The README says to run `runData` before compiling.
+
+Flaws to fix, not copy:
+- **The filter is too narrow.** It only keeps names with `brick`, `stone` or `tile` tokens, and excludes dripstone, bars, lamps, lanterns, torches and tables. Planks, wood, glass and the other families get nothing.
+- **Properties are hardcoded:** strength 1.5/6.0 and `MapColor.STONE` for everything. Only the sound comes from the parent.
+- **Models are plain JSON pointing at textures,** so Athena connected textures are lost (4.2).
+- The repo is v1.2 but the released jar is v1.4, so the repo may lag the release.
+- The license is inconsistent: the repo LICENSE is MIT, CurseForge says EPL-2.0, and `mods.toml` says ARR. We only borrow ideas and small patterns, and our repo is MIT. Credit ChippedExtras in the README.
+
+Using it as a design reference is fine. A clean rewrite on NeoForge 1.21.1 APIs is preferred over a mechanical port.
+
+### 4.2 Athena connected textures: the core rendering problem
+
+Read in Athena's source (`terrarium-earth/Athena`, `CtmUtils`):
+
+- Athena decides connections through NeoForge's **`getAppearance(...)`** on both blocks. Two blocks connect only if the neighbor's appearance resolves to the **same block** as this block's appearance (`otherStateAppearance.is(stateAppearance.getBlock())`).
+
+Read in Create's source (`mc1.21.1/dev`, `content/decoration/copycat/CopycatBlock.java`):
+
+- `CopycatBlock` **overrides `getAppearance()` to return its material**, so Athena treats a copycat holding Chipped bricks as Chipped bricks.
+- Create's copycat **model** reuses the material's actual baked model (Athena's connected model included) and trims its quads to the copycat's shape.
+- `isIgnoredConnectivitySide(...)` stops faces from connecting where they shouldn't, e.g. the recessed top face of a bottom slab.
+
+**The fix, in two parts for every variant block:**
+1. **Appearance:** override `getAppearance()` to return the parent block's default state. It's simpler than copycats because the parent is fixed, with no block entity needed. Add an equivalent of `isIgnoredConnectivitySide` for faces that aren't flush with a full-block boundary.
+2. **Wrapper model:** a custom baked model, registered through a NeoForge custom model loader, that wraps the **parent block's baked model**:
+   - delegates `getQuads` and model data to it, using the variant's own level and position so neighbor checks run from the variant;
+   - trims and repositions the quads to the slab, stair or vertical-slab shape;
+   - copies render type and tint from the parent.
+
+   Create's copycat model classes are the reference. **Create is MIT-licensed**, so adapting its code is allowed with attribution.
+
+Because the parent never changes, the wrapper can always return real quads, even when no level data is available. That's also why it should work in **Distant Horizons**, where copycats render magenta because they have no visible model until block data supplies one. This is an inference; it must be tested (phase checks below).
+
+### 4.3 Vertical slabs and Quark compatibility
+
+- Vertical Slabs Everywhere gets Quark-identical behavior by **extending Quark's vertical slab block class**. Our vertical slab does the same: subclass Quark's vertical slab block, and add our `getAppearance()` override and wrapper model. Read VSE's source for the exact class names and how it registers and tags blocks (`quark:vertical_slab`, `c:vertical_slabs`, `c:slabs`).
+- This makes **Quark + Zeta hard dependencies** (both already in the pack).
+- Why VSE alone isn't enough: its blocks don't override `getAppearance()`, and its models inherit the parent slab's JSON model. So Chipped vertical slabs from it would likely lose connected textures (unverified).
+
+### 4.4 Chipped workbench menus: the hotkey foundation
+
+The developer confirmed this from Chipped's source. Workbenches and Chipped's **Saw** item (a portable workbench) both open the menu with:
+
+```java
+player.openMenu(new WorkbenchMenuProvider(getName()));        // workbench block
+player.openMenu(new WorkbenchMenuProvider(getName(stack)));   // Saw item
+```
+
+There's no block position, so no "standing next to the block" check. Since Chipped 3.1.0, **every workbench can craft every Chipped block**. A server-side handler can open `WorkbenchMenuProvider` directly. Check its constructor and the menu's input slot in Chipped's 1.21.1 jar. Call Chipped's API as a dependency; **never copy Chipped code or assets** (ARR).
+
+### 4.5 Licenses
+
+| Piece | License | Use |
+|---|---|---|
+| This mod | MIT | — |
+| ChippedExtras | MIT (repo) / conflicting elsewhere | Design reference, credited |
+| Create (copycat code) | MIT | Adapt the wrapper-model and appearance approach, with attribution |
+| Vertical Slabs Everywhere | MIT | Separate unmodified jar; read as reference |
+| Chipped, Athena | Chipped is ARR | Dependency only, no copying. Generated models reference Chipped resources by ID and never copy textures |
+| Quark, Zeta | Own licenses | Dependency only |
+
+---
+
+## 5. Architecture
+
+One mod, organized by module:
+
+### 5.1 Block list (single source of truth)
+- Datagen discovery in the ChippedExtras style: scan `chipped:*` at `runData` time and write a generated list of base block, enabled shapes and variant IDs.
+- Replace the token filter with a **capability-based filter**:
+  - include full-cube, non-block-entity, non-functional blocks;
+  - exclude workbenches, lamps, lanterns, torches, bars, panes, doors, trapdoors, plants, leaves and anything already slab- or stair-shaped;
+  - plus a small explicit include/exclude list for edge cases.
+- Log counts per family at datagen. The list is reviewed by a human before shipping.
+- IDs are deterministic and never change: `chipped_variants:<chipped_path>_slab`, `_stairs`, `_vertical_slab`.
+
+### 5.2 Registration
+- Read the generated list at startup and register blocks and items with NeoForge 1.21.1 APIs (`DeferredRegister.createBlocks/createItems`, `DeferredBlock`).
+- Properties copy the parent: start from `BlockBehaviour.Properties.ofFullCopy(parent)`. **Verify** it doesn't carry over anything that breaks variants, such as the parent's loot table reference in 1.21. If it does, override.
+- Creative tab: our own tab, grouped by base block.
+
+### 5.3 Variant block classes
+- Slab and stair classes extend vanilla `SlabBlock` / `StairBlock`. The vertical slab extends Quark's vertical slab block (4.3).
+- Each class overrides `getAppearance()` (4.2) and handles transparency and pillar-axis parents. Some Chipped blocks are rotatable or pillar-like, and some are glass.
+
+### 5.4 Models and data
+- Blockstates point at the custom wrapper loader (`chipped_variants:variant`) with the parent block ID and shape as parameters. There are no texture references.
+- Datagen also produces:
+  - **Loot:** slabs drop 2 when doubled.
+  - **Tags:** mineable tool tags copied from the parent; vanilla/`c:` slab and stair tags; Quark vertical-slab tags.
+  - **Recipes:** standard crafting (3 blocks → 6 slabs, 6 blocks → 4 stairs, 3 slabs → 3 vertical slabs and back, as Quark does), plus **stonecutter recipes for our variants only**. Never change existing recipes or stonecutter behavior.
+  - **Lang names:** derived from the parent's name.
+
+### 5.5 Hotkey crafting
+- **Behavior:** works like EMI's "Show Recipes" key. In any inventory or container screen, the player hovers an item and presses the hotkey (rebindable, no default conflict with EMI). The crafting menu opens **prefilled with that item**.
+- **Client:** a keybind handled while an `AbstractContainerScreen` is open. Read the hovered slot and send a packet with the slot reference.
+- **Server:**
+  - validate the slot and stack (it must belong to the player's inventory or the open menu, and must be a supported item);
+  - open the menu;
+  - move the stack into the menu's input slot.
+- **Which menu:**
+  - **Chipped block** (an item in Chipped's recipes): open Chipped's `WorkbenchMenuProvider`.
+  - **Our variant, or a base block with variants:** open a small **shapes menu** of our own. Input slot plus a list of available shapes, like a stonecutter, using our stonecutter-style recipes.
+  - **Do not add entries to Chipped's menu.** It's already cluttered. A collapsible panel layered on Chipped's screen is a possible later polish; the separate shapes menu comes first.
+  - Open question for implementation: what happens when an item is both a Chipped block and has variants, e.g. a modifier key, or a toggle inside the menu.
+- Nothing else uses the item if the hotkey is pressed with nothing hovered.
+
+---
+
+## 6. Phased plan
+
+Each phase ends with its checks passing and a commit the developer reviews. Don't start the next phase with a failing check.
+
+**Phase 0: Environment**
+- NeoForge 1.21.1 MDK (ModDevGradle), Java 21, MIT LICENSE, README, `.gitignore`.
+- Dependencies from the Modrinth Maven: Chipped (NeoForge 1.21.1 4.0.2), Resourceful Lib, Athena, Quark, Zeta. **Check the current versions** in the pack's `mods/*.pw.toml` and match them.
+- Check: `runClient` launches with Chipped and Quark loaded; `runData` and `build` succeed on an empty mod.
+
+**Phase 1: Slabs and stairs, plain models**
+- Discovery, generated list, registration, plain JSON models (temporary), loot, tags, recipes, lang.
+- Check: a dev world places slabs and stairs for several families (stone, wood/planks, glass, a rotatable concrete); breaking them drops the right items; recipes appear in EMI; `runServer` loads with a client connected. Review the discovery counts.
+
+**Phase 2: Wrapper models and appearance (highest risk)**
+- Custom model loader, wrapper baked model, `getAppearance()` overrides, flush-face rules. Use Create's copycat code as the reference.
+- Check:
+  - a connected-texture Chipped block's slab connects to an adjacent full block, and slabs connect to slabs;
+  - non-flush faces don't wrongly connect;
+  - translucent and cutout parents render correctly;
+  - tinted parents keep their tint;
+  - **Distant Horizons** renders the variants with correct colors at LOD distance.
+- Test on the dev client with DH, and with Iris both on and off.
+
+**Phase 3: Vertical slabs**
+- Subclass Quark's vertical slab with appearance and wrapper support; recipes and tags.
+- Check:
+  - placement, rotation, doubling and waterlogging match a Quark vanilla vertical slab side by side;
+  - connected textures work;
+  - with Vertical Slabs Everywhere installed, it creates **no** duplicates for our blocks.
+
+**Phase 4: Hotkey and shapes menu**
+- Keybind, packet, server validation, Chipped menu opening, the shapes menu.
+- Check:
+  - works from the player inventory and from a container (chest) screen;
+  - the stack moves correctly with no duplication or loss, including stacks >1 and a full inventory on close;
+  - multiplayer works on the dev server;
+  - no conflict with EMI's key.
+
+**Phase 5: Pack integration**
+- Test against a **copy of the server world** with the full pack, including the Copycats+ removal and Vertical Slabs Everywhere + Moonlight.
+- Check: startup time and memory against the baseline, no log errors, LODs correct.
+- Cut a GitHub release and add it with `packwiz url add` in a pack branch.
+
+**Revisit after Phase 3: Walls.** Add `_wall` only if it fits the same pattern without much new code. Wall shapes connect differently, and the wrapper has to cut quads for posts and sides.
+
+---
+
+## 7. Testing and world-safety rules
+
+- Never test on the live world. Use the dev world, then a **copy** of the server world.
+- Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
+- Freeze the mod ID and variant ID scheme before the first server deployment. After that, never rename or remove a registered block without an explicit migration plan agreed with the developer.
+- After discovery-filter changes, diff the generated list. Removed entries mean blocks deleted from the world.
+
+---
+
+## 8. Version notes and gotchas
+
+- Forge 1.20.1 → NeoForge 1.21.1 API differences to expect when reading ChippedExtras:
+  - `net.minecraftforge` → `net.neoforged`;
+  - `RegistryObject` → `DeferredHolder` / `DeferredBlock`;
+  - `ForgeRegistries.BLOCKS` → `BuiltInRegistries.BLOCK`;
+  - `new ResourceLocation(a, b)` → `ResourceLocation.fromNamespaceAndPath(a, b)`;
+  - the mod constructor receives `IEventBus`;
+  - `mods.toml` → `neoforge.mods.toml`;
+  - datagen providers take a `HolderLookup.Provider`; recipe providers use `RecipeOutput`;
+  - data folders are singular (`recipe/`, `loot_table/`, `tags/block/`).
+- These are from memory. Check NeoForge's official primers and docs when anything doesn't compile.
+- Versions and compatibility change often. Check current information before trusting memory, especially Chipped, Athena, Quark, Zeta and Distant Horizons versions and APIs.
+- Create Collision Crashfix is in the pack because of a Create 6.0.10 crash. It's unrelated, but don't be surprised by it in logs.
+
+---
+
+## 9. Working agreement for the AI
+
+- **Explain changes at a basic level.** Say what a piece of code does and why, assuming basic programming knowledge. Learning is a goal.
+- **Small, reviewable steps.** One logical change per commit. Show diffs and wait for approval before committing. No large unreviewed rewrites.
+- **Be direct.** If an approach in this document turns out to be wrong, say so with the reason and propose the better option. Don't patch around it silently.
+- **Don't touch the SchmoeCraft pack repo or server** without asking. That includes `decisions.md`, `mods/` and configs.
+- **No publishing:** no CurseForge or Modrinth uploads, no PRs or issues on third-party repos.
+- **For crashes:** work from the `Caused by` chain and the top of the stack trace. If a full log is pasted, use the relevant part and say what to trim next time.
+- Before large or long-running operations (many tool calls, big refactors, long builds), say what you'll do and wait for a go-ahead.
+- At the end of each session that changed something, give a short status update for this file (section 10).
+
+---
+
+## 10. Status
+
+- [x] Planning complete (Dec 17, 2026)
+- [ ] Phase 0: environment
+- [ ] Phase 1: slabs and stairs
+- [ ] Phase 2: wrapper models and appearance
+- [ ] Phase 3: vertical slabs
+- [ ] Phase 4: hotkey and shapes menu
+- [ ] Phase 5: pack integration
+- [ ] Walls: revisit after Phase 3
+
+---
+
+## 11. Sources
+
+- ChippedExtras: https://github.com/puredoom/ChippedExtras · https://www.curseforge.com/minecraft/mc-mods/chippedextras
+- Athena: https://github.com/terrarium-earth/Athena (`common/.../api/client/utils/CtmUtils.java`)
+- Create (copycats): https://github.com/Creators-of-Create/Create, branch `mc1.21.1/dev`, `src/main/java/com/simibubi/create/content/decoration/copycat/`
+- Vertical Slabs Everywhere: https://github.com/jim7061/vertical-slabs-everywhere · https://modrinth.com/mod/vertical-slabs-everywhere
+- Chipped: https://modrinth.com/mod/chipped
+- SchmoeCraft pack: https://github.com/Joey-Schmoe/SchmoeCraft
