@@ -78,6 +78,11 @@ neoForge {
     runs {
         client {
             client()
+            // A separate game folder, to try other mod versions without touching the normal dev world:
+            // ./gradlew runClient -PtestDir=dh34 -Pdistanthorizons_version=<Modrinth version ID>
+            if (providers.gradleProperty('testDir').present) {
+                gameDirectory = project.file("run/${providers.gradleProperty('testDir').get()}")
+            }
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
@@ -172,7 +177,14 @@ dependencies {
     // Same versions as the pack. None of them are referenced by our code.
     localRuntime "maven.modrinth:emi:${emi_version}"
     localRuntime "maven.modrinth:distanthorizons:${distanthorizons_version}"
-    localRuntime "maven.modrinth:sodium:${sodium_version}"
+    // Sodium's jar is only a starter; the real mod is a second jar inside it. As a normal dependency
+    // the dev client picks the starter and draws without Sodium. On the launcher's classpath the
+    // starter runs first and loads the real mod, as in a normal install. Client only.
+    clientAdditionalRuntimeClasspath "maven.modrinth:sodium:${sodium_version}"
+    // Iris (shaders) only when asked for: ./gradlew runClient -Piris
+    if (providers.gradleProperty('iris').present) {
+        localRuntime "maven.modrinth:iris:${iris_version}"
+    }
 
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
