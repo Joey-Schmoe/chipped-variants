@@ -27,22 +27,32 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  *    (Chipped adds its plank variants there); this gives furnace fuel and
  *    other wood behavior;
  *  - a copy of the parent's tool tags, so the variant needs the same tool and
- *    mines at the same speed.
+ *    mines at the same speed;
+ *  - a copy of a few behavior tags Chipped uses (see COPIED).
  */
 public class VariantBlockTagsProvider extends BlockTagsProvider {
-    /** Tags copied from parent to variant. Only tool-related tags; others (e.g. minecraft:ice) don't fit a slab. */
+    /**
+     * Tags copied from parent to variant. Tool tags, plus the behavior tags Chipped
+     * puts its blocks in that still make sense for a slab or stair:
+     *  - dragon_immune (obsidian): the Ender Dragon can't break it;
+     *  - infiniburn_overworld (netherrack): fire on top never goes out;
+     *  - impermeable (glass): water drips don't pass through.
+     * Left out on purpose: minecraft:ice (ice-specific mob and melting rules) and
+     * minecraft:wool (vibration rules for full wool blocks).
+     */
     private static final List<TagKey<Block>> COPIED = List.of(
             BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.MINEABLE_WITH_AXE,
             BlockTags.MINEABLE_WITH_SHOVEL, BlockTags.MINEABLE_WITH_HOE,
             BlockTags.NEEDS_STONE_TOOL, BlockTags.NEEDS_IRON_TOOL, BlockTags.NEEDS_DIAMOND_TOOL,
-            BlockTags.SWORD_EFFICIENT);
+            BlockTags.SWORD_EFFICIENT,
+            BlockTags.DRAGON_IMMUNE, BlockTags.INFINIBURN_OVERWORLD, BlockTags.IMPERMEABLE);
 
     private final ParentTags parentTags;
 
     public VariantBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                                     ExistingFileHelper files) {
         super(output, lookup, ChippedVariants.MOD_ID, files);
-        this.parentTags = new ParentTags(files);
+        this.parentTags = ParentTags.blocks(files);
     }
 
     @Override

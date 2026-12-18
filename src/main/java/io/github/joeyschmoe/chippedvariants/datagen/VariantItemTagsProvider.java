@@ -3,6 +3,7 @@ package io.github.joeyschmoe.chippedvariants.datagen;
 import java.util.concurrent.CompletableFuture;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -11,13 +12,21 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
- * Item tags, copied from the block tags: recipes and furnace fuel look at
- * item tags (e.g. #minecraft:wooden_slabs burns as fuel), not block tags.
+ * Item tags. Most are copied from the block tags: recipes and furnace fuel look
+ * at item tags (e.g. #minecraft:wooden_slabs burns as fuel), not block tags.
+ *
+ * minecraft:non_flammable_wood is item-only, so it's copied from the parent's
+ * item instead. Chipped puts its crimson and warped planks in it, and NeoForge's
+ * furnace fuel list removes everything in it; without it our crimson and warped
+ * slabs and stairs would burn as fuel (they're in wooden_slabs / wooden_stairs).
  */
 public class VariantItemTagsProvider extends net.minecraft.data.tags.ItemTagsProvider {
+    private final ParentTags parentItemTags;
+
     public VariantItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup,
                                    CompletableFuture<TagLookup<Block>> blockTags, ExistingFileHelper files) {
         super(output, lookup, blockTags, ChippedVariants.MOD_ID, files);
+        this.parentItemTags = ParentTags.items(files);
     }
 
     @Override
@@ -26,5 +35,15 @@ public class VariantItemTagsProvider extends net.minecraft.data.tags.ItemTagsPro
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
+
+        int nonFlammable = 0;
+        for (VariantRegistry.Registered v : VariantRegistry.variants()) {
+            // A block's item has the same ID as the block, so the parent's block ID works here.
+            if (parentItemTags.contains(ItemTags.NON_FLAMMABLE_WOOD.location(), v.entry().parent())) {
+                tag(ItemTags.NON_FLAMMABLE_WOOD).add(v.item().get());
+                nonFlammable++;
+            }
+        }
+        ChippedVariants.LOGGER.info("Item tags: {} variants in minecraft:non_flammable_wood", nonFlammable);
     }
 }

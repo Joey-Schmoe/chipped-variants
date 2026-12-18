@@ -17,8 +17,9 @@ import net.minecraft.server.packs.resources.Resource;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 /**
- * Answers "which blocks are in this block tag?" during datagen, by reading the
- * tag files the way the game does.
+ * Answers "which blocks (or items) are in this tag?" during datagen, by reading
+ * the tag files the way the game does. One instance reads one kind of tag:
+ * ParentTags.blocks(...) reads tags/block/, ParentTags.items(...) reads tags/item/.
  *
  * Tags aren't loaded in a data run (they come from data packs when a world
  * loads), so we read the JSON ourselves from every pack datagen can see:
@@ -32,24 +33,37 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  */
 final class ParentTags {
     private final ExistingFileHelper files;
+    /** The tag folder: "block" or "item". */
+    private final String folder;
     private final Map<ResourceLocation, Set<ResourceLocation>> cache = new HashMap<>();
 
-    ParentTags(ExistingFileHelper files) {
+    private ParentTags(ExistingFileHelper files, String folder) {
         this.files = files;
+        this.folder = folder;
     }
 
-    /** True if the block is in the tag, directly or through nested tags. */
-    boolean contains(ResourceLocation tag, ResourceLocation block) {
-        return blocks(tag, new HashSet<>()).contains(block);
+    /** Reads block tags (data/<namespace>/tags/block/). */
+    static ParentTags blocks(ExistingFileHelper files) {
+        return new ParentTags(files, "block");
     }
 
-    private Set<ResourceLocation> blocks(ResourceLocation tag, Set<ResourceLocation> visiting) {
+    /** Reads item tags (data/<namespace>/tags/item/). A block's item has the same ID as the block. */
+    static ParentTags items(ExistingFileHelper files) {
+        return new ParentTags(files, "item");
+    }
+
+    /** True if the ID is in the tag, directly or through nested tags. */
+    boolean contains(ResourceLocation tag, ResourceLocation id) {
+        return members(tag, new HashSet<>()).contains(id);
+    }
+
+    private Set<ResourceLocation> members(ResourceLocation tag, Set<ResourceLocation> visiting) {
         Set<ResourceLocation> cached = cache.get(tag);
         if (cached != null) return cached;
         if (!visiting.add(tag)) return Set.of(); // a tag that includes itself; the game rejects these anyway
 
         Set<ResourceLocation> result = new HashSet<>();
-        ResourceLocation file = tag.withPath(path -> "tags/block/" + path + ".json");
+        ResourceLocation file = tag.withPath(path -> "tags/" + folder + "/" + path + ".json");
         for (Resource resource : files.getResourceStack(file, PackType.SERVER_DATA)) {
             JsonObject json = readJson(resource, file);
             if (json.has("replace") && json.get("replace").getAsBoolean()) result.clear();
@@ -57,7 +71,7 @@ final class ParentTags {
                 // An entry is "id" / "#tag", or {"id": "...", "required": false} for optional ones.
                 String entry = value.isJsonObject() ? value.getAsJsonObject().get("id").getAsString() : value.getAsString();
                 if (entry.startsWith("#")) {
-                    result.addAll(blocks(ResourceLocation.parse(entry.substring(1)), visiting));
+                    result.addAll(members(ResourceLocation.parse(entry.substring(1)), visiting));
                 } else {
                     result.add(ResourceLocation.parse(entry)); // "stone" means minecraft:stone
                 }

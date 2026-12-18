@@ -42,7 +42,7 @@ public class VariantRecipeProvider extends RecipeProvider {
     public VariantRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries,
                                  ExistingFileHelper files) {
         super(output, registries);
-        this.parentTags = new ParentTags(files);
+        this.parentTags = ParentTags.blocks(files);
     }
 
     @Override
