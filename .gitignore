@@ -35,6 +35,7 @@ bin/
 run/
 !**/src/**/run/
 **/src/generated/**/.cache/
+**/src/discovery/.cache/
 repo/
 !**/src/**/repo/
 

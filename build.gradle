@@ -23,7 +23,12 @@ sourceSets.main.resources {
 
     // Exclude common development only resources from finalized outputs
     exclude("**/*.bbmodel") // BlockBench project files
-    exclude("src/generated/**/.cache") // datagen cache files
+    // Datagen cache folders. Patterns are relative to each resource folder, so the MDK's
+    // original "src/generated/**/.cache" never matched and an empty .cache/ got into the jar.
+    exclude(".cache", ".cache/**")
+
+    // The block list written by runDiscover. Read at startup to register blocks.
+    srcDir('src/discovery/resources')
 }
 
 repositories {
@@ -91,6 +96,17 @@ neoForge {
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        // Scans Chipped and writes the block list (src/discovery/resources/chipped_variants/variants.json)
+        // plus a review report (src/discovery/report.txt). Run it after changing DiscoveryRules or
+        // updating Chipped, then diff the list: a removed line deletes blocks from worlds.
+        // It gets its own output folder because datagen deletes files in its output folder
+        // that it didn't write itself.
+        discover {
+            data()
+            systemProperty 'chipped_variants.discover', 'true'
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/discovery/').getAbsolutePath()
         }
 
         // applies to all the run configs above
