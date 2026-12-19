@@ -226,7 +226,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - Check: startup time and memory against the baseline, no log errors, LODs correct.
 - Cut a GitHub release and add it with `packwiz url add` in a pack branch.
 
-**Design session, before Phase 5:** design and build the pattern swapper. Notes in section 10. Walls (Dec 18, 2026) and steps (Dec 19, 2026) were dropped.
+**Design session, before Phase 5:** done (Dec 19, 2026). The version 1 features it settled are listed in section 10 and come before Phase 5. Walls (Dec 18, 2026) and steps (Dec 19, 2026) were dropped.
 
 ---
 
@@ -303,7 +303,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Loot check at server start:** logs an error if any variant's loot file didn't load (e.g. `runData` not rerun after `runDiscover`).
     - **Glass variants** repeat vanilla `TransparentBlock`'s three overrides (skylight passes, no shading, empty visual shape). Confirmed in game.
     - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
-  - **Known limit:** variants of horizontal (`DirectionBlock`, 96) and pillar (549) parents only show the parent's default orientation.
+  - **Known limit:** variants of horizontal (`DirectionBlock`, 96) and pillar (549) parents only show the parent's default orientation. To be fixed in version 1 (`docs/rotation-design.md`).
 - [x] Phase 2: wrapper models and appearance (Dec 18, 2026)
   - **Where things are:** `client/model/` has the wrapper (`VariantBakedModel`), shapes as eighth-blocks (`Octants`), face cutting (`QuadClipper`) and the model file reader (`VariantModelLoader`). `variant/` has the connection rule (`Appearance`) and glass face hiding (`FaceHiding`); both run on the server too. The reasons are in `docs/phase2-design.md`; its sections 11-13 say where the code differs from the plan.
   - **Rules to keep:**
@@ -367,17 +367,22 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Dedicated server tested by the developer** (dev server, client running the built jar): vertical slabs on every side and on top, doubling, 2 drops, water in and out, connections between parent and all three shapes, and everything in place after rejoining.
     - The client needs our jar too, or NeoForge refuses the connection ("Channel of mod "Chipped Variants" failed to connect").
     - `runServer` doesn't accept typed commands. To use commands, comment out `programArgument '--nogui'` in `build.gradle` for the session; the server then opens a window with a command box.
-- [ ] Design and feature session, before Phase 5 (started Dec 18, 2026)
+- [x] Design and feature session, before Phase 5 (Dec 18-19, 2026). The version 1 feature set is settled; nothing from it is built yet
   - **Memory cost by part is measured** (Dec 19): `docs/memory-results.md`. In the dev setup the mod costs about 241 MB on a dedicated server and 365 MB on a client in a world. Three quarters of that is the blocks themselves, not recipes. The full pack's +620 MB isn't fully explained.
   - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it; set and test it in Phase 5.
   - **Stairs → block recipes stay** (decided Dec 19): they cost 13 MB on a client and 9 MB on the server.
   - **Pattern swapper: designed, ready to build** (its own session, on a feature branch). The item is the Chipped Chisel, `chipped_variants:chipped_chisel`. Read `docs/swapper-design.md` first: its section 8 has the build steps and section 9 what to revisit before the release. Nothing is built.
   - **Design pass** (Dec 19):
-    - **No config for turning families off.** It would delete placed blocks, and server and clients would need the same settings. Trim the block list before the first release instead.
+    - **No config for turning families off.** It would delete placed blocks, and server and clients would need the same settings.
     - **Vertical Slabs Everywhere goes in the pack,** as planned. Quark stays in the pack too.
     - **Later, not for version 1:** our own vertical slab instead of Quark's, so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. We'd also have to replace Quark's tags and its slabs → block recipe.
     - **In version 1, before the chisel:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs get a bark/wood choice, set with the chisel. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
     - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
+- [ ] Version 1 features. Suggested order:
+  1. Try today's build on a Create contraption, in a schematic, and on an Aeronautics / Sable ship, before building on top of it.
+  2. New block families, pattern direction and inner wood (`docs/rotation-design.md`).
+  3. Chipped Chisel (`docs/swapper-design.md`), which uses the direction work.
+  4. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.
 - [ ] Phase 5: pack integration
 
 ---
