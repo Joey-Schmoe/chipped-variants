@@ -29,7 +29,7 @@ import net.minecraft.data.PackOutput;
  *    Committed for review, not packed into the jar.
  */
 public class DiscoveryProvider implements DataProvider {
-    /** Shapes every accepted parent gets for now. */
+    /** Shapes every accepted parent gets. */
     private static final List<VariantShape> SHAPES =
             List.of(VariantShape.SLAB, VariantShape.STAIRS, VariantShape.VERTICAL_SLAB);
 
@@ -57,7 +57,7 @@ public class DiscoveryProvider implements DataProvider {
      *   {
      *     "families": {
      *       "minecraft:stone": {
-     *         "chipped:cracked_stone": ["slab", "stairs"],
+     *         "chipped:cracked_stone": ["slab", "stairs", "vertical_slab"],
      *         ...
      *
      * Gson's pretty printer would put each shape on its own line. One line per

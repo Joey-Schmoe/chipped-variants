@@ -18,9 +18,8 @@ final class DiscoveryRules {
     private DiscoveryRules() {}
 
     /**
-     * What kind of parent a block is. Later phases need this: a pillar's slab
-     * may need its axis handled, and transparent parents need a cutout or
-     * translucent render type.
+     * What kind of parent a block is. Blocks without a kind are rejected; which kind it is
+     * only matters for the counts in report.txt.
      */
     enum Kind { PLAIN, PILLAR, HORIZONTAL, TRANSPARENT }
 
