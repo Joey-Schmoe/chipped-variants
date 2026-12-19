@@ -303,7 +303,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Loot check at server start:** logs an error if any variant's loot file didn't load (e.g. `runData` not rerun after `runDiscover`).
     - **Glass variants** repeat vanilla `TransparentBlock`'s three overrides (skylight passes, no shading, empty visual shape). Confirmed in game.
     - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
-  - **Known limit:** variants of horizontal (`DirectionBlock`, 96) and pillar (549) parents only show the parent's default orientation. To be fixed in version 1 (`docs/rotation-design.md`).
+  - **Known limit:** variants of horizontal (`DirectionBlock`, 96) and pillar (549) parents only show the parent's default orientation. Fixed in version 1, step 3.
 - [x] Phase 2: wrapper models and appearance (Dec 18, 2026)
   - **Where things are:** `client/model/` has the wrapper (`VariantBakedModel`), shapes as eighth-blocks (`Octants`), face cutting (`QuadClipper`) and the model file reader (`VariantModelLoader`). `variant/` has the connection rule (`Appearance`) and glass face hiding (`FaceHiding`); both run on the server too. The reasons are in `docs/phase2-design.md`; its sections 11-13 say where the code differs from the plan.
   - **Rules to keep:**
@@ -382,11 +382,12 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Before continuing, read `docs/version1-notes.md`** (Dec 19): research, open decisions and the build plan for the remaining steps.
   - **Step 1 done (Dec 19): 249 new parents**, from 23 families. **Current list:** 5,590 parents in 191 families → 16,770 blocks, 192 workbench groups per shape, about 106,500 generated files. Nothing was removed from the list. Passed the automatic tests; not yet looked at in game.
     - Behavior that variants do and don't take over, and the tags left out: `docs/rotation-design.md` section 5.
-  - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.** Not drawn yet: that's step 3, so in game they still show the default direction.
+  - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.**
     - All of it is in `variant/PatternState.java`. Properties: `pattern_axis`, `pattern_facing`, `bark`. **Their names are saved in worlds: freeze them with the IDs at the first release.** Never rename them to vanilla's `axis` or `facing`: from Create's code, its contraptions would then stop flipping our slabs.
     - 680,544 block states, 143,904 more than without it. Memory not measured yet.
     - Lying log variants have the bark color on maps, like the full block.
     - Tests in `PatternTests` compare with placing, turning and mirroring the full block. All planted bugs were caught. Copies for planted bugs don't need `src/generated`: tests that need data then fail, the others work.
+  - **Step 3 built (Dec 19): the model draws that direction.** Not yet looked at in game. Checked with a temporary title-screen class for all 829 parents that can be turned, in every direction: double slabs draw exactly what the full block draws in six scenes (one without world data, as Distant Horizons asks), and so do the undersides of straight stairs in two. On the old model the same check failed in every scene.
   - The test on Create contraptions, in schematics and on ships waits for the developer. Do it before the first release: problems there could change how the direction is stored. Checklist: `docs/version1-notes.md` section 6.
   - Suggested order:
   1. Try today's build on a Create contraption, in a schematic, and on an Aeronautics / Sable ship, before building on top of it.

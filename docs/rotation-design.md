@@ -1,6 +1,6 @@
 # Design: pattern direction, inner wood, and new block families
 
-Written Dec 19, 2026. **Status: built (Dec 19): section 5, and storing and placing the direction and the bark/wood choice. Not yet: drawing them, and inner wood. More detail: `version1-notes.md`.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
+Written Dec 19, 2026. **Status: built (Dec 19): section 5, and storing, placing and drawing the direction, and storing the bark/wood choice. Not yet: inner wood, so that choice has no effect yet. More detail: `version1-notes.md`.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
 
 **Principle (developer, Dec 19):** variants behave like their full block wherever possible, so using them stays intuitive.
 

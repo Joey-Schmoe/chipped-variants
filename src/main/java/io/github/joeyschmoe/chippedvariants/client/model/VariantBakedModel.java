@@ -3,6 +3,7 @@ package io.github.joeyschmoe.chippedvariants.client.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
@@ -28,28 +29,35 @@ import org.jetbrains.annotations.Nullable;
  * The model of every variant. It has no faces of its own: it asks the parent block's real
  * model for a full cube's faces and cuts them to the variant's shape.
  *
- * The parent model is always asked with the PARENT's block state. Chipped sets render types
- * (solid, translucent...) in code, per block, so asking with our own state wouldn't find them.
+ * The parent model is always asked with the PARENT's block state, the one whose pattern points the
+ * same way as ours. Chipped sets render types (solid, translucent...) in code, per block, so asking
+ * with our own state wouldn't find them.
  *
  * One model object serves all states of a block; the shape comes from the state being drawn.
  * Chunk-building threads call this at the same time, so it must not store anything that changes.
  */
 final class VariantBakedModel implements IDynamicBakedModel {
-    private final BlockState parentState;
+    private final Block parent;
     private final int itemOctants;
     private final ItemTransforms transforms;
 
     VariantBakedModel(Block parent, VariantShape shape, ItemTransforms transforms) {
-        this.parentState = parent.defaultBlockState();
+        this.parent = parent;
         this.itemOctants = Octants.ofItem(shape);
         this.transforms = transforms;
     }
 
+    /** The parent's state that points the same way as ours. An item has no state and gets the default. */
+    private BlockState parentState(@Nullable BlockState state) {
+        return state == null ? parent.defaultBlockState() : PatternState.parentState(parent, state);
+    }
+
     /**
-     * Looked up on every use (it's only a map lookup). The parent's model may not exist yet
+     * Every direction has its own model. Looked up on every use (it's only a map lookup).
+     * The parent's model may not exist yet
      * when ours is created, and remembering it too early would remember the "missing" model.
      */
-    private BakedModel parentModel() {
+    private static BakedModel modelOf(BlockState parentState) {
         return Minecraft.getInstance().getBlockRenderer().getBlockModel(parentState);
     }
 
@@ -59,7 +67,7 @@ final class VariantBakedModel implements IDynamicBakedModel {
      * texture on its top.
      */
     private BakedModel parentItemModel() {
-        return Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(parentState.getBlock().asItem());
+        return Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(parent.asItem());
     }
 
     /**
@@ -71,7 +79,7 @@ final class VariantBakedModel implements IDynamicBakedModel {
      */
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
-        return parentModel().getModelData(level, pos, state, data);
+        return modelOf(parentState(state)).getModelData(level, pos, state, data);
     }
 
     /**
@@ -82,22 +90,23 @@ final class VariantBakedModel implements IDynamicBakedModel {
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand,
                                     ModelData data, @Nullable RenderType renderType) {
         int filled = state == null ? itemOctants : Octants.of(state);
-        BakedModel parent = state == null ? parentItemModel() : parentModel();
+        BlockState parentState = parentState(state);
+        BakedModel model = state == null ? parentItemModel() : modelOf(parentState);
         List<BakedQuad> result = new ArrayList<>();
         if (side != null) {
-            addFaces(result, parent, side, Octants.outerFaces(filled, side), 0, rand, data, renderType);
+            addFaces(result, model, parentState, side, Octants.outerFaces(filled, side), 0, rand, data, renderType);
         } else {
             for (Direction direction : Direction.values()) {
-                addFaces(result, parent, direction, Octants.innerFaces(filled, direction), 0.5F, rand, data, renderType);
+                addFaces(result, model, parentState, direction, Octants.innerFaces(filled, direction), 0.5F, rand, data, renderType);
             }
         }
         return result;
     }
 
-    private void addFaces(List<BakedQuad> result, BakedModel parent, Direction side, List<Octants.Rect> rects,
-                          float inward, RandomSource rand, ModelData data, @Nullable RenderType renderType) {
+    private static void addFaces(List<BakedQuad> result, BakedModel model, BlockState parentState, Direction side,
+                                 List<Octants.Rect> rects, float inward, RandomSource rand, ModelData data, @Nullable RenderType renderType) {
         if (rects.isEmpty()) return;
-        for (BakedQuad quad : parent.getQuads(parentState, side, rand, data, renderType)) {
+        for (BakedQuad quad : model.getQuads(parentState, side, rand, data, renderType)) {
             // Asked without world data, Athena's pillar and giant models return all six sides at once.
             if (quad.getDirection() != side) continue;
             for (Octants.Rect rect : rects) {
@@ -109,35 +118,37 @@ final class VariantBakedModel implements IDynamicBakedModel {
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource rand, ModelData data) {
-        return parentModel().getRenderTypes(parentState, rand, data);
+        BlockState parentState = parentState(state);
+        return modelOf(parentState).getRenderTypes(parentState, rand, data);
     }
 
     /** For items. Without this, glass variants would be opaque in the inventory. */
     @Override
     public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) {
-        return parentItemModel().getRenderTypes(new ItemStack(parentState.getBlock()), fabulous);
+        return parentItemModel().getRenderTypes(new ItemStack(parent), fabulous);
     }
 
     @Override
     public TriState useAmbientOcclusion(BlockState state, ModelData data, RenderType renderType) {
-        return parentModel().useAmbientOcclusion(parentState, data, renderType);
+        BlockState parentState = parentState(state);
+        return modelOf(parentState).useAmbientOcclusion(parentState, data, renderType);
     }
 
     @Override
     public boolean useAmbientOcclusion() {
-        return parentModel().useAmbientOcclusion();
+        return modelOf(parent.defaultBlockState()).useAmbientOcclusion();
     }
 
     /** The texture of break and footstep particles. */
     @Override
     public TextureAtlasSprite getParticleIcon(ModelData data) {
-        return parentModel().getParticleIcon(data);
+        return modelOf(parent.defaultBlockState()).getParticleIcon(data);
     }
 
     @Override
     @SuppressWarnings("deprecation") // Older callers still use the version without model data.
     public TextureAtlasSprite getParticleIcon() {
-        return parentModel().getParticleIcon();
+        return modelOf(parent.defaultBlockState()).getParticleIcon();
     }
 
     /** How the item is turned and scaled in the inventory, in hand, on the ground... */

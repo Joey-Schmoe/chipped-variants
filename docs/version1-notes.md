@@ -9,7 +9,7 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 ## 0. Where we are
 
 - Branch `version-1-features`, not pushed. **Step 1 (249 new parents) is committed:** `6ddc9de18`. 18 automatic tests pass. Not yet seen in game.
-- **Step 2 (storing the direction) is built and tested.** Next is step 3, drawing it.
+- **Step 2 (storing the direction) is committed:** `8eeb43276`. **Step 3 (drawing it) is built and tested**, waiting for a look in game. Next is step 4, inner wood.
 - **Waiting for the developer:** the test on Create contraptions, in schematics and on ships (checklist in section 6). The decisions in section 1 are made.
 
 ## 1. Decisions for the developer
@@ -51,7 +51,7 @@ Today our slabs reach rule 4 and flip correctly. With vanilla's `axis` they woul
 
 ## 4. Step 2: direction and bark/wood (common code)
 
-**Built as described here**, in `variant/PatternState.java`, with tests in `PatternTests.java`. Drawing (section 5) is still to do, so variants store the direction but don't show it yet.
+**Built as described here**, in `variant/PatternState.java`, with tests in `PatternTests.java`.
 
 Suggested: one class, `variant/PatternState`, that all three block classes use. It knows which properties a parent needs, and turns a variant's state into the parent's state.
 
