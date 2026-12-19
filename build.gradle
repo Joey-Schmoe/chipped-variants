@@ -30,6 +30,14 @@ sourceSets.main.resources {
     srcDir('src/discovery/resources')
 }
 
+// Automatic tests that need a running game server: ./gradlew runGameTestServer
+// They have their own source folder (src/gametest), so they never end up in the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+    }
+}
+
 repositories {
     // Modrinth's Maven repository: any Modrinth file as maven.modrinth:<project>:<version id>.
     // The content filter means Gradle only asks Modrinth for maven.modrinth artifacts.
@@ -102,6 +110,10 @@ neoForge {
         gameTestServer {
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // Loads only the mods we compile against. Distant Horizons would crash this kind of server.
+            sourceSet = sourceSets.gametest
+            // A throwaway world, away from the dev worlds in run/.
+            gameDirectory = project.file('build/gametest')
         }
 
         data {
@@ -149,7 +161,18 @@ neoForge {
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
+        // The same mod plus the test classes. Only the test server loads this version.
+        "${mod_id}_with_tests" {
+            sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
+        }
     }
+    runs.configureEach { run ->
+        run.loadedMods = [mods.getByName(run.name == 'gameTestServer' ? "${mod_id}_with_tests" : mod_id)]
+    }
+
+    // Lets the test classes use Minecraft and NeoForge.
+    addModdingDependenciesTo(sourceSets.gametest)
 }
 
 // Sets up a dependency configuration called 'localRuntime'.
@@ -158,6 +181,8 @@ neoForge {
 // "optional", meaning it will not be pulled by dependents of this mod.
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    // The tests compile against the same mods as the main code.
+    gametestImplementation.extendsFrom implementation
 }
 
 dependencies {

@@ -1,0 +1,266 @@
+package io.github.joeyschmoe.chippedvariants.gametest;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
+import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry.Registered;
+import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
+import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
+import org.violetmoon.quark.content.building.block.VerticalSlabBlock.VerticalSlabType;
+
+/** IDs, properties, drops, tags and furnace fuel of every variant, as the running game sees them. */
+@GameTestHolder(ChippedVariants.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class VariantDataTests {
+    /**
+     * Tags of parents that variants leave out on purpose. Every other tag must be shared, so a tag
+     * that Chipped or NeoForge adds later fails the test until someone decides about it.
+     */
+    private static final Set<String> NOT_SHARED = Set.of(
+            // What the parent is made of. Vanilla uses these for whole blocks.
+            "minecraft:planks", "minecraft:wool", "minecraft:dirt", "minecraft:ice", "minecraft:snow", "minecraft:wart_blocks",
+            // Only a whole block of wool stops vibrations from passing through.
+            "minecraft:occludes_vibration_signals",
+            // Plants that grow on dirt.
+            "minecraft:azalea_grows_on", "minecraft:bamboo_plantable_on", "minecraft:big_dripleaf_placeable",
+            "minecraft:dead_bush_may_place_on",
+            // Blocks that world generation, moss or sculk may replace.
+            "minecraft:azalea_root_replaceable", "minecraft:lush_ground_replaceable", "minecraft:moss_replaceable",
+            "minecraft:nether_carver_replaceables", "minecraft:overworld_carver_replaceables",
+            "minecraft:sculk_replaceable", "minecraft:sculk_replaceable_world_gen", "quark:fallen_log_can_spawn_on",
+            // Endermen pick up blocks, bookshelves help enchanting tables, and nether trees finish a tutorial step.
+            "minecraft:enderman_holdable", "minecraft:enchantment_power_provider", "minecraft:completes_find_tree_tutorial");
+
+    /** Tags that say what shape a block is. Parents aren't in these. */
+    private static final Set<String> SHAPE_TAGS = Set.of(
+            "minecraft:slabs", "minecraft:wooden_slabs", "minecraft:stairs", "minecraft:wooden_stairs",
+            "quark:vertical_slab", "quark:vertical_slabs", "quark:wooden_vertical_slabs");
+
+    private static final TagKey<Block> VERTICAL_SLABS = quark("vertical_slab");
+    private static final TagKey<Block> WOODEN_VERTICAL_SLABS = quark("wooden_vertical_slabs");
+
+    private static TagKey<Block> quark(String name) {
+        return BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", name));
+    }
+
+    /** One item of itself, or two from a double slab. */
+    @GameTest(template = "empty")
+    public static void drops(GameTestHelper helper) {
+        Problems problems = new Problems();
+        for (Registered v : VariantRegistry.variants()) {
+            BlockState state = v.block().get().defaultBlockState();
+            checkDrop(helper, problems, v, state, 1);
+            switch (v.shape()) {
+                case SLAB -> checkDrop(helper, problems, v, state.setValue(SlabBlock.TYPE, SlabType.DOUBLE), 2);
+                case VERTICAL_SLAB -> checkDrop(helper, problems, v,
+                        state.setValue(VerticalSlabBlock.TYPE, VerticalSlabType.DOUBLE), 2);
+                case STAIRS -> {}
+            }
+        }
+        problems.finish(helper);
+    }
+
+    private static void checkDrop(GameTestHelper helper, Problems problems, Registered v, BlockState state, int count) {
+        List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null);
+        boolean ok = drops.size() == 1 && drops.getFirst().is(v.item().get()) && drops.getFirst().getCount() == count;
+        problems.check(ok, state + " drops " + drops);
+    }
+
+    @GameTest(template = "empty")
+    public static void tags(GameTestHelper helper) {
+        Problems problems = new Problems();
+        for (Registered v : VariantRegistry.variants()) {
+            BlockState state = v.block().get().defaultBlockState();
+            BlockState parent = parentOf(v).defaultBlockState();
+            checkShared(problems, v.block().getId() + " as a block", state.getTags().map(TagKey::location), parent.getTags().map(TagKey::location));
+            checkShared(problems, v.block().getId() + " as an item", new ItemStack(v.item().get()).getTags().map(TagKey::location),
+                    new ItemStack(parent.getBlock()).getTags().map(TagKey::location));
+            boolean wooden = parent.is(BlockTags.PLANKS);
+            checkTag(problems, v, BlockTags.SLABS, v.shape() == VariantShape.SLAB);
+            checkTag(problems, v, BlockTags.WOODEN_SLABS, wooden && v.shape() == VariantShape.SLAB);
+            checkTag(problems, v, BlockTags.STAIRS, v.shape() == VariantShape.STAIRS);
+            checkTag(problems, v, BlockTags.WOODEN_STAIRS, wooden && v.shape() == VariantShape.STAIRS);
+            checkTag(problems, v, VERTICAL_SLABS, v.shape() == VariantShape.VERTICAL_SLAB);
+            checkTag(problems, v, WOODEN_VERTICAL_SLABS, wooden && v.shape() == VariantShape.VERTICAL_SLAB);
+        }
+        problems.finish(helper);
+    }
+
+    private static void checkShared(Problems problems, String name, Stream<ResourceLocation> variantTags, Stream<ResourceLocation> parentTags) {
+        Set<String> actual = variantTags.map(ResourceLocation::toString)
+                .filter(tag -> !SHAPE_TAGS.contains(tag)).collect(Collectors.toCollection(TreeSet::new));
+        Set<String> expected = parentTags.map(ResourceLocation::toString)
+                .filter(tag -> !NOT_SHARED.contains(tag) && !tag.startsWith("chipped:")) // Chipped's lists of its own families
+                .collect(Collectors.toCollection(TreeSet::new));
+        problems.check(actual.equals(expected), name + " has tags " + actual + ", its parent " + expected);
+    }
+
+    /** The block tag and the item tag with the same name must both be right. */
+    private static void checkTag(Problems problems, Registered v, TagKey<Block> tag, boolean expected) {
+        problems.check(v.block().get().defaultBlockState().is(tag) == expected,
+                v.block().getId() + " in block tag " + tag.location() + " should be " + expected);
+        problems.check(new ItemStack(v.item().get()).is(ItemTags.create(tag.location())) == expected,
+                v.block().getId() + " in item tag " + tag.location() + " should be " + expected);
+    }
+
+    /** If the planks burn, so do their variants, as long as vanilla's oak slab and stairs. Nothing else burns. */
+    @GameTest(template = "empty")
+    public static void fuel(GameTestHelper helper) {
+        Problems problems = new Problems();
+        int slab = new ItemStack(Items.OAK_SLAB).getBurnTime(null);
+        int stairs = new ItemStack(Items.OAK_STAIRS).getBurnTime(null);
+        problems.check(slab > 0 && stairs > 0, "Test setup: vanilla's oak slab and stairs should burn");
+        for (Registered v : VariantRegistry.variants()) {
+            Block parent = parentOf(v);
+            boolean burns = parent.defaultBlockState().is(BlockTags.PLANKS) && new ItemStack(parent).getBurnTime(null) > 0;
+            int expected = !burns ? 0 : v.shape() == VariantShape.STAIRS ? stairs : slab;
+            int actual = new ItemStack(v.item().get()).getBurnTime(null);
+            problems.check(actual == expected, v.block().getId() + " burns for " + actual + " ticks, not " + expected);
+        }
+        problems.finish(helper);
+    }
+
+    /**
+     * Registered IDs are permanent in a world, so the naming scheme is written out here, on
+     * purpose, instead of being asked from the code. If this fails after the first server build,
+     * the code is wrong, not the test.
+     */
+    @GameTest(template = "empty")
+    public static void registration(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Set<ResourceLocation> expected = new HashSet<>();
+        for (Registered v : VariantRegistry.variants()) {
+            ResourceLocation parent = v.entry().parent();
+            for (String suffix : List.of("_slab", "_stairs", "_vertical_slab")) {
+                expected.add(ResourceLocation.parse("chipped_variants:" + parent.getNamespace() + "_" + parent.getPath() + suffix));
+            }
+            problems.check(BuiltInRegistries.BLOCK.getKey(parentOf(v)).equals(parent), v.block().getId() + " is made from " + parentOf(v));
+        }
+        problems.check(ours(BuiltInRegistries.BLOCK.keySet()).equals(expected), "Registered blocks don't match the naming scheme");
+        problems.check(ours(BuiltInRegistries.ITEM.keySet()).equals(expected), "Registered items don't match the naming scheme");
+        problems.finish(helper);
+    }
+
+    private static Set<ResourceLocation> ours(Set<ResourceLocation> ids) {
+        return ids.stream().filter(id -> id.getNamespace().equals("chipped_variants")).collect(Collectors.toSet());
+    }
+
+    /** A variant is as hard, bright, slippery, loud... as its parent, in every state. */
+    @GameTest(template = "empty")
+    public static void properties(GameTestHelper helper) {
+        Problems problems = new Problems();
+        for (Registered v : VariantRegistry.variants()) {
+            List<Object> expected = properties(parentOf(v).defaultBlockState());
+            for (BlockState state : v.block().get().getStateDefinition().getPossibleStates()) {
+                List<Object> actual = properties(state);
+                if (actual.equals(expected)) problems.check(true, "");
+                else problems.check(false, state + " has " + actual + ", its parent " + expected);
+            }
+        }
+        problems.finish(helper);
+    }
+
+    private static List<Object> properties(BlockState state) {
+        Block block = state.getBlock();
+        EmptyBlockGetter nowhere = EmptyBlockGetter.INSTANCE;
+        return List.of("hardness", state.getDestroySpeed(nowhere, BlockPos.ZERO), "needs tool", state.requiresCorrectToolForDrops(),
+                "blast resistance", block.getExplosionResistance(), "light", state.getLightEmission(nowhere, BlockPos.ZERO),
+                "map color", state.getMapColor(nowhere, BlockPos.ZERO).id, "sound", state.getSoundType(),
+                "friction", block.getFriction(), "speed", block.getSpeedFactor(), "jump", block.getJumpFactor(),
+                "lava ignites", state.ignitedByLava(), "piston", state.getPistonPushReaction(),
+                "instrument", state.instrument(), "occludes", state.canOcclude());
+    }
+
+    /** A double slab fills the whole block, so light, mobs and redstone must treat it exactly like the parent. */
+    @GameTest(template = "empty")
+    public static void doubleSlabsActLikeParent(GameTestHelper helper) {
+        Problems problems = new Problems();
+        for (Registered v : VariantRegistry.variants()) {
+            BlockState state = v.block().get().defaultBlockState();
+            switch (v.shape()) {
+                case SLAB -> state = state.setValue(SlabBlock.TYPE, SlabType.DOUBLE);
+                case VERTICAL_SLAB -> state = state.setValue(VerticalSlabBlock.TYPE, VerticalSlabType.DOUBLE);
+                case STAIRS -> {
+                    continue;
+                }
+            }
+            String expected = fullBlockBehavior(parentOf(v).defaultBlockState()), actual = fullBlockBehavior(state);
+            problems.check(actual.equals(expected), state + " has " + actual + ", its parent " + expected);
+        }
+        problems.finish(helper);
+    }
+
+    private static String fullBlockBehavior(BlockState state) {
+        EmptyBlockGetter level = EmptyBlockGetter.INSTANCE;
+        BlockPos pos = BlockPos.ZERO;
+        return "skylight passes " + state.propagatesSkylightDown(level, pos) + ", blocks light " + state.getLightBlock(level, pos)
+                + ", shade " + state.getShadeBrightness(level, pos)
+                + ", blocks camera " + !state.getVisualShape(level, pos, CollisionContext.empty()).isEmpty()
+                + ", solid " + state.isSolidRender(level, pos) + ", conducts redstone " + state.isRedstoneConductor(level, pos)
+                + ", suffocates " + state.isSuffocating(level, pos) + ", blocks view " + state.isViewBlocking(level, pos)
+                + ", mobs spawn " + state.isValidSpawn(level, pos, EntityType.ZOMBIE);
+    }
+
+    /** Every tool must mine a variant as fast as its parent. Tools can have rules of their own, as shears do for wool. */
+    @GameTest(template = "empty")
+    public static void miningSpeed(GameTestHelper helper) {
+        Problems problems = new Problems();
+        FakePlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO);
+        int woolVariants = 0;
+        for (Registered v : VariantRegistry.variants()) {
+            BlockState state = v.block().get().defaultBlockState(), parent = parentOf(v).defaultBlockState();
+            float byHand = 0, withShears = 0;
+            for (Item tool : List.of(Items.AIR, Items.WOODEN_PICKAXE, Items.DIAMOND_PICKAXE, Items.DIAMOND_AXE,
+                    Items.DIAMOND_SHOVEL, Items.DIAMOND_HOE, Items.DIAMOND_SWORD, Items.SHEARS)) {
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
+                float actual = state.getDestroyProgress(player, helper.getLevel(), pos);
+                float expected = parent.getDestroyProgress(player, helper.getLevel(), pos);
+                problems.check(actual == expected, v.block().getId() + " with " + tool + ": " + actual + ", its parent " + expected);
+                if (tool == Items.AIR) byHand = actual;
+                if (tool == Items.SHEARS) withShears = actual;
+            }
+            if (parent.is(BlockTags.WOOL)) {
+                woolVariants++;
+                problems.check(withShears > byHand, v.block().getId() + " isn't mined faster with shears");
+            }
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        problems.check(woolVariants > 0, "Test setup: there should be wool variants");
+        problems.finish(helper);
+    }
+
+    private static Block parentOf(Registered v) {
+        return ((VariantBlock) v.block().get()).parent();
+    }
+}
