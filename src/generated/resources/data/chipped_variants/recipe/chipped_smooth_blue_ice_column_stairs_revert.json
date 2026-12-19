@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_smooth_blue_ice_column_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:smooth_blue_ice_column"
+  }
+}

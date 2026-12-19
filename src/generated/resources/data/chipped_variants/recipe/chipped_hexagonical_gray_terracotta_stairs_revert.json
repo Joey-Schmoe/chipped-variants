@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_hexagonical_gray_terracotta_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:hexagonical_gray_terracotta"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_soft_light_blue_wool_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:soft_light_blue_wool"
+  }
+}

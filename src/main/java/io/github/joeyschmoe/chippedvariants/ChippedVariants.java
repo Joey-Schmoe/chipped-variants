@@ -6,7 +6,6 @@ import com.mojang.logging.LogUtils;
 
 import io.github.joeyschmoe.chippedvariants.datagen.DataGenerators;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
-import io.github.joeyschmoe.chippedvariants.workbench.VariantWorkbenchMenu;
 import io.github.joeyschmoe.chippedvariants.workbench.WorkbenchNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -28,8 +27,7 @@ public class ChippedVariants {
         // runDiscover may run before the list exists, so only it tolerates a missing list.
         VariantRegistry.register(modEventBus, Boolean.getBoolean(DataGenerators.DISCOVER_PROPERTY));
 
-        // The workbench with shapes: its menu and the messages clients send to the server.
-        VariantWorkbenchMenu.MENUS.register(modEventBus);
+        // The messages behind the hotkey that opens Chipped's workbench.
         modEventBus.addListener(WorkbenchNetwork::register);
 
         // Data generation (runDiscover / runData only; never fires in a normal game).

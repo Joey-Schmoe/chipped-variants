@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_acacia_planks_mosaic_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:acacia_planks_mosaic"
+  }
+}

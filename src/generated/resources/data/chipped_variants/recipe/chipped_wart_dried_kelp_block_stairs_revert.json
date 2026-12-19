@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_wart_dried_kelp_block_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:wart_dried_kelp_block"
+  }
+}

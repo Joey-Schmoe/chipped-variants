@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_layed_sandstone_bricks_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:layed_sandstone_bricks"
+  }
+}

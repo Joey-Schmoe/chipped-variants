@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_light_smooth_red_mushroom_block_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:light_smooth_red_mushroom_block"
+  }
+}

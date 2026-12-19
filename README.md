@@ -12,7 +12,8 @@ menu for the item under the mouse cursor.
 
 **Status:** early development. Slabs, stairs and vertical slabs are in, with connected
 textures and Distant Horizons LODs. So is the crafting hotkey (V by
-default, over an item in any inventory).
+default): it opens Chipped's workbench for the item under the mouse, or for the item in your
+hand, to change its pattern.
 
 ## Requirements
 

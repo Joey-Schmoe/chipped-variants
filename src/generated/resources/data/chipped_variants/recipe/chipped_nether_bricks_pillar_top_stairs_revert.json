@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_nether_bricks_pillar_top_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:nether_bricks_pillar_top"
+  }
+}

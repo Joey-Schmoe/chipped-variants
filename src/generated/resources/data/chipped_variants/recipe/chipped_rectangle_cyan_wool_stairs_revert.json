@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_rectangle_cyan_wool_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:rectangle_cyan_wool"
+  }
+}

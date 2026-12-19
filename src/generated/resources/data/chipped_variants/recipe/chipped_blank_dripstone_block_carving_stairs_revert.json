@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_blank_dripstone_block_carving_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:blank_dripstone_block_carving"
+  }
+}

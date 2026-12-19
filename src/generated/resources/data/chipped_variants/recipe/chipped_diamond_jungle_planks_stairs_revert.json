@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_diamond_jungle_planks_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:diamond_jungle_planks"
+  }
+}

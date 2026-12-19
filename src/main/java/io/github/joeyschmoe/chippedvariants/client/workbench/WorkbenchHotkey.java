@@ -4,7 +4,7 @@ import org.lwjgl.glfw.GLFW;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import io.github.joeyschmoe.chippedvariants.workbench.ShapeConversion;
+import earth.terrarium.chipped.client.screens.WorkbenchScreen;
 import io.github.joeyschmoe.chippedvariants.workbench.WorkbenchNetwork;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -14,18 +14,34 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-/** The key that opens our workbench for the item under the mouse, in any inventory screen. */
+/**
+ * The key that opens Chipped's workbench: for the item under the mouse in an inventory screen,
+ * or for the main-hand item while playing.
+ */
 public final class WorkbenchHotkey {
-    /** KeyConflictContext.GUI: it only counts as a conflict with keys that also work in menus. */
+    /** UNIVERSAL: it works both in menus and while playing. */
     public static final KeyMapping KEY = new KeyMapping("key.chipped_variants.workbench",
-            KeyConflictContext.GUI, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V,
+            KeyConflictContext.UNIVERSAL, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V,
             "key.categories.chipped_variants");
 
     private WorkbenchHotkey() {}
+
+    /** While playing. The game only counts clicks of a key mapping when no screen is open. */
+    public static void onTick(ClientTickEvent.Post event) {
+        boolean pressed = false;
+        while (KEY.consumeClick()) pressed = true;
+        Minecraft minecraft = Minecraft.getInstance();
+        if (!pressed || minecraft.player == null || minecraft.screen != null) return;
+        if (WorkbenchNetwork.isSupported(minecraft.player.level(), minecraft.player.getMainHandItem())) {
+            PacketDistributor.sendToServer(new WorkbenchNetwork.Open(
+                    minecraft.player.containerMenu.containerId, true, minecraft.player.getInventory().selected));
+        }
+    }
 
     /** "Post" = only if the screen didn't use the key itself, e.g. for typing in an anvil. */
     public static void onKey(ScreenEvent.KeyPressed.Post event) {
@@ -46,13 +62,12 @@ public final class WorkbenchHotkey {
     private static boolean open(Screen screen) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || !(screen instanceof AbstractContainerScreen<?> container)) return false;
-        // In our own workbench, clicking a stack already does this.
-        if (screen instanceof VariantWorkbenchScreen) return false;
+        // In the workbench, clicking a stack already does this.
+        if (screen instanceof WorkbenchScreen) return false;
         if (screen.getFocused() instanceof EditBox box && box.canConsumeInput()) return false;
 
         Slot slot = container.getSlotUnderMouse();
-        if (slot == null || !slot.hasItem()
-                || !ShapeConversion.isSupported(minecraft.player.level(), slot.getItem().getItem())) return false;
+        if (slot == null || !WorkbenchNetwork.isSupported(minecraft.player.level(), slot.getItem())) return false;
 
         int containerId = minecraft.player.containerMenu.containerId;
         int inventorySlot = inventorySlot(minecraft.player.getInventory(), slot);
@@ -71,9 +86,25 @@ public final class WorkbenchHotkey {
      * slots with different numbers. Returns -1 if it isn't in the main inventory or hotbar.
      */
     private static int inventorySlot(Inventory inventory, Slot slot) {
-        for (int i = 0; i < ShapeConversion.INVENTORY_SLOTS; i++) {
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
             if (inventory.getItem(i) == slot.getItem()) return i;
         }
         return -1;
+    }
+
+    /**
+     * Selects a stack in the workbench that just opened, by clicking its slot as the player would.
+     * A real click makes Chipped's screen and both copies of its menu (client and server) do
+     * everything they normally do, with no need to reach into Chipped's private code.
+     */
+    public static void select(int containerId, int menuSlot) {
+        if (!(Minecraft.getInstance().screen instanceof WorkbenchScreen screen)
+                || screen.getMenu().containerId != containerId
+                || menuSlot < 0 || menuSlot >= screen.getMenu().slots.size()) return;
+        Slot slot = screen.getMenu().getSlot(menuSlot);
+        double x = screen.getGuiLeft() + slot.x + 8;
+        double y = screen.getGuiTop() + slot.y + 8;
+        screen.mouseClicked(x, y, GLFW.GLFW_MOUSE_BUTTON_LEFT);
+        screen.mouseReleased(x, y, GLFW.GLFW_MOUSE_BUTTON_LEFT);
     }
 }

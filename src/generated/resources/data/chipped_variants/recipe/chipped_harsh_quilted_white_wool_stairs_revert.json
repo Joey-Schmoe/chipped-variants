@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_harsh_quilted_white_wool_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:harsh_quilted_white_wool"
+  }
+}

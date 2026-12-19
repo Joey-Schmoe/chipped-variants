@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_knitted_yellow_wool_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:knitted_yellow_wool"
+  }
+}

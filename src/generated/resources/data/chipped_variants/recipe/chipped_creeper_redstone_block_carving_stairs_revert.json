@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_creeper_redstone_block_carving_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:creeper_redstone_block_carving"
+  }
+}

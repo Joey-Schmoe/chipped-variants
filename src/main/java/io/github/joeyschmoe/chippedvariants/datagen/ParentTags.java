@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -57,12 +58,17 @@ final class ParentTags {
         return members(tag, new HashSet<>()).contains(id);
     }
 
+    /** Everything in the tag, in the order it's listed. */
+    Set<ResourceLocation> members(ResourceLocation tag) {
+        return members(tag, new HashSet<>());
+    }
+
     private Set<ResourceLocation> members(ResourceLocation tag, Set<ResourceLocation> visiting) {
         Set<ResourceLocation> cached = cache.get(tag);
         if (cached != null) return cached;
         if (!visiting.add(tag)) return Set.of(); // a tag that includes itself; the game rejects these anyway
 
-        Set<ResourceLocation> result = new HashSet<>();
+        Set<ResourceLocation> result = new LinkedHashSet<>();
         ResourceLocation file = tag.withPath(path -> "tags/" + folder + "/" + path + ".json");
         for (Resource resource : files.getResourceStack(file, PackType.SERVER_DATA)) {
             JsonObject json = readJson(resource, file);

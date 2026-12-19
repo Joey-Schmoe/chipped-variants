@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_cubed_oak_webbed_bookshelf_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:cubed_oak_webbed_bookshelf"
+  }
+}

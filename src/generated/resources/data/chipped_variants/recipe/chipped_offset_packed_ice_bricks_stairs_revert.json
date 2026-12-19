@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_offset_packed_ice_bricks_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:offset_packed_ice_bricks"
+  }
+}

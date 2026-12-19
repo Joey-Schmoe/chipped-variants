@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_historical_oak_large_bookshelf_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:historical_oak_large_bookshelf"
+  }
+}
