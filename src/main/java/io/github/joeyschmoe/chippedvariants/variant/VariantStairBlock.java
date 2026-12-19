@@ -3,6 +3,7 @@ package io.github.joeyschmoe.chippedvariants.variant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -41,6 +42,15 @@ public class VariantStairBlock extends StairBlock implements VariantBlock {
     @Override
     public VariantShape shape() {
         return VariantShape.STAIRS;
+    }
+
+    /**
+     * Mines as fast as the parent with every tool. Some tools look for the parent's own tags: shears
+     * are fast on minecraft:wool, which variants aren't in.
+     */
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return parent.defaultBlockState().getDestroyProgress(player, level, pos);
     }
 
     /** Makes connected textures treat this block like its parent. The rules are in {@link Appearance}. */

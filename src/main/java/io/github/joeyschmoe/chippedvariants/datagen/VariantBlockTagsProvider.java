@@ -38,16 +38,18 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
      * puts its blocks in that still make sense for a slab or stair:
      *  - dragon_immune (obsidian): the Ender Dragon can't break it;
      *  - infiniburn_overworld (netherrack): fire on top never goes out;
-     *  - impermeable (glass): water drips don't pass through.
+     *  - impermeable (glass): water drips don't pass through;
+     *  - dampens_vibrations (wool): sculk sensors don't notice footsteps on it. Vanilla's carpets do this too.
      * Left out on purpose: minecraft:ice (ice-specific mob and melting rules) and
-     * minecraft:wool (vibration rules for full wool blocks).
+     * minecraft:wool (it would also make thin slabs stop vibrations like a full block of wool).
      */
     private static final List<TagKey<Block>> COPIED = List.of(
             BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.MINEABLE_WITH_AXE,
             BlockTags.MINEABLE_WITH_SHOVEL, BlockTags.MINEABLE_WITH_HOE,
             BlockTags.NEEDS_STONE_TOOL, BlockTags.NEEDS_IRON_TOOL, BlockTags.NEEDS_DIAMOND_TOOL,
             BlockTags.SWORD_EFFICIENT,
-            BlockTags.DRAGON_IMMUNE, BlockTags.INFINIBURN_OVERWORLD, BlockTags.IMPERMEABLE);
+            BlockTags.DRAGON_IMMUNE, BlockTags.INFINIBURN_OVERWORLD, BlockTags.IMPERMEABLE,
+            BlockTags.DAMPENS_VIBRATIONS);
 
     /** Quark's tag for every vertical slab. Its quark:vertical_slabs tag includes this one. */
     static final TagKey<Block> VERTICAL_SLABS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "vertical_slab"));
