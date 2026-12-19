@@ -24,8 +24,8 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 | Need | Correct LOD rendering of the variants in Distant Horizons |
 | Strong want | Vertical slab variants that place, rotate, double and waterlog like Quark's vertical slabs |
 | Strong want | Craft from the inventory with a hotkey. Opens the menu prefilled with the item under the mouse cursor (see section 5.5) |
-| Design session before Phase 5 | Step variants (a quarter of a block, like Create's copycat step), if the memory cost is acceptable. See section 10 |
-| Future idea, not designed | A hand-held item that changes the pattern of a placed Chipped block or variant in the world (noted Dec 18, 2026). Swapping a pattern within the same shape is 1:1, so no ratios are involved |
+| Out of scope | Step variants (dropped Dec 19, 2026; Create's copycat steps are used instead, see section 10) |
+| In design, before Phase 5 | Chipped Chisel, the pattern swapper: a hand-held item that changes the pattern of a placed Chipped block or variant in the world (`docs/swapper-design.md`). Swapping a pattern within the same shape is 1:1, so no ratios are involved |
 | Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
 | Out of scope | Walls (dropped Dec 18, 2026) |
 | Out of scope | Dynamic variant generation for any block or mod. Keep the block list in one place so it could be added later, but don't build it |
@@ -226,7 +226,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - Check: startup time and memory against the baseline, no log errors, LODs correct.
 - Cut a GitHub release and add it with `packwiz url add` in a pack branch.
 
-**Design session, before Phase 5:** decide on steps and the pattern swapper. Notes in section 10. Walls were dropped (Dec 18, 2026).
+**Design session, before Phase 5:** design and build the pattern swapper. Notes in section 10. Walls (Dec 18, 2026) and steps (Dec 19, 2026) were dropped.
 
 ---
 
@@ -346,11 +346,11 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Rules to keep:**
     - Opening from a chest slot does a normal shift-click first. Output slots are ignored, since shift-clicking them would craft.
     - The menu is opened after `doCloseContainer()`. Without it, items on the cursor or in the 2x2 grid stay behind in the player's inventory menu.
-  - **Workbench groups:** 169 per shape, copied in order from the tags in Chipped's own workbench recipes, not from our family list: Chipped keeps "bricks" and "borderless bricks" apart, and our list has both under `minecraft:bricks`. Where vanilla has the plain slab or stairs (31 slabs, 30 stairs) it's in the group, and so is Quark's vertical slab of it (31).
+  - **Workbench groups:** 169 per shape, copied in order from the tags in Chipped's own workbench recipes, not from our family list: Chipped keeps "bricks" and "borderless bricks" apart, and our list has both under `minecraft:bricks`. Where vanilla has the plain slab or stairs (33 slabs, 32 stairs, counting Quark's calcite and dripstone) it's in the group, and so is Quark's vertical slab of it (33). Plain bricks are the only items in two groups: "bricks" and "borderless bricks".
   - **Shape recipes:** stairs → block is ours (1:1). Slabs → block is Quark's "Slabs To Blocks", which builds its list from 3-in-a-row slab recipes, ours included. If that Quark module is ever turned off, slabs can't go back to blocks.
   - **Checked automatically, no failures:** groups equal Chipped's for all 16,023 variants; V while playing, over an inventory slot, over a chest slot, with items on the cursor, with a full inventory, and while typing in chat; crafting patterns for stairs, slabs, vertical slabs and plain vanilla slabs; stairs → block for all stairs; Quark's slab list for all slabs; crafting on a dedicated server. Then tested in game by the developer: V on held, inventory and chest items, Chipped's workbench and Saw on variants, and stairs → block. Shift + Craft was tested on the earlier version.
   - **EMI loading cost.** EMI "bakes" recipes in the background on each world join; pages already open meanwhile. Time with neither addition 16 s, with the workbench groups 24 s, with the 5,341 stairs → block recipes too 32 and 43 s (two runs; the others are one run each, and vary).
-  - **First to cut: the 5,341 stairs → block recipes** (decided Dec 18). They stay for now. If the full pack or its server has memory or performance trouble, remove them first, or replace them with one programmed recipe, as Quark does for slabs (EMI would then need a small plugin to show it). Removing recipes never affects a world. Their effect on memory hasn't been measured.
+  - **First to cut: the 5,341 stairs → block recipes** (decided Dec 18). They stay for now. If the full pack or its server has memory or performance trouble, remove them first, or replace them with one programmed recipe, as Quark does for slabs (EMI would then need a small plugin to show it). Removing recipes never affects a world. They cost 13 MB on a client and 9 MB on the server (Dec 19).
   - A mouse button works as the hotkey, and no mod in the pack conflicts with V (Dec 18, pre-Phase 5 tests). Bound to right-click, it takes over right-clicks on supported items in inventories.
   - **How it was tested (reuse this):** a temporary client class drove the real game with key and mouse events in a new world, then joined a dedicated server. Use `-PtestDir=../build/<name>` for throwaway game folders, one each for client and server. Run `./gradlew classes` once first: two Gradle runs building at the same time broke each other. Have the client wait for the server's port, and clear the player's inventory at login.
 - [x] Before Phase 5: code audit, automatic tests and in-game tests of the built jar (Dec 18, 2026)
@@ -361,25 +361,18 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Not covered:** anything drawn on screen (wrapper model, Athena, Distant Horizons), the key itself, and recipes of other pack mods. Distant Horizons can't run on the test server.
   - **GitHub** builds the jar, runs the tests, and compares `src/generated` and the block list with a fresh run, in three jobs.
   - **Built jar tested by the developer (Dec 18, 2026), no problems found.** In a small Prism instance (Chipped, Quark and their libraries): textures, connections, drops, shears, sculk sensors, and the hotkey on V and on a mouse button. In the full pack with a copy of the server world: loading, LOD shape and color, and no key conflict. The log had no errors from our mod.
-  - **Cost in the full pack** (singleplayer, so client and server together; world copy, standing still; one run each): objects in use 2,249 → 2,869 MB (**+620 MB**), startup about 38-40 → 43 s, EMI's recipe loading 8 → 14 s. Not measured: how that splits between a multiplayer client and the server, and which part of the mod causes it. With Prism's 4 GB, singleplayer had little room left, so use 6-8 GB.
+  - **Cost in the full pack** (singleplayer, so client and server together; world copy, standing still; one run each): objects in use 2,249 → 2,869 MB (**+620 MB**), startup about 38-40 → 43 s, EMI's recipe loading 8 → 14 s. The split by part was measured later in the dev setup: `docs/memory-results.md`. With Prism's 4 GB, singleplayer had little room left, so use 6-8 GB.
     - **How to measure:** `jcmd <pid> GC.class_histogram` twice, game unpaused, and use the total on the last line. `GC.heap_info` after `GC.run` is wrong in a running world: the game makes over 1 GB of short-lived data every few seconds. Use a fresh world copy for each run.
   - **Copycats+ is already off the live server** (developer, Dec 18, 2026). World backups from before that log errors about `copycats:` blocks; those aren't ours.
   - **Dedicated server tested by the developer** (dev server, client running the built jar): vertical slabs on every side and on top, doubling, 2 drops, water in and out, connections between parent and all three shapes, and everything in place after rejoining.
     - The client needs our jar too, or NeoForge refuses the connection ("Channel of mod "Chipped Variants" failed to connect").
     - `runServer` doesn't accept typed commands. To use commands, comment out `programArgument '--nogui'` in `build.gradle` for the session; the server then opens a window with a command box.
-  - **Open feature ideas:** the hand-held pattern-changing item (section 1), possibly with a key to change all connected blocks (same pattern, same shape, both or neither), with a limit. Adding it later is safe.
-- [ ] Design and feature session, before Phase 5 (planned Dec 18, 2026, for its own session)
-  - Decide on the remaining features and add the chosen ones: steps (notes below) and the hand-held pattern swapper (section 1, and the ideas above). Nothing is decided yet.
-  - Do first: find out which part of the mod uses the 620 MB (numbers above), before adding blocks. Try it without the stairs → block recipes first, and measure client and server separately.
-  - Open for the swapper: how a player picks the new pattern (a menu, copying a clicked block, or the block in the other hand).
+- [ ] Design and feature session, before Phase 5 (started Dec 18, 2026)
+  - **Memory cost by part is measured** (Dec 19): `docs/memory-results.md`. In the dev setup the mod costs about 241 MB on a dedicated server and 365 MB on a client in a world. Three quarters of that is the blocks themselves, not recipes. The full pack's +620 MB isn't fully explained.
+  - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it; set and test it in Phase 5.
+  - **Stairs → block recipes stay** (decided Dec 19): they cost 13 MB on a client and 9 MB on the server.
+  - **Pattern swapper: being designed,** in `docs/swapper-design.md`. The item is the Chipped Chisel, `chipped_variants:chipped_chisel`. Controls, palette layout, limits and rotation rules are decided; the recipe, the item texture and plain bricks are open. Nothing is built.
 - [ ] Phase 5: pack integration
-- [ ] Steps: decide in the design session (was: after Phase 5). Without memory numbers from the full pack, measure in the dev setup
-  - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. `VariantRecipeProvider` gives a new shape its workbench groups by itself, but not its crafting recipes.
-  - **One block per parent, not two:** a step lies along one of the block's 12 edges (8 horizontal, 4 vertical), and one block can store all 12. With waterlogging that's 24 states: +5,341 blocks and +128,184 states, on top of 16,023 blocks and 512,736 states (stairs are 83% of those).
-  - **Rough cost,** scaled from the vertical slab measurement and not tested: client +60 to 145 MB, server +19 to 46 MB. Measure before deciding.
-  - **Model:** `Octants` should handle it, since a step is two octants.
-  - **Connected textures:** `Appearance` probably needs to check that two edges really overlap. That should also fix the missing border line between opposite slabs.
-  - **Open questions:** how aiming picks horizontal or vertical (Quark has no step to copy), and whether two steps combine into a slab.
 
 ---
 
