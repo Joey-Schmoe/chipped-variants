@@ -379,10 +379,15 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **In version 1, before the chisel:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs get a bark/wood choice, set with the chisel. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
     - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
 - [ ] Version 1 features, on the branch `version-1-features`
+  - **Before continuing, read `docs/version1-notes.md`** (Dec 19): research, open decisions and the build plan for the remaining steps.
   - **Step 1 done (Dec 19): 249 new parents**, from 23 families. **Current list:** 5,590 parents in 191 families → 16,770 blocks, 192 workbench groups per shape, about 106,500 generated files. Nothing was removed from the list. Passed the automatic tests; not yet looked at in game.
     - Behavior that variants do and don't take over, and the tags left out: `docs/rotation-design.md` section 5.
-    - Until step 2, hay and glazed terracotta variants only show the default direction.
-  - The test on Create contraptions, in schematics and on ships waits for the developer. Do it before step 2 if possible, because problems there could change how the direction is stored.
+  - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.** Not drawn yet: that's step 3, so in game they still show the default direction.
+    - All of it is in `variant/PatternState.java`. Properties: `pattern_axis`, `pattern_facing`, `bark`. **Their names are saved in worlds: freeze them with the IDs at the first release.** Never rename them to vanilla's `axis` or `facing`: from Create's code, its contraptions would then stop flipping our slabs.
+    - 680,544 block states, 143,904 more than without it. Memory not measured yet.
+    - Lying log variants have the bark color on maps, like the full block.
+    - Tests in `PatternTests` compare with placing, turning and mirroring the full block. All planted bugs were caught. Copies for planted bugs don't need `src/generated`: tests that need data then fail, the others work.
+  - The test on Create contraptions, in schematics and on ships waits for the developer. Do it before the first release: problems there could change how the direction is stored. Checklist: `docs/version1-notes.md` section 6.
   - Suggested order:
   1. Try today's build on a Create contraption, in a schematic, and on an Aeronautics / Sable ship, before building on top of it.
   2. New block families (done), pattern direction and inner wood (`docs/rotation-design.md`).

@@ -5,12 +5,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -26,11 +30,12 @@ public class VariantSlabBlock extends SlabBlock implements VariantBlock {
     private final boolean glass;
 
     public VariantSlabBlock(Block parent, Properties properties, ResourceKey<LootTable> lootTable) {
-        super(properties);
+        super(PatternState.begin(parent, properties));
         this.parent = parent;
         this.glass = VariantBlock.isGlass(parent);
         // Our own loot table, chipped_variants:blocks/<id>. See VariantRegistry.create().
         this.drops = lootTable;
+        registerDefaultState(PatternState.finish(parent, defaultBlockState()));
     }
 
     @Override
@@ -41,6 +46,29 @@ public class VariantSlabBlock extends SlabBlock implements VariantBlock {
     @Override
     public VariantShape shape() {
         return VariantShape.SLAB;
+    }
+
+    // The direction of the pattern, and bark or wood on cut faces. See PatternState.
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        PatternState.addProperties(builder, shape());
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return PatternState.place(super.getStateForPlacement(context), context);
+    }
+
+    @Override
+    protected BlockState rotate(BlockState state, Rotation rotation) {
+        return PatternState.rotate(super.rotate(state, rotation), rotation);
+    }
+
+    @Override
+    protected BlockState mirror(BlockState state, Mirror mirror) {
+        return PatternState.mirror(super.mirror(state, mirror), mirror);
     }
 
     /**

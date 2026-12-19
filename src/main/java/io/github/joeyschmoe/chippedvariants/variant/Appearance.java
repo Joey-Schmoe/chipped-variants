@@ -43,7 +43,7 @@ final class Appearance {
      */
     static BlockState of(Block parent, BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
                          @Nullable BlockPos queryPos) {
-        BlockState parentState = parent.defaultBlockState();
+        BlockState parentState = PatternState.parentState(parent, state);
         if (queryPos == null) return parentState;
         Faces faces = facesOf(state);
         BlockPos offset = queryPos.subtract(pos);

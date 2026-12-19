@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import io.github.joeyschmoe.chippedvariants.variant.VariantList;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import io.github.joeyschmoe.chippedvariants.variant.VariantSlabBlock;
@@ -25,8 +26,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -115,13 +114,12 @@ public final class VariantRegistry {
 
         // Map color and light level are functions of the block state, and Minecraft
         // runs them while building each of our states. A parent's function can read
-        // its own properties: logs pick their map color from "axis". Our slab has no
-        // "axis", so the copied function would crash. Freeze both to the values of
-        // the parent's default state instead.
-        BlockState parentState = parent.defaultBlockState();
-        MapColor mapColor = parentState.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
-        int light = parentState.getLightEmission();
-        props.mapColor(mapColor).lightLevel(state -> light);
+        // its own properties: logs pick their map color from "axis". Our blocks don't have
+        // those, so the copied function would crash. Ask the parent instead, with its
+        // state that points the same way. (These run while our block is still being
+        // constructed, so they must not use its fields.)
+        props.mapColor(state -> PatternState.parentState(parent, state).getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+        props.lightLevel(state -> PatternState.parentState(parent, state).getLightEmission());
 
         return switch (shape) {
             case SLAB -> new VariantSlabBlock(parent, props, lootTable);

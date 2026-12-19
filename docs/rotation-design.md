@@ -1,6 +1,6 @@
 # Design: pattern direction, inner wood, and new block families
 
-Written Dec 19, 2026. **Status: section 5 is built (Dec 19), the rest is design.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
+Written Dec 19, 2026. **Status: built (Dec 19): section 5, and storing and placing the direction and the bark/wood choice. Not yet: drawing them, and inner wood. More detail: `version1-notes.md`.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
 
 **Principle (developer, Dec 19):** variants behave like their full block wherever possible, so using them stays intuitive.
 
@@ -21,6 +21,8 @@ Some Chipped blocks store a direction. Our variants don't, so they always show t
 - **The 96 concretes have one texture on all six sides, and turning them only turns the top and bottom.** On glazed terracotta the turn can be seen on the sides too.
 
 ## 2. Placement (decided Dec 19; `facing` pending in-game testing)
+
+The properties are called `pattern_axis`, `pattern_facing` and `bark`. Not `axis` and `facing`: Create would then stop flipping our slabs on contraptions (`version1-notes.md` section 2).
 
 | Shape | `axis` parents | `facing` parents |
 |---|---|---|
@@ -44,6 +46,8 @@ Some Chipped blocks store a direction. Our variants don't, so they always show t
 | Stairs, `facing` | 0 | 0 |
 | Bark or wood on cut faces (section 4) | 23,904 | 3.4 MB |
 | **Total** | **142,368** | **about 21 MB** |
+
+With hay, the built version has 143,904 extra states, 680,544 in total. Memory isn't measured yet.
 
 Scaled from 74 MB for 512,736 states (`memory-results.md`). The new blocks themselves come on top (section 5). Storing the direction separately on `facing` stairs would add 65,280 states, about 9 MB.
 

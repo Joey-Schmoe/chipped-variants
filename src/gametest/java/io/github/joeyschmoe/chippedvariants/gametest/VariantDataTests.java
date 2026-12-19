@@ -1,7 +1,9 @@
 package io.github.joeyschmoe.chippedvariants.gametest;
 
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
@@ -13,6 +15,7 @@ import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry.Registered;
 import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -32,6 +35,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HayBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -181,19 +186,31 @@ public class VariantDataTests {
         return ids.stream().filter(id -> id.getNamespace().equals("chipped_variants")).collect(Collectors.toSet());
     }
 
-    /** A variant is as hard, bright, slippery, loud... as its parent, in every state. */
+    /** A variant is as hard, bright, slippery, loud... as its parent, in every state. Lying logs have another map color. */
     @GameTest(template = "empty")
     public static void properties(GameTestHelper helper) {
         Problems problems = new Problems();
         for (Registered v : VariantRegistry.variants()) {
-            List<Object> expected = properties(parentOf(v).defaultBlockState());
+            Map<BlockState, List<Object>> parents = new HashMap<>();
             for (BlockState state : v.block().get().getStateDefinition().getPossibleStates()) {
+                List<Object> expected = parents.computeIfAbsent(turnedParent(v, state), VariantDataTests::properties);
                 List<Object> actual = properties(state);
                 if (actual.equals(expected)) problems.check(true, "");
                 else problems.check(false, state + " has " + actual + ", its parent " + expected);
             }
         }
         problems.finish(helper);
+    }
+
+    /** The parent's state that points the same way, read from the property names. */
+    private static BlockState turnedParent(Registered v, BlockState state) {
+        BlockState parent = parentOf(v).defaultBlockState();
+        for (Property<?> property : state.getProperties()) {
+            Object value = state.getValue(property);
+            if (property.getName().equals("pattern_axis")) parent = parent.setValue(BlockStateProperties.AXIS, (Direction.Axis) value);
+            if (property.getName().equals("pattern_facing")) parent = parent.setValue(BlockStateProperties.HORIZONTAL_FACING, (Direction) value);
+        }
+        return parent;
     }
 
     private static List<Object> properties(BlockState state) {
