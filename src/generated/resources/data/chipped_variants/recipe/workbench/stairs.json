@@ -8272,6 +8272,9 @@
     ],
     [
       {
+        "item": "quark:calcite_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_calcite_bricks_stairs"
       },
       {
@@ -9256,6 +9259,9 @@
       }
     ],
     [
+      {
+        "item": "quark:dripstone_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_dripstone_block_bricks_stairs"
       },

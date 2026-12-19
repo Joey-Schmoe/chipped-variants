@@ -136,7 +136,7 @@ public class VariantRecipeProvider extends RecipeProvider {
     /**
      * Chipped's workbench turns any item of a group into any other of that group. Each group here
      * is one of Chipped's own block groups in one shape, in the same order. A vanilla block in a
-     * group (plain stone in the stone group) becomes its vanilla slab or stairs, if there is one.
+     * group (plain stone in the stone group) becomes its plain slab or stairs, if there is one.
      */
     private void workbench(RecipeOutput output, Set<ResourceLocation> blockGroups, VariantShape shape) {
         Map<ResourceLocation, Block> variants = new HashMap<>();
@@ -148,7 +148,7 @@ public class VariantRecipeProvider extends RecipeProvider {
         for (ResourceLocation tag : blockGroups) {
             List<Block> group = new ArrayList<>();
             for (ResourceLocation member : parentItemTags.members(tag)) {
-                Block block = variants.containsKey(member) ? variants.get(member) : vanillaShape(member, shape);
+                Block block = variants.containsKey(member) ? variants.get(member) : plainShape(member, shape);
                 if (block != null) group.add(block);
             }
             // Groups without our shapes (doors, lanterns) end up with at most a vanilla item.
@@ -161,7 +161,7 @@ public class VariantRecipeProvider extends RecipeProvider {
         }
         output.accept(ResourceLocation.fromNamespaceAndPath(ChippedVariants.MOD_ID, "workbench/" + shape.jsonName()),
                 new ChippedRecipe(groups), null);
-        ChippedVariants.LOGGER.info("Workbench patterns, {}: {} groups, {} variants, {} plain vanilla items",
+        ChippedVariants.LOGGER.info("Workbench patterns, {}: {} groups, {} variants, {} plain items",
                 shape.jsonName(), groups.size(), variants.size(), used.size() - variants.size());
     }
 
@@ -183,21 +183,33 @@ public class VariantRecipeProvider extends RecipeProvider {
         return tags;
     }
 
-    /** Vanilla's slab or stairs of a vanilla block, or Quark's vertical slab of it. Null if there is none. */
+    /**
+     * The plain slab, stairs or vertical slab of a vanilla block. Vanilla makes most slabs and stairs,
+     * Quark adds a few (calcite, dripstone) and all vertical slabs. Null if there is none.
+     */
     @Nullable
-    private static Block vanillaShape(ResourceLocation base, VariantShape shape) {
+    private static Block plainShape(ResourceLocation base, VariantShape shape) {
         Block block = BuiltInRegistries.BLOCK.getOptional(base).orElse(null);
         if (block == null) return null;
         // Vanilla's own table of which slab and stairs belong to which block.
         BlockFamily family = BlockFamilies.getAllFamilies()
                 .filter(f -> f.getBaseBlock() == block).findFirst().orElse(null);
-        if (shape == VariantShape.STAIRS) return family == null ? null : family.get(BlockFamily.Variant.STAIRS);
+        if (shape == VariantShape.STAIRS) {
+            Block stairs = family == null ? null : family.get(BlockFamily.Variant.STAIRS);
+            return stairs != null ? stairs : quarkBlock(base.getPath() + "_stairs");
+        }
         // Smooth stone has a slab, but it isn't in that table.
         Block slab = block == Blocks.SMOOTH_STONE ? Blocks.SMOOTH_STONE_SLAB
                 : family == null ? null : family.get(BlockFamily.Variant.SLAB);
+        if (slab == null) slab = quarkBlock(base.getPath() + "_slab");
         if (shape == VariantShape.SLAB || slab == null) return slab;
         // Quark names them after the slab: stone_slab -> quark:stone_vertical_slab.
         String name = BuiltInRegistries.BLOCK.getKey(slab).getPath().replaceFirst("_slab$", "_vertical_slab");
+        return quarkBlock(name);
+    }
+
+    @Nullable
+    private static Block quarkBlock(String name) {
         return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("quark", name)).orElse(null);
     }
 

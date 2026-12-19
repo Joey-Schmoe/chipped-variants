@@ -8272,6 +8272,9 @@
     ],
     [
       {
+        "item": "quark:calcite_vertical_slab"
+      },
+      {
         "item": "chipped_variants:chipped_calcite_bricks_vertical_slab"
       },
       {
@@ -9256,6 +9259,9 @@
       }
     ],
     [
+      {
+        "item": "quark:dripstone_block_vertical_slab"
+      },
       {
         "item": "chipped_variants:chipped_dripstone_block_bricks_vertical_slab"
       },
