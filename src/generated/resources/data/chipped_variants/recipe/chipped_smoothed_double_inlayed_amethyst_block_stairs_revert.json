@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_smoothed_double_inlayed_amethyst_block_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:smoothed_double_inlayed_amethyst_block"
+  }
+}

@@ -16022,5 +16022,8 @@
   "block.chipped_variants.chipped_yellow_terracotta_tiles_slab": "Yellow Terracotta Tiles Slab",
   "block.chipped_variants.chipped_yellow_terracotta_tiles_stairs": "Yellow Terracotta Tiles Stairs",
   "block.chipped_variants.chipped_yellow_terracotta_tiles_vertical_slab": "Yellow Terracotta Tiles Vertical Slab",
-  "itemGroup.chipped_variants": "Chipped Variants"
+  "container.chipped_variants.workbench": "Workbench",
+  "itemGroup.chipped_variants": "Chipped Variants",
+  "key.categories.chipped_variants": "Chipped Variants",
+  "key.chipped_variants.workbench": "Open Workbench for Hovered/Held Item"
 }

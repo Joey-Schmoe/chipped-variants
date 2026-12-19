@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_overlapping_nether_bricks_tiles_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:overlapping_nether_bricks_tiles"
+  }
+}

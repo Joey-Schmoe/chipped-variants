@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_ornate_purple_stained_glass_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:ornate_purple_stained_glass"
+  }
+}

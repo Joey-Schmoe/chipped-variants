@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_k_sign_stripped_warped_stem_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:k_sign_stripped_warped_stem"
+  }
+}

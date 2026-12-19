@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_raw_copper_block_scales_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:raw_copper_block_scales"
+  }
+}

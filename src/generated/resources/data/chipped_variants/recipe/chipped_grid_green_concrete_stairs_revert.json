@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_grid_green_concrete_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:grid_green_concrete"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_center_cut_acacia_log_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:center_cut_acacia_log"
+  }
+}

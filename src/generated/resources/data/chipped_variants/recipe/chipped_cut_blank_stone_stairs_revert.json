@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_cut_blank_stone_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:cut_blank_stone"
+  }
+}

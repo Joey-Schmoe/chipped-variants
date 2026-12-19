@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_eroded_smooth_stone_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:eroded_smooth_stone"
+  }
+}

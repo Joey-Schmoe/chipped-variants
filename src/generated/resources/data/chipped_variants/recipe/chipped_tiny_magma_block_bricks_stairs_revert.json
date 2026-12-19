@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_tiny_magma_block_bricks_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:tiny_magma_block_bricks"
+  }
+}

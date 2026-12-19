@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_hazard_red_concrete_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:hazard_red_concrete"
+  }
+}

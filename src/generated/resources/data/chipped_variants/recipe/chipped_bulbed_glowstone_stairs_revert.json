@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_bulbed_glowstone_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:bulbed_glowstone"
+  }
+}

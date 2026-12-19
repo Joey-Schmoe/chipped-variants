@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_layered_stripped_jungle_log_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:layered_stripped_jungle_log"
+  }
+}

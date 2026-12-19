@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_cracked_disordered_netherrack_bricks_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:cracked_disordered_netherrack_bricks"
+  }
+}

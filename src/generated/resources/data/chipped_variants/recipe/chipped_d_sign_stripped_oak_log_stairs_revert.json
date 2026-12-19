@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_d_sign_stripped_oak_log_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:d_sign_stripped_oak_log"
+  }
+}

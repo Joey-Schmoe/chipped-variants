@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_striped_blue_concrete_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:striped_blue_concrete"
+  }
+}

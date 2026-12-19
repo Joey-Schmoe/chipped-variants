@@ -25,6 +25,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 | Strong want | Vertical slab variants that place, rotate, double and waterlog like Quark's vertical slabs |
 | Strong want | Craft from the inventory with a hotkey. Opens the menu prefilled with the item under the mouse cursor (see section 5.5) |
 | Revisit after Phase 5 | Step variants (a quarter of a block, like Create's copycat step), if the memory cost is acceptable. See section 10 |
+| Future idea, not designed | A hand-held item that changes the pattern of a placed Chipped block or variant in the world (noted Dec 18, 2026). Swapping a pattern within the same shape is 1:1, so no ratios are involved |
 | Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
 | Out of scope | Walls (dropped Dec 18, 2026) |
 | Out of scope | Dynamic variant generation for any block or mod. Keep the block list in one place so it could be added later, but don't build it |
@@ -128,7 +129,7 @@ player.openMenu(new WorkbenchMenuProvider(getName()));        // workbench block
 player.openMenu(new WorkbenchMenuProvider(getName(stack)));   // Saw item
 ```
 
-There's no block position, so no "standing next to the block" check. Since Chipped 3.1.0, **every workbench can craft every Chipped block**. A server-side handler can open `WorkbenchMenuProvider` directly. Check its constructor and the menu's input slot in Chipped's 1.21.1 jar. Call Chipped's API as a dependency; **never copy Chipped code or assets** (ARR).
+There's no block position, so no "standing next to the block" check. Since Chipped 3.1.0, **every workbench can craft every Chipped block**. The menu has **no input slot** (checked in 4.0.2, Dec 18, 2026): you select a stack in your own inventory, and crafting replaces it there, always 1:1. Call Chipped's API as a dependency; **never copy Chipped code or assets** (ARR).
 
 ### 4.5 Licenses
 
@@ -170,22 +171,15 @@ One mod, organized by module:
 - Datagen also produces:
   - **Loot:** slabs drop 2 when doubled.
   - **Tags:** mineable tool tags copied from the parent; vanilla slab and stair tags; Quark vertical-slab tags.
-  - **Recipes:** standard crafting (3 blocks → 6 slabs, 6 blocks → 4 stairs, 3 slabs → 3 vertical slabs, and 1 vertical slab → 1 slab, as Quark does), plus **stonecutter recipes for our variants only**. Never change existing recipes or stonecutter behavior.
+  - **Recipes:** standard crafting (3 blocks → 6 slabs, 6 blocks → 4 stairs, 3 slabs → 3 vertical slabs, and 1 vertical slab → 1 slab, as Quark does; 1 stairs → 1 block), plus **stonecutter recipes for our variants only**. Never change existing recipes or stonecutter behavior.
   - **Lang names:** derived from the parent's name.
 
 ### 5.5 Hotkey crafting
-- **Behavior:** works like EMI's "Show Recipes" key. In any inventory or container screen, the player hovers an item and presses the hotkey (rebindable, no default conflict with EMI). The crafting menu opens **prefilled with that item**.
-- **Client:** a keybind handled while an `AbstractContainerScreen` is open. Read the hovered slot and send a packet with the slot reference.
-- **Server:**
-  - validate the slot and stack (it must belong to the player's inventory or the open menu, and must be a supported item);
-  - open the menu;
-  - move the stack into the menu's input slot.
-- **Which menu:**
-  - **Chipped block** (an item in Chipped's recipes): open Chipped's `WorkbenchMenuProvider`.
-  - **Our variant, or a base block with variants:** open a small **shapes menu** of our own. Input slot plus a list of available shapes, like a stonecutter, using our stonecutter-style recipes.
-  - **Do not add entries to Chipped's menu.** It's already cluttered. A collapsible panel layered on Chipped's screen is a possible later polish; the separate shapes menu comes first.
-  - Open question for implementation: what happens when an item is both a Chipped block and has variants, e.g. a modifier key, or a toggle inside the menu.
-- Nothing else uses the item if the hotkey is pressed with nothing hovered.
+Decided Dec 18, 2026, after trying a menu of our own that also converted shapes (dropped: ratios don't fit a menu without input and output slots; it's commit `563c80845`).
+- **Behavior:** in any inventory or container screen, hover an item and press the hotkey (V by default, rebindable). While playing, it uses the main-hand item. Chipped's own workbench opens with that stack selected.
+- **Patterns only:** the workbench changes the pattern within one shape, always 1:1. Stairs show stairs, slabs show slabs. Our variants are added to it with three `chipped:workbench` recipe files, so Chipped's own workbenches and Saw handle them too.
+- **Changing shape** is done with crafting table and stonecutter recipes (5.4).
+- **The hotkey is free:** no workbench or Saw needed.
 
 ---
 
@@ -219,11 +213,11 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - connected textures work;
   - with Vertical Slabs Everywhere installed, it creates **no** duplicates for our blocks.
 
-**Phase 4: Hotkey and shapes menu**
-- Keybind, packet, server validation, Chipped menu opening, the shapes menu.
-- Check:
-  - works from the player inventory and from a container (chest) screen;
-  - the stack moves correctly with no duplication or loss, including stacks >1 and a full inventory on close;
+**Phase 4: Hotkey and pattern crafting**
+- Keybind, message, server validation, Chipped menu opening, workbench recipes for our variants.
+- Check (the design changed during the phase, see 5.5):
+  - works from the player inventory, from a container (chest) screen, and while playing;
+  - the stack moves correctly with no duplication or loss, including stacks >1 and a full inventory;
   - multiplayer works on the dev server;
   - no conflict with EMI's key.
 
@@ -294,7 +288,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - Copied map-color and light functions can read parent-only properties (logs read `axis`), so both are frozen to the parent's default state.
     - Chipped sets render types in code, per family: glass, stained glass and ice are translucent. The wrapper model gets them by asking the parent's model with the parent's state. In code, read them with `ItemBlockRenderTypes.getRenderLayers`, not `getChunkRenderType`.
     - Chipped's tool tags are family tags (`#chipped:stone`) inside vanilla `mineable/*.json`. Chipped only uses `needs_diamond_tool`.
-  - **Recipes:** crafting for every variant. Stonecutter only for `mineable/pickaxe` parents, ice included (decided Dec 18; revisit in Phase 4). No recipe-book advancements: 21k would be re-checked on every inventory change. Vanilla's `stonecutterResultFromBase` defaults to the `minecraft:` namespace, so we use explicit IDs.
+  - **Recipes:** crafting for every variant. Stonecutter only for `mineable/pickaxe` parents, ice included (decided Dec 18; still so after Phase 4). No recipe-book advancements: 21k would be re-checked on every inventory change. Vanilla's `stonecutterResultFromBase` defaults to the `minecraft:` namespace, so we use explicit IDs.
   - **Names** follow vanilla style ("Stone Bricks" → "Stone Brick Slab", "Oak Planks" → "Oak Slab"); names that would collide keep Chipped's wording.
   - **Tags:** NeoForge 1.21.1 has no `c:slabs` / `c:stairs` (only sandstone ones). We use `minecraft:slabs` / `stairs` / `wooden_*`. For Quark's vertical slab tags, see 4.3.
   - **Dev runtime** at pack versions: EMI 1.1.24, Distant Horizons 3.3.3, Sodium 0.8.13. **Sodium is held at 0.8.13 (Dec 18, pinned in the pack):** 0.8.15 needs a newer Veil than the one the current Sable release bundles. Update it together with the pack once Sable ships a fixed release.
@@ -344,10 +338,32 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Not tested yet:** vertical slabs on a dedicated server with a client connected.
   - **Adding another shape:** the compiler doesn't point out a missing case in the block tag, item tag, loot, recipe and fuel providers. Check their output by counting.
   - **Test script lessons:** a new game folder (`-PtestDir`) opens on Distant Horizons' update screen, so don't wait for the title screen. Give every wait a time limit, and make sure a memory reading comes from the game's process, not Gradle's.
-- [ ] Phase 4: hotkey and shapes menu
+- [x] Phase 4: hotkey and patterns for variants (Dec 18, 2026)
+  - Built on a feature branch and merged with a merge commit, so `git revert -m 1 <merge commit>` removes the whole feature. It adds no blocks or items, so no world depends on it.
+  - **Where things are:** `workbench/WorkbenchNetwork` has the two messages (open the workbench; select this slot), `client/workbench/WorkbenchHotkey` the key. `VariantRecipeProvider` writes the workbench recipes. No menu or screen of our own, no mixins.
+  - **How the stack gets selected:** Chipped's menu can't be opened with a selection, so once it's open, the client clicks the slot through the screen's normal `mouseClicked`. Chipped's code then updates the client and server copies of the menu itself.
+  - **Rules to keep:**
+    - Opening from a chest slot does a normal shift-click first. Output slots are ignored, since shift-clicking them would craft.
+    - The menu is opened after `doCloseContainer()`. Without it, items on the cursor or in the 2x2 grid stay behind in the player's inventory menu.
+  - **Workbench groups:** 169 per shape, copied in order from the tags in Chipped's own workbench recipes, not from our family list: Chipped keeps "bricks" and "borderless bricks" apart, and our list has both under `minecraft:bricks`. Where vanilla has the plain slab or stairs (31 slabs, 30 stairs) it's in the group, and so is Quark's vertical slab of it (31).
+  - **Shape recipes:** stairs → block is ours (1:1). Slabs → block is Quark's "Slabs To Blocks", which builds its list from 3-in-a-row slab recipes, ours included. If that Quark module is ever turned off, slabs can't go back to blocks.
+  - **Checked automatically, no failures:** groups equal Chipped's for all 16,023 variants; V while playing, over an inventory slot, over a chest slot, with items on the cursor, with a full inventory, and while typing in chat; crafting patterns for stairs, slabs, vertical slabs and plain vanilla slabs; stairs → block for all stairs; Quark's slab list for all slabs; crafting on a dedicated server. Then tested in game by the developer: V on held, inventory and chest items, Chipped's workbench and Saw on variants, and stairs → block. Shift + Craft was tested on the earlier version.
+  - **EMI loading cost.** EMI "bakes" recipes in the background on each world join; pages already open meanwhile. Time with neither addition 16 s, with the workbench groups 24 s, with the 5,341 stairs → block recipes too 32 and 43 s (two runs; the others are one run each, and vary).
+  - **First to cut: the 5,341 stairs → block recipes** (decided Dec 18). They stay for now. If the full pack or its server has memory or performance trouble, remove them first, or replace them with one programmed recipe, as Quark does for slabs (EMI would then need a small plugin to show it). Removing recipes never affects a world. Their effect on memory hasn't been measured.
+  - **Not tested:** binding the hotkey to a mouse button and other pack mods' keys while playing (Phase 5).
+  - **How it was tested (reuse this):** a temporary client class drove the real game with key and mouse events in a new world, then joined a dedicated server. Use `-PtestDir=../build/<name>` for throwaway game folders, one each for client and server. Run `./gradlew classes` once first: two Gradle runs building at the same time broke each other. Have the client wait for the server's port, and clear the player's inventory at login.
+- [ ] Before Phase 5: code audit, automatic tests if worthwhile, final features (planned Dec 18, 2026, for its own session)
+  - Phase 5 is in effect the release stage (a GitHub release for the pack, see section 2), so IDs and features should be settled here. The ID freeze rules are in section 7.
+  - **Audit:** start with a cold review, like the one before Phase 2. Most code to check for leftovers: the recipe, tag and lang providers, which every phase has changed.
+  - **Automatic tests: there are none in the repo.** Every phase used temporary test classes and deleted them, and GitHub's build only compiles. Decide which of those checks are worth keeping.
+    - Easiest to keep are the ones that need no client: workbench groups equal Chipped's, stairs and slab recipes, drops, tags, fuel, vertical slab placement against Quark's. `build.gradle` already has an unused `gameTestServer` run for such tests.
+    - Connected textures, glass faces and the hotkey need a real client.
+    - Also worth a check: that `src/generated` matches a fresh `runData`.
+  - **Still untested from earlier phases:** the built jar in a real NeoForge install, vertical slab placement on a dedicated server with a client connected, and the hotkey on a mouse button.
+  - **Open feature ideas:** the hand-held pattern-changing item (section 1). Adding it later is safe.
 - [ ] Phase 5: pack integration
 - [ ] Steps: decide after Phase 5, with memory numbers from the full pack
-  - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. Build Phase 4's shapes menu so it accepts new shapes.
+  - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. `VariantRecipeProvider` gives a new shape its workbench groups by itself, but not its crafting recipes.
   - **One block per parent, not two:** a step lies along one of the block's 12 edges (8 horizontal, 4 vertical), and one block can store all 12. With waterlogging that's 24 states: +5,341 blocks and +128,184 states, on top of 16,023 blocks and 512,736 states (stairs are 83% of those).
   - **Rough cost,** scaled from the vertical slab measurement and not tested: client +60 to 145 MB, server +19 to 46 MB. Measure before deciding.
   - **Model:** `Octants` should handle it, since a step is two octants.

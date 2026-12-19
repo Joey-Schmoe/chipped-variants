@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_tiled_bordered_mud_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:tiled_bordered_mud"
+  }
+}

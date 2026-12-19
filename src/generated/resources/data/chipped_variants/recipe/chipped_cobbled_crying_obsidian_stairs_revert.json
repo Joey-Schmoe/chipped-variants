@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_cobbled_crying_obsidian_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:cobbled_crying_obsidian"
+  }
+}

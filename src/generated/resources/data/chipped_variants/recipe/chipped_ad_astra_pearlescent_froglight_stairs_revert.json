@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_ad_astra_pearlescent_froglight_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:ad_astra_pearlescent_froglight"
+  }
+}

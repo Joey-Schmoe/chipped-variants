@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_edged_stripped_crimson_stem_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:edged_stripped_crimson_stem"
+  }
+}

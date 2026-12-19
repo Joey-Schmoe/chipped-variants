@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_double_inlayed_glowstone_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:double_inlayed_glowstone"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_simple_end_stone_pillar_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:simple_end_stone_pillar"
+  }
+}
