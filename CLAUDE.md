@@ -371,7 +371,13 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Memory cost by part is measured** (Dec 19): `docs/memory-results.md`. In the dev setup the mod costs about 241 MB on a dedicated server and 365 MB on a client in a world. Three quarters of that is the blocks themselves, not recipes. The full pack's +620 MB isn't fully explained.
   - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it; set and test it in Phase 5.
   - **Stairs → block recipes stay** (decided Dec 19): they cost 13 MB on a client and 9 MB on the server.
-  - **Pattern swapper: being designed,** in `docs/swapper-design.md`. The item is the Chipped Chisel, `chipped_variants:chipped_chisel`. Controls, palette layout, limits and rotation rules are decided; the recipe, the item texture and plain bricks are open. Nothing is built.
+  - **Pattern swapper: designed, ready to build** (its own session, on a feature branch). The item is the Chipped Chisel, `chipped_variants:chipped_chisel`. Read `docs/swapper-design.md` first: its section 8 has the build steps and section 9 what to revisit before the release. Nothing is built.
+  - **Design pass** (Dec 19):
+    - **No config for turning families off.** It would delete placed blocks, and server and clients would need the same settings. Trim the block list before the first release instead.
+    - **Vertical Slabs Everywhere goes in the pack,** as planned. Quark stays in the pack too.
+    - **Later, not for version 1:** our own vertical slab instead of Quark's, so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. We'd also have to replace Quark's tags and its slabs → block recipe.
+    - **Candidate:** a direction for variants of the 645 rotatable parents. Adding a property to an existing block is world-safe: old blocks load with the default value (checked in `StateDefinition`).
+    - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
 - [ ] Phase 5: pack integration
 
 ---

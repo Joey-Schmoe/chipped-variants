@@ -1,6 +1,6 @@
 # Design: the Chipped Chisel (pattern swapper)
 
-Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: design, nothing built.** The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
+Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: design finished and ready to build; nothing built yet.** The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
 
 ---
 
@@ -32,7 +32,7 @@ Counted from Chipped 4.0.2's own workbench tags, for the 169 groups that have va
 - **Decided after a mockup with real textures (Dec 19): bigger icons that scroll.** 5 columns, at most 6 rows (30 patterns), 24-pixel icons in 28-pixel cells, at the right edge, with a scroll bar.
 - **Flat icons with the block's side texture,** not 3D cubes: much easier to read at this size. They hide the ends of pillars and logs, which the preview shows.
 - All 5,341 parents are in exactly one group (checked), so every Chipped block and variant has one clear list of patterns.
-- **Open issue: plain vanilla bricks** are in two groups, "bricks" and "borderless bricks", with 66 entries each. The same goes for plain brick slabs, stairs and vertical slabs. They need a special case: one list of 131 in a single grid was judged unreadable. With the scrolling palette, 131 only means more scrolling, so one list may work after all. Not decided.
+- **Exception: plain vanilla bricks** are in two groups, "bricks" and "borderless bricks", with 66 entries each. The same goes for plain brick slabs, stairs and vertical slabs. **Decided Dec 19: no special layout.** The palette shows both lists as one, 131 patterns. If that turns out too long, add two tabs for this block only. The lookup must allow a block to be in more than one group.
 
 ## 2. Controls
 
@@ -119,7 +119,7 @@ The client only asks. The server decides.
 1. **Open:** the client sends the block position. The server checks the tool, the distance and the block, works out the connected blocks, remembers them, and sends the positions back.
 2. **Choose:** the client sends a pattern, and whether it's for the aimed block or all connected ones. The server checks that:
    - the player still holds the tool and is close enough;
-   - the pattern belongs to the same group;
+   - the pattern belongs to a group of the aimed block;
    - every block is still what the server last put there. Blocks that someone else changed are skipped;
    - the player may build there, checked **per block**, since connected blocks can reach into a protected area. This includes NeoForge's block-place event, which protection mods listen to.
 3. **Close:** the server forgets the selection. It also does so on logout, death or changing dimension.
@@ -140,11 +140,12 @@ Unloaded chunks are never loaded for a selection.
 
 **World safety:** the item's ID becomes permanent at the first release, like the block IDs. Removing the item later would delete it from inventories, but not change any placed block.
 
-## 9. Open decisions
+## 9. Before the release
 
-1. **Recipe:** cheap. Proposal: 1 iron ingot + 1 stick, after checking it against the pack's recipes.
-2. **Item texture:** our own drawing.
-3. **Plain bricks** (section 1).
+1. **Recipe:** 1 iron ingot + 1 stick for development. **Revisit before finalizing** (developer, Dec 19), and check it against the pack's recipes.
+2. **Item texture:** our own drawing; the developer picks from a few.
+3. **Plain bricks:** is one list of 131 comfortable, or are tabs needed?
+4. **Rotation rules:** play-test (section 4).
 
 ## 10. Ideas for later
 
