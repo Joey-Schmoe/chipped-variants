@@ -376,7 +376,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **No config for turning families off.** It would delete placed blocks, and server and clients would need the same settings. Trim the block list before the first release instead.
     - **Vertical Slabs Everywhere goes in the pack,** as planned. Quark stays in the pack too.
     - **Later, not for version 1:** our own vertical slab instead of Quark's, so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. We'd also have to replace Quark's tags and its slabs → block recipe.
-    - **Candidate:** a direction for variants of the 645 rotatable parents. Adding a property to an existing block is world-safe: old blocks load with the default value (checked in `StateDefinition`).
+    - **In version 1, before the chisel:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs get a bark/wood choice, set with the chisel. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
     - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
 - [ ] Phase 5: pack integration
 

@@ -1,6 +1,6 @@
 # Design: the Chipped Chisel (pattern swapper)
 
-Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: design finished and ready to build; nothing built yet.** The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
+Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: design finished and ready to build; nothing built yet.** Build `docs/rotation-design.md` first. The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
 
 ---
 
@@ -44,6 +44,7 @@ Counted from Chipped 4.0.2's own workbench tags, for the 169 groups that have va
 | Click a pattern | Changes the aimed block. The palette stays open |
 | Shift + click a pattern | Changes all connected blocks |
 | Hold or release Shift in the palette | Outline and preview switch between connected and single at once |
+| Click "Cut faces: Wood / Bark" | Only for variants of logs: switches the aimed block, or with Shift the connected ones (`rotation-design.md` section 4) |
 | Mouse wheel | Scrolls the palette |
 | Escape, or the inventory key | Closes the palette |
 
@@ -69,12 +70,12 @@ Dropped: applying the last pattern directly with sneak + right-click, the connec
 
 ## 4. Changing a block, and rotation
 
-Copy every block state property that the old and new block share: slab type, stair direction and half, water, pillar axis. Change blocks without a neighbor update, so torches and similar attachments stay. Test this.
+Copy every block state property that the old and new block share: slab type, stair direction and half, water, pillar axis, facing, bark or wood. Change blocks without a neighbor update, so torches and similar attachments stay. Test this.
 
 ### Where rotation can get lost
 
-- **Never for our slabs, stairs and vertical slabs.** All patterns of one shape have the same properties.
-- **Only for full blocks, in 81 of the 169 groups,** which mix rotatable and fixed patterns:
+- **Full blocks, and our variants once they store a direction** (`rotation-design.md`). The shape's own properties, such as slab type and stair direction, are never lost.
+- **Only in 81 of the 169 groups,** which mix rotatable and fixed patterns (counted before the new families were added):
 
 | Groups | Contents | Rotation |
 |---|---|---|
@@ -91,7 +92,7 @@ Copy every block state property that the old and new block share: slab type, sta
 1. **Keep** the direction whenever the new pattern has the same property.
 2. **Remember it while the palette is open.** The server notes each selected block's last axis and facing, and uses them again when you reach a rotatable pattern. Browsing through fixed patterns then loses nothing. This isn't an undo: there's no button, and it's forgotten on closing.
 3. **If there's nothing to remember,** pillars stand upright, and facing patterns face the player, as when placed.
-4. **Clicking the selected pattern again turns it** (pillar: 3 axes, facing: 4 directions). This covers the rest: the detour with the palette closed in between, and a rule 3 result you don't want.
+4. **Clicking the selected pattern again turns it** (pillar: 3 axes, facing: 4 directions). Not for concrete and glazed terracotta stairs, whose pattern follows the steps. This covers the rest: the detour with the palette closed in between, and a rule 3 result you don't want.
 
 **Fallback if this doesn't feel right in game:** connect only blocks that also share the same rotation (developer's idea). The selection then has one direction, so nothing in it can end up mixed.
 
