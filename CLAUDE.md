@@ -274,7 +274,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - [x] Planning complete (Dec 17, 2026)
 - [x] Phase 0: environment (Dec 17, 2026)
   - Package `io.github.joeyschmoe.chippedvariants`; main classes `ChippedVariants` and `ChippedVariantsClient` (client-only entry point).
-  - Dependencies come from the Modrinth Maven repository, pinned to the pack's Modrinth version IDs in `gradle.properties`: Chipped 4.0.2, Resourceful Lib 3.0.12, Quark 4.1-490, Zeta 1.1-41, Athena 4.0.6. When the pack updates a dependency, copy the `version =` ID from its `mods/*.pw.toml`.
+  - Dependencies come from the Modrinth Maven repository, pinned to the pack's Modrinth version IDs in `gradle.properties`: Chipped 4.0.2, Resourceful Lib 3.0.12, Quark 4.1-490, Zeta 1.1-41, Athena 4.0.6. When the pack updates a dependency, copy the `version =` ID from its `mods/*.pw.toml`. **`neo_version` must match the pack too** (`neoforge` in its `pack.toml`): `mods.toml` uses it as the minimum version, so a newer one stops the mod from loading. It was 21.1.268 against the pack's 21.1.265 until the pre-Phase 5 audit.
   - **Athena is client-only in the pack** (`side = "client"`), so it isn't on the server. It's `localRuntime` here, never a compile dependency. Server-side code must not reference Athena classes.
   - Expected harmless dev-log warnings: missing Quark/Zeta mixin refmaps, Quark's optional Lootr mixin, vanilla teleport-command ambiguity.
   - The dev machine has no Python; use PowerShell or Bash for scripting.
