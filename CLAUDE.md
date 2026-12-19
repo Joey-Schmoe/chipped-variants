@@ -24,7 +24,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 | Need | Correct LOD rendering of the variants in Distant Horizons |
 | Strong want | Vertical slab variants that place, rotate, double and waterlog like Quark's vertical slabs |
 | Strong want | Craft from the inventory with a hotkey. Opens the menu prefilled with the item under the mouse cursor (see section 5.5) |
-| Revisit after Phase 5 | Step variants (a quarter of a block, like Create's copycat step), if the memory cost is acceptable. See section 10 |
+| Design session before Phase 5 | Step variants (a quarter of a block, like Create's copycat step), if the memory cost is acceptable. See section 10 |
 | Future idea, not designed | A hand-held item that changes the pattern of a placed Chipped block or variant in the world (noted Dec 18, 2026). Swapping a pattern within the same shape is 1:1, so no ratios are involved |
 | Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
 | Out of scope | Walls (dropped Dec 18, 2026) |
@@ -226,7 +226,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - Check: startup time and memory against the baseline, no log errors, LODs correct.
 - Cut a GitHub release and add it with `packwiz url add` in a pack branch.
 
-**Revisit after Phase 5: Steps.** Notes in section 10. Walls were dropped (Dec 18, 2026).
+**Design session, before Phase 5:** decide on steps and the pattern swapper. Notes in section 10. Walls were dropped (Dec 18, 2026).
 
 ---
 
@@ -296,7 +296,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Sodium wasn't really active in dev runs until Dec 18 (Phase 2 step 6).** Its jar is a starter with the real mod inside. As a `localRuntime` dependency only the starter loaded: the mod list showed Sodium, but vanilla's renderer drew everything. All in-game checks before that, including Phase 1, used vanilla's renderer. It's now on `clientAdditionalRuntimeClasspath`. To check that it's active, look for "Loaded configuration file for Sodium" in the log.
     - **Test switches:** `-Piris` adds Iris. `-PtestDir=<name>` uses the game folder `run/<name>`, for trying other mod versions, e.g. `-PtestDir=dh34 -Pdistanthorizons_version=BoqqUsRP` (DH 3.4.1).
     The pack stays on DH 3.3.3 by choice. DH 3.4.0 adds "block model rendering" for LODs, which may exercise our models more directly; the Phase 2 wrapper passed the in-game test on DH 3.4.1 (Dec 18).
-  - **Jar is zip64.** Phase 1's ~77,000 generated files exceeded the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Phase 2 brought it down to 60,704, but vertical slabs will cross the limit again, so keep it. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. The built jar opens with Java's zip filesystem (which NeoForge uses to read mod jars), with all files readable (checked on the Phase 1 jar, Dec 18). Loading it in a real NeoForge instance is still untested; do it no later than Phase 5.
+  - **Jar is zip64.** Phase 1's ~77,000 generated files exceeded the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Phase 2 brought it down to 60,704, but vertical slabs will cross the limit again, so keep it. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. The built jar opens with Java's zip filesystem (which NeoForge uses to read mod jars), with all files readable (checked on the Phase 1 jar, Dec 18). It also loads in a real NeoForge install (Dec 18, pre-Phase 5 tests).
   - **Menu clutter.** `assets/emi/index/stacks/chipped_variants.json` (in `src/main/resources`) filters every `chipped_variants:` item out of EMI's item list; recipes still show under the parent's uses (U). Players can override it with a resource pack. Creative items are `PARENT_TAB_ONLY`: in our tab, not in creative search. EMI 1.1.24 has no collapsible item groups.
   - **Pre-Phase 2 review (Dec 18, 2026)**, a cold review of Phase 1 before heavy implementation. Fixed:
     - **Tags:** besides tool tags, variants copy `dragon_immune` (obsidian), `infiniburn_overworld` (netherrack) and `impermeable` (glass) from the parent, plus the item tag `non_flammable_wood` (crimson and warped; without it those variants burned as furnace fuel). `ParentTags` reads block or item tags. Not copied on purpose: `minecraft:ice`, `minecraft:wool`. Since the pre-Phase 5 audit, wool variants do copy `dampens_vibrations` (quiet footsteps, like carpets) but not `occludes_vibration_signals`, and every variant takes its mining speed from its parent, so shears are fast on wool variants. The full list of tags left out is `NOT_SHARED` in `VariantDataTests`.
@@ -336,7 +336,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Vertical Slabs Everywhere** skipped all 5,341 of our slabs with no config. Tested on a server with only Chipped and Quark; repeat with the full pack in Phase 5.
   - **Cost of vertical slabs** (FerriteCore, ModernFix and real Sodium, average of 3 runs): client heap 644 → 704 MB, server heap 444 → 462 MB, about 1 s more startup on each.
   - **Accepted limit:** where a west-facing slab sits on an east-facing one, the border line between them is missing (as with a bottom slab beside a top slab).
-  - **Not tested yet:** vertical slabs on a dedicated server with a client connected.
+  - Also tested on a dedicated server with a client connected (Dec 18, pre-Phase 5 tests).
   - **Adding another shape:** the compiler doesn't point out a missing case in the block tag, item tag, loot, recipe and fuel providers. Check their output by counting.
   - **Test script lessons:** a new game folder (`-PtestDir`) opens on Distant Horizons' update screen, so don't wait for the title screen. Give every wait a time limit, and make sure a memory reading comes from the game's process, not Gradle's.
 - [x] Phase 4: hotkey and patterns for variants (Dec 18, 2026)
@@ -351,19 +351,29 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Checked automatically, no failures:** groups equal Chipped's for all 16,023 variants; V while playing, over an inventory slot, over a chest slot, with items on the cursor, with a full inventory, and while typing in chat; crafting patterns for stairs, slabs, vertical slabs and plain vanilla slabs; stairs → block for all stairs; Quark's slab list for all slabs; crafting on a dedicated server. Then tested in game by the developer: V on held, inventory and chest items, Chipped's workbench and Saw on variants, and stairs → block. Shift + Craft was tested on the earlier version.
   - **EMI loading cost.** EMI "bakes" recipes in the background on each world join; pages already open meanwhile. Time with neither addition 16 s, with the workbench groups 24 s, with the 5,341 stairs → block recipes too 32 and 43 s (two runs; the others are one run each, and vary).
   - **First to cut: the 5,341 stairs → block recipes** (decided Dec 18). They stay for now. If the full pack or its server has memory or performance trouble, remove them first, or replace them with one programmed recipe, as Quark does for slabs (EMI would then need a small plugin to show it). Removing recipes never affects a world. Their effect on memory hasn't been measured.
-  - **Not tested:** binding the hotkey to a mouse button and other pack mods' keys while playing (Phase 5).
+  - A mouse button works as the hotkey, and no mod in the pack conflicts with V (Dec 18, pre-Phase 5 tests). Bound to right-click, it takes over right-clicks on supported items in inventories.
   - **How it was tested (reuse this):** a temporary client class drove the real game with key and mouse events in a new world, then joined a dedicated server. Use `-PtestDir=../build/<name>` for throwaway game folders, one each for client and server. Run `./gradlew classes` once first: two Gradle runs building at the same time broke each other. Have the client wait for the server's port, and clear the player's inventory at login.
-- [ ] Before Phase 5: code audit, automatic tests if worthwhile, final features (planned Dec 18, 2026, for its own session)
+- [x] Before Phase 5: code audit, automatic tests and in-game tests of the built jar (Dec 18, 2026)
   - Phase 5 is in effect the release stage (a GitHub release for the pack, see section 2), so IDs and features should be settled here. The ID freeze rules are in section 7.
   - **Audit done (Dec 18, 2026).** Fixed: the NeoForge version (Phase 0 note), Quark's plain calcite and dripstone shapes missing from the workbench groups, and wool variants' footsteps and shears speed.
   - **Automatic tests:** `./gradlew runGameTestServer`, code in `src/gametest`, not in the jar. They cover IDs, properties, mining speed, drops, tags, fuel, recipes, workbench groups, placement against vanilla's and Quark's blocks, the hotkey's server side (no item lost or duplicated), and the rules for connected textures and hidden faces.
     - **Rules to keep:** expected results must not come from the code being tested. After writing a test, plant a bug in a copy of the project and check that the test fails. This found a hole in the hotkey test.
     - **Not covered:** anything drawn on screen (wrapper model, Athena, Distant Horizons), the key itself, and recipes of other pack mods. Distant Horizons can't run on the test server.
   - **GitHub** builds the jar, runs the tests, and compares `src/generated` and the block list with a fresh run, in three jobs.
-  - **Still untested from earlier phases:** the built jar in a real NeoForge install, vertical slab placement on a dedicated server with a client connected, and the hotkey on a mouse button.
+  - **Built jar tested by the developer (Dec 18, 2026), no problems found.** In a small Prism instance (Chipped, Quark and their libraries): textures, connections, drops, shears, sculk sensors, and the hotkey on V and on a mouse button. In the full pack with a copy of the server world: loading, LOD shape and color, and no key conflict. The log had no errors from our mod.
+  - **Cost in the full pack** (singleplayer, so client and server together; world copy, standing still; one run each): objects in use 2,249 → 2,869 MB (**+620 MB**), startup about 38-40 → 43 s, EMI's recipe loading 8 → 14 s. Not measured: how that splits between a multiplayer client and the server, and which part of the mod causes it. With Prism's 4 GB, singleplayer had little room left, so use 6-8 GB.
+    - **How to measure:** `jcmd <pid> GC.class_histogram` twice, game unpaused, and use the total on the last line. `GC.heap_info` after `GC.run` is wrong in a running world: the game makes over 1 GB of short-lived data every few seconds. Use a fresh world copy for each run.
+  - **Copycats+ is already off the live server** (developer, Dec 18, 2026). World backups from before that log errors about `copycats:` blocks; those aren't ours.
+  - **Dedicated server tested by the developer** (dev server, client running the built jar): vertical slabs on every side and on top, doubling, 2 drops, water in and out, connections between parent and all three shapes, and everything in place after rejoining.
+    - The client needs our jar too, or NeoForge refuses the connection ("Channel of mod "Chipped Variants" failed to connect").
+    - `runServer` doesn't accept typed commands. To use commands, comment out `programArgument '--nogui'` in `build.gradle` for the session; the server then opens a window with a command box.
   - **Open feature ideas:** the hand-held pattern-changing item (section 1), possibly with a key to change all connected blocks (same pattern, same shape, both or neither), with a limit. Adding it later is safe.
+- [ ] Design and feature session, before Phase 5 (planned Dec 18, 2026, for its own session)
+  - Decide on the remaining features and add the chosen ones: steps (notes below) and the hand-held pattern swapper (section 1, and the ideas above). Nothing is decided yet.
+  - Do first: find out which part of the mod uses the 620 MB (numbers above), before adding blocks. Try it without the stairs → block recipes first, and measure client and server separately.
+  - Open for the swapper: how a player picks the new pattern (a menu, copying a clicked block, or the block in the other hand).
 - [ ] Phase 5: pack integration
-- [ ] Steps: decide after Phase 5, with memory numbers from the full pack
+- [ ] Steps: decide in the design session (was: after Phase 5). Without memory numbers from the full pack, measure in the dev setup
   - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. `VariantRecipeProvider` gives a new shape its workbench groups by itself, but not its crafting recipes.
   - **One block per parent, not two:** a step lies along one of the block's 12 edges (8 horizontal, 4 vertical), and one block can store all 12. With waterlogging that's 24 states: +5,341 blocks and +128,184 states, on top of 16,023 blocks and 512,736 states (stairs are 83% of those).
   - **Rough cost,** scaled from the vertical slab measurement and not tested: client +60 to 145 MB, server +19 to 46 MB. Measure before deciding.
