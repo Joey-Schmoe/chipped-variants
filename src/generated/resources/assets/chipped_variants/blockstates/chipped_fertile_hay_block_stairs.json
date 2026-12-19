@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_fertile_hay_block_stairs"
+    }
+  }
+}

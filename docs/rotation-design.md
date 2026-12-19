@@ -1,6 +1,6 @@
 # Design: pattern direction, inner wood, and new block families
 
-Written Dec 19, 2026. **Status: design, nothing built.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
+Written Dec 19, 2026. **Status: section 5 is built (Dec 19), the rest is design.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
 
 **Principle (developer, Dec 19):** variants behave like their full block wherever possible, so using them stays intuitive.
 
@@ -72,23 +72,25 @@ Every family was scanned (models, then by eye for the suspicious ones):
 
 **Decided, a stored choice** (the developer may revisit how it works): a yes/no property on the variants of the 83 log patterns, for whether cut faces show bark. Wood is the default when placing. A button in the chisel's palette, shown only for these variants, switches it; Shift and the preview work as for patterns. The item doesn't remember it, like the direction. About 24,000 states, 3.4 MB per side. Build it together with the direction, since both add a property to the same blocks. The button comes with the chisel.
 
-## 5. New block families (decided)
+## 5. New block families (built Dec 19)
 
 Glazed terracotta 176, sand and gravel 19, pumpkin 16, soul sand 13, moss 10, hay 8, sponge 7: 249 parents, 747 blocks.
 
 - They were rejected by class (`DiscoveryRules.kindOf`), soul sand by the full-cube check.
-- Their variants don't fall, soak up water or spread with bone meal.
+- Their variants don't fall, soak up water, spread with bone meal, make bubble columns or turn into carved pumpkins. Soul sand variants don't let you sink in.
+- Hay variants soften falls like hay. Every variant asks its parent how much a fall hurts.
+- Tags: Soul Speed works on soul sand variants. They don't count for soul fire (it would float above a bottom slab) or withers (half price), and sand variants aren't in `minecraft:sand`.
 - Hay has an `axis` and needs section 2. Its states aren't in the table above (8 parents, about 0.2 MB).
 - Everything already in the list stays. Skipped: leaves, redstone lamps, mangrove roots, barrels, carved pumpkins and jack o'lanterns.
 
 ## 6. Where it touches the code
 
-- **Block classes:** the property can only exist on variants whose parent has it, so it depends on the parent while the block is being constructed. Solve this first.
-- **`VariantBakedModel`:** ask the parent with the state that matches the variant's direction. The cache per `VoxelShape` then also needs the parent state.
+- **Block classes:** the property can only exist on variants whose parent has it, so it depends on the parent while the block is being constructed. Minecraft builds the state list inside the base constructor, before our fields are set, so pass the parent through a temporary variable set just before it. Set the defaults by hand (upright, wood): Minecraft's own pick would be a lying log that shows bark.
+- **`VariantBakedModel`:** ask the parent with the state that matches the variant's direction. The caches per `VoxelShape` only hold shapes, so they don't change.
 - **`Appearance`:** return the parent state with the direction; Athena reads the pillar's axis from it. Recheck the 248 `athena:pillar` parents.
 - **`FaceHiding`:** probably unaffected. Discovery counts all 197 glass parents as `TransparentBlock`, not as pillars. Confirm that none has a direction.
 - **Item icons and Distant Horizons:** the default direction keeps today's look. Check LOD colors on turned variants.
-- **Tests:** compare placement with the full block for every clicked face and player direction; rotate and mirror; double slabs; old saved states without the property load with the default.
+- **Tests:** `PlacementTests` compares the first variant, an acacia log, with stone; it needs a plain parent once logs have a direction. Compare placement with the full block for every clicked face and player direction; rotate and mirror; double slabs; old saved states without the property load with the default.
 
 ## 7. To judge in game
 

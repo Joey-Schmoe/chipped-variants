@@ -282,7 +282,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - [x] Phase 1: slabs and stairs (Dec 18, 2026)
   - **Checks passed** (developer, dev client and server): placing and breaking wool, obsidian, wood, glass and bricks, with correct drops, double-slab counts and tool tiers; wooden slabs burn as fuel; recipes visible in EMI; variants render as Distant Horizons LODs (note: viewing through a spyglass raises DH's detail level, so don't use one when checking LODs); `runServer` with a client connected.
   - **Workflow.** `runDiscover` scans Chipped's palette families (public `ModBlocks` fields, via reflection) and writes `src/discovery/resources/chipped_variants/variants.json`, which is committed and read at startup, plus `src/discovery/report.txt`, which is committed for review. `runData` (with `--existing-mod chipped`) generates models, loot, tags, recipes and lang into `src/generated/resources`, also committed. After changing `DiscoveryRules`, run `runDiscover`, diff the list, then run `runData`.
-  - **Current list:** 5,341 parents in 168 families → 10,682 blocks. Capability filter: no block entity, full cube, model render shape, class `Block` / `RotatedPillarBlock` / Chipped `DirectionBlock` / `TransparentBlock`. Rejected by class, possible later additions: glazed terracotta (176), hay (8), falling sand/gravel (19).
+  - **List at the end of Phase 1:** 5,341 parents in 168 families → 10,682 blocks. Capability filter: no block entity, full cube, model render shape, class `Block` / `RotatedPillarBlock` / Chipped `DirectionBlock` / `TransparentBlock`. Since then: vertical slabs (Phase 3) and 249 more parents (version 1 features, the current numbers).
   - **Stairs are vanilla `StairBlock` (80 states)**, decided Dec 17 after a benchmark with FerriteCore + ModernFix (pack defaults). The full plan costs +228 MB client heap, +3.5 s client startup, +140 MB server heap. A 16-state stair that computes its corners from neighbors would save ~100 MB but breaks vanilla stair compatibility. Revisit only if Phase 5 shows memory trouble. (The benchmark branch and worktree were deleted after Phase 1; these numbers are the record.)
   - **Chipped facts found:**
     - Every Chipped block uses `noLootTable()`; a Chipped mixin makes `chipped:` blocks drop themselves. `ofFullCopy` copies that, so variants set their own loot table, and a startup check fails if any variant doesn't use `chipped_variants:blocks/<id>`.
@@ -326,7 +326,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **How memory was measured:** add FerriteCore (`maven.modrinth:ferrite-core:x7kQWVju`) and ModernFix (`maven.modrinth:modernfix:ZDZENbHH`) as `localRuntime` without committing. Launch 3 times with nothing else running, wait for ModernFix's "Game took ... seconds to start" line, then `jcmd <pid> GC.run` twice and `GC.heap_info`.
 - [x] Phase 3: vertical slabs (Dec 18, 2026)
   - **Where things are:** `variant/VariantVerticalSlabBlock` extends Quark's `VerticalSlabBlock`. The research, decisions and measurements are in `docs/phase3-design.md`. The Phase 2 code needed only the item icon's shape in `Octants.ofItem`.
-  - **Current list:** 5,341 parents → 16,023 blocks, with IDs that include the parent's mod ID (5.1). About 96,400 generated files.
+  - **List at the end of Phase 3:** 5,341 parents → 16,023 blocks, with IDs that include the parent's mod ID (5.1). About 96,400 generated files.
   - **Found:**
     - Quark's `type` is the side the open face looks toward: `type=north` fills the south half.
     - Quark sets furnace fuel only for its own blocks. `VariantFuelProvider` writes NeoForge's fuel file for our 347 burnable wooden ones.
@@ -367,7 +367,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Dedicated server tested by the developer** (dev server, client running the built jar): vertical slabs on every side and on top, doubling, 2 drops, water in and out, connections between parent and all three shapes, and everything in place after rejoining.
     - The client needs our jar too, or NeoForge refuses the connection ("Channel of mod "Chipped Variants" failed to connect").
     - `runServer` doesn't accept typed commands. To use commands, comment out `programArgument '--nogui'` in `build.gradle` for the session; the server then opens a window with a command box.
-- [x] Design and feature session, before Phase 5 (Dec 18-19, 2026). The version 1 feature set is settled; nothing from it is built yet
+- [x] Design and feature session, before Phase 5 (Dec 18-19, 2026). The version 1 feature set is settled; what's built is listed under "Version 1 features"
   - **Memory cost by part is measured** (Dec 19): `docs/memory-results.md`. In the dev setup the mod costs about 241 MB on a dedicated server and 365 MB on a client in a world. Three quarters of that is the blocks themselves, not recipes. The full pack's +620 MB isn't fully explained.
   - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it; set and test it in Phase 5.
   - **Stairs → block recipes stay** (decided Dec 19): they cost 13 MB on a client and 9 MB on the server.
@@ -378,9 +378,14 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Later, not for version 1:** our own vertical slab instead of Quark's, so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. We'd also have to replace Quark's tags and its slabs → block recipe.
     - **In version 1, before the chisel:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs get a bark/wood choice, set with the chisel. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
     - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
-- [ ] Version 1 features. Suggested order:
+- [ ] Version 1 features, on the branch `version-1-features`
+  - **Step 1 done (Dec 19): 249 new parents**, from 23 families. **Current list:** 5,590 parents in 191 families → 16,770 blocks, 192 workbench groups per shape, about 106,500 generated files. Nothing was removed from the list. Passed the automatic tests; not yet looked at in game.
+    - Behavior that variants do and don't take over, and the tags left out: `docs/rotation-design.md` section 5.
+    - Until step 2, hay and glazed terracotta variants only show the default direction.
+  - The test on Create contraptions, in schematics and on ships waits for the developer. Do it before step 2 if possible, because problems there could change how the direction is stored.
+  - Suggested order:
   1. Try today's build on a Create contraption, in a schematic, and on an Aeronautics / Sable ship, before building on top of it.
-  2. New block families, pattern direction and inner wood (`docs/rotation-design.md`).
+  2. New block families (done), pattern direction and inner wood (`docs/rotation-design.md`).
   3. Chipped Chisel (`docs/swapper-design.md`), which uses the direction work.
   4. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.
 - [ ] Phase 5: pack integration

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/stairs",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:crunchy_moss_block",
+  "shape": "stairs"
+}

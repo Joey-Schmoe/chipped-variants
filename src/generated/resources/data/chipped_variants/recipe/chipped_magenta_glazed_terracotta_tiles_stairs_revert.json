@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_magenta_glazed_terracotta_tiles_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:magenta_glazed_terracotta_tiles"
+  }
+}

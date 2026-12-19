@@ -101,7 +101,8 @@ final class ChippedDiscovery {
         // plants, carpets, lanterns, bars, panes and anything already slab- or stair-shaped.
         // EmptyBlockGetter is a fake empty world, so shapes that depend on neighbors use defaults.
         if (!Block.isShapeFullBlock(state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO))
-                || !Block.isShapeFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO))) {
+                || (!DiscoveryRules.mayHaveLowCollision(block)
+                        && !Block.isShapeFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)))) {
             return "not a full cube";
         }
 

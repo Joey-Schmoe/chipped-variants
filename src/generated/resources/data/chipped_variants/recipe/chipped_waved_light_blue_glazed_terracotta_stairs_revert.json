@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_waved_light_blue_glazed_terracotta_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:waved_light_blue_glazed_terracotta"
+  }
+}

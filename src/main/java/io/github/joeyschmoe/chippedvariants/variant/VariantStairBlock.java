@@ -3,9 +3,11 @@ package io.github.joeyschmoe.chippedvariants.variant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -51,6 +53,12 @@ public class VariantStairBlock extends StairBlock implements VariantBlock {
     @Override
     protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         return parent.defaultBlockState().getDestroyProgress(player, level, pos);
+    }
+
+    /** Landing on a variant hurts as much as landing on the parent. Hay softens falls. */
+    @Override
+    public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
+        parent.fallOn(level, parent.defaultBlockState(), pos, entity, fallDistance);
     }
 
     /** Makes connected textures treat this block like its parent. The rules are in {@link Appearance}. */

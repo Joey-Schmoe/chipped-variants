@@ -22,11 +22,14 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HayBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -48,9 +51,12 @@ public class VariantDataTests {
      */
     private static final Set<String> NOT_SHARED = Set.of(
             // What the parent is made of. Vanilla uses these for whole blocks.
-            "minecraft:planks", "minecraft:wool", "minecraft:dirt", "minecraft:ice", "minecraft:snow", "minecraft:wart_blocks",
+            "minecraft:planks", "minecraft:wool", "minecraft:dirt", "minecraft:sand", "minecraft:ice", "minecraft:snow",
+            "minecraft:wart_blocks",
             // Only a whole block of wool stops vibrations from passing through.
             "minecraft:occludes_vibration_signals",
+            // Soul fire would float above a bottom slab, and slabs would make soul torches and withers at half price.
+            "minecraft:soul_fire_base_blocks", "minecraft:wither_summon_base_blocks",
             // Plants that grow on dirt.
             "minecraft:azalea_grows_on", "minecraft:bamboo_plantable_on", "minecraft:big_dripleaf_placeable",
             "minecraft:dead_bush_may_place_on",
@@ -258,6 +264,32 @@ public class VariantDataTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         problems.check(woolVariants > 0, "Test setup: there should be wool variants");
         problems.finish(helper);
+    }
+
+    /** Falling on hay variants hurts as little as on vanilla's hay, and on all others as much as on stone. */
+    @GameTest(template = "empty")
+    public static void fallDamage(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, new BlockPos(2, 2, 2));
+        float onHay = damageFrom(Blocks.HAY_BLOCK, cow), onStone = damageFrom(Blocks.STONE, cow);
+        problems.check(onHay > 0 && onHay < onStone, "Test setup: hay " + onHay + ", stone " + onStone);
+        int hayVariants = 0;
+        for (Registered v : VariantRegistry.variants()) {
+            boolean hay = parentOf(v) instanceof HayBlock;
+            if (hay) hayVariants++;
+            float actual = damageFrom(v.block().get(), cow), expected = hay ? onHay : onStone;
+            problems.check(actual == expected, v.block().getId() + " deals " + actual + " fall damage, not " + expected);
+        }
+        problems.check(hayVariants > 0, "Test setup: there should be hay variants");
+        cow.discard();
+        problems.finish(helper);
+    }
+
+    private static float damageFrom(Block block, Cow cow) {
+        cow.setHealth(cow.getMaxHealth());
+        cow.invulnerableTime = 0; // otherwise the second hit in a row does nothing
+        block.fallOn(cow.level(), block.defaultBlockState(), cow.blockPosition(), cow, 10);
+        return cow.getMaxHealth() - cow.getHealth();
     }
 
     private static Block parentOf(Registered v) {

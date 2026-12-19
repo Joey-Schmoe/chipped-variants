@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_overgrown_pimpkin_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:overgrown_pimpkin"
+  }
+}

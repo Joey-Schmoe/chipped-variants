@@ -19,7 +19,7 @@ It adds one item and no blocks. Swaps are always 1:1 and keep the shape, so noth
 
 ## 1. Palette size
 
-Counted from Chipped 4.0.2's own workbench tags, for the 169 groups that have variants (the plain vanilla block is included):
+Counted from Chipped 4.0.2's own workbench tags, for the 169 groups that have variants (the plain vanilla block is included). The families added on Dec 19 make it 192 groups and 5,590 parents; the counts in this document are from before:
 
 | Patterns in a group | Groups |
 |---|---|

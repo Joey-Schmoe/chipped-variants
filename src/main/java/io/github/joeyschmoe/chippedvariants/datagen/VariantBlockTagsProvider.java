@@ -39,9 +39,13 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
      *  - dragon_immune (obsidian): the Ender Dragon can't break it;
      *  - infiniburn_overworld (netherrack): fire on top never goes out;
      *  - impermeable (glass): water drips don't pass through;
-     *  - dampens_vibrations (wool): sculk sensors don't notice footsteps on it. Vanilla's carpets do this too.
+     *  - dampens_vibrations (wool): sculk sensors don't notice footsteps on it. Vanilla's carpets do this too;
+     *  - soul_speed_blocks (soul sand): the Soul Speed enchantment works on it;
+     *  - camel_sand_step_sound_blocks (sand): how camels sound walking on it.
      * Left out on purpose: minecraft:ice (ice-specific mob and melting rules) and
-     * minecraft:wool (it would also make thin slabs stop vibrations like a full block of wool).
+     * minecraft:wool (it would also make thin slabs stop vibrations like a full block of wool),
+     * minecraft:sand (recipes would count a slab as a whole block of sand), soul_fire_base_blocks (fire
+     * would float above a bottom slab) and wither_summon_base_blocks (half the soul sand for a wither).
      */
     private static final List<TagKey<Block>> COPIED = List.of(
             BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.MINEABLE_WITH_AXE,
@@ -49,7 +53,7 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
             BlockTags.NEEDS_STONE_TOOL, BlockTags.NEEDS_IRON_TOOL, BlockTags.NEEDS_DIAMOND_TOOL,
             BlockTags.SWORD_EFFICIENT,
             BlockTags.DRAGON_IMMUNE, BlockTags.INFINIBURN_OVERWORLD, BlockTags.IMPERMEABLE,
-            BlockTags.DAMPENS_VIBRATIONS);
+            BlockTags.DAMPENS_VIBRATIONS, BlockTags.SOUL_SPEED_BLOCKS, BlockTags.CAMEL_SAND_STEP_SOUND_BLOCKS);
 
     /** Quark's tag for every vertical slab. Its quark:vertical_slabs tag includes this one. */
     static final TagKey<Block> VERTICAL_SLABS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "vertical_slab"));

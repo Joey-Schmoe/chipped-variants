@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_crunchy_moss_block_stairs"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/stairs",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:paved_magenta_glazed_terracotta",
+  "shape": "stairs"
+}

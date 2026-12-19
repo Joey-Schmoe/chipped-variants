@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_smooth_moss_block_vertical_slab"
+    }
+  }
+}

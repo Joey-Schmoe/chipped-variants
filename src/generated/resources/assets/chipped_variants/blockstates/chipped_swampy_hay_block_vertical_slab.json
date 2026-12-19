@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_swampy_hay_block_vertical_slab"
+    }
+  }
+}

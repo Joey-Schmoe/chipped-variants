@@ -1217,6 +1217,29 @@
     ],
     [
       {
+        "item": "chipped_variants:chipped_bulby_sponge_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_fine_sponge_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_giant_sponge_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lush_sponge_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_old_sponge_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_smooth_sponge_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_soft_sponge_slab"
+      }
+    ],
+    [
+      {
         "item": "chipped_variants:chipped_broken_glowstone_slab"
       },
       {
@@ -3339,6 +3362,87 @@
     ],
     [
       {
+        "item": "chipped_variants:chipped_andesite_gravel_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_dirty_gravel_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_dusty_gravel_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_orange_gravel_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_rought_gravel_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_sandy_gravel_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_sifted_gravel_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_antique_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_bundled_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_detailed_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_fertile_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_jungle_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_pale_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_rich_hay_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_swampy_hay_block_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_blobby_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_blue_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_crunchy_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lime_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_old_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_red_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_smooth_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_spongy_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_sprinkled_moss_block_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_yellow_moss_block_slab"
+      }
+    ],
+    [
+      {
         "item": "chipped_variants:chipped_bright_melon_slab"
       },
       {
@@ -3424,6 +3528,85 @@
     ],
     [
       {
+        "item": "chipped_variants:chipped_ash_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_coarse_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_desert_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_kelp_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lush_red_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_overgrown_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_pearl_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_soft_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_tar_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_wet_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_wet_red_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_white_sand_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_faded_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_fine_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_glowing_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_graveled_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_happy_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hardened_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lauching_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_meming_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_reanimated_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_scared_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_sifted_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_smoothed_soul_sand_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_trampled_soul_sand_slab"
+      }
+    ],
+    [
+      {
         "item": "chipped_variants:chipped_bamboo_dried_kelp_block_slab"
       },
       {
@@ -3502,6 +3685,56 @@
       },
       {
         "item": "chipped_variants:chipped_spongy_nether_wart_block_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_autumnkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_dewkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_dirty_dewkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_dirty_goldkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_dirty_rosekin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_end_pumpkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_end_pumpkin_purple_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_goldkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_kabotchkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_nether_pumpkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_overgrown_pumpkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_overgrown_autumnkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_overgrown_lumpkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_overgrown_pimpkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_pimpkin_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_rosekin_slab"
       }
     ],
     [
@@ -14578,6 +14811,566 @@
       },
       {
         "item": "chipped_variants:chipped_starry_yellow_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_black_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_black_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_black_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_black_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_black_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_black_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_black_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_black_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_black_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_black_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_black_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_blue_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_blue_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_blue_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_blue_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_blue_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_brown_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_brown_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_brown_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_brown_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_brown_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_brown_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_brown_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_brown_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_brown_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_brown_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_brown_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_cyan_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_cyan_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_cyan_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_cyan_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_cyan_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_cyan_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_cyan_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_cyan_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_cyan_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_cyan_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_cyan_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_gray_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_gray_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_gray_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_gray_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_gray_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_green_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_green_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_green_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_green_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_green_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_green_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_green_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_green_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_green_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_green_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_green_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_light_blue_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_light_blue_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_light_blue_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_light_blue_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_light_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_light_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_light_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_light_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_light_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_light_blue_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_light_blue_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_light_gray_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_light_gray_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_light_gray_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_light_gray_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_light_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_light_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_light_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_light_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_light_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_light_gray_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_light_gray_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_lime_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lime_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lime_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_lime_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_lime_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_lime_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_lime_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_lime_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_lime_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_lime_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_lime_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_magenta_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_magenta_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_magenta_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_magenta_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_magenta_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_magenta_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_magenta_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_magenta_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_magenta_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_magenta_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_magenta_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_orange_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_orange_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_orange_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_orange_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_orange_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_orange_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_orange_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_orange_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_orange_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_orange_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_orange_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_pink_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_pink_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_pink_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_pink_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_pink_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_pink_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_pink_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_pink_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_pink_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_pink_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_pink_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_purple_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_purple_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_purple_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_purple_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_purple_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_purple_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_purple_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_purple_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_purple_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_purple_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_purple_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_red_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_red_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_red_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_red_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_red_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_red_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_red_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_red_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_red_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_red_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_red_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_white_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_white_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_white_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_white_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_white_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_white_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_white_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_white_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_white_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_white_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_white_glazed_terracotta_slab"
+      }
+    ],
+    [
+      {
+        "item": "chipped_variants:chipped_yellow_glazed_terracotta_pillar_sides_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_yellow_glazed_terracotta_pillar_top_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_yellow_glazed_terracotta_smooth_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_yellow_glazed_terracotta_tiles_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_decorated_yellow_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_hexagonical_yellow_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_minimized_yellow_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_paved_yellow_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_shrunken_yellow_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_starry_yellow_glazed_terracotta_slab"
+      },
+      {
+        "item": "chipped_variants:chipped_waved_yellow_glazed_terracotta_slab"
       }
     ],
     [

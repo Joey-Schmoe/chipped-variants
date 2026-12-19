@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:waved_yellow_glazed_terracotta",
+  "shape": "slab"
+}
