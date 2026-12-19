@@ -38,11 +38,14 @@ import org.jetbrains.annotations.Nullable;
  */
 final class VariantBakedModel implements IDynamicBakedModel {
     private final Block parent;
+    @Nullable
+    private final BlockState inside;
     private final int itemOctants;
     private final ItemTransforms transforms;
 
     VariantBakedModel(Block parent, VariantShape shape, ItemTransforms transforms) {
         this.parent = parent;
+        this.inside = Insides.of(parent);
         this.itemOctants = Octants.ofItem(shape);
         this.transforms = transforms;
     }
@@ -54,8 +57,8 @@ final class VariantBakedModel implements IDynamicBakedModel {
 
     /**
      * Every direction has its own model. Looked up on every use (it's only a map lookup).
-     * The parent's model may not exist yet
-     * when ours is created, and remembering it too early would remember the "missing" model.
+     * The parent's model may not exist yet when ours is created, and remembering it too early
+     * would remember the "missing" model.
      */
     private static BakedModel modelOf(BlockState parentState) {
         return Minecraft.getInstance().getBlockRenderer().getBlockModel(parentState);
@@ -97,16 +100,25 @@ final class VariantBakedModel implements IDynamicBakedModel {
             addFaces(result, model, parentState, side, Octants.outerFaces(filled, side), 0, rand, data, renderType);
         } else {
             for (Direction direction : Direction.values()) {
-                addFaces(result, model, parentState, direction, Octants.innerFaces(filled, direction), 0.5F, rand, data, renderType);
+                List<Octants.Rect> rects = Octants.innerFaces(filled, direction);
+                BlockState cut = Insides.onCut(inside, state, parentState, direction);
+                if (cut == null) {
+                    addFaces(result, model, parentState, direction, rects, 0.5F, rand, data, renderType);
+                } else {
+                    // A plain vanilla model. It doesn't need the parent's data, which is about connected
+                    // textures. Without a render type it returns its faces in whichever layer the parent
+                    // is drawn in (these parents all have exactly one).
+                    addFaces(result, modelOf(cut), cut, direction, rects, 0.5F, rand, ModelData.EMPTY, null);
+                }
             }
         }
         return result;
     }
 
-    private static void addFaces(List<BakedQuad> result, BakedModel model, BlockState parentState, Direction side,
+    private static void addFaces(List<BakedQuad> result, BakedModel model, BlockState modelState, Direction side,
                                  List<Octants.Rect> rects, float inward, RandomSource rand, ModelData data, @Nullable RenderType renderType) {
         if (rects.isEmpty()) return;
-        for (BakedQuad quad : model.getQuads(parentState, side, rand, data, renderType)) {
+        for (BakedQuad quad : model.getQuads(modelState, side, rand, data, renderType)) {
             // Asked without world data, Athena's pillar and giant models return all six sides at once.
             if (quad.getDirection() != side) continue;
             for (Octants.Rect rect : rects) {

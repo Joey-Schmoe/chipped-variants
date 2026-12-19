@@ -87,7 +87,7 @@ public final class PatternState {
      * Logs with bark outside and wood inside. Not the patterns made of bundled sticks, which look
      * the same inside, and not mushroom stems.
      */
-    private static boolean isCutLog(Block parent) {
+    public static boolean isCutLog(Block parent) {
         String name = BuiltInRegistries.BLOCK.getKey(parent).getPath();
         return (name.endsWith("_log") || name.endsWith("_stem")) && !name.endsWith("_mushroom_stem") && !name.contains("stripped")
                 && !name.startsWith("bundled_") && !name.startsWith("firewood_") && !name.startsWith("mixed_");

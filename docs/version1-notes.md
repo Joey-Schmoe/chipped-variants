@@ -1,6 +1,6 @@
 # Version 1: research and build plan
 
-Written Dec 19, 2026, while the developer was away. **Read this before starting step 2.** It adds to `rotation-design.md` (direction, inner wood) and `swapper-design.md` (the chisel), and says where they need to change. Nothing here is built.
+Written Dec 19, 2026, while the developer was away. **Read this before starting step 2.** It adds to `rotation-design.md` (direction, inner wood) and `swapper-design.md` (the chisel), and says where they need to change.
 
 "From code" means read in the mod's or the game's own code at the pack's versions, not tried in game.
 
@@ -8,8 +8,8 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 
 ## 0. Where we are
 
-- Branch `version-1-features`, not pushed. **Step 1 (249 new parents) is committed:** `6ddc9de18`. 18 automatic tests pass. Not yet seen in game.
-- **Step 2 (storing the direction) is committed:** `8eeb43276`. **Step 3 (drawing it) is built and tested**, waiting for a look in game. Next is step 4, inner wood.
+- Branch `version-1-features`, not pushed. **Step 1 (249 new parents) is committed:** `6ddc9de18`.
+- **Step 2 (storing the direction) is committed:** `8eeb43276`. **Step 3 (drawing it) is committed:** `10595e7a3`. **Step 4 (inner wood, mushroom flesh) is built.** Steps 1, 3 and 4 passed the developer's test in game. Next: the link to Create (section 3), then the chisel.
 - **Waiting for the developer:** the test on Create contraptions, in schematics and on ships (checklist in section 6). The decisions in section 1 are made.
 
 ## 1. Decisions for the developer

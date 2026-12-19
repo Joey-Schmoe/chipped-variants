@@ -1,6 +1,6 @@
 # Design: pattern direction, inner wood, and new block families
 
-Written Dec 19, 2026. **Status: built (Dec 19): section 5, and storing, placing and drawing the direction, and storing the bark/wood choice. Not yet: inner wood, so that choice has no effect yet. More detail: `version1-notes.md`.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
+Written Dec 19, 2026. **Status: built and passed in game (Dec 19). The button for bark or wood comes with the chisel. More detail: `version1-notes.md`.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
 
 **Principle (developer, Dec 19):** variants behave like their full block wherever possible, so using them stays intuitive.
 
@@ -71,8 +71,8 @@ Every family was scanned (models, then by eye for the suspicious ones):
 
 **Consequence:** a cut face can never show bark.
 
-- A vertical slab placed against a wall shows its cut face to the room, so it shows bare wood, not bark.
-- A lying slab under a ceiling shows bare wood from below.
+- Bare wood shows on a vertical slab placed on the floor, a lying slab placed against a wall, and the riser of stairs placed on the floor.
+- A vertical slab placed against a wall, or a slab under a ceiling, is cut across the grain, so it shows rings. The bark choice changes nothing there. (Corrected Dec 19: this section used to say bare wood.)
 
 **Decided, a stored choice** (the developer may revisit how it works): a yes/no property on the variants of the 83 log patterns, for whether cut faces show bark. Wood is the default when placing. A button in the chisel's palette, shown only for these variants, switches it; Shift and the preview work as for patterns. The item doesn't remember it, like the direction. About 24,000 states, 3.4 MB per side. Build it together with the direction, since both add a property to the same blocks. The button comes with the chisel.
 
