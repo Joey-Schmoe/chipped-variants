@@ -235,6 +235,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - Never test on the live world. Use the dev world, then a **copy** of the server world.
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
 - Freeze the mod ID and variant ID scheme before the first server deployment. After that, never rename or remove a registered block without an explicit migration plan agreed with the developer.
+- **Freeze the block list at the first release** (decided Dec 18, 2026): commit a copy of every registered ID, e.g. `src/gametest/resources/released_ids.txt`, and add a test that fails if one of them is no longer registered. Later releases only add to it. Until then, no test notices a removed block: the `registration` test reads the current list.
 - After discovery-filter changes, diff the generated list. Removed entries mean blocks deleted from the world.
 
 ---
@@ -298,7 +299,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Jar is zip64.** Phase 1's ~77,000 generated files exceeded the classic zip limit of 65,535 entries, so the `jar` task sets `zip64 = true`. Phase 2 brought it down to 60,704, but vertical slabs will cross the limit again, so keep it. Dev runs load from build folders, not the jar, so **run `./gradlew build` as part of every step's checks**; this failure went unnoticed from step 3 to step 5. The built jar opens with Java's zip filesystem (which NeoForge uses to read mod jars), with all files readable (checked on the Phase 1 jar, Dec 18). Loading it in a real NeoForge instance is still untested; do it no later than Phase 5.
   - **Menu clutter.** `assets/emi/index/stacks/chipped_variants.json` (in `src/main/resources`) filters every `chipped_variants:` item out of EMI's item list; recipes still show under the parent's uses (U). Players can override it with a resource pack. Creative items are `PARENT_TAB_ONLY`: in our tab, not in creative search. EMI 1.1.24 has no collapsible item groups.
   - **Pre-Phase 2 review (Dec 18, 2026)**, a cold review of Phase 1 before heavy implementation. Fixed:
-    - **Tags:** besides tool tags, variants copy `dragon_immune` (obsidian), `infiniburn_overworld` (netherrack) and `impermeable` (glass) from the parent, plus the item tag `non_flammable_wood` (crimson and warped; without it those variants burned as furnace fuel). `ParentTags` reads block or item tags. Not copied on purpose: `minecraft:ice`, `minecraft:wool`.
+    - **Tags:** besides tool tags, variants copy `dragon_immune` (obsidian), `infiniburn_overworld` (netherrack) and `impermeable` (glass) from the parent, plus the item tag `non_flammable_wood` (crimson and warped; without it those variants burned as furnace fuel). `ParentTags` reads block or item tags. Not copied on purpose: `minecraft:ice`, `minecraft:wool`. Since the pre-Phase 5 audit, wool variants do copy `dampens_vibrations` (quiet footsteps, like carpets) but not `occludes_vibration_signals`, and every variant takes its mining speed from its parent, so shears are fast on wool variants. The full list of tags left out is `NOT_SHARED` in `VariantDataTests`.
     - **Loot check at server start:** logs an error if any variant's loot file didn't load (e.g. `runData` not rerun after `runDiscover`).
     - **Glass variants** repeat vanilla `TransparentBlock`'s three overrides (skylight passes, no shading, empty visual shape). Confirmed in game.
     - **Confirmed correct:** `StairBlock` in 1.21.1 only uses the base state for explosion resistance; what `ofFullCopy` copies (only drops, map color and light needed handling); Chipped registers no flammability (variants not catching fire matches parents); no server code references Athena.
@@ -354,13 +355,13 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **How it was tested (reuse this):** a temporary client class drove the real game with key and mouse events in a new world, then joined a dedicated server. Use `-PtestDir=../build/<name>` for throwaway game folders, one each for client and server. Run `./gradlew classes` once first: two Gradle runs building at the same time broke each other. Have the client wait for the server's port, and clear the player's inventory at login.
 - [ ] Before Phase 5: code audit, automatic tests if worthwhile, final features (planned Dec 18, 2026, for its own session)
   - Phase 5 is in effect the release stage (a GitHub release for the pack, see section 2), so IDs and features should be settled here. The ID freeze rules are in section 7.
-  - **Audit:** start with a cold review, like the one before Phase 2. Most code to check for leftovers: the recipe, tag and lang providers, which every phase has changed.
-  - **Automatic tests: there are none in the repo.** Every phase used temporary test classes and deleted them, and GitHub's build only compiles. Decide which of those checks are worth keeping.
-    - Easiest to keep are the ones that need no client: workbench groups equal Chipped's, stairs and slab recipes, drops, tags, fuel, vertical slab placement against Quark's. `build.gradle` already has an unused `gameTestServer` run for such tests.
-    - Connected textures, glass faces and the hotkey need a real client.
-    - Also worth a check: that `src/generated` matches a fresh `runData`.
+  - **Audit done (Dec 18, 2026).** Fixed: the NeoForge version (Phase 0 note), Quark's plain calcite and dripstone shapes missing from the workbench groups, and wool variants' footsteps and shears speed.
+  - **Automatic tests:** `./gradlew runGameTestServer`, code in `src/gametest`, not in the jar. They cover IDs, properties, mining speed, drops, tags, fuel, recipes, workbench groups, placement against vanilla's and Quark's blocks, the hotkey's server side (no item lost or duplicated), and the rules for connected textures and hidden faces.
+    - **Rules to keep:** expected results must not come from the code being tested. After writing a test, plant a bug in a copy of the project and check that the test fails. This found a hole in the hotkey test.
+    - **Not covered:** anything drawn on screen (wrapper model, Athena, Distant Horizons), the key itself, and recipes of other pack mods. Distant Horizons can't run on the test server.
+  - **GitHub** builds the jar, runs the tests, and compares `src/generated` and the block list with a fresh run, in three jobs.
   - **Still untested from earlier phases:** the built jar in a real NeoForge install, vertical slab placement on a dedicated server with a client connected, and the hotkey on a mouse button.
-  - **Open feature ideas:** the hand-held pattern-changing item (section 1). Adding it later is safe.
+  - **Open feature ideas:** the hand-held pattern-changing item (section 1), possibly with a key to change all connected blocks (same pattern, same shape, both or neither), with a limit. Adding it later is safe.
 - [ ] Phase 5: pack integration
 - [ ] Steps: decide after Phase 5, with memory numbers from the full pack
   - **Not designed yet; ideas from Dec 18, 2026.** Adding blocks to a live world later is safe, so this can wait. `VariantRecipeProvider` gives a new shape its workbench groups by itself, but not its crafting recipes.
