@@ -114,7 +114,7 @@ public final class PatternGroups {
 
     /** Null for anything that isn't a slab, stairs or a vertical slab. */
     @Nullable
-    private static VariantShape shapeOf(Block block) {
+    static VariantShape shapeOf(Block block) {
         if (block instanceof SlabBlock) return VariantShape.SLAB;
         if (block instanceof StairBlock) return VariantShape.STAIRS;
         return block instanceof VerticalSlabBlock ? VariantShape.VERTICAL_SLAB : null;

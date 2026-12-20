@@ -3,27 +3,17 @@ package io.github.joeyschmoe.chippedvariants.gametest;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.function.Consumer;
-
-import com.mojang.authlib.GameProfile;
 
 import earth.terrarium.chipped.common.menus.WorkbenchMenu;
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import io.github.joeyschmoe.chippedvariants.workbench.WorkbenchNetwork;
-import io.netty.channel.embedded.EmbeddedChannel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.PacketFlow;
-import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
-import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -33,9 +23,9 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /**
  * The server's side of the hotkey, which moves players' items around. Every case sends the real
@@ -141,15 +131,12 @@ public class HotkeyTests {
             setup.accept(scene);
             Map<Item, Integer> before = scene.allItems();
             AbstractContainerMenu oldMenu = scene.player.containerMenu;
-            scene.channel.outboundMessages().clear();
+            scene.player.clearReceived();
             press.accept(scene);
 
             Map<Item, Integer> after = scene.allItems();
             problems.check(before.equals(after), name + ": items before " + before + ", after " + after);
-            List<WorkbenchNetwork.Select> answers = scene.channel.outboundMessages().stream()
-                    .filter(ClientboundCustomPayloadPacket.class::isInstance)
-                    .map(packet -> ((ClientboundCustomPayloadPacket) packet).payload())
-                    .filter(WorkbenchNetwork.Select.class::isInstance).map(WorkbenchNetwork.Select.class::cast).toList();
+            List<WorkbenchNetwork.Select> answers = scene.player.received(WorkbenchNetwork.Select.class);
             AbstractContainerMenu menu = scene.player.containerMenu;
             if (selected == NOTHING_OPENS) {
                 problems.check(menu == oldMenu && answers.isEmpty(), name + ": nothing should open, but got " + menu + " " + answers);
@@ -172,24 +159,8 @@ public class HotkeyTests {
         }
     }
 
-    /** A player that is connected as far as the server can tell. */
-    private static final class TestPlayer extends ServerPlayer {
-        boolean spectator;
-
-        TestPlayer(GameTestHelper helper, CommonListenerCookie cookie) {
-            super(helper.getLevel().getServer(), helper.getLevel(), cookie.gameProfile(), cookie.clientInformation());
-        }
-
-        @Override
-        public boolean isSpectator() {
-            return spectator;
-        }
-    }
-
     private static final class Scene {
         final TestPlayer player;
-        /** Stands in for the network. What the server sent to the player stays readable here. */
-        final EmbeddedChannel channel;
         boolean chestInReach = true;
         final SimpleContainer chest = new SimpleContainer(27) {
             @Override
@@ -199,17 +170,7 @@ public class HotkeyTests {
         };
 
         Scene(GameTestHelper helper) {
-            CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "test-player"), false);
-            player = new TestPlayer(helper, cookie);
-            Connection connection = new Connection(PacketFlow.SERVERBOUND);
-            channel = new EmbeddedChannel(connection);
-            // When joining, a real client agrees with the server on the messages of every installed mod.
-            // This is NeoForge's shortcut for that. Without it, Create's messages crash the server.
-            NetworkRegistry.configureMockConnection(connection);
-            helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
-            BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
-            player.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
-            player.getInventory().clearContent(); // some mods give items on the first join
+            player = TestPlayer.join(helper, Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 1, 2))));
         }
 
         void inventory(int slot, Item item, int count) {
@@ -231,7 +192,7 @@ public class HotkeyTests {
         }
 
         void send(WorkbenchNetwork.Open message) {
-            player.connection.handleCustomPayload(new ServerboundCustomPayloadPacket(message));
+            player.send(message);
         }
 
         /** Everything that exists: inventory, cursor, 2x2 grid, chest, and what was dropped on the ground. */
@@ -256,7 +217,7 @@ public class HotkeyTests {
 
         void close() {
             dropped().forEach(ItemEntity::discard);
-            player.getServer().getPlayerList().remove(player);
+            player.leave();
         }
     }
 }

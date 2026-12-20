@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.chisel.ChiselItem;
 import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import io.github.joeyschmoe.chippedvariants.variant.VariantList;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
@@ -22,6 +23,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -54,6 +56,10 @@ public final class VariantRegistry {
     /** One registered variant: where it came from, its shape, and handles to its block and item. */
     public record Registered(VariantList.Entry entry, VariantShape shape,
                              DeferredBlock<Block> block, DeferredItem<BlockItem> item) {}
+
+    /** The Chipped Chisel. Like the block IDs, its ID is permanent once a build has been on the server. */
+    public static final DeferredItem<ChiselItem> CHISEL =
+            ITEMS.registerItem("chipped_chisel", ChiselItem::new, new Item.Properties().stacksTo(1));
 
     private static final List<Registered> VARIANTS = new ArrayList<>();
 

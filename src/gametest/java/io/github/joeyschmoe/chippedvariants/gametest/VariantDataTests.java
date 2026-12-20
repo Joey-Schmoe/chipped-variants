@@ -193,6 +193,7 @@ public class VariantDataTests {
             problems.check(BuiltInRegistries.BLOCK.getKey(parentOf(v)).equals(parent), v.block().getId() + " is made from " + parentOf(v));
         }
         problems.check(ours(BuiltInRegistries.BLOCK.keySet()).equals(expected), "Registered blocks don't match the naming scheme");
+        expected.add(ResourceLocation.parse("chipped_variants:chipped_chisel")); // the only item without a block
         problems.check(ours(BuiltInRegistries.ITEM.keySet()).equals(expected), "Registered items don't match the naming scheme");
         problems.finish(helper);
     }

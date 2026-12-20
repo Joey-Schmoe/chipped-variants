@@ -1,6 +1,13 @@
 # Design: the Chipped Chisel (pattern swapper)
 
-Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: design finished and ready to build; nothing built yet.** Build `docs/rotation-design.md` first. The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
+Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: paused on Dec 19, 2026, and not part of version 1.** Steps 1 and 2 of section 8 are built on the branch `chipped-chisel`. Read "Before continuing" below first. The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
+
+## Before continuing
+
+- **Nothing here can be used in game yet,** and none of it has run on a real client.
+- **The tests aren't proven.** All 36 pass, but the cases added last (reach, offhand, dimension, updates to nearby players) were never checked with a planted bug. `docs/chisel-checks/mutants.sh` plants 57 bugs one at a time, 4 of them in the hotkey's code; it has never been run. Expect it to miss `logout-ignored` and `loads-chunks-on-choose`, which have no test.
+- **Consider a smaller version first:** hold a block with the wanted pattern in the other hand, and the chisel gives the clicked block that pattern. No palette, messages, preview or outline. It can use `PatternGroups`, `ChiselSwap` and the placing code in `ChiselSelection`. If that's enough, the rest of this design isn't needed.
+- **If the palette is built,** try it in game before adding the preview and the outline, the two parts with the most open questions (section 2 and 6, `version1-notes.md` section 7).
 
 ---
 
@@ -117,7 +124,7 @@ Built last, but part of the first release. Plan for it from the start: the code 
 
 The client only asks. The server decides.
 
-1. **Open:** the client sends the block position. The server checks the tool, the distance and the block, works out the connected blocks, remembers them, and sends the positions back.
+1. **Open:** right-clicking with the item tells the server the position, so there is no message for it. The server checks the tool, the distance and the block, works out the connected blocks, remembers them, and sends the positions back.
 2. **Choose:** the client sends a pattern, and whether it's for the aimed block or all connected ones. The server checks that:
    - the player still holds the tool and is close enough;
    - the pattern belongs to a group of the aimed block;
@@ -132,12 +139,22 @@ Unloaded chunks are never loaded for a selection.
 | # | Step | Check |
 |---|---|---|
 | 0 | Palette mockup | Done Dec 19: scrolling palette, flat icons |
-| 1 | Shared pattern lookup, and the connected-block search | Automatic test over every variant and all plain blocks |
-| 2 | Server side: selection, swapping, rotation, permission checks | Automatic tests: properties kept, rotation rules, limit, protected blocks, another player's change, wrong group |
+| 1 | Shared pattern lookup, and the connected-block search | Done Dec 19 |
+| 2 | Server side: selection, swapping, rotation, permission checks | Done Dec 19, notes below |
 | 3 | The item and the palette, single block | In game |
 | 4 | Shift for connected blocks | In game |
 | 5 | Preview on hover | In game, also: closing, disconnecting and other players' changes leave no wrong blocks behind |
 | 6 | Outline | In game, with Sodium and Iris |
+
+**Where things are:** package `chisel/`. `PatternGroups` and `ConnectedBlocks` (step 1), `ChiselSelection` (the checks and the changes), `ChiselSwap` (what a block becomes), `ChiselNetwork` (messages), `ChiselItem`. Tests: `ChiselTests`, `ChiselSwapTests`.
+
+**Decided while building step 2:**
+- **Turning connected blocks** (section 4, rule 4) points them all the same way: the next direction after the aimed block's. They only turn if all of them have the clicked pattern already. Otherwise the click gives it to those that don't.
+- **The selection remembers the palette's patterns from when it opened,** because a brick pattern is in only one of the two brick lists.
+- **The player may move up to 4 blocks beyond normal reach** while the palette is open, as with a chest.
+- **A refused change is never sent to the client.** So if the client is showing a preview of it, step 5 has to put the real block back.
+
+**For step 3:** the item has no texture, name, recipe or creative tab entry yet, and our EMI filter hides every `chipped_variants:` item, so the chisel needs an exception.
 
 **World safety:** the item's ID becomes permanent at the first release, like the block IDs. Removing the item later would delete it from inventories, but not change any placed block.
 
