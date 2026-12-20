@@ -14,6 +14,7 @@ import io.github.joeyschmoe.chippedvariants.variant.VariantSlabBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantStairBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantVerticalSlabBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -120,12 +121,32 @@ public final class VariantRegistry {
         // constructed, so they must not use its fields.)
         props.mapColor(state -> PatternState.seenFromAbove(parent, state).getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
         props.lightLevel(state -> PatternState.parentState(parent, state).getLightEmission());
+        copyFullBlockRules(props, parent);
 
         return switch (shape) {
             case SLAB -> new VariantSlabBlock(parent, props, lootTable);
             case STAIRS -> new VariantStairBlock(parent, props, lootTable);
             case VERTICAL_SLAB -> new VariantVerticalSlabBlock(parent, props, lootTable);
         };
+    }
+
+    /**
+     * Four rules that only make sense for a block that fills its whole space. Mud and soul sand answer
+     * "always yes", because their collision box is a bit low. Copied as-is, their slabs and stairs
+     * pushed players around and turned the screen black for anyone standing next to them.
+     *
+     * So: variants that fill the block (double slabs) follow the parent, all others say no. Mobs may
+     * also spawn on top slabs and the like, as on vanilla's, if the parent allows it.
+     */
+    private static void copyFullBlockRules(BlockBehaviour.Properties props, Block parent) {
+        props.isSuffocating((state, level, pos) -> state.isCollisionShapeFullBlock(level, pos)
+                && PatternState.parentState(parent, state).isSuffocating(level, pos));
+        props.isViewBlocking((state, level, pos) -> state.isCollisionShapeFullBlock(level, pos)
+                && PatternState.parentState(parent, state).isViewBlocking(level, pos));
+        props.isRedstoneConductor((state, level, pos) -> state.isCollisionShapeFullBlock(level, pos)
+                && PatternState.parentState(parent, state).isRedstoneConductor(level, pos));
+        props.isValidSpawn((state, level, pos, mob) -> state.isFaceSturdy(level, pos, Direction.UP)
+                && PatternState.parentState(parent, state).isValidSpawn(level, pos, mob));
     }
 
     /**

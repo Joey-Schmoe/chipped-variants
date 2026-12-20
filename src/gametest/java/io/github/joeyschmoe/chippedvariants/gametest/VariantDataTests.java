@@ -266,6 +266,40 @@ public class VariantDataTests {
         problems.finish(helper);
     }
 
+    /**
+     * All other variants leave part of the block open. They must act like stone's slab, stairs and
+     * vertical slab: not push players out, black out the screen or carry redstone. Mobs may spawn where
+     * they can on the stone one, unless the parent forbids it. The blaze is there because of magma,
+     * which only allows mobs that fire can't hurt.
+     */
+    @GameTest(template = "empty")
+    public static void partialShapesActLikeStone(GameTestHelper helper) {
+        Problems problems = new Problems();
+        EmptyBlockGetter level = EmptyBlockGetter.INSTANCE;
+        BlockPos pos = BlockPos.ZERO;
+        for (Registered v : VariantRegistry.variants()) {
+            BlockState parent = parentOf(v).defaultBlockState();
+            Block stone = switch (v.shape()) {
+                case SLAB -> Blocks.STONE_SLAB;
+                case STAIRS -> Blocks.STONE_STAIRS;
+                case VERTICAL_SLAB -> BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("quark", "stone_vertical_slab"));
+            };
+            for (BlockState state : v.block().get().getStateDefinition().getPossibleStates()) {
+                BlockState like = stone.withPropertiesOf(state);
+                if (like.isCollisionShapeFullBlock(level, pos)) continue; // double slabs: see the test above
+                boolean right = state.isSuffocating(level, pos) == like.isSuffocating(level, pos)
+                        && state.isViewBlocking(level, pos) == like.isViewBlocking(level, pos)
+                        && state.isRedstoneConductor(level, pos) == like.isRedstoneConductor(level, pos);
+                for (EntityType<?> mob : List.of(EntityType.ZOMBIE, EntityType.BLAZE)) {
+                    right &= state.isValidSpawn(level, pos, mob) == (like.isValidSpawn(level, pos, mob) && parent.isValidSpawn(level, pos, mob));
+                }
+                if (right) problems.check(true, "");
+                else problems.check(false, state + " has " + fullBlockBehavior(state) + ", stone " + fullBlockBehavior(like));
+            }
+        }
+        problems.finish(helper);
+    }
+
     private static String fullBlockBehavior(BlockState state) {
         EmptyBlockGetter level = EmptyBlockGetter.INSTANCE;
         BlockPos pos = BlockPos.ZERO;
