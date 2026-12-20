@@ -1,6 +1,6 @@
 # THIS MOD WAS WRITTEN ENTIRELY BY AI
 
-I just needed a stair and slab variants for Chipped blocks that played nice with LOD mods.
+I just needed stair and slab variants for Chipped blocks that played nice with LOD mods.
 
 # Chipped Variants
 
