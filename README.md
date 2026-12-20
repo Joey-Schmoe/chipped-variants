@@ -14,6 +14,19 @@ menu for the item under the mouse cursor.
 > published on CurseForge or Modrinth, and there's no support or issue
 > tracking for other users.
 
+## All code in this project was written by AI
+
+**Every line of code in this mod was written by an AI: Claude, made by Anthropic, used through
+Claude Code.** That includes the mod itself, the code that generates its data files, the build
+setup and the automatic tests. The documentation, this README included, was also written by AI.
+
+- **What the human did:** Joey-Schmoe had the idea, decided what the mod should do, and tested it
+  in the game. They did not write the code.
+- **No independent code review:** no experienced programmer has checked the code. It has been
+  checked with automatic tests, which the AI also wrote, and by playing.
+
+Keep this in mind before you use the mod in a world you care about, or reuse its code.
+
 ## What it does
 
 - Adds a slab, stairs and a vertical slab for 5,590 Chipped blocks. They connect to their full
