@@ -6,11 +6,10 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 
 ---
 
-## 0. Where we are
+## 0. Where we are (end of the session of Dec 19, 2026)
 
-- Branch `version-1-features`, not pushed. **Step 1 (249 new parents) is committed:** `6ddc9de18`.
-- **Step 2 (storing the direction) is committed:** `8eeb43276`. **Step 3 (drawing it) is committed:** `10595e7a3`. **Step 4 (inner wood, mushroom flesh) is built.** Steps 1, 3 and 4 passed the developer's test in game.
-- **Tests with Create and Aeronautics are done** (results in section 6). The link to Create (section 3) is built. Next: the chisel.
+- Branch `version-1-features`, not pushed, so GitHub's checks haven't run on it. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 25 automatic tests.
+- **Next: the review in section 9** (decided). After that the chisel, or a first release without it; not decided. The developer left a note in `docs/swapper-design.md`: include favorite or recently used patterns.
 
 ## 1. Decisions for the developer
 
@@ -131,3 +130,23 @@ What was expected, from code:
 5. The optional link to Create (decision 2). Done.
 6. The chisel, following `swapper-design.md` section 8.
 7. Measure memory, then Phase 5.
+
+## 9. Review before the chisel
+
+Decided Dec 19. The developer can't judge the code and relies on the report, so report problems plainly, and say what wasn't checked.
+
+**Size:** about 3,100 lines in `src/main`, of which about 1,900 run in the game; the rest generates files. 1,600 lines of tests. No mixins.
+
+**Known gaps. Start with these:**
+1. Nothing protects released block IDs or the names `pattern_axis`, `pattern_facing` and `bark` yet (CLAUDE.md section 7).
+2. No committed test covers drawing. The two checks used on Dec 19 are kept in `docs/drawing-checks/`. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check`, look for `DIRCHECK` or `INCHECK` in the output, and delete the copy. Turn them into something permanent.
+3. Memory: the full pack's +620 MB was never fully explained, and this branch isn't measured.
+4. This branch hasn't run on a dedicated server with a real client, or on a copy of the server world.
+5. `docs/` and CLAUDE.md together have about 1,400 lines, with outdated parts. CLAUDE.md is read in every session.
+
+**How:**
+- Report first, change nothing. For each finding: what a player would notice, how likely it is, and the evidence (a failing test or a reproduction).
+- Fix only proven problems, one per commit. No restructuring for style.
+- Look in this order: lost or copied items (hotkey, drops, recipes, schematics), lost blocks (IDs, saved states), crashes on the server or at startup, client crashes and drawing, then the rest.
+- Question the tests too: the same author wrote the code and the tests, and on Dec 19 three bark checks turned out to check nothing.
+- Stop after one session. The chisel gets a review of its own, since it's the first feature that changes blocks in the world.

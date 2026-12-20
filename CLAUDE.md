@@ -260,6 +260,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 ## 9. Working agreement for the AI
 
 - **Explain changes at a basic level.** Say what a piece of code does and why, assuming basic programming knowledge. Learning is a goal.
+- **The developer can't check the code** (said Dec 19, 2026) and relies fully on your reports. Lead with problems, say what wasn't tested, and never round a result up.
 - **Small, reviewable steps.** One logical change per commit. Show diffs and wait for approval before committing. No large unreviewed rewrites.
 - **Be direct.** If an approach in this document turns out to be wrong, say so with the reason and propose the better option. Don't patch around it silently.
 - **Don't touch the SchmoeCraft pack repo or server** without asking. That includes `decisions.md`, `mods/` and configs.
@@ -380,6 +381,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
 - [ ] Version 1 features, on the branch `version-1-features`
   - **Before continuing, read `docs/version1-notes.md`** (Dec 19): research, open decisions and the build plan for the remaining steps.
+  - **Next: the review in its section 9** (decided Dec 19). After that the chisel, or a first release without it; the developer hasn't decided.
   - **Step 1 done (Dec 19): 249 new parents**, from 23 families. **Current list:** 5,590 parents in 191 families → 16,770 blocks, 192 workbench groups per shape, about 106,500 generated files. Nothing was removed from the list. Passed the automatic tests and the developer's look in game.
     - Behavior that variants do and don't take over, and the tags left out: `docs/rotation-design.md` section 5.
   - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.**

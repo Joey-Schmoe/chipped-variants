@@ -1,0 +1,131 @@
+package io.github.joeyschmoe.chippedvariants.client.model;
+
+import java.util.*;
+import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
+import io.github.joeyschmoe.chippedvariants.variant.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.model.data.ModelData;
+
+/** TEMPORARY. Checks which texture, and which way up, every cut face has. */
+@EventBusSubscriber(modid = ChippedVariants.MOD_ID, value = Dist.CLIENT)
+public final class TempInsideCheck {
+    private static boolean done;
+    private static final Map<String, int[]> COUNTS = new TreeMap<>();
+    private static final Map<String, String> EXAMPLE = new TreeMap<>();
+    private static final String WOODS = "(dark_oak|oak|spruce|birch|jungle|acacia|cherry|mangrove)_log|(crimson|warped)_stem";
+
+    @SubscribeEvent
+    static void tick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (done || mc.screen == null || mc.getOverlay() != null) return;
+        done = true;
+        try {
+            run();
+            COUNTS.forEach((k, c) -> System.out.println("INCHECK " + (c[1] == 0 ? "ok   " : "WRONG ") + k + ": " + c[1] + " of " + c[0] + " wrong"
+                    + (c[1] == 0 ? "" : ", e.g. " + EXAMPLE.get(k))));
+        } catch (Throwable t) {
+            System.out.println("INCHECK crashed: " + t);
+            t.printStackTrace();
+        }
+        System.out.println("INCHECK finished");
+        mc.stop();
+    }
+
+    private static void check(String name, boolean ok, String example) {
+        int[] c = COUNTS.computeIfAbsent(name, k -> new int[2]);
+        c[0]++;
+        if (!ok) { c[1]++; EXAMPLE.putIfAbsent(name, example); }
+    }
+
+    private static void run() {
+        Set<Block> logs = new HashSet<>(), mushrooms = new HashSet<>();
+        for (VariantRegistry.Registered v : VariantRegistry.variants()) {
+            Block block = v.block().get(), parent = ((VariantBlock) block).parent();
+            String name = BuiltInRegistries.BLOCK.getKey(parent).getPath();
+            // Worked out here from the names, separately from the mod's own code.
+            var m = java.util.regex.Pattern.compile("^(?!bundled_|firewood_|mixed_)(?!.*stripped).*?_((" + WOODS + "))$").matcher(name);
+            String wood = m.matches() ? m.group(1) : null;
+            boolean mushroom = name.endsWith("_mushroom_block");
+            if (wood != null) logs.add(parent);
+            if (mushroom) mushrooms.add(parent);
+            boolean special = wood != null || mushroom;
+            String kind = (wood != null ? "log " : mushroom ? "mushroom " : "other ") + v.shape().jsonName();
+
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                if (state.getValue(BlockStateProperties.WATERLOGGED)) continue;
+                if (!special && state != block.defaultBlockState()) continue;
+                BlockState parentState = PatternState.parentState(parent, state);
+                if (special) {
+                    var types = model(state).getRenderTypes(state, RandomSource.create(1), ModelData.EMPTY);
+                    check("one render type", types.asList().size() == 1, state + " " + types.asList());
+                }
+                boolean bark = wood != null && state.getValue(PatternState.BARK);
+                for (BakedQuad q : model(state).getQuads(state, null, RandomSource.create(1), ModelData.EMPTY, null)) {
+                    Direction d = q.getDirection();
+                    Set<String> expected;
+                    BakedQuad source = null;
+                    if (mushroom) expected = Set.of("minecraft:block/mushroom_block_inside");
+                    else if (wood != null && !bark && d.getAxis() != parentState.getValue(BlockStateProperties.AXIS)) {
+                        expected = Set.of("minecraft:block/stripped_" + wood);
+                        Block stripped = BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.withDefaultNamespace("stripped_" + wood));
+                        BlockState s = stripped.defaultBlockState().setValue(BlockStateProperties.AXIS, parentState.getValue(BlockStateProperties.AXIS));
+                        source = model(s).getQuads(s, d, RandomSource.create(1), ModelData.EMPTY, null).getFirst();
+                    } else {
+                        expected = new HashSet<>();
+                        for (BakedQuad p : model(parentState).getQuads(parentState, d, RandomSource.create(1), ModelData.EMPTY, null))
+                            if (p.getDirection() == d) expected.add(p.getSprite().contents().name().toString());
+                    }
+                    String sprite = q.getSprite().contents().name().toString();
+                    check(kind + (wood != null ? bark ? " with bark" : " with wood" : ""), expected.contains(sprite), d + " cut of " + state + " shows " + sprite + ", not " + expected);
+                    // A vertical slab's cut face is a whole face, so it must have the stripped log's texture points: same grain.
+                    if (source != null && v.shape() == VariantShape.VERTICAL_SLAB) check("grain direction", sameUv(q, source), d + " cut of " + state);
+                }
+                // The outside never changes.
+                for (Direction d : Direction.values()) {
+                    Set<String> ours = new TreeSet<>(), theirs = new TreeSet<>();
+                    for (BakedQuad q : model(state).getQuads(state, d, RandomSource.create(1), ModelData.EMPTY, null)) ours.add(q.getSprite().contents().name().toString());
+                    for (BakedQuad q : model(parentState).getQuads(parentState, d, RandomSource.create(1), ModelData.EMPTY, null))
+                        if (q.getDirection() == d) theirs.add(q.getSprite().contents().name().toString());
+                    check("outside", theirs.containsAll(ours), d + " of " + state + " shows " + ours + ", not " + theirs);
+                }
+            }
+            if (special) {
+                BakedModel item = Minecraft.getInstance().getItemRenderer().getItemModelShaper().getItemModel(block.asItem());
+                List<BakedQuad> cuts = item.getQuads(null, null, RandomSource.create(1), ModelData.EMPTY, null);
+                check("item icons have cut faces", !cuts.isEmpty(), block.toString());
+                for (BakedQuad q : cuts) {
+                    String sprite = q.getSprite().contents().name().toString();
+                    boolean side = q.getDirection().getAxis() != Direction.Axis.Y;
+                    if (mushroom) check("item mushroom", sprite.endsWith("mushroom_block_inside"), block + " " + sprite);
+                    else if (side) check("item log side", sprite.equals("minecraft:block/stripped_" + wood), block + " " + sprite);
+                    else check("item log end", !sprite.contains("stripped"), block + " " + sprite);
+                }
+            }
+        }
+        check("83 logs", logs.size() == 83, "" + logs.size());
+        check("37 mushrooms", mushrooms.size() == 37, "" + mushrooms.size());
+    }
+
+    private static boolean sameUv(BakedQuad a, BakedQuad b) {
+        for (int i = 0; i < 4; i++) for (int f = 4; f <= 5; f++) if (a.getVertices()[i * 8 + f] != b.getVertices()[i * 8 + f]) return false;
+        return true;
+    }
+
+    private static BakedModel model(BlockState state) {
+        return Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+    }
+}

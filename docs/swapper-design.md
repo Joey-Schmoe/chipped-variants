@@ -152,5 +152,5 @@ Unloaded chunks are never loaded for a selection.
 
 - **Carry a pattern to another material:** herringbone oak to herringbone spruce. Names match for many groups, but not all, so it needs its own check.
 - **A strip along the bottom** showing 9 patterns, moved with the mouse wheel, with a way to jump between pages. In the mockup it left the view clearest, but was slow for 60+ patterns.
-- Favorite or recently used patterns at the top of the palette.
+- Favorite or recently used patterns at the top of the palette. [DEV NOTE: include this in the planned features - I want this included, if possible.]
 - A text filter, as in Chipped's workbench.
