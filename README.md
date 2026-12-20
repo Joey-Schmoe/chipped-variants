@@ -19,7 +19,7 @@ menu for the item under the mouse cursor.
   workbench for it and change its pattern.
 - Recipes: the crafting table for every shape, and the stonecutter for stone-like blocks.
 
-**Status:** release candidate, in testing. Removing the mod from a world deletes every block it
+**Status:** version 1.0.0. Removing the mod from a world deletes every block it
 added.
 
 ## Requirements
