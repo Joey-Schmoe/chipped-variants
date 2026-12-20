@@ -65,6 +65,8 @@ public class VariantDataTests {
             "minecraft:occludes_vibration_signals",
             // Soul fire would float above a bottom slab, and slabs would make soul torches and withers at half price.
             "minecraft:soul_fire_base_blocks", "minecraft:wither_summon_base_blocks",
+            // Create: wool works as a windmill sail. A slab would be a whole sail for half the wool.
+            "create:windmill_sails",
             // Plants that grow on dirt.
             "minecraft:azalea_grows_on", "minecraft:bamboo_plantable_on", "minecraft:big_dripleaf_placeable",
             "minecraft:dead_bush_may_place_on",
@@ -135,6 +137,7 @@ public class VariantDataTests {
                 .filter(tag -> !SHAPE_TAGS.contains(tag)).collect(Collectors.toCollection(TreeSet::new));
         Set<String> expected = parentTags.map(ResourceLocation::toString)
                 .filter(tag -> !NOT_SHARED.contains(tag) && !tag.startsWith("chipped:")) // Chipped's lists of its own families
+                .filter(tag -> !tag.startsWith("create:runtime_generated/")) // made by Create for its own recipes, one per kind of log
                 .collect(Collectors.toCollection(TreeSet::new));
         problems.check(actual.equals(expected), name + " has tags " + actual + ", its parent " + expected);
     }

@@ -195,6 +195,14 @@ dependencies {
     implementation "maven.modrinth:quark:${quark_version}"
     implementation "maven.modrinth:zeta:${zeta_version}"
 
+    // Create: optional for players. Only compat/CreateCompat uses it, for schematic costs. The test server
+    // loads it. To check that our mod works without it: ./gradlew runGameTestServer -PwithoutCreate
+    compileOnly "maven.modrinth:create:${create_version}"
+    gametestCompileOnly "maven.modrinth:create:${create_version}"
+    if (!providers.gradleProperty('withoutCreate').present) {
+        gametestRuntimeOnly "maven.modrinth:create:${create_version}"
+    }
+
     // Athena: loaded in dev runs only, so we can see connected textures. Our code never
     // calls Athena directly (it reads NeoForge's getAppearance()), and the pack only
     // installs it on clients, so it must not be a compile dependency.

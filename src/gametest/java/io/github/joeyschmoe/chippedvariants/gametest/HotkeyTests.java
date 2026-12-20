@@ -18,12 +18,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
-import net.minecraft.network.ConnectionProtocol;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.SimpleContainer;
@@ -37,9 +35,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import net.neoforged.neoforge.network.registration.ChannelAttributes;
-import net.neoforged.neoforge.network.registration.NetworkChannel;
-import net.neoforged.neoforge.network.registration.NetworkPayloadSetup;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
 
 /**
  * The server's side of the hotkey, which moves players' items around. Every case sends the real
@@ -207,12 +203,9 @@ public class HotkeyTests {
             player = new TestPlayer(helper, cookie);
             Connection connection = new Connection(PacketFlow.SERVERBOUND);
             channel = new EmbeddedChannel(connection);
-            // What a client with our mod agrees on with the server when it joins.
-            Map<ResourceLocation, NetworkChannel> channels = new HashMap<>();
-            for (ResourceLocation id : List.of(WorkbenchNetwork.Open.TYPE.id(), WorkbenchNetwork.Select.TYPE.id())) {
-                channels.put(id, new NetworkChannel(id, "1"));
-            }
-            ChannelAttributes.setPayloadSetup(connection, new NetworkPayloadSetup(Map.of(ConnectionProtocol.PLAY, channels)));
+            // When joining, a real client agrees with the server on the messages of every installed mod.
+            // This is NeoForge's shortcut for that. Without it, Create's messages crash the server.
+            NetworkRegistry.configureMockConnection(connection);
             helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
             BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
             player.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);

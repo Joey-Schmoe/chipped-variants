@@ -33,7 +33,7 @@ The properties are called `pattern_axis`, `pattern_facing` and `bark`. Not `axis
 - `axis`: the rings point toward and away from the clicked face. Against a wall they face away from it, on the end of a lying log the variant continues it, and on a floor or ceiling it's upright.
 - **Why stairs need no extra property for `facing`:** stairs take the player's direction, and the full block takes its opposite. Deriving one from the other gives exactly what the full block would show when placed from the same spot. The limit: the pattern can't be turned separately from the steps.
 - The second half of a double slab keeps the first half's direction.
-- Rotating and mirroring (structures, schematics, contraptions) must turn the new property too.
+- Rotating and mirroring (structures, schematics, contraptions) turn the new property too. On contraptions that turn around a horizontal axis it can differ from the full block; accepted (`version1-notes.md` section 2).
 
 ## 3. Cost (estimated, not measured)
 

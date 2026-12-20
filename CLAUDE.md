@@ -385,16 +385,20 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.**
     - All of it is in `variant/PatternState.java`. Properties: `pattern_axis`, `pattern_facing`, `bark`. **Their names are saved in worlds: freeze them with the IDs at the first release.** Never rename them to vanilla's `axis` or `facing`: from Create's code, its contraptions would then stop flipping our slabs.
     - 680,544 block states, 143,904 more than without it. Memory not measured yet.
-    - Lying log variants have the bark color on maps, like the full block.
+    - Lying log variants have the bark color on vanilla maps, like the full block. Exception: a bottom slab with wood on top has the stripped log's color (`PatternState.seenFromAbove`). JourneyMap, which the pack uses, reads the model's textures instead (from its code).
     - Tests in `PatternTests` compare with placing, turning and mirroring the full block. All planted bugs were caught. Copies for planted bugs don't need `src/generated`: tests that need data then fail, the others work.
   - **Step 3 built (Dec 19): the model draws that direction.** Passed in game. Checked with a temporary title-screen class for all 829 parents that can be turned, in every direction: double slabs draw exactly what the full block draws in six scenes (one without world data, as Distant Horizons asks), and so do the undersides of straight stairs in two. On the old model the same check failed in every scene.
   - **Step 4 built (Dec 19): inner wood and mushroom flesh**, in `client/model/Insides.java`. Passed in game. Cut faces along the grain of the 83 logs come from vanilla's stripped log, and all cut faces of the 37 mushroom blocks from vanilla's mushroom block without skin. Item icons too. With `bark=true` a log's cut faces show bark as before; until the chisel exists, only commands can set it. Checked with a temporary title-screen class: texture of every cut face in every state, grain direction, icons, and that the outside didn't change.
   - **In-game test of steps 1, 3 and 4 (developer, Dec 19): everything passed.** Notes:
     - Stairs connect even when their patterns point in different directions. Clicking the lower part of an existing stair gives another direction than clicking the ground in the same spot, because the clicked face decides. Accepted, not a bug.
     - **Melon variants are hard to read visually: candidates for removal** if the block list is trimmed. Decide before the first release; after that, removing blocks deletes them from worlds.
-  - The test on Create contraptions, in schematics and on ships waits for the developer. Do it before the first release: problems there could change how the direction is stored. Checklist: `docs/version1-notes.md` section 6.
+  - **Tested by the developer with Create and Aeronautics (Dec 19).** Details: `docs/version1-notes.md` section 6.
+    - Ships: shapes, textures and connections stayed right through assembling, moving, turning upside down and disassembling.
+    - **Contraptions: our blocks get no turning rules of their own** (decided Dec 19). Slabs, vertical slabs and stairs turn like vanilla's and Quark's, mistakes included. Don't register them in Create's `MovedBlockTransformerRegistries`.
+    - **Schematics: double vertical slabs cost 2 items** (decided Dec 19, because 1 item for 2 drops breaks the balance). Create is an optional dependency for this: only `compat/CreateCompat` may use its code, and only `ChippedVariants` may call that, after checking that Create is installed. Quark's own vertical slabs still cost 1.
+    - The test server loads Create. `./gradlew runGameTestServer -PwithoutCreate` checks that the mod works without it.
   - Suggested order:
-  1. Try today's build on a Create contraption, in a schematic, and on an Aeronautics / Sable ship, before building on top of it.
+  1. Test on a Create contraption, in a schematic, and on an Aeronautics / Sable ship (done).
   2. New block families (done), pattern direction and inner wood (`docs/rotation-design.md`).
   3. Chipped Chisel (`docs/swapper-design.md`), which uses the direction work.
   4. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.

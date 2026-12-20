@@ -4,12 +4,15 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import io.github.joeyschmoe.chippedvariants.compat.CreateCompat;
 import io.github.joeyschmoe.chippedvariants.datagen.DataGenerators;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import io.github.joeyschmoe.chippedvariants.workbench.WorkbenchNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 
 /**
  * Main entry point. NeoForge finds this class through the @Mod annotation and
@@ -29,6 +32,11 @@ public class ChippedVariants {
 
         // The messages behind the hotkey that opens Chipped's workbench.
         modEventBus.addListener(WorkbenchNetwork::register);
+
+        // Schematic costs, only if Create is installed. CreateCompat can't even be loaded without it.
+        modEventBus.addListener((FMLCommonSetupEvent event) -> {
+            if (ModList.get().isLoaded("create")) event.enqueueWork(() -> CreateCompat.register());
+        });
 
         // Data generation (runDiscover / runData only; never fires in a normal game).
         modEventBus.addListener(DataGenerators::gatherData);

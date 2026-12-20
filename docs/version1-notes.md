@@ -9,8 +9,8 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 ## 0. Where we are
 
 - Branch `version-1-features`, not pushed. **Step 1 (249 new parents) is committed:** `6ddc9de18`.
-- **Step 2 (storing the direction) is committed:** `8eeb43276`. **Step 3 (drawing it) is committed:** `10595e7a3`. **Step 4 (inner wood, mushroom flesh) is built.** Steps 1, 3 and 4 passed the developer's test in game. Next: the link to Create (section 3), then the chisel.
-- **Waiting for the developer:** the test on Create contraptions, in schematics and on ships (checklist in section 6). The decisions in section 1 are made.
+- **Step 2 (storing the direction) is committed:** `8eeb43276`. **Step 3 (drawing it) is committed:** `10595e7a3`. **Step 4 (inner wood, mushroom flesh) is built.** Steps 1, 3 and 4 passed the developer's test in game.
+- **Tests with Create and Aeronautics are done** (results in section 6). The link to Create (section 3) is built. Next: the chisel.
 
 ## 1. Decisions for the developer
 
@@ -39,7 +39,9 @@ Today our slabs reach rule 4 and flip correctly. With vanilla's `axis` they woul
 - The chisel can't simply "copy every shared property" between a full block and a variant, but it never has to: swaps stay within one shape. A plain vanilla slab has no direction, and is covered by the "remember" rule.
 - **Property names are saved in the world.** Freeze them with the IDs at the first release.
 
-**Limits that stay, also for vanilla and Quark blocks:** a quarter turn around a horizontal axis leaves slabs lying, and vertical slabs on a half turn around a horizontal axis can end up on the wrong side. Create has an API (`MovedBlockTransformerRegistries`) with which we could fix both for our blocks, even turning a lying slab into a vertical one. An idea for later, not for version 1.
+**Limits that stay, also for vanilla and Quark blocks:** a quarter turn around a horizontal axis leaves slabs lying, and vertical slabs on a half turn around a horizontal axis can end up on the wrong side. Create has an API (`MovedBlockTransformerRegistries`) that could fix both for our blocks. **Decided Dec 19: don't use it.** Our blocks should turn like vanilla's, not differently from the other slabs on the same contraption.
+
+**What follows for patterns (from code):** they can end up pointing differently from the full Chipped block. Log variants don't turn with their full log on a quarter turn around a horizontal axis (seen in game). On a half turn, a `pattern_facing` along the turning axis is reversed on slabs and vertical slabs, while Create leaves the full block alone.
 
 ## 3. Create's schematics and double vertical slabs
 
@@ -47,7 +49,7 @@ Today our slabs reach rule 4 and flip correctly. With vanilla's `axis` they woul
 
 - It affects Quark's own vertical slabs too, and probably those of Vertical Slabs Everywhere. Our mod doesn't cause it, but adds 5,590 more blocks to it.
 - **Fix for ours:** register a rule in Create's `SchematicRequirementRegistries.BLOCKS`. It needs Create as a compile-only dependency, in one class that is loaded only if Create is installed.
-- Try it in game first: print a double vertical slab and count the items used.
+- **Built** in `compat/CreateCompat`. The developer saw a cost of 1 in game before the fix. The test `schematicCost` compares the cost with the drops for every variant.
 
 ## 4. Step 2: direction and bark/wood (common code)
 
@@ -88,7 +90,14 @@ Suggested: one class, `variant/PatternState`, that all three block classes use. 
 
 ## 6. In-game test of Create, schematics and ships
 
-What to expect, from code:
+**Results (developer, Dec 19, full pack):**
+
+- **Contraption on a bearing with a horizontal axis.** Between two positions half a turn apart, slabs flipped between top and bottom, stairs turned upside down and vertical slabs changed sides. The vanilla slab and Quark's vertical slab did the same.
+- **Create applies only the turn since the last stop.** Two quarter turns therefore don't add up to a half turn: in one 180° position nothing had flipped. It wasn't recorded whether the arm stopped on the way.
+- **Schematic:** a double vertical slab cost 1 item. Fixed since (section 3).
+- **Aeronautics ship:** no problems, see CLAUDE.md. Weights weren't compared.
+
+What was expected, from code:
 
 | Test | Expected |
 |---|---|
@@ -119,6 +128,6 @@ What to expect, from code:
 2. Step 2, common code with tests. One commit.
 3. Step 3, drawing the direction. One commit, after a look in game.
 4. Step 4, inner wood and mushroom flesh. One commit, after a look in game.
-5. The optional link to Create (decision 2).
+5. The optional link to Create (decision 2). Done.
 6. The chisel, following `swapper-design.md` section 8.
 7. Measure memory, then Phase 5.
