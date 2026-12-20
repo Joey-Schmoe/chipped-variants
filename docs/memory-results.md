@@ -1,5 +1,7 @@
 # Memory cost of the mod, by part
 
+**Measured before the version 1 features** (5,341 parents, no stored direction). The split between the parts still holds roughly; for current totals see CLAUDE.md, Phase 5.
+
 Measured Dec 19, 2026, overnight. Dev setup at pack versions with Distant Horizons (DH), EMI, Sodium, FerriteCore and ModernFix, our **built jar**, a dedicated server on a flat world and one client. Four versions of the jar, two runs each. No run failed.
 
 ## Memory, average of two runs (MB)

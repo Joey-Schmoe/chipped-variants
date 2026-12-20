@@ -14,7 +14,7 @@ Build a **personal-use NeoForge 1.21.1 mod** that adds **slab, stair and vertica
 
 The mod also adds a **hotkey that opens a crafting menu for the item under the mouse cursor**, for both Chipped blocks and the new variants.
 
-It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed because copycat blocks render wrong in Distant Horizons (magenta / missing textures) and because of crash and server issues on its tracker. Removing it is a separate modpack task, not part of this repo.
+It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17, 2026) because copycat blocks render wrong in Distant Horizons (magenta / missing textures) and because of crash and server issues on its tracker.
 
 ### Requirements
 
@@ -52,12 +52,12 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
   - **Distant Horizons.**
   - EMI with TooManyRecipeViewers, Sodium 0.8.12+, Iris (optional), Create Aeronautics / Sable.
 - **The server world is permanent.** Anything that requires a new world is a last resort. Every block this mod registers becomes a permanent part of that world: removing the mod, or removing a block from the mod, deletes every placed copy.
-- Backups: Simple Backups (3 rotating) plus manual downloads. There's no test server yet; it's an open task in the pack's `decisions.md`.
+- Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; Phase 5 uses a temporary one on the dev machine (section 10).
 - The pack's `decisions.md` direction applies: Vanilla+ around Create, and mods that do one specific thing.
 
 ### Planned companion mod (separate jar, unmodified)
 
-- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (not yet in the pack), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register. It's optional and covers non-Chipped slabs. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
+- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (added to the pack together with it), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register. It's optional and covers non-Chipped slabs. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
   - VSE skips any material that already has a block ending in `_vertical_slab`. **Name our vertical slabs `<base>_vertical_slab`** so VSE skips them, with the same `<base>` as our normal slab (ID scheme: section 5.1). No VSE config should be needed.
 
 ### Rejected alternatives (don't re-propose without a new reason)
@@ -370,7 +370,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - `runServer` doesn't accept typed commands. To use commands, comment out `programArgument '--nogui'` in `build.gradle` for the session; the server then opens a window with a command box.
 - [x] Design and feature session, before Phase 5 (Dec 18-19, 2026). The version 1 feature set is settled; what's built is listed under "Version 1 features"
   - **Memory cost by part is measured** (Dec 19): `docs/memory-results.md`. In the dev setup the mod costs about 241 MB on a dedicated server and 365 MB on a client in a world. Three quarters of that is the blocks themselves, not recipes. The full pack's +620 MB isn't fully explained.
-  - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it; set and test it in Phase 5.
+  - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it. Extended to all copycats in Phase 5.
   - **Stairs → block recipes stay** (decided Dec 19): they cost 13 MB on a client and 9 MB on the server.
   - **Pattern swapper, the Chipped Chisel: paused on Dec 19, not part of version 1.** It turned out bigger than its low priority justifies. The server side is built on the branch `chipped-chisel`, without anything usable in game. Don't merge that branch as it is. To continue, read `docs/swapper-design.md` **on that branch**, "Before continuing" first. Adding it later is safe for worlds: one item, no blocks.
   - **Design pass** (Dec 19):
@@ -379,17 +379,17 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Later, not for version 1:** our own vertical slab instead of Quark's, so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. We'd also have to replace Quark's tags and its slabs → block recipe.
     - **In version 1:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs store a bark/wood choice, which only commands can set until the chisel exists. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
     - **Tested since:** our variants on Create contraptions, in schematics and on Aeronautics / Sable ships (results under "Version 1 features"). The variants' weight on ships was never compared in game.
-- [ ] Version 1 features, on the branch `version-1-features`
-  - **Before continuing, read `docs/version1-notes.md`** (Dec 19): research, open decisions and the build plan for the remaining steps.
-  - **Review done (Dec 19)**, `docs/version1-notes.md` section 9. **Next: Phase 5**, starting with this branch on a copy of the server world, and the client's memory. The chisel is paused (see above).
+- [x] Version 1 features, on the branch `version-1-features` (Dec 19, 2026)
+  - Research and decisions: `docs/version1-notes.md`.
+  - **Review done (Dec 19)**, `docs/version1-notes.md` section 9. The chisel is paused (see above).
     - **Found and fixed:** slabs and stairs of mud and soul sand copied the full block's "suffocates, blocks view, conducts redstone, mobs spawn" rules, so they pushed players and blacked out the screen. Wool variants weighed too much on Sable's ships; `physics_block_properties/wool.json` gives them half a wool block.
-    - **Quark's "Automatic Recipe Unlock" must be off in the pack** (the developer changes it, Dec 19), before our mod first runs there. It saves every recipe in every player's file: with our 39,400 recipes, 6.3 MB per player instead of 0.6, and 150 ms per save instead of 15.
+    - **Quark's "Automatic Recipe Unlock" must stay off in the pack** (turned off there Dec 19). It saves every recipe in every player's file: with our 39,400 recipes, 6.3 MB per player instead of 0.6, and 150 ms per save instead of 15.
     - **Server memory in the full pack:** 973 MB without our mod, 1,275 with `main`, 1,318 with this branch.
   - **Step 1 done (Dec 19): 249 new parents**, from 23 families. **Current list:** 5,590 parents in 191 families → 16,770 blocks, 192 workbench groups per shape, about 106,500 generated files. Nothing was removed from the list. Passed the automatic tests and the developer's look in game.
     - Behavior that variants do and don't take over, and the tags left out: `docs/rotation-design.md` section 5.
   - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.**
     - All of it is in `variant/PatternState.java`. Properties: `pattern_axis`, `pattern_facing`, `bark`. **Their names are saved in worlds: freeze them with the IDs at the first release.** Never rename them to vanilla's `axis` or `facing`: from Create's code, its contraptions would then stop flipping our slabs.
-    - 680,544 block states, 143,904 more than without it. Memory not measured yet.
+    - 680,544 block states, 143,904 more than without it. Memory: Phase 5.
     - Lying log variants have the bark color on vanilla maps, like the full block. Exception: a bottom slab with wood on top has the stripped log's color (`PatternState.seenFromAbove`). JourneyMap, which the pack uses, reads the model's textures instead (from its code).
     - Tests in `PatternTests` compare with placing, turning and mirroring the full block. All planted bugs were caught. Copies for planted bugs don't need `src/generated`: tests that need data then fail, the others work.
   - **Step 3 built (Dec 19): the model draws that direction.** Passed in game. Checked with a temporary title-screen class for all 829 parents that can be turned, in every direction: double slabs draw exactly what the full block draws in six scenes (one without world data, as Distant Horizons asks), and so do the undersides of straight stairs in two. On the old model the same check failed in every scene.
@@ -402,16 +402,17 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **Contraptions: our blocks get no turning rules of their own** (decided Dec 19). Slabs, vertical slabs and stairs turn like vanilla's and Quark's, mistakes included. Don't register them in Create's `MovedBlockTransformerRegistries`.
     - **Schematics: double vertical slabs cost 2 items** (decided Dec 19, because 1 item for 2 drops breaks the balance). Create is an optional dependency for this: only `compat/CreateCompat` may use its code, and only `ChippedVariants` may call that, after checking that Create is installed. Quark's own vertical slabs still cost 1.
     - The test server loads Create. `./gradlew runGameTestServer -PwithoutCreate` checks that the mod works without it.
-  - Suggested order:
-  1. Test on a Create contraption, in a schematic, and on an Aeronautics / Sable ship (done).
-  2. New block families (done), pattern direction and inner wood (`docs/rotation-design.md`).
-  3. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.
 - [ ] Phase 5: pack integration
   - **Tested on Dec 19, 2026 with `1.0.0-rc1`, all passed:** the full pack on a local dedicated server with a copy of the server world, and the developer joining with the full client. Sample blocks, connections, drops, V, soul sand, schematic cost, LODs with shaders on and off, rejoining. No errors from our mod in either log. 66 sample variants were placed and survived every restart.
   - **Memory:** server idle 900 → 1,263 MB on the first start and 845 → 1,237 MB after a restart. Client in the world 2,410 MB of 8 GB, with no matching run without our mod.
   - **Vertical Slabs Everywhere 1.0.1 with Moonlight 3.9.6 goes in the pack** (developer, Dec 19, unless a problem turns up). It skipped all 5,590 of our vertical slabs and added 140: Create, Create Deco, AE2 and Oritech. No clear memory cost on the server. Its slabs don't connect textures; accepted, and not ours to fix.
     - It decides at every start which blocks to add. If an update of another mod adds its own `_vertical_slab` with the same name, VSE stops adding its version and placed ones are deleted (from its description, not tried). Compare its log line "Registered 140 vertical slab variants" after mod updates.
   - **All copycat blocks get hidden from Distant Horizons** (developer, Dec 19), in `ignoredRenderBlockCsv` in the pack's `DistantHorizons.toml`. They exist only in Create (4 IDs) and Create: Connected (13 IDs). Tried in game with `create:copycat_step` only.
+  - **Automatic tests beside the pack's server mods (Dec 19):** 25 of 27 pass. JourneyMap was left out, because it crashes on the test's simulated player. The two that fail are differences with the pack, not lost blocks or items:
+    - The pack has Quark's "More Stone Variants" off, which turns off the recipes of Quark's calcite and dripstone slabs and stairs. Chipped's workbench still offers those six blocks in our groups. Not fixed.
+    - Other mods' tags that variants don't copy. The ones players could notice: wool variants don't count as airtight for Aeronautics' balloons, and Farmer's Delight's knives aren't faster on them.
+    - To repeat: copy the pack's mods and configs into `build/gametest`, without the mods that Gradle already adds. Create: Central Kitchen's own test classes must be deleted from its copied jar, or the server doesn't start.
+  - **`getAppearance` scan of the pack (Dec 19):** no problem found, see `docs/phase2-design.md` section 3.3.
   - **Test server:** the folder `schmoecraft-test-server` on the Desktop, outside the repo; `run-test.sh` starts it, measures and stops it. Join with `127.0.0.1`, not `localhost`. Delete it after Phase 5.
   - **Left:** hide the other copycats, release `1.0.0`, pack branch, test that branch as players will download it, manual backup with the server stopped, go live.
 

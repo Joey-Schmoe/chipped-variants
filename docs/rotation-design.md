@@ -47,7 +47,7 @@ The properties are called `pattern_axis`, `pattern_facing` and `bark`. Not `axis
 | Bark or wood on cut faces (section 4) | 23,904 | 3.4 MB |
 | **Total** | **142,368** | **about 21 MB** |
 
-With hay, the built version has 143,904 extra states, 680,544 in total. Memory isn't measured yet.
+With hay, the built version has 143,904 extra states, 680,544 in total. Memory was measured only for the whole mod (CLAUDE.md, Phase 5).
 
 Scaled from 74 MB for 512,736 states (`memory-results.md`). The new blocks themselves come on top (section 5). Storing the direction separately on `facing` stairs would add 65,280 states, about 9 MB.
 

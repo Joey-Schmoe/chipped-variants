@@ -128,7 +128,7 @@ What this does in the cases from the CLAUDE.md checks:
 
 Create returns the block's own state for sides that shouldn't connect. That breaks one case for us: a bottom slab next to a top slab of the same variant. Each would answer "myself" for the hide check, the two answers match, and Athena would delete the bottom slab's side face even though half of it is visible. Athena treats **air as "never matches"** in both checks (`!stateAppearance.isAir()` and `if (query.appearance().isAir()) return false`), so AIR is safe for Athena.
 
-**Risk:** other mods might read `getAppearance()` for something else and treat air as "empty". I haven't found any in the pack (Athena is the only reader I know of), but I didn't scan the pack's jars. **Decided (Dec 18): use AIR.** If a mod misbehaves next to our variants (e.g. treats them as empty for culling or connections), suspect this first. Scan the pack's jars for `getAppearance` callers in Phase 5.
+**Risk:** other mods might read `getAppearance()` for something else and treat air as "empty". I haven't found any in the pack (Athena is the only reader I know of), but I didn't scan the pack's jars. **Decided (Dec 18): use AIR.** If a mod misbehaves next to our variants (e.g. treats them as empty for culling or connections), suspect this first. **Scanned Dec 19** (277 jars, nested ones included): besides Athena, only AE2's glass and facades and Create's connected textures ask for it, and from their code air only means "don't connect" to them.
 
 ### 3.4 Known limits of this rule (to see in game, not to fix up front)
 

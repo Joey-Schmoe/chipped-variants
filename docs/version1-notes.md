@@ -1,6 +1,6 @@
 # Version 1: research and build plan
 
-Written Dec 19, 2026, while the developer was away. **Read this before starting step 2.** It adds to `rotation-design.md` (direction, inner wood) and `swapper-design.md` (the chisel), and says where they need to change.
+Written Dec 19, 2026, while the developer was away. **Status: everything here is built except the chisel, which is paused.** It adds to `rotation-design.md` (direction, inner wood) and `swapper-design.md` (the chisel), and says where they need to change.
 
 "From code" means read in the mod's or the game's own code at the pack's versions, not tried in game.
 
@@ -9,7 +9,7 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 ## 0. Where we are (end of the session of Dec 19, 2026)
 
 - Branch `version-1-features`, pushed. GitHub's three checks passed on commit `51fc769e4`. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 27 automatic tests.
-- **The review in section 9 is done** (results: CLAUDE.md section 10). **The chisel is paused and not part of version 1** (Dec 19, CLAUDE.md section 10). **Next:** section 8, step 7.
+- **The review in section 9 is done** (results: CLAUDE.md section 10). **The chisel is paused and not part of version 1** (Dec 19, CLAUDE.md section 10). Phase 5 has started; its results are in CLAUDE.md section 10.
 
 ## 1. Decisions for the developer
 
@@ -129,7 +129,7 @@ What was expected, from code:
 4. Step 4, inner wood and mushroom flesh. One commit, after a look in game.
 5. The optional link to Create (decision 2). Done.
 6. ~~The chisel~~ Paused, not part of version 1.
-7. Measure memory, then Phase 5.
+7. Measure memory, then Phase 5. Done, in progress.
 
 ## 9. Review before the chisel
 
@@ -140,8 +140,8 @@ Decided Dec 19. The developer can't judge the code and relies on the report, so 
 **Known gaps. Start with these:**
 1. Done: `released_ids.txt` protects the block IDs and the names `pattern_axis`, `pattern_facing` and `bark`.
 2. No committed test covers drawing. The two checks used on Dec 19 are kept in `docs/drawing-checks/`. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check`, look for `DIRCHECK` or `INCHECK` in the output, and delete the copy. Turn them into something permanent.
-3. Memory: the full pack's +620 MB is still only partly explained. The server part is measured (CLAUDE.md section 10), the client with this branch is not.
-4. Ran on a dedicated server with a real client (Dec 19): all 16,770 blocks arrived right and survived a restart. Not yet on a copy of the server world.
+3. Memory: the full pack's +620 MB is still only partly explained. Phase 5 measured the server with and without our mod, and the client only with it (CLAUDE.md section 10).
+4. Ran on a dedicated server with a real client (Dec 19): all 16,770 blocks arrived right and survived a restart. Also ran on a copy of the server world, with 66 sample blocks (Phase 5).
 5. `docs/` and CLAUDE.md together have about 1,400 lines, with outdated parts. CLAUDE.md is read in every session.
 
 **How:**

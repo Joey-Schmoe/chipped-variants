@@ -10,14 +10,27 @@ menu for the item under the mouse cursor.
 > published on CurseForge or Modrinth, and there's no support or issue
 > tracking for other users.
 
-**Status:** early development. Slabs, stairs and vertical slabs are in, with connected
-textures and Distant Horizons LODs. So is the crafting hotkey (V by
-default): it opens Chipped's workbench for the item under the mouse, or for the item in your
-hand, to change its pattern.
+## What it does
+
+- Adds a slab, stairs and a vertical slab for 5,590 Chipped blocks. They connect to their full
+  blocks and keep the direction of turned patterns, such as logs.
+- Vertical slabs place like Quark's.
+- Press V (rebindable) over an item in an inventory, or with it in your hand, to open Chipped's
+  workbench for it and change its pattern.
+- Recipes: the crafting table for every shape, and the stonecutter for stone-like blocks.
+
+**Status:** release candidate, in testing. Removing the mod from a world deletes every block it
+added.
 
 ## Requirements
 
-NeoForge 1.21.1, Chipped (with Resourceful Lib and Athena), Quark and Zeta.
+- Minecraft 1.21.1 with NeoForge 21.1.265 or newer.
+- Chipped 4.0.2 with Resourceful Lib, and Athena on the client.
+- Quark 4.1-490 or newer, with Zeta.
+- Create 6.0.10 is optional. With it, double vertical slabs cost the right number of items in schematics.
+
+The server and every client need the mod. Turn off Quark's "Automatic Recipe Unlock": with this
+mod's 39,400 recipes it makes every player's save file several megabytes larger.
 
 ## Credits
 
