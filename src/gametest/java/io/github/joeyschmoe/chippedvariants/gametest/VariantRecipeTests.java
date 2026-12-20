@@ -172,7 +172,7 @@ public class VariantRecipeTests {
 
     /** The slab, stairs or vertical slab that a vanilla block is crafted into, or null. */
     @Nullable
-    private static Block vanillaShape(GameTestHelper helper, RecipesByItem<CraftingInput, CraftingRecipe> recipes, Block block, VariantShape shape) {
+    static Block vanillaShape(GameTestHelper helper, RecipesByItem<CraftingInput, CraftingRecipe> recipes, Block block, VariantShape shape) {
         return switch (shape) {
             case SLAB -> crafted(helper, recipes, block, SlabBlock.class, "###");
             case STAIRS -> crafted(helper, recipes, block, StairBlock.class, "#  ", "## ", "###");
@@ -196,7 +196,7 @@ public class VariantRecipeTests {
      * All recipes of one type, sorted by the items they use. The game tries every recipe in turn;
      * for tens of thousands of patterns and recipes that would take far too long.
      */
-    private static final class RecipesByItem<I extends RecipeInput, R extends Recipe<I>> {
+    static final class RecipesByItem<I extends RecipeInput, R extends Recipe<I>> {
         private final GameTestHelper helper;
         private final Map<Item, Set<RecipeHolder<R>>> byItem = new HashMap<>();
         /** Recipes written in code, like Quark's slab recipe, don't always list their items. Always try these. */
