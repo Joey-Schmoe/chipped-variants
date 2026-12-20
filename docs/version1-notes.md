@@ -8,7 +8,7 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 
 ## 0. Where we are (end of the session of Dec 19, 2026)
 
-- Branch `version-1-features`, not pushed, so GitHub's checks haven't run on it. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 27 automatic tests.
+- Branch `version-1-features`, pushed. GitHub's three checks passed on commit `51fc769e4`. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 27 automatic tests.
 - **The review in section 9 is done** (results: CLAUDE.md section 10). **The chisel is paused and not part of version 1** (Dec 19, CLAUDE.md section 10). **Next:** section 8, step 7.
 
 ## 1. Decisions for the developer
