@@ -30,7 +30,9 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  *    other wood behavior;
  *  - a copy of the parent's tool tags, so the variant needs the same tool and
  *    mines at the same speed;
- *  - a copy of a few behavior tags Chipped uses (see COPIED).
+ *  - a copy of a few behavior tags Chipped uses (see COPIED);
+ *  - our own chipped_variants:wool for variants of wool. Only the Sable file
+ *    physics_block_properties/wool.json uses it, for their weight on ships.
  */
 public class VariantBlockTagsProvider extends BlockTagsProvider {
     /**
@@ -59,6 +61,12 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
     static final TagKey<Block> VERTICAL_SLABS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "vertical_slab"));
     static final TagKey<Block> WOODEN_VERTICAL_SLABS =
             BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "wooden_vertical_slabs"));
+
+    /**
+     * Sable calls every slab and stair "light", but wool blocks "super light". A wool slab would weigh
+     * twice as much as a whole block of wool, so our wool.json gives these variants their own weight.
+     */
+    private static final TagKey<Block> WOOL = BlockTags.create(ResourceLocation.fromNamespaceAndPath(ChippedVariants.MOD_ID, "wool"));
 
     private final ParentTags parentTags;
 
@@ -90,6 +98,8 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
                     if (wooden) tag(WOODEN_VERTICAL_SLABS).add(block);
                 }
             }
+
+            if (parentTags.contains(BlockTags.WOOL.location(), parent)) tag(WOOL).add(block);
 
             boolean anyTool = false;
             for (TagKey<Block> copied : COPIED) {

@@ -90,6 +90,9 @@ public class VariantDataTests {
     private static final TagKey<Block> VERTICAL_SLABS = quark("vertical_slab");
     private static final TagKey<Block> WOODEN_VERTICAL_SLABS = quark("wooden_vertical_slabs");
 
+    /** Our own tag, for the weight of wool variants on Sable's ships. */
+    private static final TagKey<Block> OUR_WOOL = BlockTags.create(ResourceLocation.parse("chipped_variants:wool"));
+
     private static TagKey<Block> quark(String name) {
         return BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", name));
     }
@@ -133,13 +136,14 @@ public class VariantDataTests {
             checkTag(problems, v, BlockTags.WOODEN_STAIRS, wooden && v.shape() == VariantShape.STAIRS);
             checkTag(problems, v, VERTICAL_SLABS, v.shape() == VariantShape.VERTICAL_SLAB);
             checkTag(problems, v, WOODEN_VERTICAL_SLABS, wooden && v.shape() == VariantShape.VERTICAL_SLAB);
+            problems.check(state.is(OUR_WOOL) == parent.is(BlockTags.WOOL), v.block().getId() + " in our wool tag: " + state.is(OUR_WOOL));
         }
         problems.finish(helper);
     }
 
     private static void checkShared(Problems problems, String name, Stream<ResourceLocation> variantTags, Stream<ResourceLocation> parentTags) {
         Set<String> actual = variantTags.map(ResourceLocation::toString)
-                .filter(tag -> !SHAPE_TAGS.contains(tag)).collect(Collectors.toCollection(TreeSet::new));
+                .filter(tag -> !SHAPE_TAGS.contains(tag) && !tag.equals("chipped_variants:wool")).collect(Collectors.toCollection(TreeSet::new));
         Set<String> expected = parentTags.map(ResourceLocation::toString)
                 .filter(tag -> !NOT_SHARED.contains(tag) && !tag.startsWith("chipped:")) // Chipped's lists of its own families
                 .filter(tag -> !tag.startsWith("create:runtime_generated/")) // made by Create for its own recipes, one per kind of log
