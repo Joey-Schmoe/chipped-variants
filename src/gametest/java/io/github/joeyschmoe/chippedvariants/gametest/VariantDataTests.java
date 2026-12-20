@@ -1,5 +1,10 @@
 package io.github.joeyschmoe.chippedvariants.gametest;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -186,6 +191,45 @@ public class VariantDataTests {
         problems.check(ours(BuiltInRegistries.BLOCK.keySet()).equals(expected), "Registered blocks don't match the naming scheme");
         problems.check(ours(BuiltInRegistries.ITEM.keySet()).equals(expected), "Registered items don't match the naming scheme");
         problems.finish(helper);
+    }
+
+    /**
+     * Every block that was ever released must still exist, with the same names for what it stores.
+     * Otherwise players lose placed blocks, or their direction. The list is released_ids.txt. New
+     * blocks must be added to it: if any are missing, this test writes the lines to add to
+     * build/gametest/released_ids_to_add.txt.
+     */
+    @GameTest(template = "empty")
+    public static void releasedBlocksStillExist(GameTestHelper helper) throws IOException {
+        Problems problems = new Problems();
+        Set<String> released = new TreeSet<>();
+        try (InputStream file = VariantDataTests.class.getResourceAsStream("/released_ids.txt")) {
+            new String(file.readAllBytes(), StandardCharsets.UTF_8).lines()
+                    .map(String::strip).filter(line -> !line.isEmpty() && !line.startsWith("#")).forEach(released::add);
+        }
+        for (String line : released) {
+            String[] words = line.split(" ");
+            ResourceLocation id = ResourceLocation.parse("chipped_variants:" + words[0]);
+            problems.check(BuiltInRegistries.ITEM.containsKey(id), "Released item is gone: " + id);
+            problems.check(BuiltInRegistries.BLOCK.containsKey(id), "Released block is gone: " + id);
+            if (!BuiltInRegistries.BLOCK.containsKey(id)) continue;
+            Set<String> stored = storedNames(BuiltInRegistries.BLOCK.get(id));
+            problems.check(stored.containsAll(List.of(words).subList(1, words.length)), line + " was released, but now it stores " + stored);
+        }
+        List<String> missing = new ArrayList<>();
+        for (ResourceLocation id : new TreeSet<>(ours(BuiltInRegistries.BLOCK.keySet()))) {
+            String line = id.getPath() + " " + String.join(" ", storedNames(BuiltInRegistries.BLOCK.get(id)));
+            problems.check(released.contains(line), "Not in released_ids.txt: " + line);
+            if (!released.contains(line)) missing.add(line);
+        }
+        Path toAdd = Path.of("released_ids_to_add.txt");
+        if (missing.isEmpty()) Files.deleteIfExists(toAdd);
+        else Files.write(toAdd, missing);
+        problems.finish(helper);
+    }
+
+    private static Set<String> storedNames(Block block) {
+        return block.getStateDefinition().getProperties().stream().map(Property::getName).collect(Collectors.toCollection(TreeSet::new));
     }
 
     private static Set<ResourceLocation> ours(Set<ResourceLocation> ids) {
