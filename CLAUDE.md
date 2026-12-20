@@ -407,6 +407,13 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   2. New block families (done), pattern direction and inner wood (`docs/rotation-design.md`).
   3. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.
 - [ ] Phase 5: pack integration
+  - **Tested on Dec 19, 2026 with `1.0.0-rc1`, all passed:** the full pack on a local dedicated server with a copy of the server world, and the developer joining with the full client. Sample blocks, connections, drops, V, soul sand, schematic cost, LODs with shaders on and off, rejoining. No errors from our mod in either log. 66 sample variants were placed and survived every restart.
+  - **Memory:** server idle 900 → 1,263 MB on the first start and 845 → 1,237 MB after a restart. Client in the world 2,410 MB of 8 GB, with no matching run without our mod.
+  - **Vertical Slabs Everywhere 1.0.1 with Moonlight 3.9.6 goes in the pack** (developer, Dec 19, unless a problem turns up). It skipped all 5,590 of our vertical slabs and added 140: Create, Create Deco, AE2 and Oritech. No clear memory cost on the server. Its slabs don't connect textures; accepted, and not ours to fix.
+    - It decides at every start which blocks to add. If an update of another mod adds its own `_vertical_slab` with the same name, VSE stops adding its version and placed ones are deleted (from its description, not tried). Compare its log line "Registered 140 vertical slab variants" after mod updates.
+  - **All copycat blocks get hidden from Distant Horizons** (developer, Dec 19), in `ignoredRenderBlockCsv` in the pack's `DistantHorizons.toml`. They exist only in Create (4 IDs) and Create: Connected (13 IDs). Tried in game with `create:copycat_step` only.
+  - **Test server:** the folder `schmoecraft-test-server` on the Desktop, outside the repo; `run-test.sh` starts it, measures and stops it. Join with `127.0.0.1`, not `localhost`. Delete it after Phase 5.
+  - **Left:** hide the other copycats, release `1.0.0`, pack branch, test that branch as players will download it, manual backup with the server stopped, go live.
 
 ---
 
