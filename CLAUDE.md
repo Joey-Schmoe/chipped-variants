@@ -284,6 +284,12 @@ Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test
 ### Later, not in version 1
 
 - **Chipped Chisel** (pattern swapper): paused on Dec 19. It turned out bigger than its low priority justifies. The server side is on the branch `chipped-chisel`, with nothing usable in game. Don't merge that branch as it is. To continue, read "Before continuing" in `docs/swapper-design.md` **on that branch**. Adding it later is safe for worlds.
+- **Less inventory clutter** (developer, Dec 20, after hours of play on the live server). Its own feature: design, plan and build it separately.
+  - **The problem:** every pattern and shape needs its own stack, and odd slabs of different patterns can't be combined. Building with a full hotbar of different blocks, also with the Shuffle workflow (a random hotbar block per placement), fills the inventory quickly.
+  - **Strongly preferred: a toolbox-like item.** It stores the vanilla block, hands out variants from a radial menu, and turns all variants in the inventory back into the vanilla block. Open problems: groups have up to 79 patterns, and a wheel was judged too crowded at 21 (`docs/swapper-design.md` on `chipped-chisel`); an item that stores items must never lose or duplicate them.
+  - **Bare minimum: a tidy key** that turns all Chipped blocks and variants in the inventory into vanilla blocks, pooling slabs across patterns, so at most one odd slab per material is left.
+  - **Other ideas:** topping up the held variant from vanilla blocks in the inventory; Create basin recipes; a recycler block (permanent in the world).
+  - **Checked Dec 20:** all 192 groups with variants have exactly one non-Chipped block, so converting back is never ambiguous.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
 
 ### Live since Dec 20, 2026
