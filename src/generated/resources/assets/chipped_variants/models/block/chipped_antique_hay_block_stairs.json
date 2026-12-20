@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/stairs",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:antique_hay_block",
+  "shape": "stairs"
+}

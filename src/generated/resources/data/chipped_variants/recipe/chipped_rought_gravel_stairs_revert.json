@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_rought_gravel_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:rought_gravel"
+  }
+}

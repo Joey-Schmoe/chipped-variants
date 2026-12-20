@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/stairs",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:fine_soul_sand",
+  "shape": "stairs"
+}

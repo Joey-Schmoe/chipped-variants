@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_dusty_gravel_vertical_slab"
+    }
+  }
+}

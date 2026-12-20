@@ -7,6 +7,7 @@ import java.util.Set;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
+import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -44,8 +45,10 @@ public class PlacementTests {
     private static final int QUIETLY = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static final double[] HITS = {-0.4, -0.1, 0.1, 0.4};
 
+    /** One whose parent can't be turned, so it has the same properties as the original. PatternTests has the others. */
     private static Block ours(VariantShape shape) {
-        return VariantRegistry.variants().stream().filter(v -> v.shape() == shape).findFirst().orElseThrow().block().get();
+        return VariantRegistry.variants().stream().filter(v -> v.shape() == shape)
+                .filter(v -> ((VariantBlock) v.block().get()).parent().defaultBlockState().getProperties().isEmpty()).findFirst().orElseThrow().block().get();
     }
 
     private static Block original(VariantShape shape) {

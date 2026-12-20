@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/chipped_coarse_sand_stairs"
+    }
+  }
+}

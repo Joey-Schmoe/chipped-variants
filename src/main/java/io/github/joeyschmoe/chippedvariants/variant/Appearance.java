@@ -32,7 +32,7 @@ final class Appearance {
      */
     private record Faces(boolean[] full, double[] depth) {}
 
-    /** Kept per shape object, which all slabs and stairs share, and not per block state (there are ~460,000). */
+    /** Kept per shape object, which all slabs and stairs share, and not per block state (there are ~680,000). */
     private static final Map<VoxelShape, Faces> FACES = new ConcurrentHashMap<>();
 
     private Appearance() {}
@@ -43,7 +43,7 @@ final class Appearance {
      */
     static BlockState of(Block parent, BlockState state, BlockAndTintGetter level, BlockPos pos, Direction side,
                          @Nullable BlockPos queryPos) {
-        BlockState parentState = parent.defaultBlockState();
+        BlockState parentState = PatternState.parentState(parent, state);
         if (queryPos == null) return parentState;
         Faces faces = facesOf(state);
         BlockPos offset = queryPos.subtract(pos);

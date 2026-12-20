@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:purple_glazed_terracotta_smooth_tiles"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_purple_glazed_terracotta_smooth_tiles_vertical_slab"
+  }
+}

@@ -1,0 +1,93 @@
+# How the mod works, and why
+
+The design as built, with the reasons that aren't obvious from the code. Merged on Dec 19, 2026 from the design notes of Phases 2 and 3, the direction design and the version 1 research. The originals, with rejected ideas and estimates, are in git: `git show af46c74b1:docs/phase2-design.md` (also `phase3-design.md`, `rotation-design.md`, `version1-notes.md`, `memory-results.md`).
+
+"From code" means read in another mod's code at the pack's versions, not tried in game.
+
+---
+
+## 1. Drawing: the wrapper model (`client/model/`)
+
+Each variant has one small model file that names its parent block and no textures. `VariantBakedModel` asks the parent's real model for its faces and cuts them to the variant's shape. That's why connected textures work, and why Distant Horizons (DH) always gets real faces.
+
+**Which state goes into which call to the parent's model:**
+
+| Call | State | Why |
+|---|---|---|
+| `getModelData` | the **variant's** | Athena asks this state for its appearance. With the parent's state our connection rule never runs, and Athena deletes faces that should stay |
+| `getQuads`, `getRenderTypes` | the **parent's**, turned to match the variant's direction | Chipped registers render types for the parent only |
+
+- **Shapes are sets of eighth-blocks** (`Octants`). A face between two filled eighths is skipped. A face on the block's edge can be hidden by a neighbor. A face inside the block (a slab's top) is moved inward and is never hidden. One code path covers every shape.
+- **Cutting faces** (`QuadClipper`) is our own math. Create's version rounds the texture scale, which is wrong for faces that show part of a texture.
+- **Caches are kept per shape object, never per block state.** There are about 680,000 states but only a few dozen shapes. Chunk-building threads and DH's threads share them.
+- **Look up the parent's model on every use.** Asked too early, it can be the "missing" model.
+- **Items** use the parent's *item* model: without world data, Athena puts a pillar's side texture on its top.
+- **Without world data,** Athena's giant, pillar and limited-pillar models return all six sides for any requested side, so the wrapper filters by direction.
+- **DH 3.3.3** swaps slabs to `type=double` and asks for faces with no level and no render type, so the wrapper must then return every layer. Vertical slabs and stairs aren't swapped; DH takes the first texture it finds.
+
+## 2. Connected textures (`variant/Appearance.java`)
+
+Athena asks both blocks what they look like, through NeoForge's `getAppearance`. If a block and the neighbor *in front of* a face look the same, Athena doesn't draw that face. If a neighbor *beside* the face looks the same, the textures connect.
+
+Always answering "I look like my parent" would delete visible faces, such as those between two stacked bottom slabs. So:
+
+- **Neighbor in front of the face:** answer "the parent" only if our shape fills that whole side, otherwise air.
+- **Neighbor beside the face:** answer "the parent" only if both faces lie at the same depth and both shapes reach the edge they share, otherwise air.
+- **Parents with an `axis`** always answer "the parent" for the face in front, because Athena reads the pillar's axis from that answer.
+- The answer carries the variant's stored direction, so differently turned pillars don't connect, like full blocks.
+
+**Why air, and not our own block:** two slabs of the same kind would both answer "myself", match, and lose visible faces. Athena never matches air. **Scanned Dec 19** (277 jars, nested ones included): besides Athena, only AE2's glass and facades and Create's connected textures ask for it, and from their code air only means "don't connect" to them. If a mod misbehaves next to our variants, still suspect this first.
+
+**Accepted limits:**
+- A full block's side connects along its whole edge to a slab that covers only half of it.
+- A stair's inner step face reuses the outer face's connections.
+- Where two shapes share an edge but touch different halves of it (a top slab beside a bottom slab, a west-facing on an east-facing vertical slab), the border line is missing.
+
+## 3. Glass (`variant/FaceHiding.java`)
+
+`skipRendering` hides our face, and NeoForge's `hidesNeighborFace` hides the face of the full Chipped block beside us. A face is hidden completely or not at all, and only if the neighbor covers all of it.
+
+The rule asks whether the parent hides faces between two of itself, not whether it is glass. Chipped's ice doesn't, so its variants don't either.
+
+## 4. Vertical slabs
+
+`VariantVerticalSlabBlock` extends Quark's `VerticalSlabBlock` and inherits placing, doubling, turning and water.
+
+- **Quark's `type` is the side the open face looks toward:** `type=north` fills the *south* half.
+- Quark's walls and panes connect to ours through the tag `quark:vertical_slab` (singular). Like Quark's own, ours aren't in `minecraft:slabs`.
+- Quark sets furnace fuel only for its own blocks, so `VariantFuelProvider` writes NeoForge's fuel file, item by item. Giving the value to Quark's tag would also make crimson and warped slabs burn.
+- **Why our IDs contain the parent's mod ID:** Vertical Slabs Everywhere compares names without the mod ID. A generic `polished_andesite_vertical_slab` of ours would stop it from making another mod's.
+
+## 5. Pattern direction and bark (`variant/PatternState.java`)
+
+Principle (developer, Dec 19): variants behave like their full block wherever possible.
+
+| Parent has | Slab, vertical slab | Stairs |
+|---|---|---|
+| `axis` (557 parents) | `pattern_axis`: the clicked face, like a log | `pattern_axis` |
+| `facing` (272 parents) | `pattern_facing`: toward the player | Nothing stored: always the opposite of the stairs' own `facing`, which is what the full block would show |
+| A cut log or stem (83 parents) | also `bark` | also `bark` |
+
+- **Never call them `axis` and `facing`.** From Create's code, a contraption checks vanilla's `axis` before it flips slabs, so a log slab turned upside down would stay a bottom slab.
+- **Which 83:** the 10 unstripped log and stem families, without names starting with `bundled_`, `firewood_` or `mixed_`.
+- Minecraft builds the list of states inside the base constructor, before our fields exist. The parent is therefore passed through a temporary variable set just before it.
+- Defaults are set by hand (upright, north, `bark=false`). Minecraft's own pick would be a lying log that shows bark.
+- The second half of a double slab keeps the first half's direction.
+
+**Cut faces** (`client/model/Insides.java`): cuts along the grain of those logs show vanilla's stripped log, and all cuts of mushroom blocks show vanilla's mushroom block without skin. Cuts across the grain keep the rings. `bark=true` shows bark instead; only commands can set it until the chisel exists. Other families keep their outer texture: vanilla has no inside for melons and pumpkins, and a bundle of sticks looks right as it is.
+
+## 6. What variants don't take over from their parent
+
+- They don't fall, soak up water, spread with bone meal, make bubble columns or turn into carved pumpkins. Soul sand variants don't let you sink in.
+- Partial shapes don't suffocate, block the view, conduct redstone or let mobs spawn where stone's shapes don't.
+- They do take over mining speed, fall damage (hay), Soul Speed and the tags in `VariantBlockTagsProvider`. The tags left out on purpose, with reasons, are `NOT_SHARED` in `VariantDataTests`.
+
+## 7. Create
+
+- **Schematics:** Create counts 2 items only for vanilla's double slabs. A double vertical slab would cost 1 and drop 2, so `compat/CreateCompat` registers our own rule. Quark's own vertical slabs still cost 1.
+- **Contraptions:** slabs and stairs flip on half turns around a horizontal axis. On quarter turns, slabs and vertical slabs stay as they were, and patterns can end up pointing differently from the full block. Vertical slabs can end up on the wrong side, as Quark's do. **Decided Dec 19: no rules of our own,** so our blocks turn like the others on the same contraption.
+- **Ships (Sable):** stone-like slabs weigh 0.5 and wooden ones 0.25, doubled for double slabs. Wool has its own file, `physics_block_properties/wool.json`.
+
+## 8. Testing what's drawn
+
+No committed test covers drawing. `docs/drawing-checks/` has the two checks used on Dec 19. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check`, look for `DIRCHECK` or `INCHECK` in the output, and delete the copy. Do this after any change in `client/model/` or `Appearance`, and then look in game.

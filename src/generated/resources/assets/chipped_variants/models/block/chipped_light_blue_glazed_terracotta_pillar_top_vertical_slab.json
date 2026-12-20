@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "chipped:light_blue_glazed_terracotta_pillar_top",
+  "shape": "vertical_slab"
+}

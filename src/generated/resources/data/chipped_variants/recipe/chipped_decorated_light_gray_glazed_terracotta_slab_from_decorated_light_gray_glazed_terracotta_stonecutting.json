@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chipped:decorated_light_gray_glazed_terracotta"
+  },
+  "result": {
+    "count": 2,
+    "id": "chipped_variants:chipped_decorated_light_gray_glazed_terracotta_slab"
+  }
+}

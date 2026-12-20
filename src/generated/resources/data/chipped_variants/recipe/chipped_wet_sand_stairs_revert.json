@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_wet_sand_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:wet_sand"
+  }
+}

@@ -7,12 +7,14 @@ import java.util.List;
 import java.util.Set;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import io.github.joeyschmoe.chippedvariants.variant.VariantList;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import io.github.joeyschmoe.chippedvariants.variant.VariantSlabBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantStairBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantVerticalSlabBlock;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -25,8 +27,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -115,19 +115,38 @@ public final class VariantRegistry {
 
         // Map color and light level are functions of the block state, and Minecraft
         // runs them while building each of our states. A parent's function can read
-        // its own properties: logs pick their map color from "axis". Our slab has no
-        // "axis", so the copied function would crash. Freeze both to the values of
-        // the parent's default state instead.
-        BlockState parentState = parent.defaultBlockState();
-        MapColor mapColor = parentState.getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
-        int light = parentState.getLightEmission();
-        props.mapColor(mapColor).lightLevel(state -> light);
+        // its own properties: logs pick their map color from "axis". Our blocks don't have
+        // those, so the copied function would crash. Ask the parent instead, with its
+        // state that points the same way. (These run while our block is still being
+        // constructed, so they must not use its fields.)
+        props.mapColor(state -> PatternState.seenFromAbove(parent, state).getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+        props.lightLevel(state -> PatternState.parentState(parent, state).getLightEmission());
+        copyFullBlockRules(props, parent);
 
         return switch (shape) {
             case SLAB -> new VariantSlabBlock(parent, props, lootTable);
             case STAIRS -> new VariantStairBlock(parent, props, lootTable);
             case VERTICAL_SLAB -> new VariantVerticalSlabBlock(parent, props, lootTable);
         };
+    }
+
+    /**
+     * Four rules that only make sense for a block that fills its whole space. Mud and soul sand answer
+     * "always yes", because their collision box is a bit low. Copied as-is, their slabs and stairs
+     * pushed players around and turned the screen black for anyone standing next to them.
+     *
+     * So: variants that fill the block (double slabs) follow the parent, all others say no. Mobs may
+     * also spawn on top slabs and the like, as on vanilla's, if the parent allows it.
+     */
+    private static void copyFullBlockRules(BlockBehaviour.Properties props, Block parent) {
+        props.isSuffocating((state, level, pos) -> state.isCollisionShapeFullBlock(level, pos)
+                && PatternState.parentState(parent, state).isSuffocating(level, pos));
+        props.isViewBlocking((state, level, pos) -> state.isCollisionShapeFullBlock(level, pos)
+                && PatternState.parentState(parent, state).isViewBlocking(level, pos));
+        props.isRedstoneConductor((state, level, pos) -> state.isCollisionShapeFullBlock(level, pos)
+                && PatternState.parentState(parent, state).isRedstoneConductor(level, pos));
+        props.isValidSpawn((state, level, pos, mob) -> state.isFaceSturdy(level, pos, Direction.UP)
+                && PatternState.parentState(parent, state).isValidSpawn(level, pos, mob));
     }
 
     /**

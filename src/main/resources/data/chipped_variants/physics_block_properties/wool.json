@@ -1,0 +1,12 @@
+{
+  "priority": 1002,
+  "selector": "#chipped_variants:wool",
+  "properties": {
+    "sable:mass": 0.125
+  },
+  "overrides": {
+    "type=double": {
+      "sable:mass": 0.25
+    }
+  }
+}

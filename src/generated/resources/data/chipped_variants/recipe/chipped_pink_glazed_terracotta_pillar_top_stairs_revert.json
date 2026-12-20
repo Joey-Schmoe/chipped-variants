@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:chipped_pink_glazed_terracotta_pillar_top_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "chipped:pink_glazed_terracotta_pillar_top"
+  }
+}

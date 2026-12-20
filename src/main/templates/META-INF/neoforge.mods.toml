@@ -112,6 +112,15 @@ Personal, unsupported, not affiliated with Chipped or ChippedExtras.
     ordering="AFTER"
     side="BOTH"
 
+# Create: optional. With it installed, our vertical slabs cost the right number of items in schematics.
+[[dependencies.${mod_id}]]
+    modId="create"
+    type="optional"
+    # The version we compile and test against.
+    versionRange="[6.0.10,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require. This example declares
 # that your mod requires GL version 3.2 or higher. Other features will be added. They are side aware so declaring this won't
 # stop your mod loading on the server for example.
