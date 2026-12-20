@@ -233,6 +233,38 @@ public class VariantDataTests {
         problems.finish(helper);
     }
 
+    /**
+     * The values are saved in worlds too. If a name changes, the block still loads, but with the default
+     * instead: a top slab would become a bottom slab. Those of vertical slabs come from Quark, so this
+     * also guards against an update of Quark. Written out by hand, like the names.
+     */
+    @GameTest(template = "empty")
+    public static void storedValues(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Map<String, Set<String>> expected = Map.of(
+                "waterlogged", Set.of("true", "false"),
+                "bark", Set.of("true", "false"),
+                "half", Set.of("top", "bottom"),
+                "shape", Set.of("straight", "inner_left", "inner_right", "outer_left", "outer_right"),
+                "facing", Set.of("north", "south", "west", "east"),
+                "pattern_facing", Set.of("north", "south", "west", "east"),
+                "pattern_axis", Set.of("x", "y", "z"));
+        for (Registered v : VariantRegistry.variants()) {
+            for (Property<?> property : v.block().get().getStateDefinition().getProperties()) {
+                Set<String> wanted = !property.getName().equals("type") ? expected.get(property.getName())
+                        : v.shape() == VariantShape.VERTICAL_SLAB ? Set.of("north", "south", "west", "east", "double")
+                        : Set.of("top", "bottom", "double");
+                Set<String> actual = valueNames(property);
+                problems.check(actual.equals(wanted), v.block().getId() + " stores " + property.getName() + " as " + actual + ", not " + wanted);
+            }
+        }
+        problems.finish(helper);
+    }
+
+    private static <T extends Comparable<T>> Set<String> valueNames(Property<T> property) {
+        return property.getPossibleValues().stream().map(property::getName).collect(Collectors.toSet());
+    }
+
     private static Set<String> storedNames(Block block) {
         return block.getStateDefinition().getProperties().stream().map(Property::getName).collect(Collectors.toCollection(TreeSet::new));
     }

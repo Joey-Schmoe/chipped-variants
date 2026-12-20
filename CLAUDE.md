@@ -34,7 +34,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17,
 
 ## 2. Project facts
 
-- **Mod ID:** `chipped_variants` (decided Dec 17, 2026). NeoForge mod IDs must match `[a-z][a-z0-9_]{1,63}`, so no hyphens. The repo and display name can be `chipped-variants`. The name may change later. Changing the **mod ID** after blocks are placed in the world deletes them, so settle it before the first build goes on the server.
+- **Mod ID:** `chipped_variants` (decided Dec 17, 2026). NeoForge mod IDs must match `[a-z][a-z0-9_]{1,63}`, so no hyphens. The repo and display name can be `chipped-variants`. The display name may change later. Changing the **mod ID** after blocks are placed deletes them unless every old ID gets an alias (section 7).
 - **Repo:** https://github.com/Joey-Schmoe/chipped-variants (public, MIT license), remote `origin`, branch `main`. First pushed Dec 18, 2026.
 - **Distribution:** GitHub releases, added to the pack with `packwiz url add`. **Never** publish to CurseForge or Modrinth, and never open PRs on other people's projects (ChippedExtras, Vertical Slabs Everywhere, etc.). Mark the README as *personal, unsupported, not affiliated with Chipped or ChippedExtras*.
 - **Developer:** a hobbyist with basic programming knowledge. Learning matters as much as the result. They have built one NeoForge 1.21.1 mod before (Create: Resource Tweaks, a data-only mod), so the MDK workflow is familiar.
@@ -195,6 +195,9 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
 - Freeze the mod ID and variant ID scheme before the first server deployment. After that, never rename or remove a registered block without an explicit migration plan agreed with the developer.
 - **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. Once a build has been on the server, only add lines.
+- **What worlds store** (reviewed Dec 19, 2026): the ID, the property names and their values. Tests guard all three (`releasedBlocksStillExist`, `storedValues`). The vertical slabs' `type` and its values come from Quark.
+- **If a rename is ever unavoidable,** use NeoForge's `addAlias(old, new)` on both `BLOCKS` and `ITEMS`. Tested Dec 19 with a saved block and item, also from another mod ID: both loaded as the new one, with everything they stored. Keep the alias forever. `releasedBlocksStillExist` doesn't follow aliases on purpose, so it will ask for a decision.
+- **If Chipped removes a parent block,** the game stops at startup with "Parent block ... doesn't exist" instead of deleting variants. Don't work around that by removing lines from the list.
 - After discovery-filter changes, diff the generated list. Removed entries mean blocks deleted from the world.
 
 ---
@@ -236,7 +239,7 @@ Version 1 is finished and tested; Phase 5 (putting it in the pack) is in progres
 
 ### Current numbers
 
-5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 27 automatic tests.
+5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 28 automatic tests.
 
 ### Working on the code
 
@@ -268,10 +271,12 @@ Version 1 is finished and tested; Phase 5 (putting it in the pack) is in progres
 - No config for turning families off: it would delete placed blocks.
 - No turning rules of our own on Create contraptions.
 - Chipped's own bug that placed pillars show the side texture on top is left alone; our variants match it.
-- Steps and walls were dropped. Melon variants stay.
+- Steps and walls were dropped.
+- **The mod ID and the whole block list stay as they are** (reviewed with the developer, Dec 19): all 5,590 parents, melon and 11 look-alikes included. Blocks can still be added later.
 
 ### What the pack needs
 
+- Memory: the live server has 14 GB with ZGC (checked by the developer, Dec 19), far more than needed.
 - Our mod on the server **and** every client, or NeoForge refuses the connection.
 - Quark's "Automatic Recipe Unlock" must stay off (it is, since Dec 19). With our recipes it adds 6 MB to every player's file.
 - Distant Horizons' `ignoredRenderBlockCsv` must list the copycat blocks (Phase 5 below).
@@ -297,7 +302,7 @@ Version 1 is finished and tested; Phase 5 (putting it in the pack) is in progres
     1. Set `1.0.0`, merge this branch into `main`, and upload the jar to a GitHub release. Never replace a released jar; a fix becomes `1.0.1`.
     2. Pack branch: our mod, Vertical Slabs Everywhere and Moonlight (pin both), and all copycats in `ignoredRenderBlockCsv`.
     3. Install that branch the way players will, and join the test server with it.
-    4. On the live server, check its `MEMORY` setting (our mod needs about 400 MB more) and whether the log says Distant Horizons' database "is corrupted", as the one in the backup was.
+    4. On the live server, check whether the log says Distant Horizons' database "is corrupted", as the one in the backup was.
     5. Stop the server, download a backup, merge the pack branch, and tell players to update. Merging the pack's `main` is the real go-live.
     6. Watch the log and memory for a few days and keep that backup.
 
