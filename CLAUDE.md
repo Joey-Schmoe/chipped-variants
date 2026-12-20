@@ -235,7 +235,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
 - Never test on the live world. Use the dev world, then a **copy** of the server world.
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
 - Freeze the mod ID and variant ID scheme before the first server deployment. After that, never rename or remove a registered block without an explicit migration plan agreed with the developer.
-- **Freeze the block list at the first release** (decided Dec 18, 2026): commit a copy of every registered ID, e.g. `src/gametest/resources/released_ids.txt`, and add a test that fails if one of them is no longer registered. Later releases only add to it. Until then, no test notices a removed block: the `registration` test reads the current list.
+- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. Once a build has been on the server, only add lines.
 - After discovery-filter changes, diff the generated list. Removed entries mean blocks deleted from the world.
 
 ---
@@ -381,7 +381,10 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
     - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
 - [ ] Version 1 features, on the branch `version-1-features`
   - **Before continuing, read `docs/version1-notes.md`** (Dec 19): research, open decisions and the build plan for the remaining steps.
-  - **Next: the review in its section 9** (decided Dec 19). After that the chisel, or a first release without it; the developer hasn't decided.
+  - **Review done (Dec 19)**, `docs/version1-notes.md` section 9. **Next: the chisel** (decided Dec 19), following `docs/swapper-design.md` section 8. Before a release, test this branch on a copy of the server world.
+    - **Found and fixed:** slabs and stairs of mud and soul sand copied the full block's "suffocates, blocks view, conducts redstone, mobs spawn" rules, so they pushed players and blacked out the screen. Wool variants weighed too much on Sable's ships; `physics_block_properties/wool.json` gives them half a wool block.
+    - **Quark's "Automatic Recipe Unlock" must be off in the pack** (the developer changes it, Dec 19), before our mod first runs there. It saves every recipe in every player's file: with our 39,400 recipes, 6.3 MB per player instead of 0.6, and 150 ms per save instead of 15.
+    - **Server memory in the full pack:** 973 MB without our mod, 1,275 with `main`, 1,318 with this branch.
   - **Step 1 done (Dec 19): 249 new parents**, from 23 families. **Current list:** 5,590 parents in 191 families → 16,770 blocks, 192 workbench groups per shape, about 106,500 generated files. Nothing was removed from the list. Passed the automatic tests and the developer's look in game.
     - Behavior that variants do and don't take over, and the tags left out: `docs/rotation-design.md` section 5.
   - **Step 2 done (Dec 19): variants store the direction of their pattern, and logs store bark or wood.**
@@ -393,7 +396,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Step 4 built (Dec 19): inner wood and mushroom flesh**, in `client/model/Insides.java`. Passed in game. Cut faces along the grain of the 83 logs come from vanilla's stripped log, and all cut faces of the 37 mushroom blocks from vanilla's mushroom block without skin. Item icons too. With `bark=true` a log's cut faces show bark as before; until the chisel exists, only commands can set it. Checked with a temporary title-screen class: texture of every cut face in every state, grain direction, icons, and that the outside didn't change.
   - **In-game test of steps 1, 3 and 4 (developer, Dec 19): everything passed.** Notes:
     - Stairs connect even when their patterns point in different directions. Clicking the lower part of an existing stair gives another direction than clicking the ground in the same spot, because the clicked face decides. Accepted, not a bug.
-    - **Melon variants are hard to read visually: candidates for removal** if the block list is trimmed. Decide before the first release; after that, removing blocks deletes them from worlds.
+    - Melon variants are hard to read visually, but they stay (decided Dec 19).
   - **Tested by the developer with Create and Aeronautics (Dec 19).** Details: `docs/version1-notes.md` section 6.
     - Ships: shapes, textures and connections stayed right through assembling, moving, turning upside down and disassembling.
     - **Contraptions: our blocks get no turning rules of their own** (decided Dec 19). Slabs, vertical slabs and stairs turn like vanilla's and Quark's, mistakes included. Don't register them in Create's `MovedBlockTransformerRegistries`.

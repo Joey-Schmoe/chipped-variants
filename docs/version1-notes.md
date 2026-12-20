@@ -8,8 +8,8 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 
 ## 0. Where we are (end of the session of Dec 19, 2026)
 
-- Branch `version-1-features`, not pushed, so GitHub's checks haven't run on it. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 25 automatic tests.
-- **Next: the review in section 9** (decided). After that the chisel, or a first release without it; not decided. The developer left a note in `docs/swapper-design.md`: include favorite or recently used patterns.
+- Branch `version-1-features`, not pushed, so GitHub's checks haven't run on it. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 27 automatic tests.
+- **The review in section 9 is done** (results: CLAUDE.md section 10). **Next: the chisel** (decided), following `docs/swapper-design.md` section 8. The developer left a note in `docs/swapper-design.md`: include favorite or recently used patterns.
 
 ## 1. Decisions for the developer
 
@@ -138,10 +138,10 @@ Decided Dec 19. The developer can't judge the code and relies on the report, so 
 **Size:** about 3,100 lines in `src/main`, of which about 1,900 run in the game; the rest generates files. 1,600 lines of tests. No mixins.
 
 **Known gaps. Start with these:**
-1. Nothing protects released block IDs or the names `pattern_axis`, `pattern_facing` and `bark` yet (CLAUDE.md section 7).
+1. Done: `released_ids.txt` protects the block IDs and the names `pattern_axis`, `pattern_facing` and `bark`.
 2. No committed test covers drawing. The two checks used on Dec 19 are kept in `docs/drawing-checks/`. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check`, look for `DIRCHECK` or `INCHECK` in the output, and delete the copy. Turn them into something permanent.
-3. Memory: the full pack's +620 MB was never fully explained, and this branch isn't measured.
-4. This branch hasn't run on a dedicated server with a real client, or on a copy of the server world.
+3. Memory: the full pack's +620 MB is still only partly explained. The server part is measured (CLAUDE.md section 10), the client with this branch is not.
+4. Ran on a dedicated server with a real client (Dec 19): all 16,770 blocks arrived right and survived a restart. Not yet on a copy of the server world.
 5. `docs/` and CLAUDE.md together have about 1,400 lines, with outdated parts. CLAUDE.md is read in every session.
 
 **How:**
