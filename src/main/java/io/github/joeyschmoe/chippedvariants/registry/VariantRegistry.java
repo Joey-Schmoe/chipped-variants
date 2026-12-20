@@ -118,7 +118,7 @@ public final class VariantRegistry {
         // those, so the copied function would crash. Ask the parent instead, with its
         // state that points the same way. (These run while our block is still being
         // constructed, so they must not use its fields.)
-        props.mapColor(state -> PatternState.parentState(parent, state).getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+        props.mapColor(state -> PatternState.seenFromAbove(parent, state).getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
         props.lightLevel(state -> PatternState.parentState(parent, state).getLightEmission());
 
         return switch (shape) {

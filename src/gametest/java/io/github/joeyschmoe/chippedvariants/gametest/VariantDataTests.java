@@ -1,11 +1,14 @@
 package io.github.joeyschmoe.chippedvariants.gametest;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -194,12 +197,29 @@ public class VariantDataTests {
             Map<BlockState, List<Object>> parents = new HashMap<>();
             for (BlockState state : v.block().get().getStateDefinition().getPossibleStates()) {
                 List<Object> expected = parents.computeIfAbsent(turnedParent(v, state), VariantDataTests::properties);
+                if (showsWoodOnTop(state)) {
+                    expected = new ArrayList<>(expected);
+                    expected.set(expected.indexOf("map color") + 1, strippedColor(v));
+                }
                 List<Object> actual = properties(state);
                 if (actual.equals(expected)) problems.check(true, "");
                 else problems.check(false, state + " has " + actual + ", its parent " + expected);
             }
         }
         problems.finish(helper);
+    }
+
+    /** A lying log's bottom slab is cut open on top, so on a map it has the color of the wood. */
+    private static boolean showsWoodOnTop(BlockState state) {
+        String text = state.toString();
+        return text.contains("bark=false") && text.contains("type=bottom") && !text.contains("pattern_axis=y");
+    }
+
+    private static int strippedColor(Registered v) {
+        Matcher wood = Pattern.compile("((dark_oak|oak|spruce|birch|jungle|acacia|cherry|mangrove)_log|(crimson|warped)_stem)_slab$").matcher(v.block().getId().getPath());
+        if (!wood.find()) throw new IllegalStateException("Unknown wood: " + v.block().getId());
+        Block stripped = BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace("stripped_" + wood.group(1)));
+        return stripped.defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.X).getMapColor(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).id;
     }
 
     /** The parent's state that points the same way, read from the property names. */

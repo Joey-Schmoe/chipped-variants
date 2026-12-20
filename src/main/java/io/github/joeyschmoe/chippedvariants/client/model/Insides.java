@@ -3,7 +3,6 @@ package io.github.joeyschmoe.chippedvariants.client.model;
 import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HugeMushroomBlock;
@@ -24,7 +23,7 @@ final class Insides {
     @Nullable
     static BlockState of(Block parent) {
         String name = BuiltInRegistries.BLOCK.getKey(parent).getPath();
-        if (PatternState.isCutLog(parent)) return strippedLog(name).defaultBlockState();
+        if (PatternState.isCutLog(parent)) return PatternState.strippedLog(parent).defaultBlockState();
         if (name.endsWith("_brown_mushroom_block") || name.endsWith("_red_mushroom_block")) {
             // Every side of a vanilla mushroom block can show skin or flesh. Both kinds have the same flesh.
             return Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState()
@@ -33,15 +32,6 @@ final class Insides {
                     .setValue(HugeMushroomBlock.UP, false).setValue(HugeMushroomBlock.DOWN, false);
         }
         return null;
-    }
-
-    /** nailed_dark_oak_log -> minecraft:stripped_dark_oak_log. Tries the longest name first, so dark oak isn't taken for oak. */
-    private static Block strippedLog(String name) {
-        for (int i = name.indexOf('_'); i >= 0; i = name.indexOf('_', i + 1)) {
-            var stripped = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.withDefaultNamespace("stripped" + name.substring(i)));
-            if (stripped.isPresent()) return stripped.get();
-        }
-        throw new IllegalStateException("No stripped log found for " + name);
     }
 
     /**

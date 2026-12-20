@@ -3,10 +3,12 @@ package io.github.joeyschmoe.chippedvariants.variant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -93,6 +96,16 @@ public final class PatternState {
                 && !name.startsWith("bundled_") && !name.startsWith("firewood_") && !name.startsWith("mixed_");
     }
 
+    /** nailed_dark_oak_log -> minecraft:stripped_dark_oak_log. Tries the longest name first, so dark oak isn't taken for oak. */
+    public static Block strippedLog(Block cutLog) {
+        String name = BuiltInRegistries.BLOCK.getKey(cutLog).getPath();
+        for (int i = name.indexOf('_'); i >= 0; i = name.indexOf('_', i + 1)) {
+            var stripped = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.withDefaultNamespace("stripped" + name.substring(i)));
+            if (stripped.isPresent()) return stripped.get();
+        }
+        throw new IllegalStateException("No stripped log found for " + name);
+    }
+
     // ---- For finished blocks ----
 
     /** The parent's state whose pattern points the same way as this variant's. */
@@ -104,6 +117,17 @@ public final class PatternState {
             return state.setValue(BlockStateProperties.HORIZONTAL_FACING, variant.getValue(StairBlock.FACING).getOpposite());
         }
         return state;
+    }
+
+    /**
+     * The block whose color this variant has on a map. Maps look from above, so it's usually the parent.
+     * But a lying log's bottom slab is cut open on top, and shows the wood inside.
+     */
+    public static BlockState seenFromAbove(Block parent, BlockState variant) {
+        BlockState state = parentState(parent, variant);
+        boolean woodOnTop = variant.hasProperty(BARK) && !variant.getValue(BARK) && variant.getValue(AXIS) != Direction.Axis.Y
+                && variant.hasProperty(SlabBlock.TYPE) && variant.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+        return woodOnTop ? strippedLog(parent).defaultBlockState().setValue(BlockStateProperties.AXIS, variant.getValue(AXIS)) : state;
     }
 
     /** Points the pattern the way the full block would if it were placed with the same click. */

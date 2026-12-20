@@ -53,13 +53,17 @@ public class PatternTests {
         return ((VariantBlock) v.block().get()).parent();
     }
 
-    /** The variants of one log, one hay bale, one concrete and one glazed terracotta. */
+    /** The variants of one plain pillar, one hay bale, one concrete, one glazed terracotta, and one log that can show bark or wood. */
     private static List<Registered> samples() {
         List<Registered> samples = new ArrayList<>();
         for (Class<?> kind : List.of(RotatedPillarBlock.class, HayBlock.class, DirectionBlock.class, GlazedTerracottaBlock.class)) {
             Block parent = VariantRegistry.variants().stream().map(PatternTests::parentOf)
                     .filter(b -> b.getClass() == kind).findFirst().orElseThrow();
             VariantRegistry.variants().stream().filter(v -> parentOf(v) == parent).forEach(samples::add);
+        }
+        VariantRegistry.variants().stream().filter(v -> parentOf(v).toString().contains("chipped:nailed_oak_log")).forEach(samples::add);
+        if (samples.stream().filter(v -> property(v.block().get().defaultBlockState(), "bark") != null).count() != 3) {
+            throw new IllegalStateException("Test setup: the samples need one log with a bark property, in three shapes");
         }
         return samples;
     }
@@ -137,8 +141,8 @@ public class PatternTests {
                 }
             }
         }
-        // Guards the test itself: 3 directions of a log and of hay, 4 of a concrete and of a glazed terracotta.
-        problems.check(seen.size() == 14, "Test setup: the full blocks were placed in " + seen.size() + " ways, not 14");
+        // Guards the test itself: 3 directions of a pillar, of hay and of a log, 4 of a concrete and of a glazed terracotta.
+        problems.check(seen.size() == 17, "Test setup: the full blocks were placed in " + seen.size() + " ways, not 17");
         problems.finish(helper);
     }
 
