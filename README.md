@@ -1,6 +1,6 @@
 # THIS MOD WAS WRITTEN ENTIRELY BY AI
 
-I just needed a good replacement for copycat blocks that played nice with LOD mods.
+I just needed a stair and slab variants for Chipped blocks that played nice with LOD mods.
 
 # Chipped Variants
 
@@ -20,10 +20,8 @@ menu for the item under the mouse cursor.
 Claude Code.** That includes the mod itself, the code that generates its data files, the build
 setup and the automatic tests. The documentation, this README included, was also written by AI.
 
-- **What the human did:** Joey-Schmoe had the idea, decided what the mod should do, and tested it
-  in the game. They did not write the code.
 - **No independent code review:** no experienced programmer has checked the code. It has been
-  checked with automatic tests, which the AI also wrote, and by playing.
+  checked with automatic tests, which the AI also wrote, and by play-testing.
 
 Keep this in mind before you use the mod in a world you care about, or reuse its code.
 
