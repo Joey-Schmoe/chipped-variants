@@ -26,7 +26,7 @@ final class Octants {
 
     /**
      * The same few VoxelShape objects are shared by every vanilla slab and stair, so this
-     * holds a few dozen entries, not one per block state (there are about 460,000 of those).
+     * holds a few dozen entries, not one per block state (there are about 680,000 of those).
      * VoxelShape has no equals(), so the map compares by object. Chunk-building threads
      * all use it, hence ConcurrentHashMap.
      */

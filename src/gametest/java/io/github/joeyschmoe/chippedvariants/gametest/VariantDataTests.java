@@ -142,9 +142,10 @@ public class VariantDataTests {
     }
 
     private static void checkShared(Problems problems, String name, Stream<ResourceLocation> variantTags, Stream<ResourceLocation> parentTags) {
-        Set<String> actual = variantTags.map(ResourceLocation::toString)
+        // Sable gives every slab and stair its own weight tags. Only there when testing with the pack's mods.
+        Set<String> actual = variantTags.map(ResourceLocation::toString).filter(tag -> !tag.startsWith("sable:"))
                 .filter(tag -> !SHAPE_TAGS.contains(tag) && !tag.equals("chipped_variants:wool")).collect(Collectors.toCollection(TreeSet::new));
-        Set<String> expected = parentTags.map(ResourceLocation::toString)
+        Set<String> expected = parentTags.map(ResourceLocation::toString).filter(tag -> !tag.startsWith("sable:"))
                 .filter(tag -> !NOT_SHARED.contains(tag) && !tag.startsWith("chipped:")) // Chipped's lists of its own families
                 .filter(tag -> !tag.startsWith("create:runtime_generated/")) // made by Create for its own recipes, one per kind of log
                 .collect(Collectors.toCollection(TreeSet::new));

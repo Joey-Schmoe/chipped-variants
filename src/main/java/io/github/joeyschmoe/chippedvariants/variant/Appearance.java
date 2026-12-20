@@ -32,7 +32,7 @@ final class Appearance {
      */
     private record Faces(boolean[] full, double[] depth) {}
 
-    /** Kept per shape object, which all slabs and stairs share, and not per block state (there are ~460,000). */
+    /** Kept per shape object, which all slabs and stairs share, and not per block state (there are ~680,000). */
     private static final Map<VoxelShape, Faces> FACES = new ConcurrentHashMap<>();
 
     private Appearance() {}
