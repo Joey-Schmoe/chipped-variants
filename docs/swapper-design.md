@@ -1,6 +1,6 @@
 # Design: the Chipped Chisel (pattern swapper)
 
-Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: design finished and ready to build; nothing built yet.** Build `docs/rotation-design.md` first. The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
+Written Dec 19, 2026, updated the same day with the developer's decisions. **Status: paused on Dec 19, 2026, and not part of version 1.** The newer version of this document, and the part that is built, are on the branch `chipped-chisel`. The item is the **Chipped Chisel**, `chipped_variants:chipped_chisel`. "Swapper" was the working title.
 
 ---
 

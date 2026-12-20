@@ -25,7 +25,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ is being removed bec
 | Strong want | Vertical slab variants that place, rotate, double and waterlog like Quark's vertical slabs |
 | Strong want | Craft from the inventory with a hotkey. Opens the menu prefilled with the item under the mouse cursor (see section 5.5) |
 | Out of scope | Step variants (dropped Dec 19, 2026; Create's copycat steps are used instead, see section 10) |
-| In design, before Phase 5 | Chipped Chisel, the pattern swapper: a hand-held item that changes the pattern of a placed Chipped block or variant in the world (`docs/swapper-design.md`). Swapping a pattern within the same shape is 1:1, so no ratios are involved |
+| Later, not in version 1 (Dec 19, 2026) | Chipped Chisel, the pattern swapper: a hand-held item that changes the pattern of a placed Chipped block or variant in the world (`docs/swapper-design.md`). Swapping a pattern within the same shape is 1:1, so no ratios are involved |
 | Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
 | Out of scope | Walls (dropped Dec 18, 2026) |
 | Out of scope | Dynamic variant generation for any block or mod. Keep the block list in one place so it could be added later, but don't build it |
@@ -358,7 +358,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - Phase 5 is in effect the release stage (a GitHub release for the pack, see section 2), so IDs and features should be settled here. The ID freeze rules are in section 7.
   - **Audit done (Dec 18, 2026).** Fixed: the NeoForge version (Phase 0 note), Quark's plain calcite and dripstone shapes missing from the workbench groups, and wool variants' footsteps and shears speed.
   - **Automatic tests:** `./gradlew runGameTestServer`, code in `src/gametest`, not in the jar. They cover IDs, properties, mining speed, drops, tags, fuel, recipes, workbench groups, placement against vanilla's and Quark's blocks, the hotkey's server side (no item lost or duplicated), and the rules for connected textures and hidden faces.
-    - **Rules to keep:** expected results must not come from the code being tested. After writing a test, plant a bug in a copy of the project and check that the test fails. This found a hole in the hotkey test.
+    - **Rules to keep:** expected results must not come from the code being tested. After writing a test, plant a bug in a copy of the project and check that the test fails. This found a hole in the hotkey test. One bug per run: planted together, one can hide another.
     - **Not covered:** anything drawn on screen (wrapper model, Athena, Distant Horizons), the key itself, and recipes of other pack mods. Distant Horizons can't run on the test server.
   - **GitHub** builds the jar, runs the tests, and compares `src/generated` and the block list with a fresh run, in three jobs.
   - **Built jar tested by the developer (Dec 18, 2026), no problems found.** In a small Prism instance (Chipped, Quark and their libraries): textures, connections, drops, shears, sculk sensors, and the hotkey on V and on a mouse button. In the full pack with a copy of the server world: loading, LOD shape and color, and no key conflict. The log had no errors from our mod.
@@ -372,16 +372,16 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - **Memory cost by part is measured** (Dec 19): `docs/memory-results.md`. In the dev setup the mod costs about 241 MB on a dedicated server and 365 MB on a client in a world. Three quarters of that is the blocks themselves, not recipes. The full pack's +620 MB isn't fully explained.
   - **Steps: dropped** (decided Dec 19). Create's own copycat steps are used instead, hidden from Distant Horizons with its `ignoredRenderBlockCsv` setting (in DH 3.3.3, "Ignored Block CSV" under culling). That's a client setting, so the pack has to ship it; set and test it in Phase 5.
   - **Stairs → block recipes stay** (decided Dec 19): they cost 13 MB on a client and 9 MB on the server.
-  - **Pattern swapper: designed, ready to build** (its own session, on a feature branch). The item is the Chipped Chisel, `chipped_variants:chipped_chisel`. Read `docs/swapper-design.md` first: its section 8 has the build steps and section 9 what to revisit before the release. Nothing is built.
+  - **Pattern swapper, the Chipped Chisel: paused on Dec 19, not part of version 1.** It turned out bigger than its low priority justifies. The server side is built on the branch `chipped-chisel`, without anything usable in game. Don't merge that branch as it is. To continue, read `docs/swapper-design.md` **on that branch**, "Before continuing" first. Adding it later is safe for worlds: one item, no blocks.
   - **Design pass** (Dec 19):
     - **No config for turning families off.** It would delete placed blocks, and server and clients would need the same settings.
     - **Vertical Slabs Everywhere goes in the pack,** as planned. Quark stays in the pack too.
     - **Later, not for version 1:** our own vertical slab instead of Quark's, so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. We'd also have to replace Quark's tags and its slabs → block recipe.
-    - **In version 1, before the chisel:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs get a bark/wood choice, set with the chisel. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
-    - **To test before release:** our variants and the chisel on Create contraptions, in schematics, and on Aeronautics / Sable ships, including the variants' weight. No record of any such test so far.
+    - **In version 1:** pattern direction for variants of rotatable parents, inner wood on cut logs, and 249 more parents (glazed terracotta, sand, gravel, pumpkin, soul sand, moss, hay, sponge). Cut logs store a bark/wood choice, which only commands can set until the chisel exists. Design: `docs/rotation-design.md`. Nothing in the current block list is cut.
+    - **Tested since:** our variants on Create contraptions, in schematics and on Aeronautics / Sable ships (results under "Version 1 features"). The variants' weight on ships was never compared in game.
 - [ ] Version 1 features, on the branch `version-1-features`
   - **Before continuing, read `docs/version1-notes.md`** (Dec 19): research, open decisions and the build plan for the remaining steps.
-  - **Review done (Dec 19)**, `docs/version1-notes.md` section 9. **Next: the chisel** (decided Dec 19), following `docs/swapper-design.md` section 8. Before a release, test this branch on a copy of the server world.
+  - **Review done (Dec 19)**, `docs/version1-notes.md` section 9. **Next: Phase 5**, starting with this branch on a copy of the server world, and the client's memory. The chisel is paused (see above).
     - **Found and fixed:** slabs and stairs of mud and soul sand copied the full block's "suffocates, blocks view, conducts redstone, mobs spawn" rules, so they pushed players and blacked out the screen. Wool variants weighed too much on Sable's ships; `physics_block_properties/wool.json` gives them half a wool block.
     - **Quark's "Automatic Recipe Unlock" must be off in the pack** (the developer changes it, Dec 19), before our mod first runs there. It saves every recipe in every player's file: with our 39,400 recipes, 6.3 MB per player instead of 0.6, and 150 ms per save instead of 15.
     - **Server memory in the full pack:** 973 MB without our mod, 1,275 with `main`, 1,318 with this branch.
@@ -405,8 +405,7 @@ Each phase ends with its checks passing and a commit the developer reviews. Don'
   - Suggested order:
   1. Test on a Create contraption, in a schematic, and on an Aeronautics / Sable ship (done).
   2. New block families (done), pattern direction and inner wood (`docs/rotation-design.md`).
-  3. Chipped Chisel (`docs/swapper-design.md`), which uses the direction work.
-  4. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.
+  3. Measure memory again. Estimate per side: about 21 MB for direction and bark/wood, and 10-15 MB for the new blocks.
 - [ ] Phase 5: pack integration
 
 ---

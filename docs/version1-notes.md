@@ -9,7 +9,7 @@ Written Dec 19, 2026, while the developer was away. **Read this before starting 
 ## 0. Where we are (end of the session of Dec 19, 2026)
 
 - Branch `version-1-features`, not pushed, so GitHub's checks haven't run on it. Built, tested and committed: the new parents, direction, inner wood, map color, schematic cost. 27 automatic tests.
-- **The review in section 9 is done** (results: CLAUDE.md section 10). **Next: the chisel** (decided), following `docs/swapper-design.md` section 8. The developer left a note in `docs/swapper-design.md`: include favorite or recently used patterns.
+- **The review in section 9 is done** (results: CLAUDE.md section 10). **The chisel is paused and not part of version 1** (Dec 19, CLAUDE.md section 10). **Next:** section 8, step 7.
 
 ## 1. Decisions for the developer
 
@@ -128,7 +128,7 @@ What was expected, from code:
 3. Step 3, drawing the direction. One commit, after a look in game.
 4. Step 4, inner wood and mushroom flesh. One commit, after a look in game.
 5. The optional link to Create (decision 2). Done.
-6. The chisel, following `swapper-design.md` section 8.
+6. ~~The chisel~~ Paused, not part of version 1.
 7. Measure memory, then Phase 5.
 
 ## 9. Review before the chisel

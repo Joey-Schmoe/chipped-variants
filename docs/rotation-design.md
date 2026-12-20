@@ -1,6 +1,6 @@
 # Design: pattern direction, inner wood, and new block families
 
-Written Dec 19, 2026. **Status: built and passed in game (Dec 19). The button for bark or wood comes with the chisel. More detail: `version1-notes.md`.** Part of version 1. Build it before the Chipped Chisel (`docs/swapper-design.md`), whose "turn" action uses it. What to judge in game is in section 7.
+Written Dec 19, 2026. **Status: built and passed in game (Dec 19). The button for bark or wood comes with the chisel. More detail: `version1-notes.md`.** Part of version 1. The Chipped Chisel (`docs/swapper-design.md`) is paused and not part of version 1, so until then only commands can set bark. What to judge in game is in section 7.
 
 **Principle (developer, Dec 19):** variants behave like their full block wherever possible, so using them stays intuitive.
 
