@@ -52,7 +52,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17,
   - **Distant Horizons.**
   - EMI with TooManyRecipeViewers, Sodium 0.8.12+, Iris (optional), Create Aeronautics / Sable.
 - **The server world is permanent.** Anything that requires a new world is a last resort. Every block this mod registers becomes a permanent part of that world: removing the mod, or removing a block from the mod, deletes every placed copy.
-- Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; Phase 5 uses a temporary one on the dev machine (section 10).
+- Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; Phase 5 used a temporary one on the dev machine.
 - The pack's `decisions.md` direction applies: Vanilla+ around Create, and mods that do one specific thing.
 
 ### Planned companion mod (separate jar, unmodified)
@@ -185,7 +185,7 @@ Decided Dec 18, 2026, after trying a menu of our own that also converted shapes 
 
 ## 6. Plan
 
-Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the plan, what was tested and what was found. What's left is Phase 5, in section 10.
+Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the plan, what was tested and what was found. Phase 5 is finished too: the mod is live. What's left is in section 10.
 
 ---
 
@@ -193,8 +193,8 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 - Never test on the live world. Use the dev world, then a **copy** of the server world.
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
-- Freeze the mod ID and variant ID scheme before the first server deployment. After that, never rename or remove a registered block without an explicit migration plan agreed with the developer.
-- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. Once a build has been on the server, only add lines.
+- The mod ID and variant ID scheme are frozen: the mod is on the server since Dec 20, 2026. Never rename or remove a registered block without an explicit migration plan agreed with the developer.
+- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. 1.0.0 is on the server, so only add lines.
 - **What worlds store** (reviewed Dec 19, 2026): the ID, the property names and their values. Tests guard all three (`releasedBlocksStillExist`, `storedValues`). The vertical slabs' `type` and its values come from Quark.
 - **If a rename is ever unavoidable,** use NeoForge's `addAlias(old, new)` on both `BLOCKS` and `ITEMS`. Tested Dec 19 with a saved block and item, also from another mod ID: both loaded as the new one, with everything they stored. Keep the alias forever. `releasedBlocksStillExist` doesn't follow aliases on purpose, so it will ask for a decision.
 - **If Chipped removes a parent block,** the game stops at startup with "Parent block ... doesn't exist" instead of deleting variants. Don't work around that by removing lines from the list.
@@ -235,7 +235,7 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 ## 10. Status
 
-Version 1 is finished and tested; Phase 5 (putting it in the pack) is in progress. Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
+Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
 
 ### Current numbers
 
@@ -258,7 +258,7 @@ Version 1 is finished and tested; Phase 5 (putting it in the pack) is in progres
 
 ### Rules that protect worlds and items
 
-- **Frozen from the first server build:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7).
+- **Frozen since Dec 20, 2026:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7).
 - **Hotkey:** from a chest slot it does a normal shift-click first. Output slots are ignored, since shift-clicking them would craft. The menu opens after `doCloseContainer()`, or items on the cursor or in the 2x2 grid stay behind.
 - **Only `compat/CreateCompat` may use Create's code,** and only `ChippedVariants` may call it, after checking that Create is installed.
 
@@ -279,32 +279,25 @@ Version 1 is finished and tested; Phase 5 (putting it in the pack) is in progres
 - Memory: the live server has 14 GB with ZGC (checked by the developer, Dec 19), far more than needed.
 - Our mod on the server **and** every client, or NeoForge refuses the connection.
 - Quark's "Automatic Recipe Unlock" must stay off (it is, since Dec 19). With our recipes it adds 6 MB to every player's file.
-- Distant Horizons' `ignoredRenderBlockCsv` must list the copycat blocks (Phase 5 below).
+- Distant Horizons' `ignoredRenderBlockCsv` must list all 17 copycat blocks (it does, since Dec 20).
 
 ### Later, not in version 1
 
 - **Chipped Chisel** (pattern swapper): paused on Dec 19. It turned out bigger than its low priority justifies. The server side is on the branch `chipped-chisel`, with nothing usable in game. Don't merge that branch as it is. To continue, read "Before continuing" in `docs/swapper-design.md` **on that branch**. Adding it later is safe for worlds.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
 
-- [ ] Phase 5: pack integration
-  - **Tested on Dec 19, 2026 with `1.0.0-rc1`, all passed:** the full pack on a local dedicated server with a copy of the server world, and the developer joining with the full client. Sample blocks, connections, drops, V, soul sand, schematic cost, LODs with shaders on and off, rejoining. No errors from our mod in either log. 66 sample variants were placed and survived every restart.
-  - **Memory:** server idle 900 → 1,263 MB on the first start and 845 → 1,237 MB after a restart. Client in the world 2,410 MB of 8 GB, with no matching run without our mod.
-  - **Vertical Slabs Everywhere 1.0.1 with Moonlight 3.9.6 goes in the pack** (developer, Dec 19, unless a problem turns up). It skipped all 5,590 of our vertical slabs and added 140: Create, Create Deco, AE2 and Oritech. No clear memory cost on the server. Its slabs don't connect textures; accepted, and not ours to fix.
-    - It decides at every start which blocks to add. If an update of another mod adds its own `_vertical_slab` with the same name, VSE stops adding its version and placed ones are deleted (from its description, not tried). Compare its log line "Registered 140 vertical slab variants" after mod updates.
-  - **All copycat blocks get hidden from Distant Horizons** (developer, Dec 19), in `ignoredRenderBlockCsv` in the pack's `DistantHorizons.toml`. They exist only in Create (4 IDs) and Create: Connected (13 IDs). Tried in game with `create:copycat_step` only.
-  - **Automatic tests beside the pack's server mods (Dec 19):** 25 of 27 pass. JourneyMap was left out, because it crashes on the test's simulated player. The two that fail are differences with the pack, not lost blocks or items:
-    - The pack has Quark's "More Stone Variants" off, which turns off the recipes of Quark's calcite and dripstone slabs and stairs. Chipped's workbench still offers those six blocks in our groups. Not fixed.
-    - Other mods' tags that variants don't copy. The ones players could notice: wool variants don't count as airtight for Aeronautics' balloons, and Farmer's Delight's knives aren't faster on them.
-    - To repeat: copy the pack's mods and configs into `build/gametest`, without the mods that Gradle already adds. Create: Central Kitchen's own test classes must be deleted from its copied jar, or the server doesn't start.
-  - **`getAppearance` scan of the pack (Dec 19):** no problem found, see `docs/how-it-works.md` section 2.
-  - **Test server:** the folder `schmoecraft-test-server` on the Desktop, outside the repo; `run-test.sh` starts it, measures and stops it. Join with `127.0.0.1`, not `localhost`. Delete it after Phase 5.
-  - **Left, in this order** (each step needs the developer's go-ahead):
-    1. Set `1.0.0`, merge this branch into `main`, and upload the jar to a GitHub release. Never replace a released jar; a fix becomes `1.0.1`.
-    2. Pack branch: our mod, Vertical Slabs Everywhere and Moonlight (pin both), and all copycats in `ignoredRenderBlockCsv`.
-    3. Install that branch the way players will, and join the test server with it.
-    4. On the live server, check whether the log says Distant Horizons' database "is corrupted", as the one in the backup was.
-    5. Stop the server, download a backup, merge the pack branch, and tell players to update. Merging the pack's `main` is the real go-live.
-    6. Watch the log and memory for a few days and keep that backup.
+### Live since Dec 20, 2026
+
+`1.0.0` runs on the live server and is on the pack's `main`. **Every block ID and stored value is now permanent** (section 7). Never replace the released jar; a fix becomes `1.0.1`. How Phase 5 went is in `docs/history.md`.
+
+- **Releasing an update:** build and test, GitHub release, pack branch, install that branch on a local test server with a copy of the world, backup with the server stopped, merge into the pack's `main`. Merging is the go-live: server and players follow it.
+- **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted.
+- **Distant Horizons is pinned at 3.3.3.** Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
+- **packwiz replaces a config only when the pack's copy changes,** and then replaces the whole file, with the player's own settings.
+
+**Still to do** (pack changes need the developer's go-ahead):
+1. Watch the server's log ("Can't keep up!") and memory for a few days, also with more than one player.
+2. Once every player has started the game once, set `preserve = true` for `config/DistantHorizons.toml` in the pack's `index.toml`, so later pack changes don't overwrite players' settings. `packwiz refresh` keeps the flag (tested Dec 20). Existing players and the server then no longer get changes to that file.
 
 ---
 

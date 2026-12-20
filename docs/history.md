@@ -135,12 +135,26 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
     - **Contraptions: our blocks get no turning rules of their own** (decided Dec 19). Slabs, vertical slabs and stairs turn like vanilla's and Quark's, mistakes included. Don't register them in Create's `MovedBlockTransformerRegistries`.
     - **Schematics: double vertical slabs cost 2 items** (decided Dec 19, because 1 item for 2 drops breaks the balance). Create is an optional dependency for this: only `compat/CreateCompat` may use its code, and only `ChippedVariants` may call that, after checking that Create is installed. Quark's own vertical slabs still cost 1.
     - The test server loads Create. `./gradlew runGameTestServer -PwithoutCreate` checks that the mod works without it.
+- [x] Phase 5: pack integration (Dec 19-20, 2026)
+  - **Tested on Dec 19, 2026 with `1.0.0-rc1`, all passed:** the full pack on a local dedicated server with a copy of the server world, and the developer joining with the full client. Sample blocks, connections, drops, V, soul sand, schematic cost, LODs with shaders on and off, rejoining. No errors from our mod in either log. 66 sample variants were placed and survived every restart.
+  - **Memory:** server idle 900 → 1,263 MB on the first start and 845 → 1,237 MB after a restart. Client in the world 2,410 MB of 8 GB, with no matching run without our mod.
+  - **Vertical Slabs Everywhere 1.0.1 with Moonlight 3.9.6 goes in the pack** (developer, Dec 19, unless a problem turns up). It skipped all 5,590 of our vertical slabs and added 140: Create, Create Deco, AE2 and Oritech. No clear memory cost on the server. Its slabs don't connect textures; accepted, and not ours to fix.
+    - It decides at every start which blocks to add. If an update of another mod adds its own `_vertical_slab` with the same name, VSE stops adding its version and placed ones are deleted (from its description, not tried). Compare its log line "Registered 140 vertical slab variants" after mod updates.
+  - **All copycat blocks get hidden from Distant Horizons** (developer, Dec 19), in `ignoredRenderBlockCsv` in the pack's `DistantHorizons.toml`. They exist only in Create (4 IDs) and Create: Connected (13 IDs). All of them fade out at LOD distance (developer, Dec 20).
+  - **Automatic tests beside the pack's server mods (Dec 19):** 25 of 27 pass. JourneyMap was left out, because it crashes on the test's simulated player. The two that fail are differences with the pack, not lost blocks or items:
+    - The pack has Quark's "More Stone Variants" off, which turns off the recipes of Quark's calcite and dripstone slabs and stairs. Chipped's workbench still offers those six blocks in our groups. Not fixed.
+    - Other mods' tags that variants don't copy. The ones players could notice: wool variants don't count as airtight for Aeronautics' balloons, and Farmer's Delight's knives aren't faster on them.
+    - To repeat: copy the pack's mods and configs into `build/gametest`, without the mods that Gradle already adds. Create: Central Kitchen's own test classes must be deleted from its copied jar, or the server doesn't start.
+  - **`getAppearance` scan of the pack (Dec 19):** no problem found, see `docs/how-it-works.md` section 2.
+  - **Rehearsal of the release (Dec 20), passed:** `1.0.0`, installed with packwiz from the pack's branch, on a copy of the world backup. The developer joined with a client installed the same way. 66 sample variants survived every restart, and neither log had errors from our mod.
+  - **Live since Dec 20, 2026.** The server's log had the three expected lines and no "is corrupted". The developer joined with the normal client: placing and V work. No other player had joined yet.
+  - The backup from just before our mod (Dec 19, 21:44) is kept by the developer on a second storage server.
 
 ---
 
 ## 2. Memory by part (Dec 19, 2026)
 
-**Measured before the version 1 features** (5,341 parents, no stored direction). For current totals see `CLAUDE.md`, Phase 5.
+**Measured before the version 1 features** (5,341 parents, no stored direction). For current totals see Phase 5 in section 1.
 
 Measured Dec 19, 2026, overnight. Dev setup at pack versions with Distant Horizons (DH), EMI, Sodium, FerriteCore and ModernFix, our **built jar**, a dedicated server on a flat world and one client. Four versions of the jar, two runs each. No run failed.
 
