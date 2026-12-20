@@ -5,7 +5,7 @@ A NeoForge 1.21.1 mod that adds slab, stair and vertical-slab variants of
 textures and Distant Horizons LODs. It also adds a hotkey that opens a crafting
 menu for the item under the mouse cursor.
 
-> **Personal, unsupported project.** Made for the SchmoeCraft modpack. It is
+> **Personal, unsupported project.** Made for the SchmoeCraft modpack. Written entirely by AI - I just needed a good replacement for copycat blocks that played nice with LOD mods. It is
 > not affiliated with Chipped, ChippedExtras or their authors. It is not
 > published on CurseForge or Modrinth, and there's no support or issue
 > tracking for other users.
