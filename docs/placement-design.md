@@ -1,6 +1,6 @@
 # Design: placing slabs, stairs and vertical slabs
 
-Written Dec 20, 2026, after play on the live server with 1.0.0 and a test build of the branch `sneak-placement`. **Status: in `1.0.1`** (merged into `main` Dec 20, after a code review, the full automatic tests and planted bugs; `docs/history.md`). Tried in game by the developer (Dec 20). It replaces an earlier sneak rule (copy the clicked log, bark on sneak) that never left that branch.
+Written Dec 20, 2026, after play on the live server with 1.0.0 and a test build of the branch `sneak-placement`. **Status: live in `1.0.1` since Dec 21** (after a code review, the full automatic tests, planted bugs and a rehearsal on a copy of the world; `docs/history.md`). Tried in game by the developer (Dec 20). It replaces an earlier sneak rule (copy the clicked log, bark on sneak) that never left that branch.
 
 The developer's in-game screenshots weren't kept. What they showed is described where it matters, with the block states read from F3 or set with the debug stick.
 

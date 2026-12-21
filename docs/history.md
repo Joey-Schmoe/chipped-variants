@@ -149,7 +149,7 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
   - **Rehearsal of the release (Dec 20), passed:** `1.0.0`, installed with packwiz from the pack's branch, on a copy of the world backup. The developer joined with a client installed the same way. 66 sample variants survived every restart, and neither log had errors from our mod.
   - **Live since Dec 20, 2026.** The server's log had the three expected lines and no "is corrupted". The developer joined with the normal client: placing and V work. No other player had joined yet.
   - The backup from just before our mod (Dec 19, 21:44) is kept by the developer on a second storage server.
-- [x] Version 1.0.1, placement rework: reviewed and merged (Dec 20, 2026). Not live yet.
+- [x] Version 1.0.1, placement rework: reviewed and merged (Dec 20, 2026), live since Dec 21, 2026.
   - **What changed:** wall zones for vertical slabs, grain lengthwise on sneak, placing never sets `bark`. Design: `docs/placement-design.md`. No block IDs or stored properties change.
   - **Code review, no bugs found.** Quark 4.1-490's own placement code (read in its jar) decides doubling before our zone rule runs, and the rule leaves "double" alone, so doubling and water stay Quark's.
   - **Checks on the merged code:** `./gradlew build` passed; game tests 30 of 30 with and without Create; 16,770 blocks and loot tables.
@@ -173,6 +173,9 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
     - Not rerun: the two sneak bugs, whose code and test didn't change.
   - **In game after the fix (developer, Dec 21):** on a gantry at 16, 128 and 256 RPM, ours and Quark's (one deployer each) placed flush in every block on every pass. No double slabs, as expected.
   - **Not covered:** an automatic test for clicking the thin side of a vertical slab to continue a row.
+  - **Release (Dec 21):** GitHub's 4 jobs passed on `cfe1084b5`; local build and 31 of 31 tests with and without Create; tag `v1.0.1`; jar 43,583,304 bytes, SHA-256 `2e12bf39e437f1323284bbc5e7ac2a0781d3eb977cdd21a722c858be9c1866bc`. The process, with its pitfalls, is now `docs/releasing.md`.
+  - **Rehearsal on a local server with a copy of the live world (Dec 21), passed:** NeoForge 21.1.265, the pack branch `variants-1.0.1-update` (98 server mods), 12 GB. The three log lines on both starts, no "is corrupted", nothing from our mod; 19 error lines from other mods, the same on both starts (listed in `docs/releasing.md`, section 4). The developer joined with "SchmoeCraft - Test": existing variants right, zones and sneak grain working; sample blocks survived a restart.
+  - **Live since Dec 21, 2026.** The developer merged the pack branch and pushed. The live server's log had the three expected lines and no "is corrupted". Backup from just before: the world archive used for the rehearsal, kept on the second backup server.
 
 ---
 

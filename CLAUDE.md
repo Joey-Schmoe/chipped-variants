@@ -52,7 +52,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17,
   - **Distant Horizons.**
   - EMI with TooManyRecipeViewers, Sodium 0.8.12+, Iris (optional), Create Aeronautics / Sable.
 - **The server world is permanent.** Anything that requires a new world is a last resort. Every block this mod registers becomes a permanent part of that world: removing the mod, or removing a block from the mod, deletes every placed copy.
-- Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; Phase 5 used a temporary one on the dev machine.
+- Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; each release uses a temporary one on the dev machine (`docs/releasing.md`).
 - The pack's `decisions.md` direction applies: Vanilla+ around Create, and mods that do one specific thing.
 
 ### Planned companion mod (separate jar, unmodified)
@@ -194,7 +194,7 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 - Never test on the live world. Use the dev world, then a **copy** of the server world.
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
 - The mod ID and variant ID scheme are frozen: the mod is on the server since Dec 20, 2026. Never rename or remove a registered block without an explicit migration plan agreed with the developer.
-- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. 1.0.0 is on the server, so only add lines.
+- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. 1.0.1 is on the server, so only add lines.
 - **What worlds store** (reviewed Dec 19, 2026): the ID, the property names and their values. Tests guard all three (`releasedBlocksStillExist`, `storedValues`). The vertical slabs' `type` and its values come from Quark.
 - **If a rename is ever unavoidable,** use NeoForge's `addAlias(old, new)` on both `BLOCKS` and `ITEMS`. Tested Dec 19 with a saved block and item, also from another mod ID: both loaded as the new one, with everything they stored. Keep the alias forever. `releasedBlocksStillExist` doesn't follow aliases on purpose, so it will ask for a decision.
 - **If Chipped removes a parent block,** the game stops at startup with "Parent block ... doesn't exist" instead of deleting variants. Don't work around that by removing lines from the list.
@@ -235,7 +235,7 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 ## 10. Status
 
-Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
+Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
 
 ### Current numbers
 
@@ -292,20 +292,19 @@ Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test
   - **Checked Dec 20:** all 192 groups with variants have exactly one non-Chipped block, so converting back is never ambiguous.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
 
-### Placement rework: version 1.0.1 (prepared Dec 20, 2026, not live yet)
+### Placement rework: version 1.0.1 (live since Dec 21, 2026)
 
-On `main`, with `mod_version=1.0.1`: vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (`variant/WallZones.java`); sneaking turns a log or pillar variant's grain lengthwise; placing never sets `bark`. Reviewed, tested in game and with all automatic tests; results in `docs/history.md`. Design, reasons and limits: `docs/placement-design.md`.
-- **To ship it:** push `main` and wait for GitHub's checks, build and test the jar, tag `v1.0.1`, GitHub release, then the pack steps (below). No block IDs or stored properties change.
-- **After go-live:** change "1.0.0" to "1.0.1" in this section's "Live since" part and in section 7, and record the go-live in `docs/history.md`.
+Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (`variant/WallZones.java`); sneaking turns a log or pillar variant's grain lengthwise; placing never sets `bark`. Results in `docs/history.md`. Design, reasons and limits: `docs/placement-design.md`.
 - **Zones are for people only.** Create deployers and other fake players keep Quark's placement: a deployer on a moving contraption "clicks" near a block's edge and made fins (found in game, Dec 20; the fix confirmed in game on a gantry, Dec 21).
 - **Not tested automatically:** clicking the thin side of a vertical slab to continue a row (tried in game).
 - **Open, for later:** Quark's own and Vertical Slabs Everywhere's vertical slabs still place the old way (design note, section 6: a small Quark patch mod is the recommended next step). Sneaking does nothing on fins; revisit only if it turns out to matter.
 
 ### Live since Dec 20, 2026
 
-`1.0.0` runs on the live server and is on the pack's `main`. **Every block ID and stored value is now permanent** (section 7). Never replace the released jar; a fix becomes `1.0.1`. How Phase 5 went is in `docs/history.md`.
+`1.0.1` runs on the live server and is on the pack's `main` (since Dec 21; `1.0.0` from Dec 20). **Every block ID and stored value is permanent** (section 7). Never replace a released jar; a fix becomes `1.0.2`. How Phase 5 and 1.0.1 went is in `docs/history.md`.
 
-- **Releasing an update:** build and test, GitHub release, pack branch, install that branch on a local test server with a copy of the world, backup with the server stopped, merge into the pack's `main`. Merging is the go-live: server and players follow it.
+- **Releasing an update:** follow `docs/releasing.md` step by step: build and test, GitHub release, pack branch, a local test server with a copy of the world, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
+- **The pack repo (SchmoeCraft) is the developer's own learning project:** they make the pack changes themselves. Read and check it, never edit it.
 - **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted.
 - **Distant Horizons is pinned at 3.3.3.** Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
 - **packwiz replaces a config only when the pack's copy changes,** and then replaces the whole file, with the player's own settings.

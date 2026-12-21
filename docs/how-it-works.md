@@ -53,7 +53,7 @@ The rule asks whether the parent hides faces between two of itself, not whether 
 
 `VariantVerticalSlabBlock` extends Quark's `VerticalSlabBlock` and inherits placing, doubling, turning and water.
 
-- **One planned difference from Quark:** a wall click on the left or right 5 pixels of the face makes a fin on that side (`variant/WallZones.java`). Quark ignores where a wall is clicked. Quark's own vertical slabs still place the old way; `docs/placement-design.md` section 6 has the options.
+- **One planned difference from Quark:** a wall click by a person on the left or right 5 pixels of the face makes a fin on that side (`variant/WallZones.java`). Quark ignores where a wall is clicked. Fake players (Create's deployers) and placing without a player keep Quark's result: a moving deployer clicks near a block's edge by accident. Quark's own vertical slabs still place the old way; `docs/placement-design.md` section 6 has the options.
 
 - **Quark's `type` is the side the open face looks toward:** `type=north` fills the *south* half.
 - Quark's walls and panes connect to ours through the tag `quark:vertical_slab` (singular). Like Quark's own, ours aren't in `minecraft:slabs`.
