@@ -93,18 +93,22 @@ public final class PatternState {
      */
     public static boolean isCutLog(Block parent) {
         String name = BuiltInRegistries.BLOCK.getKey(parent).getPath();
-        return (name.endsWith("_log") || name.endsWith("_stem")) && !name.endsWith("_mushroom_stem") && !name.contains("stripped")
+        return (name.endsWith("_log") || name.endsWith("_stem")) && !name.endsWith("mushroom_stem") && !name.contains("stripped")
                 && !name.startsWith("bundled_") && !name.startsWith("firewood_") && !name.startsWith("mixed_");
     }
 
-    /** nailed_dark_oak_log -> minecraft:stripped_dark_oak_log. Tries the longest name first, so dark oak isn't taken for oak. */
+    /**
+     * nailed_dark_oak_log and dark_oak_log -> minecraft:stripped_dark_oak_log. Tries the longest name
+     * first, starting with the whole one, so dark oak isn't taken for oak.
+     */
     public static Block strippedLog(Block cutLog) {
-        String name = BuiltInRegistries.BLOCK.getKey(cutLog).getPath();
-        for (int i = name.indexOf('_'); i >= 0; i = name.indexOf('_', i + 1)) {
+        // The extra _ makes a plain name look like a pattern's, with an empty pattern word in front.
+        String name = "_" + BuiltInRegistries.BLOCK.getKey(cutLog).getPath();
+        for (int i = 0; i >= 0; i = name.indexOf('_', i + 1)) {
             var stripped = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.withDefaultNamespace("stripped" + name.substring(i)));
             if (stripped.isPresent()) return stripped.get();
         }
-        throw new IllegalStateException("No stripped log found for " + name);
+        throw new IllegalStateException("No stripped log found for " + cutLog);
     }
 
     // ---- For finished blocks ----

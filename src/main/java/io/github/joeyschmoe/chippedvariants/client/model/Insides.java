@@ -16,15 +16,15 @@ import org.jetbrains.annotations.Nullable;
  * faces come from a vanilla block that looks like the inside: the stripped log, or a mushroom block
  * without its skin.
  */
-final class Insides {
+public final class Insides {
     private Insides() {}
 
     /** The vanilla block that looks like this parent's inside, or null if it looks the same as outside. */
     @Nullable
-    static BlockState of(Block parent) {
+    public static BlockState of(Block parent) {
         String name = BuiltInRegistries.BLOCK.getKey(parent).getPath();
         if (PatternState.isCutLog(parent)) return PatternState.strippedLog(parent).defaultBlockState();
-        if (name.endsWith("_brown_mushroom_block") || name.endsWith("_red_mushroom_block")) {
+        if (name.endsWith("brown_mushroom_block") || name.endsWith("red_mushroom_block")) {
             // Every side of a vanilla mushroom block can show skin or flesh. Both kinds have the same flesh.
             return Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState()
                     .setValue(HugeMushroomBlock.NORTH, false).setValue(HugeMushroomBlock.EAST, false)
@@ -43,7 +43,7 @@ final class Insides {
      * @param side        the side the cut face looks toward
      */
     @Nullable
-    static BlockState onCut(@Nullable BlockState inside, @Nullable BlockState variant, BlockState parentState, Direction side) {
+    public static BlockState onCut(@Nullable BlockState inside, @Nullable BlockState variant, BlockState parentState, Direction side) {
         if (inside == null || !inside.hasProperty(BlockStateProperties.AXIS)) return inside;
         if (variant != null && variant.getValue(PatternState.BARK)) return null;
         Direction.Axis grain = parentState.getValue(BlockStateProperties.AXIS);

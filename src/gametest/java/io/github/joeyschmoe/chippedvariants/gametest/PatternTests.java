@@ -3,17 +3,22 @@ package io.github.joeyschmoe.chippedvariants.gametest;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Stream;
 
 import earth.terrarium.chipped.common.blocks.DirectionBlock;
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.client.model.Insides;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry.Registered;
+import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -27,6 +32,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GlazedTerracottaBlock;
 import net.minecraft.world.level.block.HayBlock;
+import net.minecraft.world.level.block.HugeMushroomBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.Rotation;
@@ -39,6 +45,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Variants of blocks that can be turned must point the same way as the full block would. What's
@@ -121,6 +128,109 @@ public class PatternTests {
                     && !name.contains("firewood") && !name.contains("mixed") && !name.contains("mushroom"), name + " has a bark property");
         }
         problems.finish(helper);
+    }
+
+    /** Vanilla's logs and what they look like inside, written out by hand. */
+    private static final Map<Block, Block> STRIPPED = Map.of(
+            Blocks.OAK_LOG, Blocks.STRIPPED_OAK_LOG,
+            Blocks.SPRUCE_LOG, Blocks.STRIPPED_SPRUCE_LOG,
+            Blocks.BIRCH_LOG, Blocks.STRIPPED_BIRCH_LOG,
+            Blocks.JUNGLE_LOG, Blocks.STRIPPED_JUNGLE_LOG,
+            Blocks.ACACIA_LOG, Blocks.STRIPPED_ACACIA_LOG,
+            Blocks.DARK_OAK_LOG, Blocks.STRIPPED_DARK_OAK_LOG,
+            Blocks.MANGROVE_LOG, Blocks.STRIPPED_MANGROVE_LOG,
+            Blocks.CHERRY_LOG, Blocks.STRIPPED_CHERRY_LOG,
+            Blocks.CRIMSON_STEM, Blocks.STRIPPED_CRIMSON_STEM,
+            Blocks.WARPED_STEM, Blocks.STRIPPED_WARPED_STEM);
+
+    /**
+     * Which block the cut faces show, for every Chipped block that has variants and for the vanilla
+     * block each family is made from. What's expected comes from the family that Chipped itself sorts
+     * a block under, never from our own bark property.
+     */
+    @GameTest(template = "empty")
+    public static void patternInsides(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Set<Block> parents = new HashSet<>(), families = new HashSet<>();
+        int logs = 0, bundles = 0, mushrooms = 0;
+        for (Registered v : VariantRegistry.variants()) {
+            Block family = BuiltInRegistries.BLOCK.get(v.entry().family());
+            if (families.add(family)) checkInside(problems, family, STRIPPED.containsKey(family), insideOf(family));
+
+            Block parent = parentOf(v);
+            if (parent == family || !parents.add(parent)) continue;
+            String name = v.entry().parent().getPath();
+            // Bundles of sticks look the same inside.
+            boolean bundle = STRIPPED.containsKey(family) && Stream.of("bundled_", "firewood_", "mixed_").anyMatch(name::startsWith);
+            boolean log = STRIPPED.containsKey(family) && !bundle;
+            Block inside = bundle ? null : insideOf(family);
+            if (bundle) bundles++;
+            if (log) logs++;
+            if (inside == Blocks.BROWN_MUSHROOM_BLOCK) mushrooms++;
+            checkInside(problems, parent, log, inside);
+        }
+        problems.check(families.containsAll(STRIPPED.keySet()) && families.containsAll(STRIPPED.values())
+                && families.containsAll(List.of(Blocks.MUSHROOM_STEM, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.RED_MUSHROOM_BLOCK)),
+                "Test setup: some logs or mushrooms have no family");
+        problems.check(families.size() == 191 && logs == 83 && bundles > 0 && mushrooms == 37, "Test setup: " + families.size()
+                + " families, " + logs + " logs, " + bundles + " bundles and " + mushrooms + " mushroom blocks");
+        problems.finish(helper);
+    }
+
+    @Nullable
+    private static Block insideOf(Block family) {
+        if (family == Blocks.BROWN_MUSHROOM_BLOCK || family == Blocks.RED_MUSHROOM_BLOCK) return Blocks.BROWN_MUSHROOM_BLOCK;
+        return STRIPPED.get(family);
+    }
+
+    /** Cuts along a log's grain show stripped wood with the same grain. Cuts across it, and bark=true, show the log itself. */
+    @GameTest(template = "empty")
+    public static void patternCutGrain(GameTestHelper helper) {
+        Problems problems = new Problems();
+        int wood = 0;
+        for (Registered v : samples()) {
+            BlockState inside = Insides.of(parentOf(v));
+            for (BlockState state : v.block().get().getStateDefinition().getPossibleStates()) {
+                BlockState full = look(helper, state);
+                for (Direction side : Direction.values()) {
+                    BlockState cut = Insides.onCut(inside, state, full, side);
+                    boolean showsWood = value(state, "bark").equals("false") && !value(state, "pattern_axis").equals(side.getAxis().getName());
+                    if (showsWood) wood++;
+                    problems.check(showsWood ? cut != null && cut.is(Blocks.STRIPPED_OAK_LOG) && value(cut, "axis").equals(value(state, "pattern_axis"))
+                            : cut == null, side + " cut of " + state + " shows " + cut);
+                }
+            }
+        }
+        // Items have no variant state. Vanilla's own logs, in every direction.
+        STRIPPED.forEach((log, stripped) -> {
+            for (Direction.Axis grain : Direction.Axis.values()) {
+                for (Direction side : Direction.values()) {
+                    BlockState cut = Insides.onCut(Insides.of(log), null, log.defaultBlockState().setValue(BlockStateProperties.AXIS, grain), side);
+                    BlockState expected = side.getAxis() == grain ? null : stripped.defaultBlockState().setValue(BlockStateProperties.AXIS, grain);
+                    problems.check(cut == expected, side + " cut of " + log + " along " + grain + " shows " + cut);
+                }
+            }
+        });
+        // One log in three shapes: 6 + 80 + 10 shape states, 3 grains, 4 sides along the grain.
+        problems.check(wood == 96 * 3 * 4, "Test setup: " + wood + " cuts show wood");
+        problems.finish(helper);
+    }
+
+    /** @param inside the block that cut faces should show, or null for the parent's own texture */
+    private static void checkInside(Problems problems, Block parent, boolean cutLog, @Nullable Block inside) {
+        problems.check(PatternState.isCutLog(parent) == cutLog, parent + (cutLog ? " isn't" : " is") + " treated as a log");
+        BlockState actual;
+        try {
+            actual = Insides.of(parent);
+        } catch (RuntimeException e) {
+            problems.check(false, parent + ": " + e.getMessage());
+            return;
+        }
+        problems.check(actual == null ? inside == null : actual.is(inside), parent + " shows " + actual + " inside, not " + inside);
+        if (actual != null && actual.getBlock() instanceof HugeMushroomBlock) {
+            boolean skin = actual.getValues().containsValue(true);
+            problems.check(!skin, parent + " shows skin inside: " + actual);
+        }
     }
 
     /** Places the full block and its variants with the same click, on every side and in four viewing directions. */
