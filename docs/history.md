@@ -171,6 +171,7 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
     - zones changing a doubled slab: now `verticalSlabDoubling`;
     - fins on the wrong side, and 4-pixel zones: `verticalSlabZones`, as before.
     - Not rerun: the two sneak bugs, whose code and test didn't change.
+  - **In game after the fix (developer, Dec 21):** on a gantry at 16, 128 and 256 RPM, ours and Quark's (one deployer each) placed flush in every block on every pass. No double slabs, as expected.
   - **Not covered:** an automatic test for clicking the thin side of a vertical slab to continue a row.
 
 ---
