@@ -137,7 +137,25 @@ Zones only on our blocks leave Quark's vertical slabs, and the 140 from Vertical
 | C. The same patch inside this mod | As B, but in our jar | One jar fewer, but this mod then changes other mods' blocks, against "mods that do one specific thing" |
 | D. Our own vertical slab system | Replace Quark's vertical slabs and VSE | Very large. Quark's and VSE's blocks already placed in the world belong to those mods: taking them over means aliasing their IDs, and a mistake deletes them. Only worth it if the mod ever has to work without Quark |
 
-**Recommendation:** build A now, written so B can reuse the zone class unchanged. Decide between B and C after zones have been tried in game, so the pack only gets a Quark patch for a rule that's known to work. B over C, because only the patch then depends on Quark's private method, and removing it is easy if Quark changes. D only if we drop Quark entirely; it's the "own vertical slab" idea already in CLAUDE.md's "Later" list.
+**Recommendation (Dec 20):** build A now, written so B can reuse the zone class unchanged. Decide between B and C after zones have been tried in game.
+
+**Decided (Dec 21): B, a separate patch mod.** Zones were tried in game and shipped in 1.0.1, so the rule is known to work.
+- **Why B:**
+  - One patch covers all vertical slabs in the pack. Quark's own slabs, its copper slabs, Vertical Slabs Everywhere's (a 22-line subclass with no placement code of its own) and ours all use Quark's `VerticalSlabBlock`.
+  - The patch registers no blocks, so it's safe for worlds: removing it deletes nothing.
+- **Why not C:** a broken patch would then need a release of the mod that holds 16,770 blocks.
+- **Why not D:** Quark stays in the pack, because several of its features and blocks are used. While Quark is installed, its own vanilla vertical slabs keep Quark's IDs and Quark's placement, so D can't fix them. Dropping Quark only matters if these mods are ever published.
+- **How the patch works:** it replaces only the `getDirectionForPlacement` call inside `getStateForPlacement`, which runs after Quark's doubling check. It doesn't change the private method itself, because `canBeReplaced` uses that method too. That keeps doubling exactly as Quark does it.
+- **The patch must:**
+  - reuse the zone rule from `WallZones` unchanged;
+  - keep Quark's placement for fake players;
+  - log a warning and do nothing, instead of crashing, if Quark's method changes.
+- **Version risk, checked Dec 21:** `VerticalSlabBlock.java` on Quark's `master` (the 1.21.1 branch) was last changed on Jan 10, 2025, in a porting cleanup. A mixin needs the method to exist, not one exact Quark version. Our own variants already extend this class, so a rewrite in Quark would affect this mod anyway.
+- **Our own call in `VariantVerticalSlabBlock`:** stays, also after the patch ships. Applying the rule twice changes nothing (section 5), and the two mods then don't depend on each other (section 9.3).
+- **Not tested:** whether players also need the patch, so their game doesn't briefly show Quark's placement before the server corrects it.
+- **Considered and set aside: E, our own generated vertical slabs replacing Vertical Slabs Everywhere.**
+  - Our build-time list would need every covered mod pinned as a dependency for the build, and a new release whenever the pack's slab mods change. The developer ruled that out.
+  - It would also gain little rendering: connected textures are the main reason for our wrapper model, and most non-Chipped slabs probably don't use them.
 
 Not allowed: asking Quark to change it upstream (no issues or PRs on other people's projects).
 
@@ -155,7 +173,145 @@ Not allowed: asking Quark to change it upstream (no issues or PRs on other peopl
 
 1. **Zone width:** a quarter on each side to start with; widened to 5 pixels of 16 after the first in-game test.
 2. **Bridging while sneaking:** crosswise pieces are acceptable.
-3. **Zones only on our blocks for now** (option A). Our rule is that the same shape places the same way, so Quark's slabs placing differently is a known gap until B, C or D.
+3. **Zones only on our blocks for now** (option A). Our rule is that the same shape places the same way, so Quark's slabs placing differently is a known gap. Closing it with B was decided on Dec 21 (section 6).
 4. Screenshots aren't kept in the repository.
 
 **In-game test (developer, Dec 20, dev client without Create):** zones, sneak grain, doubling, bridging and Distant Horizons LODs all fine. Edge zones widened from 4 to 5 pixels, then confirmed. Create deployers were tried later the same day (section 4) and led to zones for people only.
+
+## 9. Plan: the Quark patch (option B)
+
+Written Dec 21, 2026, for a new session in its own project directory. That session starts with this section and section 2 ("Position: zones on walls") as its brief.
+
+"From code" again means read in Quark's source (`master`, the 1.21.1 branch, checked Dec 21), not tried in game.
+
+### 9.1 What it is
+
+- A small, separate NeoForge 1.21.1 mod with no blocks, items or data.
+- It changes where Quark's vertical slabs go when a person clicks a wall, using the zone rule from section 2.
+- Every vertical slab built on Quark's class gets the change:
+  - Quark's own, copper included;
+  - Vertical Slabs Everywhere's;
+  - ours.
+- Nothing else about placement changes: floor and ceiling clicks, doubling, water and Lock Rotation stay Quark's.
+- It's world-safe: it registers nothing, so adding or removing it never changes a world.
+
+### 9.2 Facts it builds on (from code)
+
+- **Placement:** `VerticalSlabBlock.getStateForPlacement`
+  1. returns `double` first if the space already holds this slab;
+  2. sets the water;
+  3. calls the private `getDirectionForPlacement(context)` and turns the result into `type` with `VerticalSlabType.fromDirection`.
+- **`getDirectionForPlacement`:** returns the clicked face for wall clicks. Floor and ceiling clicks use the hit point.
+- **`canBeReplaced`:** calls the same private method to decide whether a click on a slab's open face completes it.
+  - So the patch must **not** change that method itself. It changes only the call inside `getStateForPlacement`.
+- **Subclasses:**
+  - `QuarkVerticalSlabBlock` and `WeatheringCopperVerticalSlabBlock` don't override `getStateForPlacement`.
+  - Vertical Slabs Everywhere's `VerticalSlabBlock` is a 22-line subclass with no overrides.
+  - Ours (`VariantVerticalSlabBlock`) calls Quark's method first, then applies the same zones itself (section 5).
+- **Name mappings:** NeoForge 1.21.1 runs with Mojang's names, so no refmap or remapping is needed for the patch. The "missing refmap" warnings from Quark's and Zeta's own mixins (CLAUDE.md section 10) are unrelated.
+- **Lock Rotation:** Quark's Lock Rotation (`IRotationLockable`, `LockRotationModule`) adjusts the placed state. Whether that happens before or after `getStateForPlacement` isn't checked; check it in game (9.6).
+
+### 9.3 Design
+
+**The patch** is one mixin on `org.violetmoon.quark.content.building.block.VerticalSlabBlock`:
+- **Hook:** MixinExtras `@WrapOperation` on the `INVOKE` of `getDirectionForPlacement` inside `getStateForPlacement`.
+  - A mixin is code that changes another mod's class while the game loads. `@WrapOperation` runs our code around one method call, so Quark's call still happens.
+  - NeoForge 1.21.1 ships MixinExtras. Verify in the MDK before relying on it.
+- **Rule:**
+  1. Call Quark's method as usual.
+  2. If the placing entity is a person (`context.getPlayer()` is not null and not a NeoForge `FakePlayer`), ask the zone rule with the clicked face and the click position minus the center of the target space.
+  3. Use its answer if it gives one; otherwise keep Quark's.
+
+  These are exactly the steps in `VariantVerticalSlabBlock.getStateForPlacement` and `aimedByPerson` in this repo, which `PlacementTests` already checks.
+- **Zone rule:** a copy of `WallZones.java` (45 lines, no dependencies besides Minecraft).
+  - It's a copy, not a dependency on this mod, so the patch works without Chipped Variants.
+  - Both copies say in a comment that the other exists. **Changing the zone width means changing both**, and the patch's test pins the same numbers (9.5), so a difference shows up.
+
+**If Quark changes:**
+- The patch must log one clear warning and leave placement alone, never crash the game.
+- Suggested way: `require = 0` on the injector, plus a check at startup that the wrap really landed, e.g. through a mixin config plugin's `postApply`, or a flag the wrapper sets that a game test checks.
+- The session picks the mechanism and proves both paths: the normal one, and one where the target is missing on purpose.
+
+**What it doesn't do:**
+- no config (the zones aren't optional per player);
+- no networking;
+- no keybinds;
+- no change to sneaking, grain or flat slabs.
+
+**Chipped Variants keeps its own call** (a change from section 5, which said it could be removed later):
+- Running the rule twice gives the same answer, so keeping it costs nothing.
+- It means Chipped Variants never needs the patch, and the patch never needs Chipped Variants.
+
+### 9.4 Project setup
+
+**Directory:** its own folder next to this one (not inside it), with its own git repo and `CLAUDE.md`.
+
+**Base:** the NeoForge MDK for 1.21.1, with the same `neo_version` as this repo's `gradle.properties` (`21.1.265`). That's the pack's version; a newer one stops the mod from loading (CLAUDE.md section 10).
+
+**Dependencies:**
+- Quark and Zeta with the same Modrinth version IDs as this repo (`quark_version`, `zeta_version`), for compiling and dev runs only. They come out of the jar.
+- In `neoforge.mods.toml`, Quark is `required` with a range that starts at the pack's version and has no upper bound. The patch checks itself (9.3), so it doesn't need pinning.
+- Zeta isn't referenced by the patch's code.
+- `side = "BOTH"`.
+
+**Undecided; the developer chooses at the start of the session:**
+- **Mod ID:** `[a-z][a-z0-9_]{1,63}`, no hyphens, frozen once released. Suggestions: `quark_slab_zones`, `vertical_slab_zones`.
+- **Display name and GitHub repo name:** public MIT repo, like this one.
+- **Players:** whether players must have the jar. Placement also runs on the player's own game as a prediction, so without the patch they'd probably see Quark's result for a moment before the server corrects it. Not tested; 9.6 checks it.
+- **NeoForge handshake:** whether NeoForge lets a player without the patch join a server that has it. Not tested; 9.6 checks it. The pack can install it on both sides either way.
+
+**The new `CLAUDE.md`** carries over from this one:
+- section 9 (working agreement);
+- section 2 (publishing rules: GitHub releases only, nothing on CurseForge or Modrinth, no PRs or issues on Quark);
+- the testing rules from section 10 ("Tests");
+- a short "why this exists" pointing to this file.
+
+### 9.5 Automatic tests (game tests, as in this repo)
+
+Expected results are written by hand, never taken from the patch's own code.
+
+1. **`zonesOnQuarkSlab`:** the same grid as `PlacementTests.verticalSlabZones` (4 faces, sideways 0, ±0.15, ±0.22, ±0.3 and ±0.45, 3 heights, 4 yaws, sneaking, water), with `quark:oak_vertical_slab`.
+   - a person gets fins beyond ±0.1875;
+   - a `FakePlayer` always gets Quark's flush result.
+2. **`zonesOnSubclass`:** the same for `quark:cut_copper_vertical_slab` (`WeatheringCopperVerticalSlabBlock`), which shows that subclasses inherit the patch. Vertical Slabs Everywhere isn't in the dev setup (it needs Moonlight); its class has no overrides, so this test covers it. Confirm in game (9.6).
+3. **`doublingUnchanged`:** as `verticalSlabDoubling`. Clicking a single slab's open face anywhere, also within 0.45 of its edges, completes it, for a person and a fake player.
+4. **`floorAndCeilingUnchanged`:** floor and ceiling clicks at several hit points give Quark's own result (expected values from section 1's description of Quark's rule, written out by hand).
+5. **`patchIsActive`:** fails if the startup check from 9.3 reports that the wrap didn't land, so a Quark update that silently disables the patch fails the build instead of shipping.
+
+**Planted bugs, one per run**, each test must fail on at least one:
+- zone width 4/16 instead of 3/16;
+- fake players not excluded;
+- the private method patched instead of the call, which must break `doublingUnchanged`;
+- the wrap removed.
+
+Run `./gradlew build` and `./gradlew runGameTestServer` for every step.
+
+### 9.6 Steps for the session
+
+Each step is one commit, shown as a diff and approved first (CLAUDE.md section 9).
+
+1. **Setup:** MDK, mod ID, dependencies, `CLAUDE.md`, README (personal, unsupported, not affiliated with Quark; credits). Check that `./gradlew build` runs and the dev client starts with Quark.
+2. **Zone rule:** the `WallZones` copy and its unit-level test.
+3. **Mixin:** the wrap, the person check and the "is it active" check. Tests 1–5. Planted bugs.
+4. **In game, dev client (developer):**
+   - Quark oak vertical slab: left, middle and right zones on all four wall faces;
+   - doubling near the edges of an open face;
+   - floor and ceiling;
+   - Lock Rotation (K) still wins while locked;
+   - copper slabs still weather and wax;
+   - one Chipped Variants vertical slab next to a Quark one: identical results;
+   - if `-Pcreate` is available, a deployer on a gantry places Quark's way.
+5. **Players without the jar:** a dev server with the patch and a client without it. Can the client join? Does placement look right after the server corrects it? This decides how the pack installs it.
+6. **Vertical Slabs Everywhere:** if it's still in the pack at that point (the developer is reviewing it for removal), one of its slabs in game.
+7. **Release:** adapt `docs/releasing.md` from this repo. The patch has no blocks, so the world-copy step only confirms that the server starts and the log shows the patch as active.
+   - Version `1.0.0`.
+   - The GitHub release and the pack change follow the same pattern. The developer makes the pack change.
+
+### 9.7 Size and risks
+
+**Size:** small. About 150 lines of code including the zone copy, plus the tests. One session for steps 1–3, then the in-game checks.
+
+**Risks:**
+- **Quark rewrites `getStateForPlacement` or renames `getDirectionForPlacement`.** The patch then turns itself off with a warning and test 5 fails. Fixing it means updating the injection point. Chipped Variants is affected by such a rewrite anyway (it extends the class).
+- **Another mod also changes this method.** Unlikely, but if one does, the two changes can clash; the "is it active" check and the log show it.
+- **The two zone copies drift apart.** Guarded by both test suites pinning the same numbers, and by the comment in both files.
