@@ -29,6 +29,7 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17,
 | Out of scope | Mixed slab stacking (dropped; Double Slabs was rejected, see section 3) |
 | Out of scope | Walls (dropped Dec 18, 2026) |
 | Out of scope | Dynamic variant generation for any block or mod. Keep the block list in one place so it could be added later, but don't build it |
+| Limit for plain variants (Dec 21, 2026) | Only for the base block of a Chipped group that already has our variants, and only shapes that neither vanilla nor Quark has: 475 blocks (`docs/plain-variants-design.md`) |
 
 ---
 
@@ -285,6 +286,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 - **Chipped Chisel** (pattern swapper): paused on Dec 19. It turned out bigger than its low priority justifies. The server side is on the branch `chipped-chisel`, with nothing usable in game. Don't merge that branch as it is. To continue, read "Before continuing" in `docs/swapper-design.md` **on that branch**. Adding it later is safe for worlds.
 - **Less inventory clutter** (developer, Dec 20, after hours of play on the live server). Its own feature: design, plan and build it separately.
+  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). Both designed, not built: read `docs/plain-variants-design.md`, then `docs/tidy-design.md`. All decisions are made (Dec 21); start with step 1 of the first one. The options below are what it was chosen from.
   - **The problem:** every pattern and shape needs its own stack, and odd slabs of different patterns can't be combined. Building with a full hotbar of different blocks, also with the Shuffle workflow (a random hotbar block per placement), fills the inventory quickly.
   - **Strongly preferred: a toolbox-like item.** It stores the vanilla block, hands out variants from a radial menu, and turns all variants in the inventory back into the vanilla block. Open problems: groups have up to 79 patterns, and a wheel was judged too crowded at 21 (`docs/swapper-design.md` on `chipped-chisel`); an item that stores items must never lose or duplicate them.
   - **Bare minimum: a tidy key** that turns all Chipped blocks and variants in the inventory into vanilla blocks, pooling slabs across patterns, so at most one odd slab per material is left.

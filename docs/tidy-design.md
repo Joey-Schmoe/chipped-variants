@@ -1,0 +1,111 @@
+# Design: the tidy keys (convert back to plain)
+
+Written Dec 21, 2026. **Status: designed, not built. Build `plain-variants-design.md` first.** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
+
+"From code" means read in the source or the compiled jar at the pack's versions, not tried in game.
+
+---
+
+## 1. What it does
+
+Two keys turn Chipped blocks and our variants in your inventory back into their plain form:
+
+| Key | Where | Effect |
+|---|---|---|
+| **Shift+V** | Same as V: the stack under the mouse in a screen, the held stack while playing | Converts that one stack |
+| **Alt+V** | In screens and while playing | Converts everything in the main inventory and hotbar |
+
+- **Always 1:1, and the shape never changes.** 40 slabs stay 40 slabs. It only does what Chipped's workbench already allows, so nothing is gained or lost, and V can change a stack again afterwards.
+- **Converted stacks join stacks of the same item,** so five part stacks of patterned stone slabs become one stack of stone slabs.
+- **With a toolbox:** Alt+V, then Create's own "Return items to toolbox". From code, that button goes through all 36 inventory slots and stores what matches a compartment, so plain stacks go in without any change to Create.
+- The keys themselves add no blocks or items and save nothing in worlds. They can be changed or removed later without risk to the world.
+
+## 2. What "plain" is
+
+Full blocks turn into the vanilla block. Slabs, stairs and vertical slabs turn into the plain one of the same shape: vanilla's or Quark's if there is one, otherwise ours.
+
+158 materials have no plain slab, stairs or vertical slab today, and smooth stone has no stairs. **Decided Dec 21: add them** (475 blocks, `plain-variants-design.md`), because the developer wants to build with them too.
+
+Rejected:
+- **A "home pattern"** standing in for plain: not needed with real plain variants.
+- **Folding slabs and stairs into full blocks:** it breaks the toolbox workflow, which stores each shape, and crafted stairs lose material (1.5 blocks in, 1 back).
+
+## 3. Finding the plain form
+
+For each group in the loaded `chipped:workbench` recipes, Chipped's and ours:
+
+- An item is plain if it's from neither `chipped` nor `chipped_variants`, or if it's our variant of a parent that isn't Chipped's.
+- Exactly one plain item in the group: that's the target. None, or more than one: no target from this group.
+
+Checked against all 277 groups of Chipped 4.0.2 (full blocks and other items; our shapes follow once the plain variants exist):
+- **No item has two different targets.** Plain bricks are in two groups, but every item leads to the same plain one.
+- Two groups, `special_lantern` and `special_soul_lantern`, have no plain item. Their 8 lanterns are also in the normal lantern groups, which do.
+- 85 groups have no variants: doors, trapdoors, carpets, panes, leaves, lanterns, barrels and so on. The same rule works for them.
+
+If a data pack ever gives an item two targets, leave that item alone.
+
+**Not using `PatternGroups` from the branch `chipped-chisel`.** It skips groups without variants and merges lists for the palette. This lookup is smaller, and copying from a paused branch would tie the two features together. Only the server needs it.
+
+## 4. Converting safely (server side)
+
+The client only sends which key was pressed, the open menu's number and, for Shift+V, the slot, as `WorkbenchNetwork.Open` does. The server checks and does everything.
+
+For each selected slot (0 to 35):
+1. **Skip** it if there's no target, it's already plain, or the stack has extra data such as a custom name or a barrel's contents.
+2. **Skip** it if the target's stack limit is below the stack's count.
+3. **Replace the stack in its own slot,** with the same count. This never needs a free slot, so a full inventory works and nothing drops on the ground.
+
+Then move the converted stacks into other stacks of the same item, up to the stack limit, lowest slot first (the hotbar is 0 to 8). Stacks that weren't converted may be filled up, but never move.
+
+**Refused:**
+- Spectators, wrong slot numbers, and messages about a menu that's no longer open.
+- **While Chipped's workbench is open.** From code: it remembers a slot number and a list of results, and crafting replaces whatever is in that slot by then. Changing the inventory underneath could turn an unrelated stack into the chosen pattern.
+
+**Left alone:** armor, offhand, the cursor, the 2x2 grid, and the contents of chests, backpacks and toolboxes. In a chest screen, Alt+V works on your own rows only, and Shift+V brings a chest stack to you first (section 5). Converting inside containers would mean following every mod's own slot rules, so it isn't in this version.
+
+**No undo.** Alt+V also converts a patterned stack you wanted to keep. V brings it back, one stack at a time.
+
+**Feedback:** a short sound and a line such as "Converted 7 stacks", only if something changed.
+
+## 5. Keys
+
+- **Two new entries in the controls menu,** both rebindable, also to a mouse button. No binding in the "1.21.1" and "SchmoeCraft - Test" Prism instances uses V with Shift or Alt (read from their `options.txt`).
+- **Check the new keys before plain V in screens.** From code: V is registered as "works everywhere" and without a modifier, and NeoForge then also accepts it with Shift or Alt held. Unhandled, Shift+V would open the workbench too.
+- **Shift+V aims exactly like V** (decided Dec 21). While playing, that means the main-hand stack.
+- **Side effect:** Shift is also sneaking. Sneaking + V opens the workbench today and will convert the held stack instead. It can be rebound.
+- **From a chest slot,** Shift+V does what V does: a normal shift-click into your inventory, then it converts the stack that arrived. Output slots are ignored. Reuse `WorkbenchNetwork.moveToInventory`.
+- **Alt, not Ctrl, for "everything".** Ctrl is the default sprint key, so pressing V while sprinting would convert the whole inventory.
+- Text fields keep their typing, with the same check `WorkbenchHotkey` uses.
+- The creative inventory: Shift+V finds the slot by the stack itself, as `WorkbenchHotkey.inventorySlot` does.
+
+## 6. Plan
+
+Small: two or three new classes, two keys, one message. No mixins, no Create code, no generated files except the language file.
+
+| # | Step | Check |
+|---|---|---|
+| 0 | Plain variants (`plain-variants-design.md`) | |
+| 1 | `tidy/PlainForms`: the lookup. | Test: every Chipped item and every variant in the workbench has exactly one target, of the same shape, and targets have none themselves. Compare with groups read directly from the recipes, not through `PlainForms` |
+| 2 | `tidy/Tidy` (converting and merging) and `tidy/TidyNetwork` (the message) | Tests below |
+| 3 | `client/tidy/TidyKeys`, names in `VariantLangProvider`, `runData` | **First try in game:** both keys, then with a toolbox |
+| 4 | Planted bugs, `./gradlew build`, `runGameTestServer` with and without Create, README | |
+| 5 | Release as 1.1.0, together with the plain variants, with `docs/releasing.md` | On the server **and** every client: both sides must know the new message |
+
+**Tests for step 2,** built on the scene in `HotkeyTests`, each through the real network code. Compare the number of items per group and shape before and after:
+- one stack, from the inventory, from a chest and from the hand; everything; a completely full inventory; nothing to convert;
+- several patterns merging, also across the limit of 64, and into a stack that was already plain;
+- one of each shape, checking that shapes never mix;
+- renamed stacks, and a barrel with contents;
+- items on the cursor, in the 2x2 grid, in the offhand and in an open chest stay the same;
+- workbench open, spectator, wrong slots, an old menu number.
+
+**Planted bugs,** one per run: lose the rest when merging past 64; merge a stack into itself; ignore extra data; allow it in the workbench; swap slab and stairs targets; include the offhand.
+
+**Only testable in game:** the keys themselves, also while sneaking, the creative inventory, Alt+V followed by "Return items", and backpack screens.
+
+**Later, only if play shows a need:** running the same code from Create's "Return items" button (option A), converting inside chests, keeping chosen slots out of Alt+V.
+
+## 7. Decisions (developer, Dec 21)
+
+1. **Shift+V** converts one stack, aimed the same way as V.
+2. **Alt+V** converts everything Chipped, doors, trapdoors, carpets and lanterns included.
