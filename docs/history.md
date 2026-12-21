@@ -149,6 +149,17 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
   - **Rehearsal of the release (Dec 20), passed:** `1.0.0`, installed with packwiz from the pack's branch, on a copy of the world backup. The developer joined with a client installed the same way. 66 sample variants survived every restart, and neither log had errors from our mod.
   - **Live since Dec 20, 2026.** The server's log had the three expected lines and no "is corrupted". The developer joined with the normal client: placing and V work. No other player had joined yet.
   - The backup from just before our mod (Dec 19, 21:44) is kept by the developer on a second storage server.
+- [x] Version 1.0.1, placement rework: reviewed and merged (Dec 20, 2026). Not live yet.
+  - **What changed:** wall zones for vertical slabs, grain lengthwise on sneak, placing never sets `bark`. Design: `docs/placement-design.md`. No block IDs or stored properties change.
+  - **Code review, no bugs found.** Quark 4.1-490's own placement code (read in its jar) decides doubling before our zone rule runs, and the rule leaves "double" alone, so doubling and water stay Quark's.
+  - **Checks on the merged code:** `./gradlew build` passed; game tests 30 of 30 with and without Create; 16,770 blocks and loot tables.
+  - **Planted bugs, one per run, all caught.** In a copy without `src/generated`, where 7 data tests fail anyway:
+    - fins on the wrong side: `verticalSlabZones`, 1,152 checks;
+    - edge zones 4 pixels instead of 5: `verticalSlabZones`, 384 checks (exactly the clicks at 0.22);
+    - zones changing a doubled slab: `placeVerticalSlab`, 2,048 checks;
+    - wrong sneak grain: `patternSneaking`, 576 checks;
+    - sneaking sets bark: `patternSneaking`, 1,152 checks.
+  - **Not covered:** Create deployers; an automatic test for clicking the thin side of a vertical slab to continue a row.
 
 ---
 

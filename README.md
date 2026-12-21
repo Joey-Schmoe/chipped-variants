@@ -36,7 +36,7 @@ Keep this in mind before you use the mod in a world you care about, or reuse its
   workbench for it and change its pattern.
 - Recipes: the crafting table for every shape, and the stonecutter for stone-like blocks.
 
-**Status:** version 1.0.0. Removing the mod from a world deletes every block it
+**Status:** version 1.0.1. Removing the mod from a world deletes every block it
 added.
 
 ## Requirements
