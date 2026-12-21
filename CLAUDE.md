@@ -249,7 +249,7 @@ Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test
 - **Dependency versions** are the pack's Modrinth version IDs in `gradle.properties`. When the pack updates one, copy the `version =` ID from its `mods/*.pw.toml`. **`neo_version` must match the pack too:** `mods.toml` uses it as the minimum, so a newer one stops the mod from loading.
 - **Athena isn't on the server.** Server-side code must never reference its classes.
 - **Sodium is held at 0.8.13** until Sable ships a release with a newer Veil. In dev runs, "Loaded configuration file for Sodium" in the log shows that it's really active.
-- **Test switches:** `-Piris` adds Iris; `-PtestDir=<name>` uses the game folder `run/<name>`. A new game folder opens on Distant Horizons' update screen.
+- **Test switches:** `-Piris` adds Iris; `-Pcreate` adds Create to the dev client (the game-test server always has it, unless `-PwithoutCreate`); `-PtestDir=<name>` uses the game folder `run/<name>`. A new game folder opens on Distant Horizons' update screen.
 - **`runServer` takes no typed commands** unless `programArgument '--nogui'` in `build.gradle` is commented out.
 - **Keep `zip64 = true`:** the jar has more files than the classic zip format allows.
 - **Adding a shape:** the compiler doesn't point out a missing case in the block tag, item tag, loot, recipe and fuel providers. Check their output by counting.
