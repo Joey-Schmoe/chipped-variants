@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 import org.violetmoon.quark.content.building.block.VerticalSlabBlock.VerticalSlabType;
@@ -65,13 +66,24 @@ public class VariantVerticalSlabBlock extends VerticalSlabBlock implements Varia
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState placed = super.getStateForPlacement(context);
         // Quark returns "double" when the click completes a slab. Leave that alone.
-        if (placed != null && placed.getValue(TYPE) != VerticalSlabType.DOUBLE) {
+        if (placed != null && placed.getValue(TYPE) != VerticalSlabType.DOUBLE && aimedByPerson(context)) {
             Vec3 offset = context.getClickLocation().subtract(Vec3.atCenterOf(context.getClickedPos()));
             Direction open = WallZones.openToward(context.getClickedFace(), offset);
             if (open != null) placed = placed.setValue(TYPE, VerticalSlabType.fromDirection(open));
         }
         // The shape first: sneaking turns the grain along it.
         return PatternState.place(placed, context);
+    }
+
+    /**
+     * Wall zones follow where a person aims. Automation keeps Quark's placement: a Create deployer
+     * on a moving contraption "clicks" wherever it happens to be when it enters a block, which is
+     * near an edge, so it made fins by accident (tried in game, Dec 20). Deployers and other mods'
+     * machines are NeoForge fake players; some place with no player at all.
+     */
+    private static boolean aimedByPerson(BlockPlaceContext context) {
+        Player player = context.getPlayer();
+        return player != null && !(player instanceof FakePlayer);
     }
 
     @Override

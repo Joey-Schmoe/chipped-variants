@@ -100,10 +100,10 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
 | **Doubling:** clicking the open face of a single vertical slab | Still doubles, anywhere on that face | From code: Quark's `canBeReplaced` decides with its own private `getDirectionForPlacement`, which our override doesn't change. Our rule must skip a click that doubles; Quark's placement returns `double` first |
 | **Continuing a row:** clicking the thin side of a flush slab | The half nearer the wall continues the row; the rest makes a fin | Better than today (always a fin). Tried in game with 5-pixel zones: kept as it is |
 | **Quark's Lock Rotation (K)** | Overrides the side after us, so zones do nothing while locked | Expected |
-| **Create deployers** (a fake player clicking) | Depends on where the deployer's click lands | Check that a deployer still places flush |
+| **Create deployers** (a fake player clicking) | **Zones are for people only** (fake players and placing without a player keep Quark's result) | Found Dec 20: a stationary deployer clicks the middle and placed flush, but one on a moving contraption fires as it enters a block and so clicks near the edge. Tried in game on a gantry: fins on the side it came from, flush only sometimes at 256 RPM; Quark's placed flush. Any later Quark patch (section 6) needs the same rule |
 | **Schematics, contraptions** | Don't place by clicking | Unaffected |
 | **Quark's and Vertical Slabs Everywhere's vertical slabs** | Keep Quark's placement | **Inconsistent:** same-shaped blocks placing differently. Section 6 |
-| **`PlacementTests.placeVerticalSlab`** | Compares ours with Quark's at hits of ±0.4, which are now fins | Must change: wall clicks get hand-written expected results |
+| **`PlacementTests.placeVerticalSlab`** | Clicks with a fake player, so ours must still match Quark's everywhere | Done: people's wall clicks are checked against hand-written results in `verticalSlabZones` and `verticalSlabDoubling` |
 
 ## 5. How it's built
 
@@ -112,7 +112,7 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
   - It doesn't touch Quark's classes, so it can be reused (section 6) and tested on its own.
 - **`VariantVerticalSlabBlock.getStateForPlacement`:**
   - calls Quark's placement first, so doubling and water stay Quark's;
-  - then, for a wall click that didn't double, replaces the side with the zone rule's answer;
+  - then, for a wall click by a person that didn't double, replaces the side with the zone rule's answer;
   - then sets the grain.
 - **Applying the rule to a block that already has it changes nothing.** So if a later fix applies it to every vertical slab inside Quark, our own call can stay until that fix has been tried, and then be removed.
 - **The grain rule stays in `PatternState.place`,** which already serves all three shapes. Sneaking only changes the axis; bark is no longer touched.
@@ -158,4 +158,4 @@ Not allowed: asking Quark to change it upstream (no issues or PRs on other peopl
 3. **Zones only on our blocks for now** (option A). Our rule is that the same shape places the same way, so Quark's slabs placing differently is a known gap until B, C or D.
 4. Screenshots aren't kept in the repository.
 
-**In-game test (developer, Dec 20, dev client without Create):** zones, sneak grain, doubling, bridging and Distant Horizons LODs all fine. Edge zones widened from 4 to 5 pixels, then confirmed. Not tested: Create deployers.
+**In-game test (developer, Dec 20, dev client without Create):** zones, sneak grain, doubling, bridging and Distant Horizons LODs all fine. Edge zones widened from 4 to 5 pixels, then confirmed. Create deployers were tried later the same day (section 4) and led to zones for people only.

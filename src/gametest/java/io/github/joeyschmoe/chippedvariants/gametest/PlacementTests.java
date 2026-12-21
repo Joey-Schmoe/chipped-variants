@@ -17,9 +17,11 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
@@ -38,9 +40,10 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
  * Our blocks must do the same as the real thing: vanilla's slab and stairs, and Quark's vertical
  * slab. All of ours of one shape share a class, so one of each is enough.
  *
- * One planned difference: a vertical slab placed near the left or right edge of a wall becomes a
- * fin on that side (docs/placement-design.md). verticalSlabZones checks that; elsewhere ours must
- * still match Quark's.
+ * The comparisons click with a fake player, as Create's deployers do, and then ours must match
+ * everywhere. One planned difference, for people only: a vertical slab placed near the left or
+ * right edge of a wall becomes a fin on that side (docs/placement-design.md). verticalSlabZones
+ * and verticalSlabDoubling check that with a stand-in for a real player.
  */
 @GameTestHolder(ChippedVariants.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -99,7 +102,6 @@ public class PlacementTests {
         }
         Problems problems = new Problems();
         Set<String> placed = new HashSet<>();
-        int fins = 0;
         for (Scene scene : scenes) {
             for (Direction face : Direction.values()) {
                 for (int yaw = 0; yaw < 360; yaw += 90) {
@@ -108,15 +110,6 @@ public class PlacementTests {
                             for (double b : HITS) {
                                 List<String> our = click(helper, ours, scene, face, yaw, depth, a, b);
                                 List<String> their = click(helper, original, scene, face, yaw, depth, a, b);
-                                // Near the side of a wall ours makes a fin instead. That only applies where Quark
-                                // put a new single slab in front; completing a slab must still match.
-                                double sideways = face.getAxis() == Direction.Axis.X ? b : a;
-                                boolean newSingleInFront = their.get(1).startsWith("own") && !their.get(1).contains("double");
-                                if (shape == VariantShape.VERTICAL_SLAB && face.getAxis().isHorizontal() && Math.abs(sideways) > 0.3
-                                        && scene.frontOwn < 0 && newSingleInFront) {
-                                    fins++;
-                                    continue;
-                                }
                                 problems.check(our.equals(their), scene + " " + face + " yaw " + yaw + " at " + depth + "," + a + "," + b
                                         + ": ours " + our + ", original " + their);
                                 if (scene.clickedOwn < 0 && scene.frontOwn < 0) placed.add(our.get(1));
@@ -127,7 +120,6 @@ public class PlacementTests {
             }
         }
         // Guards the test itself: the clicks must really have placed blocks, dry and in water.
-        problems.check(shape != VariantShape.VERTICAL_SLAB || fins > 0, "Test setup: no click near the side of a wall");
         problems.check(placed.stream().anyMatch(p -> p.startsWith("own") && p.contains("waterlogged=false")), "Nothing was placed");
         problems.check(placed.stream().anyMatch(p -> p.startsWith("own") && p.contains("waterlogged=true")), "Nothing was placed in water");
         problems.finish(helper);
@@ -162,9 +154,10 @@ public class PlacementTests {
     }
 
     /**
-     * Clicking a wall: near its left or right edge a vertical slab becomes a fin on that side, in the
-     * middle it lies flat against the wall. Height, viewing direction, sneaking and water don't matter.
-     * The expected sides are written out by hand.
+     * Clicking a wall, by a person: near its left or right edge a vertical slab becomes a fin on that
+     * side, in the middle it lies flat against the wall. Height, viewing direction, sneaking and water
+     * don't matter. A fake player (a Create deployer) always gets Quark's result, flat against the
+     * wall, wherever its click lands. The expected sides are written out by hand.
      */
     @GameTest(template = "empty")
     public static void verticalSlabZones(GameTestHelper helper) {
@@ -172,37 +165,42 @@ public class PlacementTests {
         ServerLevel level = helper.getLevel();
         Block ours = ours(VariantShape.VERTICAL_SLAB);
         BlockPos stone = helper.absolutePos(new BlockPos(2, 2, 2));
-        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        Player person = helper.makeMockPlayer(GameType.SURVIVAL);
+        FakePlayer machine = FakePlayerFactory.getMinecraft(level);
         int checks = 0;
-        for (Direction face : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
-            BlockPos front = stone.relative(face);
-            // On a north or south face "sideways" is east-west (x), on an east or west face north-south (z).
-            boolean alongX = face.getAxis() == Direction.Axis.Z;
-            // Fins start 3/16 (0.1875) from the middle: 0.15 must stay flat, 0.22 must make a fin.
-            for (double sideways : new double[] {0, 0.15, -0.15, 0.22, -0.22, 0.3, -0.3, 0.45, -0.45}) {
-                // Type is the side the open face looks toward: a slab in the east half has type=west.
-                String expected = sideways > 0.2 ? (alongX ? "west" : "north")
-                        : sideways < -0.2 ? (alongX ? "east" : "south")
-                        : face.getName();
-                for (double height : new double[] {-0.4, 0, 0.4}) {
-                    for (int yaw = 0; yaw < 360; yaw += 90) {
-                        for (boolean sneaking : new boolean[] {false, true}) {
-                            for (boolean water : new boolean[] {false, true}) {
-                                level.setBlock(stone, Blocks.STONE.defaultBlockState(), QUIETLY);
-                                level.setBlock(front, water ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), QUIETLY);
-                                player.setYRot(yaw);
-                                player.setShiftKeyDown(sneaking);
-                                Vec3 point = Vec3.atCenterOf(stone).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.5))
-                                        .add(alongX ? sideways : 0, height, alongX ? 0 : sideways);
-                                ItemStack stack = new ItemStack(ours);
-                                stack.useOn(new UseOnContext(level, player, InteractionHand.MAIN_HAND, stack, new BlockHitResult(point, face, stone, false)));
-                                player.setShiftKeyDown(false);
-                                BlockState placed = level.getBlockState(front);
-                                String text = placed.toString();
-                                problems.check(placed.is(ours) && text.contains("type=" + expected) && text.contains("waterlogged=" + water),
-                                        "Clicked " + face + " at " + sideways + " sideways, " + height + " up, yaw " + yaw
-                                                + (sneaking ? ", sneaking" : "") + ": " + text + ", not type=" + expected);
-                                checks++;
+        for (Player player : List.of(person, machine)) {
+            boolean isPerson = player == person;
+            for (Direction face : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
+                BlockPos front = stone.relative(face);
+                // On a north or south face "sideways" is east-west (x), on an east or west face north-south (z).
+                boolean alongX = face.getAxis() == Direction.Axis.Z;
+                // Fins start 3/16 (0.1875) from the middle: 0.15 must stay flat, 0.22 must make a fin.
+                for (double sideways : new double[] {0, 0.15, -0.15, 0.22, -0.22, 0.3, -0.3, 0.45, -0.45}) {
+                    // Type is the side the open face looks toward: a slab in the east half has type=west.
+                    String expected = !isPerson ? face.getName()
+                            : sideways > 0.2 ? (alongX ? "west" : "north")
+                            : sideways < -0.2 ? (alongX ? "east" : "south")
+                            : face.getName();
+                    for (double height : new double[] {-0.4, 0, 0.4}) {
+                        for (int yaw = 0; yaw < 360; yaw += 90) {
+                            for (boolean sneaking : new boolean[] {false, true}) {
+                                for (boolean water : new boolean[] {false, true}) {
+                                    level.setBlock(stone, Blocks.STONE.defaultBlockState(), QUIETLY);
+                                    level.setBlock(front, water ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState(), QUIETLY);
+                                    player.setYRot(yaw);
+                                    player.setShiftKeyDown(sneaking);
+                                    Vec3 point = Vec3.atCenterOf(stone).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.5))
+                                            .add(alongX ? sideways : 0, height, alongX ? 0 : sideways);
+                                    ItemStack stack = new ItemStack(ours);
+                                    stack.useOn(new UseOnContext(level, player, InteractionHand.MAIN_HAND, stack, new BlockHitResult(point, face, stone, false)));
+                                    player.setShiftKeyDown(false);
+                                    BlockState placed = level.getBlockState(front);
+                                    String text = placed.toString();
+                                    problems.check(placed.is(ours) && text.contains("type=" + expected) && text.contains("waterlogged=" + water),
+                                            (isPerson ? "A person" : "A fake player") + " clicked " + face + " at " + sideways + " sideways, "
+                                                    + height + " up, yaw " + yaw + (sneaking ? ", sneaking" : "") + ": " + text + ", not type=" + expected);
+                                    checks++;
+                                }
                             }
                         }
                     }
@@ -210,7 +208,47 @@ public class PlacementTests {
             }
         }
         level.setBlock(stone, Blocks.AIR.defaultBlockState(), QUIETLY);
-        problems.check(checks == 4 * 9 * 3 * 4 * 2 * 2, "Test setup: " + checks + " clicks");
+        problems.check(checks == 2 * 4 * 9 * 3 * 4 * 2 * 2, "Test setup: " + checks + " clicks");
+        problems.finish(helper);
+    }
+
+    /**
+     * Clicking the open face of a single vertical slab completes it, also near the face's edges,
+     * where a click on a wall would make a fin. Checked for a person and a fake player.
+     */
+    @GameTest(template = "empty")
+    public static void verticalSlabDoubling(GameTestHelper helper) {
+        Problems problems = new Problems();
+        ServerLevel level = helper.getLevel();
+        Block ours = ours(VariantShape.VERTICAL_SLAB);
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        Player person = helper.makeMockPlayer(GameType.SURVIVAL);
+        FakePlayer machine = FakePlayerFactory.getMinecraft(level);
+        int checks = 0;
+        for (Player player : List.of(person, machine)) {
+            for (Direction open : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
+                BlockState single = ours.getStateDefinition().getPossibleStates().stream()
+                        .filter(s -> s.toString().contains("type=" + open.getName() + ",") && s.toString().contains("waterlogged=false"))
+                        .findFirst().orElseThrow();
+                boolean alongX = open.getAxis() == Direction.Axis.Z;
+                for (double sideways : new double[] {0, 0.15, -0.15, 0.3, -0.3, 0.45, -0.45}) {
+                    for (double height : new double[] {-0.4, 0, 0.4}) {
+                        level.setBlock(pos, single, QUIETLY);
+                        // The open face is the middle of the block.
+                        Vec3 point = Vec3.atCenterOf(pos).add(alongX ? sideways : 0, height, alongX ? 0 : sideways);
+                        ItemStack stack = new ItemStack(ours);
+                        stack.useOn(new UseOnContext(level, player, InteractionHand.MAIN_HAND, stack, new BlockHitResult(point, open, pos, false)));
+                        BlockState both = level.getBlockState(pos);
+                        problems.check(both.is(ours) && both.toString().contains("type=double"),
+                                (player == person ? "A person" : "A fake player") + " clicked " + single + " at " + sideways
+                                        + " sideways, " + height + " up: became " + both);
+                        checks++;
+                    }
+                }
+            }
+        }
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
+        problems.check(checks == 2 * 4 * 7 * 3, "Test setup: " + checks + " clicks");
         problems.finish(helper);
     }
 

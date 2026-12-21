@@ -159,7 +159,19 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
     - zones changing a doubled slab: `placeVerticalSlab`, 2,048 checks;
     - wrong sneak grain: `patternSneaking`, 576 checks;
     - sneaking sets bark: `patternSneaking`, 1,152 checks.
-  - **Not covered:** Create deployers; an automatic test for clicking the thin side of a vertical slab to continue a row.
+  - **Create deployers (in game, Dec 20, dev client with `-Pcreate`), a regression found and fixed:**
+    - From Create 6.0.10's code: a stationary deployer's ray runs through the middle of the target, but one on a moving contraption fires as its target point enters a block, so its "click" lands near the edge.
+    - In game: stationary, ours and Quark's both placed flush. On a gantry, Quark's placed flush at any speed; ours made fins on the side the gantry came from, flush only sometimes at 256 RPM (it moves past the edge zone in one tick).
+    - **Fix:** zones only for a person (`VariantVerticalSlabBlock.aimedByPerson`). Fake players, such as deployers, and placing without a player keep Quark's placement.
+    - Neither Quark's nor our vertical slabs doubled from a deployer: existing behavior, the same as 1.0.0.
+    - Tests: `placeVerticalSlab` clicks as a fake player and must match Quark's everywhere again; `verticalSlabZones` clicks as a person (the test framework's mock player) and as a fake player; new `verticalSlabDoubling` checks doubling near the edges for both.
+  - **Checks after the fix:** `./gradlew build` passed; game tests 31 of 31 with and without Create. Planted bugs, all caught:
+    - zones for fake players too: `placeVerticalSlab` and `verticalSlabZones`;
+    - zones for nobody: `verticalSlabZones`;
+    - zones changing a doubled slab: now `verticalSlabDoubling`;
+    - fins on the wrong side, and 4-pixel zones: `verticalSlabZones`, as before.
+    - Not rerun: the two sneak bugs, whose code and test didn't change.
+  - **Not covered:** an automatic test for clicking the thin side of a vertical slab to continue a row.
 
 ---
 
