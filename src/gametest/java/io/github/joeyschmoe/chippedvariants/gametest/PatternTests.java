@@ -151,7 +151,7 @@ public class PatternTests {
         BlockPos stone = pos.relative(face.getOpposite());
         level.setBlock(stone, Blocks.STONE.defaultBlockState(), QUIETLY);
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
-        click(helper, block, stone, face, 0.5, yaw);
+        click(helper, block, stone, face, 0.5, yaw, false);
         BlockState placed = level.getBlockState(pos);
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
         level.setBlock(stone, Blocks.AIR.defaultBlockState(), QUIETLY);
@@ -159,12 +159,88 @@ public class PatternTests {
     }
 
     /** @param depth where on the block the click lands: 0.5 = its outer side, 0 = halfway in, on a slab's open face */
-    private static void click(GameTestHelper helper, Block block, BlockPos clicked, Direction face, double depth, int yaw) {
+    private static void click(GameTestHelper helper, Block block, BlockPos clicked, Direction face, double depth, int yaw, boolean sneaking) {
         FakePlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
         player.setYRot(yaw);
+        player.setShiftKeyDown(sneaking);
         Vec3 point = Vec3.atCenterOf(clicked).add(Vec3.atLowerCornerOf(face.getNormal()).scale(depth));
         ItemStack stack = new ItemStack(block);
         stack.useOn(new UseOnContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, stack, new BlockHitResult(point, face, clicked, false)));
+        player.setShiftKeyDown(false); // other tests use the same player
+    }
+
+    /**
+     * Placing while sneaking turns only the grain: horizontal, along the piece. Clicked on logs,
+     * pillars, stone and grass, because what was clicked must not matter. Placing never sets bark.
+     * The expected grains are written out by hand.
+     */
+    @GameTest(template = "empty")
+    public static void patternSneaking(GameTestHelper helper) {
+        Problems problems = new Problems();
+        BlockPos front = helper.absolutePos(new BlockPos(2, 2, 2));
+        List<BlockState> clickedBlocks = new ArrayList<>(List.of(Blocks.STONE.defaultBlockState(), Blocks.SHORT_GRASS.defaultBlockState()));
+        for (Direction.Axis axis : Direction.Axis.values()) {
+            clickedBlocks.add(Blocks.OAK_LOG.defaultBlockState().setValue(BlockStateProperties.AXIS, axis));
+            clickedBlocks.add(Blocks.QUARTZ_PILLAR.defaultBlockState().setValue(BlockStateProperties.AXIS, axis));
+        }
+
+        int withGrain = 0, withBark = 0;
+        for (Registered v : samples()) {
+            for (BlockState clicked : clickedBlocks) {
+                for (Direction face : Direction.values()) {
+                    for (int yaw = 0; yaw < 360; yaw += 90) {
+                        BlockState normal = placeOn(helper, v.block().get(), clicked, front, face, yaw, false);
+                        BlockState sneaking = placeOn(helper, v.block().get(), clicked, front, face, yaw, true);
+                        String what = sneaking + " placed on " + face + " of " + clicked + " at yaw " + yaw;
+                        problems.check(normal.is(v.block().get()) && sneaking.is(v.block().get()), what + ": nothing was placed");
+
+                        if (property(sneaking, "pattern_axis") != null) {
+                            withGrain++;
+                            String grain = switch (v.shape()) {
+                                // No length: left to right as the player sees it. Yaw 0 looks south, 180 north.
+                                case SLAB -> yaw == 0 || yaw == 180 ? "x" : "z";
+                                // Along the step.
+                                case STAIRS -> value(sneaking, "facing").equals("north") || value(sneaking, "facing").equals("south") ? "x" : "z";
+                                // Along the open face.
+                                case VERTICAL_SLAB -> value(sneaking, "type").equals("north") || value(sneaking, "type").equals("south") ? "x" : "z";
+                            };
+                            problems.check(value(sneaking, "pattern_axis").equals(grain), what + ", not with grain " + grain);
+                            problems.check(value(normal, "pattern_axis").equals(face.getAxis().getName()), normal + " without sneaking, on " + face);
+                        }
+                        if (property(sneaking, "bark") != null) {
+                            withBark++;
+                            problems.check(value(sneaking, "bark").equals("false") && value(normal, "bark").equals("false"),
+                                    what + ": placing set bark (without sneaking: " + normal + ")");
+                        }
+                        for (Property<?> property : normal.getProperties()) {
+                            if (property.getName().equals("pattern_axis")) continue;
+                            problems.check(value(sneaking, property.getName()).equals(value(normal, property.getName())),
+                                    what + ", but " + property.getName() + " is different without sneaking");
+                        }
+                    }
+                }
+            }
+        }
+        // Guards the test itself: 9 samples have a grain (pillar, hay, log) and 3 have bark, with 24 clicks on each block.
+        int clicks = clickedBlocks.size() * 24;
+        problems.check(clickedBlocks.size() == 8, "Test setup: " + clickedBlocks.size() + " blocks to click, not 8");
+        problems.check(withGrain == 9 * clicks && withBark == 3 * clicks, "Test setup: " + withGrain + " with grain, " + withBark + " with bark");
+        problems.finish(helper);
+    }
+
+    /** Clicks a side of a block so that the new one lands at pos. Grass is replaced, so it's put at pos itself. */
+    private static BlockState placeOn(GameTestHelper helper, Block block, BlockState clicked, BlockPos pos, Direction face, int yaw, boolean sneaking) {
+        ServerLevel level = helper.getLevel();
+        BlockPos behind = pos.relative(face.getOpposite());
+        boolean replaced = clicked.is(Blocks.SHORT_GRASS);
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
+        level.setBlock(behind, replaced ? Blocks.OAK_LOG.defaultBlockState() : clicked, QUIETLY);
+        if (replaced) level.setBlock(pos, clicked, QUIETLY);
+        click(helper, block, replaced ? pos : behind, face, 0.5, yaw, sneaking);
+        BlockState placed = level.getBlockState(pos);
+        level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
+        level.setBlock(behind, Blocks.AIR.defaultBlockState(), QUIETLY);
+        return placed;
     }
 
     /** The second half of a double slab keeps everything the first half had: direction, and bark or wood. */
@@ -181,12 +257,15 @@ public class PatternTests {
                 // The side that the slab's open face looks toward.
                 Direction open = type.equals("bottom") ? Direction.UP : type.equals("top") ? Direction.DOWN : Direction.byName(type);
                 for (int yaw = 0; yaw < 360; yaw += 90) {
-                    level.setBlock(pos, half, QUIETLY);
-                    click(helper, v.block().get(), pos, open, 0, yaw);
-                    BlockState both = level.getBlockState(pos);
-                    boolean same = both.is(half.getBlock());
-                    for (String name : List.of("pattern_axis", "pattern_facing", "bark")) same &= value(both, name).equals(value(half, name));
-                    problems.check(same && value(both, "type").equalsIgnoreCase("double"), half + " doubled at yaw " + yaw + " became " + both);
+                    for (boolean sneaking : new boolean[] {false, true}) {
+                        level.setBlock(pos, half, QUIETLY);
+                        click(helper, v.block().get(), pos, open, 0, yaw, sneaking);
+                        BlockState both = level.getBlockState(pos);
+                        boolean same = both.is(half.getBlock());
+                        for (String name : List.of("pattern_axis", "pattern_facing", "bark")) same &= value(both, name).equals(value(half, name));
+                        problems.check(same && value(both, "type").equalsIgnoreCase("double"),
+                                half + " doubled at yaw " + yaw + (sneaking ? " while sneaking" : "") + " became " + both);
+                    }
                 }
             }
         }

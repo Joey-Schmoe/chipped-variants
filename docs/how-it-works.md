@@ -53,6 +53,8 @@ The rule asks whether the parent hides faces between two of itself, not whether 
 
 `VariantVerticalSlabBlock` extends Quark's `VerticalSlabBlock` and inherits placing, doubling, turning and water.
 
+- **One planned difference from Quark:** a wall click on the left or right 5 pixels of the face makes a fin on that side (`variant/WallZones.java`). Quark ignores where a wall is clicked. Quark's own vertical slabs still place the old way; `docs/placement-design.md` section 6 has the options.
+
 - **Quark's `type` is the side the open face looks toward:** `type=north` fills the *south* half.
 - Quark's walls and panes connect to ours through the tag `quark:vertical_slab` (singular). Like Quark's own, ours aren't in `minecraft:slabs`.
 - Quark sets furnace fuel only for its own blocks, so `VariantFuelProvider` writes NeoForge's fuel file, item by item. Giving the value to Quark's tag would also make crimson and warped slabs burn.
@@ -68,13 +70,15 @@ Principle (developer, Dec 19): variants behave like their full block wherever po
 | `facing` (272 parents) | `pattern_facing`: toward the player | Nothing stored: always the opposite of the stairs' own `facing`, which is what the full block would show |
 | A cut log or stem (83 parents) | also `bark` | also `bark` |
 
+**Placing while sneaking** (only parents with an `axis`; `PatternState.place`) turns the grain lengthwise: along a vertical slab's open face, along a stair's step, and left to right as the player sees it on a flat slab. Nothing else changes. Placing never sets `bark`. Design, reasons and limits: `docs/placement-design.md`.
+
 - **Never call them `axis` and `facing`.** From Create's code, a contraption checks vanilla's `axis` before it flips slabs, so a log slab turned upside down would stay a bottom slab.
 - **Which 83:** the 10 unstripped log and stem families, without names starting with `bundled_`, `firewood_` or `mixed_`.
 - Minecraft builds the list of states inside the base constructor, before our fields exist. The parent is therefore passed through a temporary variable set just before it.
 - Defaults are set by hand (upright, north, `bark=false`). Minecraft's own pick would be a lying log that shows bark.
 - The second half of a double slab keeps the first half's direction.
 
-**Cut faces** (`client/model/Insides.java`): cuts along the grain of those logs show vanilla's stripped log, and all cuts of mushroom blocks show vanilla's mushroom block without skin. Cuts across the grain keep the rings. `bark=true` shows bark instead; only commands can set it until the chisel exists. Other families keep their outer texture: vanilla has no inside for melons and pumpkins, and a bundle of sticks looks right as it is.
+**Cut faces** (`client/model/Insides.java`): cuts along the grain of those logs show vanilla's stripped log, and all cuts of mushroom blocks show vanilla's mushroom block without skin. Cuts across the grain keep the rings. `bark=true` shows bark instead; only commands and the debug stick set it. Other families keep their outer texture: vanilla has no inside for melons and pumpkins, and a bundle of sticks looks right as it is.
 
 ## 6. What variants don't take over from their parent
 

@@ -239,7 +239,7 @@ Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test
 
 ### Current numbers
 
-5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 28 automatic tests.
+5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 30 automatic tests.
 
 ### Working on the code
 
@@ -291,6 +291,13 @@ Version 1.0.0 is live on the server since Dec 20, 2026. Finished work, with test
   - **Other ideas:** topping up the held variant from vanilla blocks in the inventory; Create basin recipes; a recycler block (permanent in the world).
   - **Checked Dec 20:** all 192 groups with variants have exactly one non-Chipped block, so converting back is never ambiguous.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
+
+### Placement rework (Dec 20, 2026, not released)
+
+On the branch `sneak-placement`, committed, not merged: vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (`variant/WallZones.java`); sneaking turns a log or pillar variant's grain lengthwise; placing never sets `bark`. Tested in game by the developer and with all automatic tests. Design, reasons and limits: `docs/placement-design.md`.
+- **To ship it:** merge into `main`, then release as `1.0.1` the usual way (below). No block IDs or stored properties change.
+- **Not tested:** Create deployers placing our vertical slabs.
+- **Open, for later:** Quark's own and Vertical Slabs Everywhere's vertical slabs still place the old way (design note, section 6: a small Quark patch mod is the recommended next step). Sneaking does nothing on fins; revisit only if it turns out to matter.
 
 ### Live since Dec 20, 2026
 

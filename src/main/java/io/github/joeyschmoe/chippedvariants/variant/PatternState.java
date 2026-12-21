@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import org.jetbrains.annotations.Nullable;
+import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 
 /**
  * What a variant remembers about its parent's pattern, besides its own shape:
@@ -130,16 +131,40 @@ public final class PatternState {
         return woodOnTop ? strippedLog(parent).defaultBlockState().setValue(BlockStateProperties.AXIS, variant.getValue(AXIS)) : state;
     }
 
-    /** Points the pattern the way the full block would if it were placed with the same click. */
+    /**
+     * Points the pattern when a variant is placed. The shape is already decided.
+     *  - Normal click: the way the full block would point with the same click.
+     *  - Sneaking, only for parents with an axis: the grain runs lengthwise, see {@link #lengthwise}.
+     * Cut logs always show wood: placing never sets bark (docs/placement-design.md).
+     */
     @Nullable
     static BlockState place(@Nullable BlockState placed, BlockPlaceContext context) {
         if (placed == null) return null;
         BlockPos pos = context.getClickedPos();
         // The second half of a double slab. The first half decides.
         if (context.getLevel().getBlockState(pos).is(placed.getBlock())) return placed;
-        if (placed.hasProperty(AXIS)) placed = placed.setValue(AXIS, context.getClickedFace().getAxis());
+        if (placed.hasProperty(AXIS)) {
+            placed = placed.setValue(AXIS, context.isSecondaryUseActive() ? lengthwise(placed, context) : context.getClickedFace().getAxis());
+        }
+        if (placed.hasProperty(BARK)) placed = placed.setValue(BARK, false);
         if (placed.hasProperty(FACING)) placed = placed.setValue(FACING, context.getHorizontalDirection().getOpposite());
         return placed;
+    }
+
+    /**
+     * The grain of a piece placed while sneaking: horizontal, along the piece's length.
+     *  - Vertical slab: along its open face. Flat against a wall that's along the wall; for a fin it's
+     *    out of the wall, the same as a normal click.
+     *  - Stairs: along the step.
+     *  - Flat slab: it has no length, so left to right as the player sees it.
+     */
+    private static Direction.Axis lengthwise(BlockState placed, BlockPlaceContext context) {
+        if (placed.hasProperty(StairBlock.FACING)) return placed.getValue(StairBlock.FACING).getClockWise().getAxis();
+        if (placed.hasProperty(VerticalSlabBlock.TYPE)) {
+            Direction open = placed.getValue(VerticalSlabBlock.TYPE).direction;
+            if (open != null) return open.getClockWise().getAxis();
+        }
+        return context.getHorizontalDirection().getClockWise().getAxis();
     }
 
     /** Turns only the pattern. The block classes turn the shape. */

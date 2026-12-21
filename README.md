@@ -29,7 +29,9 @@ Keep this in mind before you use the mod in a world you care about, or reuse its
 
 - Adds a slab, stairs and a vertical slab for 5,590 Chipped blocks. They connect to their full
   blocks and keep the direction of turned patterns, such as logs.
-- Vertical slabs place like Quark's.
+- Vertical slabs place like Quark's, plus one addition: click near the left or right edge of a
+  wall to place the slab on that side, sticking out from the wall.
+- Sneak while placing a log or pillar variant to turn its grain lengthwise along the piece.
 - Press V (rebindable) over an item in an inventory, or with it in your hand, to open Chipped's
   workbench for it and change its pattern.
 - Recipes: the crafting table for every shape, and the stonecutter for stone-like blocks.

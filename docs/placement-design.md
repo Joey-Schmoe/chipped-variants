@@ -1,6 +1,6 @@
 # Design: placing slabs, stairs and vertical slabs
 
-Written Dec 20, 2026, after play on the live server with 1.0.0 and a test build of the branch `sneak-placement`. **Status: design, not built.** The branch still has the earlier sneak rule (copy the clicked log, bark on sneak), which this design replaces.
+Written Dec 20, 2026, after play on the live server with 1.0.0 and a test build of the branch `sneak-placement`. **Status: built on the branch `sneak-placement` and tried in game by the developer (Dec 20); not released yet.** It replaces an earlier sneak rule (copy the clicked log, bark on sneak) that never left that branch.
 
 The developer's in-game screenshots weren't kept. What they showed is described where it matters, with the block states read from F3 or set with the debug stick.
 
@@ -45,12 +45,12 @@ A wall click is split by where the hit lands, measured horizontally from the mid
 
 | Hit | Result |
 |---|---|
-| Left quarter | Fin on the left half of the space, open face toward the middle |
-| Middle half | Flat against the wall, as Quark does today |
-| Right quarter | Fin on the right half |
+| Left 5 pixels (of 16) | Fin on the left half of the space, open face toward the middle |
+| Middle 6 pixels | Flat against the wall, as Quark does today |
+| Right 5 pixels | Fin on the right half |
 
 - Only the horizontal position counts; height doesn't.
-- The quarter is a first guess, to be judged in game.
+- Started at 4 pixels (a quarter). The first in-game test (Dec 20) found that a little small, so it's 5 now.
 - Floor and ceiling clicks, doubling, water and everything else stay Quark's.
 - Flat slabs and stairs keep vanilla's placement.
 - Applies to all our vertical slabs, every family, also those without a pattern direction.
@@ -85,7 +85,7 @@ Per vertical slab state (12 per pattern: 4 sides × 3 grains), from a single fla
 - **Limits:**
   - **A fin showing end grain** needs a block beside it to click.
   - **An upright piece partway up a wall** needs something to click from below or above. Stacking works: click the top of the slab below. That's Quark's floor rule; test it in game.
-  - **Sneaking does nothing on fins:** their lengthwise grain is already the normal result.
+  - **Sneaking does nothing on fins:** their lengthwise grain is already the normal result. Accepted after the in-game test (Dec 20). If it turns out to matter, the free option is sneak = upright grain on fins.
 
 Flat slabs: all 6 combinations (bottom or top × 3 grains), from a floor and a wall. Stairs: all 3 grains per direction and half: upright from the floor, front-to-back from a wall you face, along the step with sneak.
 
@@ -98,7 +98,7 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
 | **Sneaking to place against a chest, crafting table or Create block** (vanilla needs sneak there) | The grain turns too | Accepted; every sneak modifier has this. Only the 557 axis parents |
 | **Sneaking at edges while bridging** with log slabs | Pieces get laid crosswise instead of continuing | Changes 1.0.0 behavior for players who sneak at edges. Judge in game |
 | **Doubling:** clicking the open face of a single vertical slab | Still doubles, anywhere on that face | From code: Quark's `canBeReplaced` decides with its own private `getDirectionForPlacement`, which our override doesn't change. Our rule must skip a click that doubles; Quark's placement returns `double` first |
-| **Continuing a row:** clicking the thin side of a flush slab | The half nearer the wall continues the row; the rest makes a fin | Better than today (always a fin). Judge in game |
+| **Continuing a row:** clicking the thin side of a flush slab | The half nearer the wall continues the row; the rest makes a fin | Better than today (always a fin). Tried in game with 5-pixel zones: kept as it is |
 | **Quark's Lock Rotation (K)** | Overrides the side after us, so zones do nothing while locked | Expected |
 | **Create deployers** (a fake player clicking) | Depends on where the deployer's click lands | Check that a deployer still places flush |
 | **Schematics, contraptions** | Don't place by clicking | Unaffected |
@@ -119,7 +119,7 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
 
 **Tests:**
 - Expected results are written out by hand:
-  - zones at hits of 0, ±0.2, ±0.3 and ±0.45;
+  - zones at hits of 0, ±0.15, ±0.22, ±0.3 and ±0.45 (the border is ±0.1875);
   - every grain in the tables above;
   - bark never set by placing;
   - doubling at the edges of the open face.
@@ -151,9 +151,11 @@ Not allowed: asking Quark to change it upstream (no issues or PRs on other peopl
 | Bark on sneak | Gamey; shows a surface that can't exist; coupled to rotation |
 | "Left-right as you look" for vertical slabs on the floor | Turns fins at your sides the wrong way (section 1) |
 
-## 8. Decided, pending play-testing (Dec 20)
+## 8. Decided (Dec 20), confirmed by the in-game test
 
-1. **Zone width:** a quarter on each side to start with; expect to tweak it.
+1. **Zone width:** a quarter on each side to start with; widened to 5 pixels of 16 after the first in-game test.
 2. **Bridging while sneaking:** crosswise pieces are acceptable.
 3. **Zones only on our blocks for now** (option A). Our rule is that the same shape places the same way, so Quark's slabs placing differently is a known gap until B, C or D.
 4. Screenshots aren't kept in the repository.
+
+**In-game test (developer, Dec 20, dev client without Create):** zones, sneak grain, doubling, bridging and Distant Horizons LODs all fine. Edge zones widened from 4 to 5 pixels, then confirmed. Not tested: Create deployers.

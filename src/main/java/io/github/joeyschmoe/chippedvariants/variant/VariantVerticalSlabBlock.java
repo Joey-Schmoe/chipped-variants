@@ -15,15 +15,18 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
+import org.violetmoon.quark.content.building.block.VerticalSlabBlock.VerticalSlabType;
 
 /**
- * Quark's vertical slab that remembers its Chipped parent. All placement, rotation, doubling
- * and waterlogging behavior comes from Quark's class unchanged.
+ * Quark's vertical slab that remembers its Chipped parent. Rotation, doubling and waterlogging
+ * come from Quark's class unchanged. Placement too, except on walls, where the click position
+ * can make a fin ({@link WallZones}).
  *
  * Quark's "type" property is the side the open face looks toward: type=north fills the
  * south half of the block.
@@ -60,7 +63,15 @@ public class VariantVerticalSlabBlock extends VerticalSlabBlock implements Varia
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return PatternState.place(super.getStateForPlacement(context), context);
+        BlockState placed = super.getStateForPlacement(context);
+        // Quark returns "double" when the click completes a slab. Leave that alone.
+        if (placed != null && placed.getValue(TYPE) != VerticalSlabType.DOUBLE) {
+            Vec3 offset = context.getClickLocation().subtract(Vec3.atCenterOf(context.getClickedPos()));
+            Direction open = WallZones.openToward(context.getClickedFace(), offset);
+            if (open != null) placed = placed.setValue(TYPE, VerticalSlabType.fromDirection(open));
+        }
+        // The shape first: sneaking turns the grain along it.
+        return PatternState.place(placed, context);
     }
 
     @Override
