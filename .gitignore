@@ -28,6 +28,9 @@ bin/
 ### VS Code ###
 .vscode/
 
+### Visual Studio ###
+.vs/
+
 ### Mac OS ###
 .DS_Store
 

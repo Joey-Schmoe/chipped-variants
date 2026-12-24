@@ -1,6 +1,6 @@
 # Design: plain slabs, stairs and vertical slabs
 
-Written Dec 21, 2026. **Status: wanted by the developer (Dec 21), not built. Build it before the tidy keys (`tidy-design.md`).** From reading code and data files; nothing was tried in game.
+Written Dec 21, 2026. **Status: being built on the branch `plain-variants`; see "Progress" at the end. Build it before the tidy keys (`tidy-design.md`).** The design comes from reading code and data files; nothing was tried in game.
 
 ## What and why
 
@@ -81,6 +81,8 @@ With rule A the code asks the parent, so patterned variants keep their behavior 
 
 **A limit of the game:** a **bottom** ice slab isn't slippery. From code, the game looks half a block below your feet for slipperiness, which is the block under the slab. Top, double and vertical slabs are fine. This is already so for patterned ice, and fixing it needs a mixin.
 
+**Another limit, found Dec 21 while building step 2:** a redstone variant does nothing at the **side** input of a comparator. There the game checks for the real redstone block by name (`SignalGetter.getControlInputSignal`), so fixing it needs a mixin. From code, other redstone uses go through calls we pass on.
+
 ## Plan
 
 | # | Step | Check |
@@ -91,3 +93,35 @@ With rule A the code asks the parent, so patterned variants keep their behavior 
 | 4 | `runData`, automatic tests, planted bugs | 17,245 blocks; every workbench group has one plain item per shape |
 | 5 | In game | Logs and stems (bark and wood), mushrooms, glass, ice, magma, mud, glazed terracotta; connections to plain and patterned neighbors; Distant Horizons |
 | 6 | Release, together with the tidy keys | `releasing.md`: the expected block and loot counts change to 17,245 |
+
+## Progress (Dec 23, 2026)
+
+Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21). The version there is `1.1.0`, so test builds can't be mistaken for the released 1.0.1 jar. The branch is on GitHub since Dec 23; step 2 is only on the developer's PC until it's committed.
+
+**Step 1: done, committed (`236144cb8`).** All 33 tests pass, with and without Create. Six planted bugs, one per run, were all caught by the new tests `patternInsides` and `patternCutGrain`. Not checked: what's drawn on screen (step 5).
+
+**Step 2: built and tested (Dec 23), not committed.** Never tried in game.
+- Code: `variant/ParentBehavior.java` (new) and the same block of methods in the three variant block classes. Waterlogged variants don't burn, like vanilla's.
+- Tests: `BehaviorTests.java` (new). `behavesLikeFullBlock` does the same things to a full block and its variants and compares. `behaviorOfAll` asks every variant, and checks that variants of Chipped's blocks still do nothing special.
+- **Result in a copy with ten plain blocks added** (magma, soul sand, redstone block, white wool, oak log, hay, bookshelf, crimson stem, red stained glass, amethyst): both tests pass. Eight other tests fail there, because the ten have no generated files, aren't in `released_ids.txt`, and add two logs to a fixed count.
+- **Planted bugs, 12 of 12 caught, one per run:** no damage, also for stairs only; bubbles the wrong way; no bubbles after placing, and none when water arrives; no power; waterlogged variants burn; vertical slabs never burn; mobs ignore magma; no chime; no beacon color; patterned magma hurts.
+- **The test itself had one mistake,** fixed on Dec 23: Chipped's 13 patterned soul sands set a timer that then does nothing, and the test wanted our variants to do the same.
+- **On the real project `behavesLikeFullBlock` must fail until step 3,** because the plain blocks don't exist there yet. So commit step 2 together with step 3, or GitHub's tests fail too.
+
+**Next: step 3.** Known work for steps 3 and 4, from reading the code on Dec 23:
+- **Smooth stone gets stairs only,** and several places assume that every parent has all three shapes:
+  - `DiscoveryProvider`: `SHAPES` is written for every parent, and the report counts "parents x 3";
+  - `VariantDataTests.registration` expects three IDs per parent;
+  - `VariantRecipeTests.workbenchGroups` looks up all three shapes of every parent, and must fall back to the vanilla slab;
+  - `CreateTests` divides the number of variants by 3, which only works by rounding.
+- `PatternTests.patternProperties` counts 83 logs with bark. With the 10 plain logs and stems it's 93.
+- **Tags need decisions.** Plain blocks are in tags that Chipped's aren't. The test `tags` will list them, to be copied or added to `NOT_SHARED`. Seen so far: `minecraft:crystal_sound_blocks` and `minecraft:vibration_resonators` (amethyst), `c:dyed` and `c:glass_blocks` (wool, glass), `c:bookshelves`, `c:storage_blocks` and the animal food tags (hay). There will be more, for logs among others.
+- `released_ids.txt` gets the 475 new lines in step 4, because its test fails without them. They become permanent when 1.1.0 goes live, not before.
+- `VariantBlock`'s comment says parents are always Chipped's.
+- In game (step 5), also look at **netherrack and mud stairs.** Vanilla picks one of several random models for some blocks, and our model asks again for each direction of the cut faces, so these can be turned differently from the outside. From code; probably invisible on such textures.
+
+**Practical notes:**
+- One test run takes about 3 minutes and 5 GB of memory. On Dec 23 it ran beside an open Minecraft, one at a time, with 14 GB free. Never two Gradle builds in the same folder.
+- Copy the project with `git clone --local -c core.longpaths=true`. Without that setting some recipe file names are too long and the copy is left empty. Check `git status` in the copy before using it.
+- The copy `c1` (`%TEMP%\claude\s\601949605206\scratchpad`) is set up for the behavior tests, and `%TEMP%\claude\s\692037369959\scratchpad\behavior-bugs.sh` refreshes it and plants the bugs. `c1` still contains the last bug (`patterned-magma-hurts`); running the script with `none` cleans it. Both folders are temporary and may be gone.
+- After a version change, the next build copies all generated files again and takes a few minutes.

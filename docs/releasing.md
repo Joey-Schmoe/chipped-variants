@@ -15,6 +15,7 @@ Every released block ID and stored value is permanent (CLAUDE.md, section 7). A 
 5. **Build and test locally, one Gradle run at a time:** `./gradlew build`, `./gradlew runGameTestServer`, `./gradlew runGameTestServer -PwithoutCreate`. Check the jar itself: its version (`META-INF/neoforge.mods.toml`) and its size and SHA-256.
 6. **Tag** the tested commit as `vX.Y.Z` (a lightweight tag, like `v1.0.0` and `v1.0.1`) and push the tag.
 7. **GitHub release** (the developer, on the website, as long as `gh` isn't installed): pick the tag, upload the jar from `build/libs` (not an older one from the same folder), paste the release notes.
+8. **Bump `mod_version` again before the next build.** Every build overwrites the jar with the current version's name. After 1.0.1 this happened: the `chipped_variants-1.0.1.jar` left in `build/libs` is not the released file (43,583,325 bytes instead of 43,583,304). For a released jar, always download it from GitHub.
 
 ## 2. The pack branch (the developer)
 

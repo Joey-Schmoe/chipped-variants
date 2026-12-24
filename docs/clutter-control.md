@@ -1,146 +1,59 @@
-Read CLAUDE.md. This is a brainstorming session focused on finding a way to manage inventory clutter when building with our modified Chipped workflow - reference the doc's summary of my previous notes after gameplay. I'm specifically interested in leveraging Create's toolbox functionality - my current workflow is to place a stack of each shape variant, per original vanilla block, into my hotbar. I then convert with the V hotkey between palettes as needed, rather then preparing an inventory of different palettes/variants beforehand. After building, I'm forced to either dump potentially a dozen or more low-count stacks into storage, or spend minutes slowly converting each block back into it's vanilla block for storage, a process that requires three clicks, on different part of the screen, per block type in my inventory. This process can be streamlined by storing the vanilla block shape variants i.e block, slab, vert slab, stair in a toolbox, but it doesn't help with the clean-up, where most of the work is. My idea would be to alter the toolbox's "Return items to toolbox" function to implement a "convert all chipped blocks or chipped variant blocks back into their vanilla form" function first, allowing any Chipped or Chipped Variant blocks to be automatically and immediately converted and stored. On a seperate approach, we discussed the Chipped Chisel in detail - a tool that allows the player to convert a targeted block, and/or connected blocks. We aborted a development session on the tool, after I realized the preview function was much heavier then expected, and the feature overall was more complicated. If we were to remove the preview feature of the Chipped Chisel, how significantly does that lighten it's development? Consider these options, and others you come up with on your own. Analyze each, research it, and prepare an in-depth summary of each giving strengths and weaknesses.
+# Inventory clutter: the options that were compared
 
-  Ran 5 shell commands · 1 failed
+Written Dec 21, 2026, from a brainstorming session; cleaned up on Dec 23 (the unedited session text is in git: `git show 526429b36:docs/clutter-control.md`). **Outcome: option B, the tidy keys (`tidy-design.md`), after adding plain variants (`plain-variants-design.md`).** This file records why, and what the other options would cost.
 
-So far I've read the paused Chisel design and its branch. Now I'm getting Create's toolbox source to see how "Return items to toolbox" works.
-
-  Searched for 1 pattern, ran 5 shell commands · 2 failed
-
-I've read Create's toolbox code. Now I'm counting how many block groups have a plain (vanilla or Quark) slab, stair and vertical slab, since that decides what "convert back" can turn a variant into.
-
-  Ran 6 shell commands
-
-I looked at Create 6.0.10's toolbox code (the parts that matter are the same in the pack's version), the paused Chisel branch, and our generated workbench groups. I made no changes to the project.
-
-Three problems to know first
-
-1. Most materials have no vanilla slab, stair or vertical slab. Of the 192 block groups, only 34 have a plain slab, 33 have plain stairs and 34 have a Quark vertical slab. These are stone, wood, sandstone, bricks and similar. The other 158 have no non-Chipped slab to go back to, for example amethyst, mud bricks, ice, metal blocks, glowstone and concrete. Every group does have a vanilla full block. So "convert back to vanilla" needs a rule for those 158 groups, and you'd have to choose one:
-- A "home pattern": one fixed variant per group that all patterns of that shape turn into. This is always 1:1, like the workbench. Odd slabs of different patterns end up as one stack of the home slab.
-- Fold the shapes back into blocks: vertical slab → slab (1:1, like Quark), 2 slabs → 1 block, stairs → block. Stairs lose material, because you get 1 block back from a stair that cost 1.5 blocks. At most one odd slab per material is left.
-
-2. Create's toolbox holds 2 materials, not 1. It has 8 compartments, and each holds one item type, up to 4 stacks (256 blocks). With 4 shapes per material, one toolbox holds 2 materials. "Return items" goes to every toolbox within 10 blocks, up to the 8 nearest, but only items that already match a compartment go in.
-
-3. The toolbox and the V hotkey don't work together. A hotbar slot linked to a toolbox compartment is kept at half a stack. As soon as you use V to change that stack to another pattern, Create sees it doesn't match the compartment and drops the link (ToolboxBlockEntity.tickPlayers). So with your workflow, the toolbox restocks plain blocks only until your first conversion.
+"From code" means read in Create 6.0.10's or our own code, not tried in game. Sizes are estimates.
 
 ---
 
-Option A: hook "Return items to toolbox" (your idea)
+## 1. The problem
 
-How: a mixin is a small patch our mod applies to another mod's code when the game loads. This one would patch the start of Create's ToolboxDisposeAllPacket.handle, the server code that runs when you pick "Return items". It first converts the inventory's Chipped blocks and variants, then Create's own code puts them away as usual.
+The developer's way of building (Dec 20-21, on the live server):
 
-Strengths
-- One action you already use does everything. That's exactly the cleanup you described.
-- The patched method is about 40 lines, simple, and identical in Create 6.0.10 and the newest code.
-- It can be tested automatically: the game-test server already loads Create.
-- Converted items that don't fit any compartment still end up as plain blocks in your inventory.
+- The hotbar holds a stack of each shape (block, slab, vertical slab, stairs) of one vanilla block, and V changes the pattern as needed.
+- Afterwards the inventory holds a dozen or more small stacks of different patterns. Turning each one back takes three clicks in different parts of the screen.
+- Keeping the plain shapes in one of Create's toolboxes helps while building, but not with the cleanup, which is most of the work.
+- Odd slabs of different patterns can't be combined. Building with a full hotbar of different blocks, also with the Shuffle workflow (a random hotbar block per placement), makes it worse.
 
-Weaknesses
-- It patches Create's code. If Create changes that method in an update, the patch stops working or the game won't start. Create's update pace makes that unlikely, but it's possible.
-- It breaks the current rule that "only compat/CreateCompat may use Create's code". You'd need to agree to an exception.
-- It only works near a placed toolbox (10 blocks), and each box holds 2 materials, so a build with many materials needs several boxes.
-- It doesn't fix problem 3: restocking still stops after a V conversion.
-- You'd need to decide whether it converts everything or only what fits the nearby toolboxes. "Everything" also resets a stack of one pattern you meant to keep.
+## 2. Facts that shaped the choice
 
-Size (estimate): small, once the conversion logic exists (Option B). The hook itself is roughly 50 lines plus the setup that loads it only when Create is installed.
+1. **Most materials have no plain slab or stairs to go back to.** Every one of the 192 groups has exactly one plain full block, but only 34 have a plain slab and vertical slab, and 33 plain stairs. The other 158 (amethyst, ice, concrete, wool...) have none. That's why the plain variants come first.
+2. **A toolbox holds 2 materials, not 1** (from code): 8 compartments with one item type each, up to 4 stacks. With 4 shapes per material that's 2 materials. "Return items" reaches the 8 nearest toolboxes within 10 blocks, and only takes items that match a compartment.
+3. **The toolbox and V don't work together** (from code): a hotbar slot linked to a compartment is refilled to half a stack. When V changes that stack's pattern, Create sees that it no longer matches and drops the link (`ToolboxBlockEntity.tickPlayers`). Refilling therefore stops at the first conversion.
 
-Option B: a tidy key (no Create code)
+## 3. The options
 
-The "bare minimum" from your notes, in two forms:
-- Shift+V on a hovered stack: turns every stack of that material in your inventory back to the plain form. That's one keypress instead of three clicks per stack.
-- A "tidy all" key: does the same for the whole inventory.
+| Option | Fixes cleanup | Fixes refilling | Changes Create's code | Size | Risk |
+|---|---|---|---|---|---|
+| A. Convert inside Create's "Return items" | Yes, 1 action | No | 1 small patch | Small, once B exists | Low to medium |
+| **B. Tidy keys (chosen)** | Yes, 2 actions | No | None | Small to medium | Low |
+| C. A toolbox that understands patterns | Yes | Yes | About 4 deep patches | Medium | High |
+| D. Washing recipes for Create's fans | At base only | No | None, data files | Small | Low |
+| E. Our own toolbox-like item | Yes | Yes | None | Large | High: an item that stores items must never lose or duplicate them |
+| Chisel, offhand version | Avoids clutter | Avoids the problem | None | Small to medium | Low to medium |
+| Chisel, palette without preview | Avoids clutter | Avoids the problem | None | Medium | Medium |
 
-Then you use the toolbox's own "Return items", which works unchanged because the items are now plain.
+**A. Hook into "Return items to toolbox"** (the developer's idea). A mixin at the start of `ToolboxDisposeAllPacket.handle` converts everything first, then Create puts it away as usual.
+- For: one action that's already in use; about 50 lines; testable, because the test server loads Create.
+- Against: it breaks if Create changes that method; it needs an exception to the rule that only `compat/CreateCompat` uses Create's code; it only works near a placed toolbox.
+- **Can still be added on top of B later:** it would use the same conversion code.
 
-Strengths
-- No link to Create's code at all, so a Create update can't break it.
-- It also works away from a toolbox, for example before dumping into a chest.
-- The pattern lookup already exists and is tested on the chipped-chisel branch (PatternGroups), and it can be reused.
-- It builds the conversion logic that A needs anyway.
+**B. Tidy keys.** One key for the stack under the mouse, one for the whole inventory. Create's own "Return items" then works unchanged, because the items are plain.
+- For: no link to Create; works anywhere; it's the conversion code that A needs anyway.
+- Against: two actions instead of one.
 
-Weaknesses
-- It takes two actions instead of one.
-- The problem 1 decision applies here too.
+**C. Refilling that understands patterns.** Closest to the wish for a "toolbox-like item". It needs patches in about four places, one of them a comparison that every item entering a toolbox goes through, so a mistake could lose or duplicate items. Not recommended unless A and B turn out not to be enough.
 
-Size (estimate): the conversion logic is the real work, roughly 150–250 lines plus tests. The slab counting is where mistakes could lose or duplicate items, so it needs tests that are checked by planting bugs.
+**D. Washing recipes.** About 770 recipes, one per group and shape. It needs a build at base, doesn't help while building, and adds 770 entries to EMI. A mechanical saw is no option: it would cut plain blocks into random patterns.
 
-Option C: restocking that understands patterns (deep Create patch)
+**E. Our own toolbox-like item.** At first strongly preferred by the developer (Dec 20): it stores the vanilla block, hands out variants from a radial menu, and takes everything back. Groups have up to 79 patterns, and a wheel was judged too crowded at 21, so choosing a pattern is the same unsolved problem as in the Chisel. Reconsider only if play with the tidy keys shows what's still missing.
 
-The toolbox would keep restocking a hotbar slot after you change its pattern with V, converting plain blocks into that pattern as it refills. Items going back in would turn into the plain form.
+**Other ideas, not worked out:** topping up the held variant from vanilla blocks in the inventory; Create basin recipes; a recycler block, which would be permanent in the world.
 
-Strength: this fixes problem 3 and is closest to the "toolbox-like item" you strongly preferred. Cleanup becomes almost nothing.
+## 4. The Chisel as an answer to clutter
 
-Weaknesses: it needs patches in about four places in Create's toolbox code. One of them is a comparison Create uses for every item that enters a toolbox, so a mistake there can lose or duplicate items. The refill also happens every game tick. The risk of breaking with Create updates is much higher than A. I don't recommend it, unless A and B turn out not to be enough after real play.
+Placing only plain blocks and adding patterns afterwards means the hotbar never holds patterns: refilling keeps working and cleanup is just "Return items". The cost is a different way of building.
 
-Option D: Create recycling recipes (data files only)
-
-Recipes for Create's bulk washing (an encased fan blowing through water) that turn any pattern back into the plain form. You'd build a dump chest → chute → fan → storage line at base, then empty your inventory into the chest. It needs about 770 recipes, one per group and shape, because one recipe can accept all patterns of a group.
-
-Strengths: no Java code, no Create patches, and it fits the pack's "Vanilla+ around Create" direction.
-
-Weaknesses:
-- It only works at base, not mid-build.
-- It needs a build in the world.
-- Washing as the way to remove a pattern makes little sense in-game.
-- EMI would list about 770 more recipes.
-- A mechanical saw is not an option: it would cut plain blocks that pass it into random patterns.
-- It still needs the problem 1 decision.
-
-Option E: your own toolbox-like item
-
-The "strongly preferred" idea from your notes. It's still the biggest option: an item that stores items must never lose or duplicate them, and pattern selection for groups of up to 79 patterns is the same unsolved interface problem as the Chisel. I'd only consider it after A or B shows what's still missing.
-
----
-
-The Chipped Chisel without the preview
-
-What's built (branch chipped-chisel, paused): the pattern lookup, the connected-block search, and the whole server side. That covers checks, swapping, rotation memory and build-permission checks, with 36 tests. Two caveats:
-- The tests are unproven. The planted-bug script was never run.
-- The branch is 26 commits behind main, but main changed only 5 source files since, so merging should be small.
-
-What's left:
-- Step 3: the item and the palette, for a single block.
-- Step 4: Shift for connected blocks.
-- Step 5: the preview.
-- Step 6: the outline.
-- Texture, recipe, and an exception in our EMI filter.
-
-What dropping the preview saves: the preview is the riskiest part, not most of the work. It changes blocks only on your own screen, and every way out has to put the real blocks back: moving the mouse off, releasing Shift, closing, disconnecting, or another player changing a block. A missed case leaves fake blocks on your screen. Without it, step 5 and all of those checks disappear. You lose very little, because the palette stays open: each click really changes the block, over Tailscale almost instantly, and the rotation memory already makes clicking through patterns safe. The difference is that other players see the change too, and there's no "back" except clicking the old pattern again.
-
-What stays: the scrolling palette screen with block-texture icons, and the outline, which has to be drawn correctly with Sodium and Iris. My rough guess is that dropping the preview removes about a quarter to a third of the remaining work and most of the risk. It's still a medium-sized feature.
-
-The much smaller version (from the design notes): hold a block with the pattern you want in your other hand, right-click a placed block with the chisel, and it takes that pattern; sneak for connected blocks. There's no palette, preview or outline. Nearly all of the server code already exists, so this is the closest to tryable in game.
-
-How it relates to clutter: this is my own conclusion, and the main reason to reconsider the Chisel. If you place only plain blocks from the toolbox and add patterns afterwards, your hotbar never holds patterns. Toolbox restocking then keeps working (problem 3 never happens), and cleanup is just "Return items". The cost is a different way of building: place first, then pattern, with Shift for areas. For the 158 groups without a plain slab, the toolbox would hold the home-pattern slab.
-
----
-
-Comparison
-
-┌───────────────────────────┬──────────────┬─────────────────┬──────────────┬──────────────┬────────────────┐
-│          Option           │    Fixes     │     Fixes       │   Create     │     Size     │      Risk      │
-│                           │   cleanup    │   restocking    │   patches    │              │                │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ A: toolbox hook           │ Yes, 1       │ No              │ 1 small one  │ Small (after │ Low to medium  │
-│                           │ action       │                 │              │  B)          │                │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ B: tidy key               │ Yes, 2       │ No              │ None         │ Small to     │ Low            │
-│                           │ actions      │                 │              │ medium       │                │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ C: pattern-aware restock  │ Yes          │ Yes             │ About 4,     │ Medium       │ High           │
-│                           │              │                 │ deep         │              │                │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ D: wash recipes           │ At base only │ No              │ None (data)  │ Small        │ Low            │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ E: own toolbox item       │ Yes          │ Yes             │ None         │ Large        │ High (item     │
-│                           │              │                 │              │              │ safety)        │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ Chisel, offhand version   │ Avoids       │ Avoids the      │ None         │ Small to     │ Low to medium  │
-│                           │ clutter      │ problem         │              │ medium       │                │
-├───────────────────────────┼──────────────┼─────────────────┼──────────────┼──────────────┼────────────────┤
-│ Chisel, palette without   │ Avoids       │ Avoids the      │ None         │ Medium       │ Medium         │
-│ preview                   │ clutter      │ problem         │              │              │                │
-└───────────────────────────┴──────────────┴─────────────────┴──────────────┴──────────────┴────────────────┘
-
-My recommendation: build B first, starting with Shift+V on a hovered stack, so you can try it in game early. Then add A as a small step on top, since it reuses the same conversion code. Before any code, you need to decide on problem 1: home pattern or folding shapes back into blocks. If you want to try the place-then-pattern way of building, the offhand Chisel is the cheapest test of it.
-
-I can make a local mockup page showing the cleanup flow for A and B side by side, and what a home pattern looks like for a material without a vanilla slab.
+- **Dropping the preview** saves about a quarter to a third of the remaining work and most of the risk. The preview changes blocks only on the player's own screen, and every way out must put the real ones back. The scrolling palette and the outline stay, so it's still a medium-sized feature.
+- **The offhand version** is much smaller: hold a block with the wanted pattern in the other hand and right-click a placed block; sneak for connected blocks. No palette, preview or outline, and most of its server code exists. It's the cheapest way to try this style of building.
+- State of the branch and what to do first: "Before continuing" in `docs/swapper-design.md` on the branch `chipped-chisel`.

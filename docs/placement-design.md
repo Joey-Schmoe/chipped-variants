@@ -302,7 +302,7 @@ Each step is one commit, shown as a diff and approved first (CLAUDE.md section 9
    - one Chipped Variants vertical slab next to a Quark one: identical results;
    - if `-Pcreate` is available, a deployer on a gantry places Quark's way.
 5. **Players without the jar:** a dev server with the patch and a client without it. Can the client join? Does placement look right after the server corrects it? This decides how the pack installs it.
-6. **Vertical Slabs Everywhere:** if it's still in the pack at that point (the developer is reviewing it for removal), one of its slabs in game.
+6. **Vertical Slabs Everywhere:** it stays in the pack, reluctantly (developer, Dec 23): it fills a gap that this mod can't fill, but has issues of its own. Try one of its slabs in game.
 7. **Release:** adapt `docs/releasing.md` from this repo. The patch has no blocks, so the world-copy step only confirms that the server starts and the log shows the patch as active.
    - Version `1.0.0`.
    - The GitHub release and the pack change follow the same pattern. The developer makes the pack change.

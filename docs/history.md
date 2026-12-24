@@ -176,6 +176,11 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
   - **Release (Dec 21):** GitHub's 4 jobs passed on `cfe1084b5`; local build and 31 of 31 tests with and without Create; tag `v1.0.1`; jar 43,583,304 bytes, SHA-256 `2e12bf39e437f1323284bbc5e7ac2a0781d3eb977cdd21a722c858be9c1866bc`. The process, with its pitfalls, is now `docs/releasing.md`.
   - **Rehearsal on a local server with a copy of the live world (Dec 21), passed:** NeoForge 21.1.265, the pack branch `variants-1.0.1-update` (98 server mods), 12 GB. The three log lines on both starts, no "is corrupted", nothing from our mod; 19 error lines from other mods, the same on both starts (listed in `docs/releasing.md`, section 4). The developer joined with "SchmoeCraft - Test": existing variants right, zones and sneak grain working; sample blocks survived a restart.
   - **Live since Dec 21, 2026.** The developer merged the pack branch and pushed. The live server's log had the three expected lines and no "is corrupted". Backup from just before: the world archive used for the rehearsal, kept on the second backup server.
+- **Full review of the project (Dec 23, 2026):** all code, tests, build files and docs read; numbers recounted; GitHub, the pack repo (read only) and newer mod versions checked.
+  - No bugs found by reading, neither in 1.0.1 nor in the unreleased 1.1.0 code. One mistake in a new, uncommitted test, fixed.
+  - Tests on the branch `plain-variants`, with and without Create: 34 of 35 pass. `behavesLikeFullBlock` fails because its plain blocks come in step 3. In a copy with ten of them added it passes, and 12 of 12 planted bugs were caught (`plain-variants-design.md`, "Progress"). `./gradlew build` passed.
+  - The local `chipped_variants-1.0.0.jar` and `-1.0.1.jar` in `build/libs` turned out to be later builds, not the released files. The pack uses the right one: its SHA-256 matches GitHub's.
+  - Not checked: nothing was started in game, and the live server wasn't looked at.
 
 ---
 

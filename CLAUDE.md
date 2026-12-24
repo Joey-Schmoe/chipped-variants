@@ -56,9 +56,9 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17,
 - Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; each release uses a temporary one on the dev machine (`docs/releasing.md`).
 - The pack's `decisions.md` direction applies: Vanilla+ around Create, and mods that do one specific thing.
 
-### Planned companion mod (separate jar, unmodified)
+### Companion mod (separate jar, unmodified, in the pack since Dec 20, 2026)
 
-- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (added to the pack together with it), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register. It's optional and covers non-Chipped slabs. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
+- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (added to the pack together with it), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register: 140 in the pack. **It stays, reluctantly** (developer, Dec 23): it covers non-Chipped slabs, which this mod can't without pinning other mods, but it has issues of its own. Removing it would delete every placed one. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
   - VSE skips any material that already has a block ending in `_vertical_slab`. **Name our vertical slabs `<base>_vertical_slab`** so VSE skips them, with the same `<base>` as our normal slab (ID scheme: section 5.1). No VSE config should be needed.
 
 ### Rejected alternatives (don't re-propose without a new reason)
@@ -226,7 +226,7 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 - **The developer can't check the code** (said Dec 19, 2026) and relies fully on your reports. Lead with problems, say what wasn't tested, and never round a result up.
 - **Small, reviewable steps.** One logical change per commit. Show diffs and wait for approval before committing. No large unreviewed rewrites.
 - **Be direct.** If an approach in this document turns out to be wrong, say so with the reason and propose the better option. Don't patch around it silently.
-- **Don't touch the SchmoeCraft pack repo or server** without asking. That includes `decisions.md`, `mods/` and configs.
+- **Never change the SchmoeCraft pack repo** (developer, Dec 21): it's their own learning project. Read it, check it, and give them the commands. That includes `decisions.md`, `mods/` and configs. Don't touch the server without asking.
 - **No publishing:** no CurseForge or Modrinth uploads, no PRs or issues on third-party repos.
 - **For crashes:** work from the `Caused by` chain and the top of the stack trace. If a full log is pasted, use the relevant part and say what to trim next time.
 - Before large or long-running operations (many tool calls, big refactors, long builds), say what you'll do and wait for a go-ahead.
@@ -238,9 +238,21 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
 
+### Overview (checked against the code and GitHub on Dec 23, 2026)
+
+| State | What | Where to read |
+|---|---|---|
+| **Live** | 1.0.1: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
+| **Being built** | 1.1.0, part 1: 475 plain variants. Branch `plain-variants` | "Progress" in `docs/plain-variants-design.md` |
+| **Next** | 1.1.0, part 2: the tidy keys. Designed, all decisions made, nothing built. Released together with part 1 | `docs/tidy-design.md` |
+| **Planned, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Designed, not started; its mod ID and name are undecided | `docs/placement-design.md`, section 9 |
+| **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
+| **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
+| **Dropped** | Steps, walls, mixed slab stacking, variants for other mods' blocks | Section 1 |
+
 ### Current numbers
 
-5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests.
+The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants` has 35 tests so far.
 
 ### Working on the code
 
@@ -249,7 +261,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 - **Tests:** expected results must not come from the code being tested. After writing a test, plant a bug in a copy of the project and check that the test fails, one bug per run. Nothing drawn on screen is covered.
 - **Dependency versions** are the pack's Modrinth version IDs in `gradle.properties`. When the pack updates one, copy the `version =` ID from its `mods/*.pw.toml`. **`neo_version` must match the pack too:** `mods.toml` uses it as the minimum, so a newer one stops the mod from loading.
 - **Athena isn't on the server.** Server-side code must never reference its classes.
-- **Sodium is held at 0.8.13** until Sable ships a release with a newer Veil. In dev runs, "Loaded configuration file for Sodium" in the log shows that it's really active.
+- **Sodium is held at 0.8.13** until Sable ships a release with a newer Veil. **Sable 2.0.7 (Dec 20) does: it has Veil 4.6.0.** Whether that ends the crash with Sodium 0.8.15 isn't known: Veil's changelogs don't mention it, and nobody has tried. The pack has Sable 2.0.6. Test it in the pack first, then update here. In dev runs, "Loaded configuration file for Sodium" in the log shows that it's really active.
 - **Test switches:** `-Piris` adds Iris; `-Pcreate` adds Create to the dev client (the game-test server always has it, unless `-PwithoutCreate`); `-PtestDir=<name>` uses the game folder `run/<name>`. A new game folder opens on Distant Horizons' update screen.
 - **`runServer` takes no typed commands** unless `programArgument '--nogui'` in `build.gradle` is commented out.
 - **Keep `zip64 = true`:** the jar has more files than the classic zip format allows.
@@ -286,12 +298,8 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 - **Chipped Chisel** (pattern swapper): paused on Dec 19. It turned out bigger than its low priority justifies. The server side is on the branch `chipped-chisel`, with nothing usable in game. Don't merge that branch as it is. To continue, read "Before continuing" in `docs/swapper-design.md` **on that branch**. Adding it later is safe for worlds.
 - **Less inventory clutter** (developer, Dec 20, after hours of play on the live server). Its own feature: design, plan and build it separately.
-  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). Both designed, not built: read `docs/plain-variants-design.md`, then `docs/tidy-design.md`. All decisions are made (Dec 21); start with step 1 of the first one. The options below are what it was chosen from.
-  - **The problem:** every pattern and shape needs its own stack, and odd slabs of different patterns can't be combined. Building with a full hotbar of different blocks, also with the Shuffle workflow (a random hotbar block per placement), fills the inventory quickly.
-  - **Strongly preferred: a toolbox-like item.** It stores the vanilla block, hands out variants from a radial menu, and turns all variants in the inventory back into the vanilla block. Open problems: groups have up to 79 patterns, and a wheel was judged too crowded at 21 (`docs/swapper-design.md` on `chipped-chisel`); an item that stores items must never lose or duplicate them.
-  - **Bare minimum: a tidy key** that turns all Chipped blocks and variants in the inventory into vanilla blocks, pooling slabs across patterns, so at most one odd slab per material is left.
-  - **Other ideas:** topping up the held variant from vanilla blocks in the inventory; Create basin recipes; a recycler block (permanent in the world).
-  - **Checked Dec 20:** all 192 groups with variants have exactly one non-Chipped block, so converting back is never ambiguous.
+  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). All decisions are made. Never develop on `main`.
+  - The problem, the options it was chosen from and what they would cost: `docs/clutter-control.md`. A toolbox-like item was the developer's first wish; reconsider it only if play with the tidy keys shows what's missing.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
 
 ### Placement rework: version 1.0.1 (live since Dec 21, 2026)
@@ -299,7 +307,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (`variant/WallZones.java`); sneaking turns a log or pillar variant's grain lengthwise; placing never sets `bark`. Results in `docs/history.md`. Design, reasons and limits: `docs/placement-design.md`.
 - **Zones are for people only.** Create deployers and other fake players keep Quark's placement: a deployer on a moving contraption "clicks" near a block's edge and made fins (found in game, Dec 20; the fix confirmed in game on a gantry, Dec 21).
 - **Not tested automatically:** clicking the thin side of a vertical slab to continue a row (tried in game).
-- **Open, for later:** Quark's own and Vertical Slabs Everywhere's vertical slabs still place the old way (design note, section 6: a small Quark patch mod is the recommended next step). Sneaking does nothing on fins; revisit only if it turns out to matter.
+- **Open, for later:** Quark's own and Vertical Slabs Everywhere's vertical slabs still place the old way (decided Dec 21: a separate Quark patch mod; the plan is in the design note, section 9). Sneaking does nothing on fins; revisit only if it turns out to matter.
 
 ### Live since Dec 20, 2026
 
@@ -308,12 +316,12 @@ Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (
 - **Releasing an update:** follow `docs/releasing.md` step by step: build and test, GitHub release, pack branch, a local test server with a copy of the world, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
 - **The pack repo (SchmoeCraft) is the developer's own learning project:** they make the pack changes themselves. Read and check it, never edit it.
 - **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted.
-- **Distant Horizons is pinned at 3.3.3.** Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
+- **Distant Horizons is pinned at 3.3.3.** 3.5.0 is out and changes how LODs are kept in video memory and how glass is drawn; our mod was tested on 3.3.3 and 3.4.1 only. Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
 - **packwiz replaces a config only when the pack's copy changes,** and then replaces the whole file, with the player's own settings.
 
-**Still to do** (pack changes need the developer's go-ahead):
-1. Watch the server's log ("Can't keep up!") and memory for a few days, also with more than one player.
-2. Once every player has started the game once, set `preserve = true` for `config/DistantHorizons.toml` in the pack's `index.toml`, so later pack changes don't overwrite players' settings. `packwiz refresh` keeps the flag (tested Dec 20). Existing players and the server then no longer get changes to that file.
+**Still to do** (the developer does these):
+1. Watch the server's log ("Can't keep up!") and memory with several players and while exploring. So far (Dec 23) only the developer has played, mostly in one area, and saw nothing in the log. That doesn't cover heavy chunk loading, the usual cause of hitching.
+2. Once every player has started the game once (not yet, Dec 23), set `preserve = true` for `config/DistantHorizons.toml` in the pack's `index.toml`, so later pack changes don't overwrite players' settings. `packwiz refresh` keeps the flag (tested Dec 20). Existing players and the server then no longer get changes to that file.
 
 ---
 
