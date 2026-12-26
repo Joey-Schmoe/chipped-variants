@@ -9,9 +9,11 @@ import org.jetbrains.annotations.Nullable;
  * becomes a fin on that side, in the middle it lies flat against the wall (Quark's own result).
  * Quark looks at the click position only on floors and ceilings.
  *
- * Deliberately independent of our blocks and of Quark's classes, so that a later patch for Quark's
- * own vertical slabs can use the same rule (docs/placement-design.md, section 6). Applying it to a
- * slab that already follows it changes nothing.
+ * There is a copy of this class in Vertical Slab Zones, our separate mod for Quark's own vertical
+ * slabs (docs/placement-design.md, section 9). Both must give the same answers, or slabs of the same
+ * shape place differently: a change to the zones here has to be made there too. That's also why this
+ * class doesn't use our blocks or Quark's classes. Applying the rule to a slab that already follows
+ * it changes nothing.
  */
 public final class WallZones {
     /**

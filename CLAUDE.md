@@ -246,7 +246,7 @@ Version 1.1.0 is live on the server since Dec 26, 2026 (1.0.0 since Dec 20, 1.0.
 |---|---|---|
 | **Live** | 1.0.x: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
 | **Live** | New in 1.1.0: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs, the tidy keys (Shift+V and Alt+V) | `docs/plain-variants-design.md`, `docs/tidy-design.md`, results in `docs/history.md` |
-| **Planned, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Designed, not started; its mod ID and name are undecided | `docs/placement-design.md`, section 9 |
+| **In progress, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Started Dec 26 as Vertical Slab Zones, in the folder `vertical_slab_zones` next to this one | `docs/placement-design.md`, section 9 |
 | **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
 | **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
 | **Dropped** | Steps, walls, mixed slab stacking, variants for other mods' blocks | Section 1 |
