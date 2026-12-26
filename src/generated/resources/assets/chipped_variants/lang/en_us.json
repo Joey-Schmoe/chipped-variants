@@ -17247,7 +17247,7 @@
   "container.chipped_variants.workbench": "Workbench",
   "itemGroup.chipped_variants": "Chipped Variants",
   "key.categories.chipped_variants": "Chipped Variants",
-  "key.chipped_variants.tidy_all": "Turn Whole Inventory into Plain Blocks",
+  "key.chipped_variants.tidy_all": "Turn Whole Inventory/Chest into Plain Blocks",
   "key.chipped_variants.tidy_stack": "Turn Hovered/Held Stack into Plain Blocks",
   "key.chipped_variants.workbench": "Open Workbench for Hovered/Held Item",
   "message.chipped_variants.tidied": "Converted %s stacks to plain",

@@ -22,6 +22,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.DispenserMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -77,6 +78,12 @@ final class Scene {
 
     void fillInventory() {
         for (int slot = 0; slot < 36; slot++) inventory(slot, Items.STICK, 64);
+    }
+
+    /** Like {@link #chest}, but not a chest: stands in for a machine or another mod's storage. 9 slots. */
+    void dispenser(int slot, Item item, int count) {
+        chest.setItem(slot, new ItemStack(item, count));
+        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new DispenserMenu(id, inventory, chest), Component.literal("Dispenser")));
     }
 
     /** Opens a chest with this stack in it. */

@@ -21,9 +21,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ShulkerBoxMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -52,11 +56,16 @@ public final class TidyNetwork {
         }
     }
 
-    /** Client to server: convert everything in the main inventory and hotbar. */
-    public record All(int containerId) implements CustomPacketPayload {
+    /**
+     * Client to server: convert everything.
+     *
+     * @param inInventory true: in the main inventory and hotbar. false: in the open chest. Never both.
+     */
+    public record All(int containerId, boolean inInventory) implements CustomPacketPayload {
         public static final Type<All> TYPE = new Type<>(id("tidy_inventory"));
         public static final StreamCodec<ByteBuf, All> CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, All::containerId,
+                ByteBufCodecs.BOOL, All::inInventory,
                 All::new);
 
         @Override
@@ -83,9 +92,14 @@ public final class TidyNetwork {
             convert(player, List.of(message.slot()), false);
             return;
         }
-        // From a chest: only bring over what can really be converted, so nothing moves for no reason.
         AbstractContainerMenu menu = player.containerMenu;
         if (message.slot() < 0 || message.slot() >= menu.slots.size()) return;
+        if (isChest(menu)) {
+            convertChest(player, List.of(menu.getSlot(message.slot())), false);
+            return;
+        }
+        // Any other mod's or machine's container: bring the stack over with a normal shift-click, so the
+        // container's own rules apply. Only if it can really be converted, so nothing moves for no reason.
         ItemStack stack = menu.getSlot(message.slot()).getItem();
         if (!Tidy.canConvert(stack, plainForms(player, List.of(stack)))) return;
         // It may have been spread over several stacks of the same item. Convert all of those.
@@ -94,7 +108,35 @@ public final class TidyNetwork {
 
     private static void all(All message, IPayloadContext context) {
         if (!(context.player() instanceof ServerPlayer player) || !isAllowed(player, message.containerId())) return;
-        convert(player, IntStream.range(0, Inventory.INVENTORY_SIZE).boxed().toList(), true);
+        if (message.inInventory()) {
+            convert(player, IntStream.range(0, Inventory.INVENTORY_SIZE).boxed().toList(), true);
+        } else if (isChest(player.containerMenu)) {
+            convertChest(player, player.containerMenu.slots, true);
+        }
+    }
+
+    /**
+     * True for containers whose contents can be converted in place: chests, barrels, ender chests and
+     * shulker boxes. They're simple lists of stacks.
+     *
+     * Exactly these two classes. Other mods build on them for things that work differently, such as
+     * Quark's shulker box that is opened inside the inventory and stored in an item.
+     */
+    public static boolean isChest(AbstractContainerMenu menu) {
+        return menu.getClass() == ChestMenu.class || menu.getClass() == ShulkerBoxMenu.class;
+    }
+
+    /** Converts these slots of the open chest. Slots of the player's own inventory are skipped. */
+    private static void convertChest(ServerPlayer player, List<Slot> slots, boolean join) {
+        if (!player.containerMenu.stillValid(player)) return;
+        List<Slot> usable = slots.stream().filter(slot -> !(slot.container instanceof Inventory)
+                && slot.mayPickup(player) && slot.mayPlace(slot.getItem())).toList();
+        if (usable.isEmpty()) return;
+        Container chest = usable.getFirst().container;
+        SortedSet<Integer> converted = Tidy.convert(chest, usable.stream().map(Slot::getContainerSlot).toList(),
+                plainForms(player, usable.stream().map(Slot::getItem).toList()));
+        if (join) Tidy.join(chest, converted);
+        report(player, converted.size());
     }
 
     private static boolean isAllowed(Player player, int containerId) {
@@ -118,10 +160,9 @@ public final class TidyNetwork {
         Inventory inventory = player.getInventory();
         int selected = selectedInWorkbench(player);
         List<Integer> free = slots.stream().filter(slot -> slot != selected).toList();
-        SortedSet<Integer> slotsConverted = Tidy.convert(inventory, free, plainForms(player, inventory.items));
-        int converted = slotsConverted.size();
-        if (converted == 0) return;
-        if (join) Tidy.join(inventory, slotsConverted, inventory.selected);
+        SortedSet<Integer> converted = Tidy.convert(inventory, free, plainForms(player, inventory.items));
+        if (converted.isEmpty()) return;
+        if (join) Tidy.join(inventory, converted);
         // In creative mode, a client that has one of the item tabs open ignores the normal updates for the
         // main inventory. It would keep showing the old stacks, and could send them back to the server.
         if (player.isCreative()) {
@@ -130,6 +171,11 @@ public final class TidyNetwork {
                         ClientboundContainerSetSlotPacket.PLAYER_INVENTORY, 0, slot, inventory.getItem(slot)));
             }
         }
+        report(player, converted.size());
+    }
+
+    private static void report(ServerPlayer player, int converted) {
+        if (converted == 0) return;
         player.displayClientMessage(converted == 1 ? Component.translatable("message.chipped_variants.tidied_one")
                 : Component.translatable("message.chipped_variants.tidied", converted), true);
         player.playNotifySound(SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.PLAYERS, 0.5F, 1.0F);

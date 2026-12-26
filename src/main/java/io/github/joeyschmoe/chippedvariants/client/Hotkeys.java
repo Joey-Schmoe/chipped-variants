@@ -35,7 +35,10 @@ public final class Hotkeys {
     private static final KeyMapping WORKBENCH = key("workbench", KeyModifier.NONE);
     /** Shift+V: turns the stack into its plain form. */
     private static final KeyMapping TIDY_STACK = key("tidy_stack", KeyModifier.SHIFT);
-    /** Alt+V: turns everything in the inventory into its plain form. Not Ctrl, the default key for sprinting. */
+    /**
+     * Alt+V: turns everything in the inventory into its plain form, or everything in the open chest if
+     * the mouse is over its slots. Not Ctrl, the default key for sprinting.
+     */
     private static final KeyMapping TIDY_ALL = key("tidy_all", KeyModifier.ALT);
 
     /** With Shift and Alt both held, the first one wins: it changes the least. */
@@ -63,7 +66,7 @@ public final class Hotkeys {
         }
         Minecraft minecraft = Minecraft.getInstance();
         if (pressed == null || minecraft.player == null || minecraft.screen != null) return;
-        send(pressed, minecraft.player, new Target(true, minecraft.player.getInventory().selected));
+        send(pressed, minecraft.player, new Target(true, minecraft.player.getInventory().selected), true);
     }
 
     /** "Post" = only if the screen didn't use the key itself, e.g. for typing in an anvil. */
@@ -84,7 +87,9 @@ public final class Hotkeys {
         // In the workbench, clicking a stack selects it already.
         if (pressed == WORKBENCH && screen instanceof WorkbenchScreen) return false;
         if (screen.getFocused() instanceof EditBox box && box.canConsumeInput()) return false;
-        return send(pressed, player, target(player, container));
+        Slot slot = container.getSlotUnderMouse();
+        boolean overChest = slot != null && !(slot.container instanceof Inventory) && TidyNetwork.isChest(player.containerMenu);
+        return send(pressed, player, target(player, container), !overChest);
     }
 
     /**
@@ -102,10 +107,11 @@ public final class Hotkeys {
         return found;
     }
 
-    private static boolean send(KeyMapping pressed, LocalPlayer player, @Nullable Target target) {
+    /** @param ownInventory for Alt+V: convert the player's inventory, not the open chest */
+    private static boolean send(KeyMapping pressed, LocalPlayer player, @Nullable Target target, boolean ownInventory) {
         int containerId = player.containerMenu.containerId;
         if (pressed == TIDY_ALL) {
-            PacketDistributor.sendToServer(new TidyNetwork.All(containerId));
+            PacketDistributor.sendToServer(new TidyNetwork.All(containerId, ownInventory));
             return true;
         }
         if (target == null) return false;

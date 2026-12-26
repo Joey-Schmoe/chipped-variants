@@ -44,7 +44,7 @@ public class VariantLangProvider extends LanguageProvider {
         add("key.categories.chipped_variants", "Chipped Variants");
         add("key.chipped_variants.workbench", "Open Workbench for Hovered/Held Item");
         add("key.chipped_variants.tidy_stack", "Turn Hovered/Held Stack into Plain Blocks");
-        add("key.chipped_variants.tidy_all", "Turn Whole Inventory into Plain Blocks");
+        add("key.chipped_variants.tidy_all", "Turn Whole Inventory/Chest into Plain Blocks");
         add("message.chipped_variants.tidied_one", "Converted 1 stack to plain");
         add("message.chipped_variants.tidied", "Converted %s stacks to plain");
         add("container.chipped_variants.workbench", "Workbench");

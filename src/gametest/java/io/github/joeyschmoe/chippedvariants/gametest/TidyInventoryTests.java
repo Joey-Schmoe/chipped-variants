@@ -6,12 +6,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Consumer;
+import java.util.stream.IntStream;
 
 import earth.terrarium.chipped.common.menus.WorkbenchMenu;
 import earth.terrarium.chipped.common.menus.WorkbenchMenuProvider;
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
 import io.github.joeyschmoe.chippedvariants.tidy.Tidy;
 import io.github.joeyschmoe.chippedvariants.tidy.TidyNetwork;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -22,13 +24,22 @@ import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.CompoundContainer;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ShulkerBoxMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -83,17 +94,17 @@ public class TidyInventoryTests {
             s.chest(4, item(ANGRY_SLAB), 64);
         }, s -> one(s, true, 0), 1, Map.of("slot 0", "10 " + SLAB));
 
-        // From a chest: a normal shift-click, which fills the hotbar from the right.
-        run(helper, problems, "chest", s -> s.chest(4, item(ANGRY_SLAB), 64), s -> one(s, false, 4), 1,
+        // From a container that isn't a chest: a normal shift-click, which fills the hotbar from the right.
+        run(helper, problems, "dispenser", s -> s.dispenser(4, item(ANGRY_SLAB), 64), s -> one(s, false, 4), 1,
                 Map.of("chest 4", "", "slot 8", "64 " + SLAB));
-        run(helper, problems, "chest, arrives in two stacks", s -> {
+        run(helper, problems, "dispenser, arrives in two stacks", s -> {
             put(s, 5, 40, ANGRY_SLAB);
-            s.chest(4, item(ANGRY_SLAB), 64);
+            s.dispenser(4, item(ANGRY_SLAB), 64);
         }, s -> one(s, false, 4), 2, Map.of("chest 4", "", "slot 5", "64 " + SLAB, "slot 8", "40 " + SLAB));
-        run(helper, problems, "chest, only part fits", s -> {
+        run(helper, problems, "dispenser, only part fits", s -> {
             s.fillInventory();
             put(s, 5, 40, ANGRY_SLAB);
-            s.chest(4, item(ANGRY_SLAB), 64);
+            s.dispenser(4, item(ANGRY_SLAB), 64);
         }, s -> one(s, false, 4), 1, Map.of("chest 4", "40 " + ANGRY_SLAB, "slot 5", "64 " + SLAB));
         problems.finish(helper);
     }
@@ -165,6 +176,70 @@ public class TidyInventoryTests {
             s.chest(4, item(ANGRY_SLAB), 10);
         }, TidyInventoryTests::all, 1, Map.of("slot 0", "10 " + SLAB));
         problems.finish(helper);
+    }
+
+    /** With the mouse over a chest: its contents are converted and stay there. The player's own items don't change. */
+    @GameTest(template = "empty")
+    public static void tidyChest(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Consumer<Scene> mixed = s -> {
+            put(s, 0, 10, ANGRY_SLAB);
+            put(s, 9, 10, SLAB);
+            s.player.getInventory().selected = 3; // means nothing for slot 3 of a chest
+            chest(s, 1, 20, SLAB);
+            chest(s, 3, 40, ANGRY_SLAB);
+            chest(s, 20, 40, CARVED_SLAB);
+            chest(s, 26, 7, AMETHYST_SLAB);
+        };
+        // 20 + 40 + 40: slot 1 is filled to 64, slot 3 is empty before slot 20 moves on.
+        Map<String, String> joined = Map.of("chest 1", "64 " + SLAB, "chest 3", "", "chest 20", "36 " + SLAB, "chest 26", "7 " + PLAIN_AMETHYST_SLAB);
+        run(helper, problems, "everything", mixed.andThen(s -> s.chest(5, Items.STICK, 1)), TidyInventoryTests::allInChest, 3, joined);
+        run(helper, problems, "shulker box, everything", mixed.andThen(s -> s.player.openMenu(new SimpleMenuProvider(
+                (id, inventory, p) -> new ShulkerBoxMenu(id, inventory, s.chest), Component.literal("Box")))), TidyInventoryTests::allInChest, 3, joined);
+        run(helper, problems, "one stack stays in its slot", mixed.andThen(s -> s.chest(5, Items.STICK, 1)), s -> one(s, false, 3), 1,
+                Map.of("chest 3", "40 " + SLAB));
+        run(helper, problems, "one stack, inventory full", s -> {
+            s.fillInventory();
+            s.chest(4, item(ANGRY_SLAB), 64);
+        }, s -> one(s, false, 4), 1, Map.of("chest 4", "64 " + SLAB));
+        run(helper, problems, "extra data", s -> {
+            chest(s, 0, 10, ANGRY_SLAB);
+            s.chest.getItem(0).set(DataComponents.CUSTOM_NAME, Component.literal("Mine"));
+            chest(s, 1, 1, "chipped:acacia_barrel");
+            s.chest.getItem(1).set(DataComponents.CONTAINER, ItemContainerContents.fromItems(List.of(new ItemStack(Items.DIAMOND, 7))));
+            s.chest(2, item(ANGRY_SLAB), 10);
+        }, TidyInventoryTests::allInChest, 1, Map.of("chest 2", "10 " + SLAB));
+
+        // A double chest is two containers that act as one.
+        SimpleContainer right = new SimpleContainer(27);
+        right.setItem(26, new ItemStack(item(CARVED_SLAB), 30));
+        run(helper, problems, "double chest", s -> {
+            chest(s, 0, 40, ANGRY_SLAB);
+            s.player.openMenu(new SimpleMenuProvider((id, inventory, p) -> ChestMenu.sixRows(id, inventory, new CompoundContainer(s.chest, right)),
+                    Component.literal("Double chest")));
+        }, TidyInventoryTests::allInChest, 2, Map.of("chest 0", "64 " + SLAB));
+        problems.check(right.getItem(26).is(item(SLAB)) && right.getItem(26).getCount() == 6, "The right half of the double chest: " + right.getItems());
+
+        // A real barrel in the world, which must also know that it has to be saved.
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, Blocks.BARREL);
+        BarrelBlockEntity barrel = helper.getBlockEntity(pos);
+        barrel.setItem(0, new ItemStack(item(ANGRY_SLAB), 40));
+        barrel.setItem(9, new ItemStack(item(CARVED_SLAB), 10));
+        LevelChunk chunk = helper.getLevel().getChunkAt(helper.absolutePos(pos));
+        run(helper, problems, "barrel", s -> s.player.openMenu(barrel), s -> {
+            chunk.setUnsaved(false);
+            allInChest(s);
+        }, 2, Map.of());
+        problems.check(barrel.getItem(0).is(item(SLAB)) && barrel.getItem(0).getCount() == 50 && barrel.countItem(item(SLAB)) == 50
+                && barrel.countItem(item(CARVED_SLAB)) == 0 && barrel.getItem(9).isEmpty(), "The barrel holds " + barrel.getItem(0) + " and " + barrel.getItem(9));
+        problems.check(chunk.isUnsaved(), "The barrel changed, but the world doesn't know it has to save it");
+        helper.setBlock(pos, Blocks.AIR);
+        problems.finish(helper);
+    }
+
+    private static void chest(Scene scene, int slot, int count, String id) {
+        scene.chest.setItem(slot, new ItemStack(item(id), count));
     }
 
     /**
@@ -270,25 +345,53 @@ public class TidyInventoryTests {
             nothing(helper, problems, "spectator" + key, slabs.andThen(s -> s.player.spectator = true), press);
             nothing(helper, problems, "message about an older screen" + key, slabs, s -> {
                 int old = s.player.containerMenu.containerId + 1;
-                s.send(everything ? new TidyNetwork.All(old) : new TidyNetwork.One(old, true, 0));
+                s.send(everything ? new TidyNetwork.All(old, true) : new TidyNetwork.One(old, true, 0));
             });
         }
 
-        // Nothing may leave the chest unless it can be converted.
+        // Without an open chest there's nothing to convert "in the chest".
+        nothing(helper, problems, "everything in a dispenser", slabs.andThen(s -> s.dispenser(4, item(ANGRY_SLAB), 10)), TidyInventoryTests::allInChest);
+        nothing(helper, problems, "everything in no chest", slabs, TidyInventoryTests::allInChest);
+        nothing(helper, problems, "everything in the workbench", slabs.andThen(s -> workbench(s, -1)), TidyInventoryTests::allInChest);
+
+        // Nothing may leave another container unless it can be converted.
+        nothing(helper, problems, "dispenser, plain item", s -> s.dispenser(4, item(SLAB), 10), s -> one(s, false, 4));
+        nothing(helper, problems, "dispenser, renamed", s -> {
+            s.dispenser(4, item(ANGRY_SLAB), 10);
+            s.chest.getItem(4).set(DataComponents.CUSTOM_NAME, Component.literal("Mine"));
+        }, s -> one(s, false, 4));
+        nothing(helper, problems, "dispenser, too far away", s -> {
+            s.dispenser(4, item(ANGRY_SLAB), 10);
+            s.chestInReach = false;
+        }, s -> one(s, false, 4));
+
+        // The same for chests, one stack and everything.
         nothing(helper, problems, "chest, plain item", s -> s.chest(4, item(SLAB), 10), s -> one(s, false, 4));
         nothing(helper, problems, "chest, other item", s -> s.chest(4, Items.STICK, 10), s -> one(s, false, 4));
         nothing(helper, problems, "chest, renamed", s -> {
             s.chest(4, item(ANGRY_SLAB), 10);
             s.chest.getItem(4).set(DataComponents.CUSTOM_NAME, Component.literal("Mine"));
         }, s -> one(s, false, 4));
-        nothing(helper, problems, "chest, inventory full", s -> {
-            s.chest(4, item(ANGRY_SLAB), 10);
+        nothing(helper, problems, "dispenser, inventory full", s -> {
+            s.dispenser(4, item(ANGRY_SLAB), 10);
             s.fillInventory();
         }, s -> one(s, false, 4));
-        nothing(helper, problems, "chest, too far away", s -> {
+        for (boolean everything : new boolean[] {false, true}) {
+            Consumer<Scene> press = everything ? TidyInventoryTests::allInChest : s -> one(s, false, 4);
+            String key = everything ? ", everything" : ", one stack";
+            Consumer<Scene> chest = s -> s.chest(4, item(ANGRY_SLAB), 10);
+            nothing(helper, problems, "chest, too far away" + key, chest.andThen(s -> s.chestInReach = false), press);
+            nothing(helper, problems, "chest, spectator" + key, chest.andThen(s -> s.player.spectator = true), press);
+            nothing(helper, problems, "chest, message about an older screen" + key, chest, s -> {
+                int old = s.player.containerMenu.containerId + 1;
+                s.send(everything ? new TidyNetwork.All(old, false) : new TidyNetwork.One(old, false, 4));
+            });
+        }
+        // Slot 27 of a chest's screen is the first one of the player's inventory.
+        nothing(helper, problems, "own slot, sent as a chest slot", s -> {
+            put(s, 9, 10, ANGRY_SLAB);
             s.chest(4, item(ANGRY_SLAB), 10);
-            s.chestInReach = false;
-        }, s -> one(s, false, 4));
+        }, s -> one(s, false, 27));
         // The result of a recipe isn't a real stack yet: taking it would craft.
         nothing(helper, problems, "result of the 2x2 grid", s ->
                 s.player.inventoryMenu.getCraftSlots().setItem(0, new ItemStack(item("chipped_variants:chipped_angry_stone_vertical_slab"), 30)), s -> {
@@ -314,29 +417,38 @@ public class TidyInventoryTests {
         Scene scene = new Scene(helper);
         try {
             for (int round = 0; round < 500; round++) {
-                Inventory inventory = scene.player.getInventory();
-                inventory.clearContent();
-                inventory.selected = random.nextInt(9);
+                // Every other round in a chest, where there's no held stack.
+                boolean inChest = round % 2 == 1;
+                scene.player.getInventory().selected = random.nextInt(9);
+                Container inventory = inChest ? scene.chest : scene.player.getInventory();
+                int size = inChest ? 27 : 36, held = inChest ? -1 : scene.player.getInventory().selected;
+                scene.player.closeContainer();
+                if (inChest) scene.chest(0, Items.STICK, 1);
+                scene.player.getInventory().clearContent();
+                scene.chest.clearContent();
                 int kinds = 1 + random.nextInt(patterned.size()); // few kinds: many stacks that can join
-                boolean[] stays = new boolean[36];
-                for (int slot = 0; slot < 36; slot++) {
+                boolean[] stays = new boolean[size];
+                for (int slot = 0; slot < size; slot++) {
                     if (random.nextInt(5) == 0) continue;
                     String id = patterned.get(random.nextInt(kinds));
                     boolean plain = random.nextInt(3) == 0;
-                    put(scene, slot, random.nextInt(3) == 0 ? 64 : 1 + random.nextInt(64), plain ? PAIRS.get(id) : id);
+                    int count = random.nextInt(3) == 0 ? 64 : 1 + random.nextInt(64);
+                    inventory.setItem(slot, new ItemStack(item(plain ? PAIRS.get(id) : id), count));
                     boolean named = random.nextInt(8) == 0;
                     if (named) inventory.getItem(slot).set(DataComponents.CUSTOM_NAME, Component.literal("Mine"));
                     stays[slot] = plain || named;
                 }
-                List<ItemStack> before = inventory.items.stream().map(ItemStack::copy).toList();
-                all(scene);
-                List<ItemStack> after = inventory.items;
+                List<ItemStack> before = IntStream.range(0, size).mapToObj(slot -> inventory.getItem(slot).copy()).toList();
+                if (inChest) allInChest(scene);
+                else all(scene);
+                List<ItemStack> after = IntStream.range(0, size).mapToObj(inventory::getItem).toList();
 
-                String name = "Round " + round;
+                String name = "Round " + round + (inChest ? " in a chest" : "");
+                problems.check((inChest ? scene.player.getInventory() : scene.chest).isEmpty(), name + ": items moved to the other side");
                 problems.check(plainTotals(before).equals(plainTotals(after)), name + ": items before " + before + ", after " + after);
                 Map<Item, Integer> notFull = new HashMap<>(); // stacks that could still be joined, per item
                 Map<Item, Integer> leftOver = new HashMap<>(); // the converted ones among them
-                for (int slot = 0; slot < 36; slot++) {
+                for (int slot = 0; slot < size; slot++) {
                     ItemStack was = before.get(slot), is = after.get(slot);
                     String change = name + ", slot " + slot + ": " + was + " became " + is;
                     problems.check(is.getCount() <= is.getMaxStackSize(), change + ", more than fits");
@@ -347,11 +459,11 @@ public class TidyInventoryTests {
                     } else {
                         problems.check(!PAIRS.containsKey(id(is)), change + ", still patterned");
                         problems.check(!was.isEmpty() || is.isEmpty(), change + ", in an empty slot");
-                        problems.check(slot != inventory.selected || is.getCount() >= was.getCount(), change + ", but the player holds it");
+                        problems.check(slot != held || is.getCount() >= was.getCount(), change + ", but the player holds it");
                     }
                     if (is.isEmpty() || !is.isComponentsPatchEmpty() || is.getCount() == is.getMaxStackSize()) continue;
                     notFull.merge(is.getItem(), 1, Integer::sum);
-                    if (!stays[slot] && slot != inventory.selected) leftOver.merge(is.getItem(), 1, Integer::sum);
+                    if (!stays[slot] && slot != held) leftOver.merge(is.getItem(), 1, Integer::sum);
                 }
                 leftOver.forEach((item, count) -> problems.check(notFull.get(item) == 1, name + ": " + item + " could be joined further: " + after));
             }
@@ -432,7 +544,11 @@ public class TidyInventoryTests {
     }
 
     private static void all(Scene scene) {
-        scene.send(new TidyNetwork.All(scene.player.containerMenu.containerId));
+        scene.send(new TidyNetwork.All(scene.player.containerMenu.containerId, true));
+    }
+
+    private static void allInChest(Scene scene) {
+        scene.send(new TidyNetwork.All(scene.player.containerMenu.containerId, false));
     }
 
     private static void put(Scene scene, int slot, int count, String id) {
