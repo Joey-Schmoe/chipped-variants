@@ -96,6 +96,20 @@ const RUNS = [
                 '(parent.toString().contains("magma") ? net.minecraft.world.level.block.Blocks.MAGMA_BLOCK : parent).stepOn(level, pos, parent.defaultBlockState(), entity);'),
             { behaveslikefullblock: 'chipped_' }],
     ],
+    [
+        ['Stairs placed before 1.1.0 turn their pattern when the world loads',
+            () => replace(JAVA + 'variant/PatternState.java', 'state = state.setValue(TURN, 0);', 'state = state.setValue(TURN, 1);'),
+            { patterninoldstairs: 'Saved ', patternproperties: 'has a turned pattern' }],
+        ['Sneaking turns the pattern to the wrong side',
+            () => replace(JAVA + 'variant/PatternState.java', 'if (distance <= -WallZones.FIN_FROM) return 1;', 'if (distance <= -WallZones.FIN_FROM) return 3;'),
+            { patternturnedstairs: 'while sneaking the pattern looks' }],
+        ['A mirrored schematic keeps the turn as it was',
+            () => replace(JAVA + 'variant/PatternState.java', '(4 - state.getValue(TURN)) % 4', 'state.getValue(TURN)'),
+            { patternturning: ' mirrored ' }],
+        ['The part of a glass face behind a slab stays visible',
+            () => replace(JAVA + 'variant/FaceHiding.java', 'return isFullBlock(neighbor) && isSameGlass', 'return !isFullBlock(neighbor) && isSameGlass'),
+            { hiddenfaces: 'glass' }],
+    ],
 ];
 
 const git = (folder, ...args) => execFileSync('git', ['-C', folder, ...args], { encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] });

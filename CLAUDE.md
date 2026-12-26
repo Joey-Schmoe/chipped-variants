@@ -252,7 +252,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Current numbers
 
-The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 35 tests.
+The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 37 tests.
 
 ### Working on the code
 
@@ -272,7 +272,7 @@ The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 68
 
 ### Rules that protect worlds and items
 
-- **Frozen since Dec 20, 2026:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7).
+- **Frozen since Dec 20, 2026:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7). `pattern_turn` joins them when 1.1.0 goes live.
 - **Hotkey:** from a chest slot it does a normal shift-click first. Output slots are ignored, since shift-clicking them would craft. The menu opens after `doCloseContainer()`, or items on the cursor or in the 2x2 grid stay behind.
 - **Only `compat/CreateCompat` may use Create's code,** and only `ChippedVariants` may call it, after checking that Create is installed.
 

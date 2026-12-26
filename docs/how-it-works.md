@@ -72,10 +72,15 @@ Principle (developer, Dec 19): variants behave like their full block wherever po
 | Parent has | Slab, vertical slab | Stairs |
 |---|---|---|
 | `axis` (557 parents) | `pattern_axis`: the clicked face, like a log | `pattern_axis` |
-| `facing` (272 parents) | `pattern_facing`: toward the player | Nothing stored: always the opposite of the stairs' own `facing`, which is what the full block would show |
+| `facing` (288 parents: 192 glazed terracotta, 96 concrete) | `pattern_facing`: toward the player | `pattern_turn` (since 1.1.0): quarter turns to the right, seen from above, away from the normal direction. Normal (0) is opposite to the stairs' own `facing`, which is what the full block would show |
 | A cut log or stem (83 parents) | also `bark` | also `bark` |
 
 **Placing while sneaking** (only parents with an `axis`; `PatternState.place`) turns the grain lengthwise: along a vertical slab's open face, along a stair's step, and left to right as the player sees it on a flat slab. Nothing else changes. Placing never sets `bark`. Design, reasons and limits: `docs/placement-design.md`.
+
+**Placing glazed terracotta and concrete stairs while sneaking** turns the pattern by where you click: near the left or right edge (5 pixels, like the vertical slabs' zones) it looks to that side, in the middle away from the player. With a normal click, which makes it look toward the player, that's all four directions. Slabs don't need it, because their shape doesn't depend on where the player looks.
+
+- **`pattern_turn` counts from the stairs, and isn't a direction,** because stairs placed with 1.0.x stored nothing. They load as 0 and look as before. A direction would have turned most of them north.
+- **Cost, measured Dec 26:** 69,120 more block states, 17 MB on a client at the title screen with FerriteCore, no measurable startup time. Not measured on a server or in the full pack.
 
 - **Never call them `axis` and `facing`.** From Create's code, a contraption checks vanilla's `axis` before it flips slabs, so a log slab turned upside down would stay a bottom slab.
 - **Which 83:** the 10 unstripped log and stem families, without names starting with `bundled_`, `firewood_` or `mixed_`.

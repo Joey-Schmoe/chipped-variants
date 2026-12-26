@@ -77,7 +77,8 @@ public final class TempDirectionCheck {
                 BlockState full = base;
                 if (axis) full = base.setValue(BlockStateProperties.AXIS, state.getValue(PatternState.AXIS));
                 else full = base.setValue(BlockStateProperties.HORIZONTAL_FACING,
-                        stairs ? state.getValue(StairBlock.FACING).getOpposite() : state.getValue(PatternState.FACING));
+                        stairs ? Direction.from2DDataValue(state.getValue(StairBlock.FACING).get2DDataValue() + 2 + state.getValue(PatternState.TURN))
+                                : state.getValue(PatternState.FACING));
 
                 compare(kind + ", without world data", state, full, null, null, stairs);
                 compare(kind + ", alone", state, full, Map.of(), Map.of(), stairs);

@@ -136,7 +136,7 @@ Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21)
 
 **Step 5: tried in game by the developer (Dec 26).** Good: logs, mushrooms, connections, Distant Horizons, magma, drops, snow recipes, hotkey. Two findings:
 - **Glass:** the part of a face that a slab covers stayed visible through the glass, for patterned glass too. Fixed (`how-it-works.md`, section 3), and confirmed by `TempGlassCheck` and by the developer in game.
-- **Glazed terracotta stairs** can't be turned separately from their pattern. Being discussed.
+- **Glazed terracotta and concrete stairs** couldn't be turned separately from their pattern. Sneaking while placing now does that, for all 288 (developer, Dec 26, after comparing the cost with a version that reaches only two directions). It adds the stored value `pattern_turn`; see `how-it-works.md`, section 5. Tried in game by the developer the same day: 2x2 designs, click zones, older stairs and Distant Horizons are all fine.
 
 Netherrack and mud stairs look normal too. Not reported on: piglins near gold variants.
 

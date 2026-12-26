@@ -110,7 +110,7 @@ public class BehaviorTests {
     private static BlockState plainPattern(BlockState state) {
         BlockState plain = state, first = state.getBlock().defaultBlockState();
         for (var property : state.getProperties()) {
-            if (List.of("pattern_axis", "pattern_facing", "bark").contains(property.getName())) plain = copy(plain, first, property);
+            if (List.of("pattern_axis", "pattern_facing", "pattern_turn", "bark").contains(property.getName())) plain = copy(plain, first, property);
         }
         return plain;
     }

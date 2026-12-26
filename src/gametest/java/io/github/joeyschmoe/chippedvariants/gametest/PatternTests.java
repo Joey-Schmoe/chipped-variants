@@ -108,17 +108,18 @@ public class PatternTests {
 
             Set<String> expected = new TreeSet<>(stairs ? List.of("facing", "half", "shape", "waterlogged") : List.of("type", "waterlogged"));
             if (axis) expected.add("pattern_axis");
-            if (facing && !stairs) expected.add("pattern_facing");
+            if (facing) expected.add(stairs ? "pattern_turn" : "pattern_facing");
             if (bark) expected.add("bark"); // which blocks have it is checked below
             Set<String> actual = new TreeSet<>(state.getProperties().stream().map(Property::getName).toList());
             problems.check(actual.equals(expected), v.block().getId() + " has " + actual + ", not " + expected);
 
-            int states = (stairs ? 80 : v.shape() == VariantShape.SLAB ? 6 : 10) * (axis ? 3 : 1) * (facing && !stairs ? 4 : 1) * (bark ? 2 : 1);
+            int states = (stairs ? 80 : v.shape() == VariantShape.SLAB ? 6 : 10) * (axis ? 3 : 1) * (facing ? 4 : 1) * (bark ? 2 : 1);
             int actualStates = state.getBlock().getStateDefinition().getPossibleStates().size();
             problems.check(actualStates == states, v.block().getId() + " has " + actualStates + " states, not " + states);
 
             if (axis) problems.check(value(state, "pattern_axis").equals("y"), state + " isn't upright");
             if (facing && !stairs) problems.check(value(state, "pattern_facing").equals("north"), state + " doesn't face north");
+            if (facing && stairs) problems.check(value(state, "pattern_turn").equals("0"), state + " has a turned pattern");
             if (bark) problems.check(value(state, "bark").equals("false"), state + " shows bark");
         }
         // Ten kinds of logs, without the stripped ones and the bundles of sticks: 83 of Chipped's and the 10 plain ones.
@@ -271,10 +272,13 @@ public class PatternTests {
 
     /** @param depth where on the block the click lands: 0.5 = its outer side, 0 = halfway in, on a slab's open face */
     private static void click(GameTestHelper helper, Block block, BlockPos clicked, Direction face, double depth, int yaw, boolean sneaking) {
+        clickAt(helper, block, clicked, face, Vec3.atCenterOf(clicked).add(Vec3.atLowerCornerOf(face.getNormal()).scale(depth)), yaw, sneaking);
+    }
+
+    private static void clickAt(GameTestHelper helper, Block block, BlockPos clicked, Direction face, Vec3 point, int yaw, boolean sneaking) {
         FakePlayer player = FakePlayerFactory.getMinecraft(helper.getLevel());
         player.setYRot(yaw);
         player.setShiftKeyDown(sneaking);
-        Vec3 point = Vec3.atCenterOf(clicked).add(Vec3.atLowerCornerOf(face.getNormal()).scale(depth));
         ItemStack stack = new ItemStack(block);
         stack.useOn(new UseOnContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, stack, new BlockHitResult(point, face, clicked, false)));
         player.setShiftKeyDown(false); // other tests use the same player
@@ -324,7 +328,7 @@ public class PatternTests {
                                     what + ": placing set bark (without sneaking: " + normal + ")");
                         }
                         for (Property<?> property : normal.getProperties()) {
-                            if (property.getName().equals("pattern_axis")) continue;
+                            if (List.of("pattern_axis", "pattern_turn").contains(property.getName())) continue;
                             problems.check(value(sneaking, property.getName()).equals(value(normal, property.getName())),
                                     what + ", but " + property.getName() + " is different without sneaking");
                         }
@@ -336,6 +340,96 @@ public class PatternTests {
         int clicks = clickedBlocks.size() * 24;
         problems.check(clickedBlocks.size() == 8, "Test setup: " + clickedBlocks.size() + " blocks to click, not 8");
         problems.check(withGrain == 9 * clicks && withBark == 3 * clicks, "Test setup: " + withGrain + " with grain, " + withBark + " with bark");
+        problems.finish(helper);
+    }
+
+    /**
+     * Stairs of glazed terracotta and concrete, placed while sneaking: the pattern looks to the side that was
+     * clicked, or away from the player for a click in the middle. The stairs themselves don't change.
+     * Left and right are written out by hand for each way of looking.
+     */
+    @GameTest(template = "empty")
+    public static void patternTurnedStairs(GameTestHelper helper) {
+        Problems problems = new Problems();
+        ServerLevel level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));
+        Map<Direction, Direction> rightWhenLooking = Map.of(Direction.NORTH, Direction.EAST, Direction.EAST, Direction.SOUTH,
+                Direction.SOUTH, Direction.WEST, Direction.WEST, Direction.NORTH);
+        List<Direction> yaws = List.of(Direction.SOUTH, Direction.WEST, Direction.NORTH, Direction.EAST); // yaw 0, 90, 180, 270
+        int stairs = 0;
+        for (Registered v : samples()) {
+            if (v.shape() != VariantShape.STAIRS || !parentOf(v).defaultBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING)) continue;
+            stairs++;
+            for (Direction face : Direction.values()) {
+                for (Direction looking : yaws) {
+                    // On a wall, left and right are those of someone facing the wall.
+                    Direction right = rightWhenLooking.get(face.getAxis().isVertical() ? looking : face.getOpposite());
+                    Set<Direction> reached = new HashSet<>();
+                    for (double sideways : new double[] {-0.45, -0.2, -0.17, 0, 0.17, 0.2, 0.45}) {
+                        for (double other : new double[] {-0.4, 0.1, 0.4}) {
+                            BlockPos behind = pos.relative(face.getOpposite());
+                            Direction across = face.getAxis().isVertical() ? looking : Direction.UP;
+                            Vec3 point = Vec3.atCenterOf(behind).add(Vec3.atLowerCornerOf(face.getNormal()).scale(0.5))
+                                    .add(Vec3.atLowerCornerOf(right.getNormal()).scale(sideways)).add(Vec3.atLowerCornerOf(across.getNormal()).scale(other));
+                            BlockState[] placed = new BlockState[2];
+                            for (int sneaking = 0; sneaking < 2; sneaking++) {
+                                level.setBlock(behind, Blocks.STONE.defaultBlockState(), QUIETLY);
+                                level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
+                                clickAt(helper, v.block().get(), behind, face, point, yaws.indexOf(looking) * 90, sneaking == 1);
+                                placed[sneaking] = level.getBlockState(pos);
+                                level.setBlock(pos, Blocks.AIR.defaultBlockState(), QUIETLY);
+                                level.setBlock(behind, Blocks.AIR.defaultBlockState(), QUIETLY);
+                            }
+                            String what = v.block().getId() + " placed on " + face + ", looking " + looking + ", " + sideways + " to the right";
+                            if (!placed[0].is(v.block().get()) || !placed[1].is(v.block().get())) {
+                                problems.check(false, what + ": nothing was placed");
+                                continue;
+                            }
+                            Direction normal = look(helper, placed[0]).getValue(BlockStateProperties.HORIZONTAL_FACING);
+                            Direction turned = look(helper, placed[1]).getValue(BlockStateProperties.HORIZONTAL_FACING);
+                            // The pattern counts from the player, also if they look along the wall instead of at it.
+                            Direction playersRight = rightWhenLooking.get(looking);
+                            Direction expected = sideways < -0.18 ? playersRight.getOpposite() : sideways > 0.18 ? playersRight : looking;
+                            problems.check(normal == looking.getOpposite(), what + ": without sneaking the pattern looks " + normal);
+                            problems.check(turned == expected, what + ": while sneaking the pattern looks " + turned + ", not " + expected);
+                            for (String name : List.of("facing", "half", "shape", "waterlogged")) {
+                                problems.check(value(placed[0], name).equals(value(placed[1], name)), what + ": sneaking changed " + name);
+                            }
+                            reached.add(normal);
+                            reached.add(turned);
+                        }
+                    }
+                    problems.check(reached.size() == 4, v.block().getId() + " on " + face + ", looking " + looking + ", reaches only " + reached);
+                }
+            }
+        }
+        problems.check(stairs == 2, "Test setup: " + stairs + " stairs, not one of concrete and one of glazed terracotta");
+        problems.finish(helper);
+    }
+
+    /** Stairs saved by 1.0.1, which stored no turn, must look the same as they did: opposite to their own direction. */
+    @GameTest(template = "empty")
+    public static void patternInOldStairs(GameTestHelper helper) {
+        Problems problems = new Problems();
+        int stairs = 0;
+        for (Registered v : VariantRegistry.variants()) {
+            if (v.shape() != VariantShape.STAIRS || !parentOf(v).defaultBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING)) continue;
+            stairs++;
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                CompoundTag saved = new CompoundTag(), properties = new CompoundTag();
+                saved.putString("Name", v.block().getId().toString());
+                properties.putString("facing", facing.getName());
+                properties.putString("half", "top");
+                properties.putString("shape", "inner_left");
+                properties.putString("waterlogged", "false");
+                saved.put("Properties", properties);
+                BlockState loaded = NbtUtils.readBlockState(helper.getLevel().holderLookup(Registries.BLOCK), saved);
+                boolean same = value(loaded, "facing").equals(facing.getName()) && value(loaded, "half").equals("top") && value(loaded, "shape").equals("inner_left");
+                problems.check(same && look(helper, loaded).getValue(BlockStateProperties.HORIZONTAL_FACING) == facing.getOpposite(),
+                        "Saved " + facing + ", loaded " + loaded + ", looking like " + look(helper, loaded));
+            }
+        }
+        problems.check(stairs == 288, "Test setup: " + stairs + " stairs, not 288 (192 glazed terracotta, 96 concrete)");
         problems.finish(helper);
     }
 

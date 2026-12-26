@@ -65,7 +65,7 @@ A wall click is split by where the hit lands, measured horizontally from the mid
 
 - Sneak is a rotation modifier only, as players expect from Create's blocks and others.
 - The second half of a double slab keeps the first half's grain and bark (unchanged).
-- `pattern_facing` (glazed terracotta, concrete) ignores sneaking: it follows the player, as in 1.0.0.
+- `pattern_facing` (glazed terracotta, concrete) ignores sneaking: it follows the player, as in 1.0.0. **Since 1.1.0 their stairs do use it** (`pattern_turn`, `how-it-works.md` section 5).
 
 ### Bark
 

@@ -318,6 +318,7 @@ public class VariantDataTests {
                 "shape", Set.of("straight", "inner_left", "inner_right", "outer_left", "outer_right"),
                 "facing", Set.of("north", "south", "west", "east"),
                 "pattern_facing", Set.of("north", "south", "west", "east"),
+                "pattern_turn", Set.of("0", "1", "2", "3"),
                 "pattern_axis", Set.of("x", "y", "z"));
         for (Registered v : VariantRegistry.variants()) {
             for (Property<?> property : v.block().get().getStateDefinition().getProperties()) {
