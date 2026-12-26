@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "chipped_variants:variant",
+  "parent_block": "minecraft:gray_glazed_terracotta",
+  "shape": "slab"
+}

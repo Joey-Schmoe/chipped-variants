@@ -252,7 +252,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Current numbers
 
-The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants` has 35 tests so far.
+The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 35 tests.
 
 ### Working on the code
 
@@ -279,7 +279,7 @@ The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 68
 
 - Stairs are vanilla `StairBlock` with 80 states. A smaller version would break compatibility.
 - The stairs → block recipes stay. They're the first thing to cut if memory or EMI's loading time becomes a problem; removing recipes never affects a world.
-- Slabs → block is Quark's "Slabs To Blocks". If that Quark module is turned off, slabs can't go back to blocks.
+- Slabs → block is Quark's "Slabs To Blocks". If that Quark module is turned off, slabs can't go back to blocks. Only plain snow slabs have our own recipe for it (`docs/plain-variants-design.md`).
 - Stonecutter recipes only for parents mined with a pickaxe. No recipe-book advancements.
 - No config for turning families off: it would delete placed blocks.
 - No turning rules of our own on Create contraptions.

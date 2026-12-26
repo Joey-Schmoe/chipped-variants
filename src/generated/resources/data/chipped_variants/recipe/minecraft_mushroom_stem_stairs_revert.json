@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:minecraft_mushroom_stem_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:mushroom_stem"
+  }
+}

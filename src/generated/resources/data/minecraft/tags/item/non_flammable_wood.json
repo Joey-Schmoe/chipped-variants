@@ -114,6 +114,15 @@
     "chipped_variants:chipped_wickered_crimson_planks_slab",
     "chipped_variants:chipped_wickered_crimson_planks_stairs",
     "chipped_variants:chipped_wickered_crimson_planks_vertical_slab",
+    "chipped_variants:minecraft_crimson_stem_slab",
+    "chipped_variants:minecraft_crimson_stem_stairs",
+    "chipped_variants:minecraft_crimson_stem_vertical_slab",
+    "chipped_variants:minecraft_stripped_crimson_stem_slab",
+    "chipped_variants:minecraft_stripped_crimson_stem_stairs",
+    "chipped_variants:minecraft_stripped_crimson_stem_vertical_slab",
+    "chipped_variants:minecraft_stripped_warped_stem_slab",
+    "chipped_variants:minecraft_stripped_warped_stem_stairs",
+    "chipped_variants:minecraft_stripped_warped_stem_vertical_slab",
     "chipped_variants:chipped_basket_woven_warped_planks_slab",
     "chipped_variants:chipped_basket_woven_warped_planks_stairs",
     "chipped_variants:chipped_basket_woven_warped_planks_vertical_slab",
@@ -227,6 +236,9 @@
     "chipped_variants:chipped_whirlwind_warped_planks_vertical_slab",
     "chipped_variants:chipped_wickered_warped_planks_slab",
     "chipped_variants:chipped_wickered_warped_planks_stairs",
-    "chipped_variants:chipped_wickered_warped_planks_vertical_slab"
+    "chipped_variants:chipped_wickered_warped_planks_vertical_slab",
+    "chipped_variants:minecraft_warped_stem_slab",
+    "chipped_variants:minecraft_warped_stem_stairs",
+    "chipped_variants:minecraft_warped_stem_vertical_slab"
   ]
 }

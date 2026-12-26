@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:minecraft_snow_block_slab"
+    },
+    {
+      "item": "chipped_variants:minecraft_snow_block_slab"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:snow_block"
+  }
+}

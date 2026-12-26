@@ -43,6 +43,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -59,6 +60,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
  *  - crafting table: 1 stairs -> 1 parent, so stairs aren't a dead end. It can't create material,
  *    because stairs always cost at least one block. Slabs need no such recipe: Quark's
  *    "Slabs To Blocks" turns 2 of any slab into its block, by reading our slab recipes.
+ *  - snow is the exception, because of vanilla's snow layers: see snowSlab.
  *  - Chipped's workbench: changing the pattern, always 1:1 and within one shape. One recipe file
  *    per shape, with one group of interchangeable items per Chipped group.
  * Only new recipes; no existing recipe is changed.
@@ -92,7 +94,12 @@ public class VariantRecipeProvider extends RecipeProvider {
             boolean stoneLike = parentTags.contains(BlockTags.MINEABLE_WITH_PICKAXE.location(), v.entry().parent());
             switch (v.shape()) {
                 case SLAB -> {
-                    slab(out, RecipeCategory.BUILDING_BLOCKS, block, parent);
+                    if (parent == Blocks.SNOW_BLOCK) {
+                        snowSlab(out, v, block, parent);
+                        crafting++;
+                    } else {
+                        slab(out, RecipeCategory.BUILDING_BLOCKS, block, parent);
+                    }
                     if (stoneLike) stonecutting(out, v, parent, 2);
                 }
                 case STAIRS -> {
@@ -129,6 +136,22 @@ public class VariantRecipeProvider extends RecipeProvider {
                 crafting, stonecut);
         Set<ResourceLocation> blockGroups = chippedGroups();
         for (VariantShape shape : VariantShape.values()) workbench(output, blockGroups, shape);
+    }
+
+    /**
+     * Three snow blocks in a row already make vanilla's snow layers, so snow slabs are made from one
+     * block, at the same ratio. Quark's "Slabs To Blocks" only knows slabs made from three in a row, so
+     * the way back is ours too.
+     */
+    private static void snowSlab(RecipeOutput out, VariantRegistry.Registered v, Block slab, Block snow) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, slab, 2)
+                .requires(snow)
+                .unlockedBy(getHasName(snow), has(snow))
+                .save(out);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, snow)
+                .requires(slab, 2)
+                .unlockedBy(getHasName(slab), has(slab))
+                .save(out, v.block().getId().withSuffix("_revert"));
     }
 
     /**

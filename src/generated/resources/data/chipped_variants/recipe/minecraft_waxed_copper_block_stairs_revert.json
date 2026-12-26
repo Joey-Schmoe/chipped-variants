@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:minecraft_waxed_copper_block_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:waxed_copper_block"
+  }
+}

@@ -3,6 +3,9 @@
   "ingredients": [
     [
       {
+        "item": "chipped_variants:minecraft_amethyst_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_amethyst_block_bricks_stairs"
       },
       {
@@ -202,6 +205,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_coal_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_coal_block_bricks_stairs"
       },
@@ -403,6 +409,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_crying_obsidian_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_crying_obsidian_bricks_stairs"
       },
       {
@@ -602,6 +611,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_lodestone_stairs"
+      },
       {
         "item": "chipped_variants:chipped_lodestone_bricks_stairs"
       },
@@ -827,6 +839,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_lapis_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_lapis_block_bricks_stairs"
       },
       {
@@ -1027,6 +1042,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_diamond_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_diamond_block_panels_stairs"
       },
       {
@@ -1064,6 +1082,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_emerald_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_emerald_block_panels_stairs"
       },
@@ -1103,6 +1124,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_gold_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_gold_block_panels_stairs"
       },
       {
@@ -1140,6 +1164,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_iron_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_iron_block_panels_stairs"
       },
@@ -1179,6 +1206,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_netherite_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_netherite_block_panels_stairs"
       },
       {
@@ -1217,6 +1247,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_sponge_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bulby_sponge_stairs"
       },
       {
@@ -1239,6 +1272,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_glowstone_stairs"
+      },
       {
         "item": "chipped_variants:chipped_broken_glowstone_stairs"
       },
@@ -1302,6 +1338,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_waxed_copper_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_ancient_waxed_copper_block_stairs"
       },
       {
@@ -1336,6 +1375,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_waxed_exposed_copper_stairs"
+      },
       {
         "item": "chipped_variants:chipped_ancient_waxed_exposed_copper_stairs"
       },
@@ -1372,6 +1414,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_waxed_weathered_copper_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_ancient_waxed_weathered_copper_stairs"
       },
       {
@@ -1407,6 +1452,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_waxed_oxidized_copper_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_ancient_waxed_oxidized_copper_stairs"
       },
       {
@@ -1441,6 +1489,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_blue_ice_stairs"
+      },
       {
         "item": "chipped_variants:chipped_blue_ice_bricks_stairs"
       },
@@ -1642,6 +1693,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_dirt_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_dirt_bricks_stairs"
       },
       {
@@ -1841,6 +1895,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_ice_stairs"
+      },
       {
         "item": "chipped_variants:chipped_ice_bricks_stairs"
       },
@@ -2042,6 +2099,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_packed_ice_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_packed_ice_bricks_stairs"
       },
       {
@@ -2241,6 +2301,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_snow_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_snow_block_bricks_stairs"
       },
@@ -2442,6 +2505,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_clay_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_clay_bricks_stairs"
       },
       {
@@ -2638,6 +2704,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_mud_stairs"
+      },
       {
         "item": "chipped_variants:chipped_mud_bricks_stairs"
       },
@@ -2875,6 +2944,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_packed_mud_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_packed_mud_bricks_stairs"
       },
       {
@@ -3111,6 +3183,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_ochre_froglight_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_ad_astra_ochre_froglight_stairs"
       },
       {
@@ -3136,6 +3211,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_pearlescent_froglight_stairs"
+      },
       {
         "item": "chipped_variants:chipped_ad_astra_pearlescent_froglight_stairs"
       },
@@ -3163,6 +3241,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_verdant_froglight_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_ad_astra_verdant_froglight_stairs"
       },
       {
@@ -3188,6 +3269,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_bone_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_cracked_bone_block_stairs"
       },
@@ -3223,6 +3307,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_brown_mushroom_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_dark_dusted_brown_mushroom_block_stairs"
       },
@@ -3292,6 +3379,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_red_mushroom_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_dark_dotted_red_mushroom_block_stairs"
       },
       {
@@ -3339,6 +3429,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_mushroom_stem_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_blooming_mushroom_stem_stairs"
       },
       {
@@ -3362,6 +3455,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_gravel_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_andesite_gravel_stairs"
       },
       {
@@ -3384,6 +3480,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_hay_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_antique_hay_block_stairs"
       },
@@ -3410,6 +3509,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_moss_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_blobby_moss_block_stairs"
       },
@@ -3443,6 +3545,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_melon_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bright_melon_stairs"
       },
       {
@@ -3474,6 +3579,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_shroomlight_stairs"
+      },
       {
         "item": "chipped_variants:chipped_broken_shroomlight_stairs"
       },
@@ -3528,6 +3636,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_sand_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_ash_sand_stairs"
       },
       {
@@ -3565,6 +3676,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_soul_sand_stairs"
+      },
       {
         "item": "chipped_variants:chipped_faded_soul_sand_stairs"
       },
@@ -3607,6 +3721,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_dried_kelp_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bamboo_dried_kelp_block_stairs"
       },
       {
@@ -3644,6 +3761,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_nether_wart_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bubbling_nether_wart_block_stairs"
       },
@@ -3688,6 +3808,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_pumpkin_stairs"
+      },
       {
         "item": "chipped_variants:chipped_autumnkin_stairs"
       },
@@ -3738,6 +3861,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_warped_wart_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bubbling_warped_wart_block_stairs"
       },
@@ -5107,6 +5233,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_acacia_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bundled_acacia_log_stairs"
       },
       {
@@ -5141,6 +5270,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_birch_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bundled_birch_log_stairs"
       },
@@ -5177,6 +5309,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_dark_oak_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bundled_dark_oak_log_stairs"
       },
       {
@@ -5211,6 +5346,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_jungle_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bundled_jungle_log_stairs"
       },
@@ -5247,6 +5385,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_mangrove_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bundled_mangrove_log_stairs"
       },
       {
@@ -5281,6 +5422,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_oak_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bundled_oak_log_stairs"
       },
@@ -5317,6 +5461,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_spruce_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bundled_spruce_log_stairs"
       },
       {
@@ -5351,6 +5498,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_crimson_stem_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bundled_crimson_stem_stairs"
       },
@@ -5396,6 +5546,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_warped_stem_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_bundled_warped_stem_stairs"
       },
       {
@@ -5427,6 +5580,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_cherry_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_bundled_cherry_log_stairs"
       },
@@ -5462,6 +5618,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_bookshelf_stairs"
+      },
       {
         "item": "chipped_variants:chipped_ancient_cubed_oak_bookshelf_stairs"
       },
@@ -5564,6 +5723,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_stripped_acacia_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_carved_stripped_acacia_log_stairs"
       },
       {
@@ -5616,6 +5778,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_stripped_birch_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_carved_stripped_birch_log_stairs"
       },
@@ -5670,6 +5835,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_stripped_dark_oak_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_carved_stripped_dark_oak_log_stairs"
       },
       {
@@ -5723,6 +5891,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_stripped_jungle_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_carved_stripped_jungle_log_stairs"
       },
       {
@@ -5775,6 +5946,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_stripped_mangrove_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_carved_stripped_mangrove_log_stairs"
       },
@@ -5832,6 +6006,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_stripped_oak_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_carved_stripped_oak_log_stairs"
       },
       {
@@ -5884,6 +6061,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_stripped_spruce_log_stairs"
+      },
       {
         "item": "chipped_variants:chipped_carved_stripped_spruce_log_stairs"
       },
@@ -5938,6 +6118,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_stripped_warped_stem_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_carved_stripped_warped_stem_stairs"
       },
       {
@@ -5990,6 +6173,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_stripped_crimson_stem_stairs"
+      },
       {
         "item": "chipped_variants:chipped_carved_stripped_crimson_stem_stairs"
       },
@@ -6044,6 +6230,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_stripped_cherry_log_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_carved_stripped_cherry_log_stairs"
       },
       {
@@ -6096,6 +6285,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circle_oak_glass_stairs"
       },
@@ -6162,6 +6354,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_black_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_black_stained_glass_stairs"
       },
       {
@@ -6196,6 +6391,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_blue_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_blue_stained_glass_stairs"
       },
@@ -6232,6 +6430,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_brown_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_brown_stained_glass_stairs"
       },
       {
@@ -6266,6 +6467,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_cyan_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_cyan_stained_glass_stairs"
       },
@@ -6302,6 +6506,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_gray_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_gray_stained_glass_stairs"
       },
       {
@@ -6336,6 +6543,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_green_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_green_stained_glass_stairs"
       },
@@ -6372,6 +6582,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_light_blue_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_light_blue_stained_glass_stairs"
       },
       {
@@ -6406,6 +6619,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_light_gray_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_light_gray_stained_glass_stairs"
       },
@@ -6442,6 +6658,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_lime_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_lime_stained_glass_stairs"
       },
       {
@@ -6476,6 +6695,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_magenta_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_magenta_stained_glass_stairs"
       },
@@ -6512,6 +6734,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_orange_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_orange_stained_glass_stairs"
       },
       {
@@ -6546,6 +6771,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_pink_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_pink_stained_glass_stairs"
       },
@@ -6582,6 +6810,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_purple_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_purple_stained_glass_stairs"
       },
       {
@@ -6616,6 +6847,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_red_stained_glass_stairs"
+      },
       {
         "item": "chipped_variants:chipped_circular_red_stained_glass_stairs"
       },
@@ -6652,6 +6886,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_white_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_white_stained_glass_stairs"
       },
       {
@@ -6687,6 +6924,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_yellow_stained_glass_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_circular_yellow_stained_glass_stairs"
       },
       {
@@ -6721,6 +6961,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_black_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_black_wool_stairs"
       },
@@ -6784,6 +7027,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_blue_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_blue_wool_stairs"
       },
       {
@@ -6845,6 +7091,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_brown_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_brown_wool_stairs"
       },
@@ -6908,6 +7157,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_cyan_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_cyan_wool_stairs"
       },
       {
@@ -6969,6 +7221,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_gray_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_gray_wool_stairs"
       },
@@ -7032,6 +7287,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_green_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_green_wool_stairs"
       },
       {
@@ -7093,6 +7351,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_light_blue_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_light_blue_wool_stairs"
       },
@@ -7156,6 +7417,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_light_gray_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_light_gray_wool_stairs"
       },
       {
@@ -7217,6 +7481,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_lime_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_lime_wool_stairs"
       },
@@ -7280,6 +7547,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_magenta_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_magenta_wool_stairs"
       },
       {
@@ -7341,6 +7611,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_orange_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_orange_wool_stairs"
       },
@@ -7404,6 +7677,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_pink_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_pink_wool_stairs"
       },
       {
@@ -7465,6 +7741,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_purple_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_purple_wool_stairs"
       },
@@ -7528,6 +7807,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_red_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_red_wool_stairs"
       },
       {
@@ -7589,6 +7871,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_white_wool_stairs"
+      },
       {
         "item": "chipped_variants:chipped_barky_white_wool_stairs"
       },
@@ -7652,6 +7937,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_yellow_wool_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_barky_yellow_wool_stairs"
       },
       {
@@ -7713,6 +8001,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_ancient_debris_stairs"
+      },
       {
         "item": "chipped_variants:chipped_ancient_debris_bricks_stairs"
       },
@@ -8116,6 +8407,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_basalt_stairs"
+      },
       {
         "item": "chipped_variants:chipped_basalt_bricks_stairs"
       },
@@ -9111,6 +9405,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_deepslate_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_deepslate_mini_tiles_stairs"
       },
       {
@@ -9696,6 +9993,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_end_stone_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_end_stone_bricks_stairs"
       },
       {
@@ -9895,6 +10195,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_gilded_blackstone_stairs"
+      },
       {
         "item": "chipped_variants:chipped_gilded_blackstone_bricks_stairs"
       },
@@ -10307,6 +10610,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_magma_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_magma_block_bricks_stairs"
       },
@@ -11114,6 +11420,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_netherrack_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_netherrack_bricks_stairs"
       },
       {
@@ -11313,6 +11622,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_obsidian_stairs"
+      },
       {
         "item": "chipped_variants:chipped_obsidian_bricks_stairs"
       },
@@ -12108,6 +12420,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_raw_copper_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_raw_copper_block_bricks_stairs"
       },
       {
@@ -12308,6 +12623,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_raw_gold_block_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_raw_gold_block_bricks_stairs"
       },
       {
@@ -12507,6 +12825,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_raw_iron_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_raw_iron_block_bricks_stairs"
       },
@@ -13508,6 +13829,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_smooth_stone_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_smooth_stone_bricks_stairs"
       },
       {
@@ -13911,6 +14235,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_terracotta_bricks_stairs"
       },
       {
@@ -13963,6 +14290,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_black_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_black_terracotta_bricks_stairs"
       },
@@ -14017,6 +14347,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_blue_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_blue_terracotta_bricks_stairs"
       },
       {
@@ -14069,6 +14402,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_brown_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_brown_terracotta_bricks_stairs"
       },
@@ -14123,6 +14459,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_cyan_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_cyan_terracotta_bricks_stairs"
       },
       {
@@ -14175,6 +14514,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_gray_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_gray_terracotta_bricks_stairs"
       },
@@ -14229,6 +14571,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_green_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_green_terracotta_bricks_stairs"
       },
       {
@@ -14281,6 +14626,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_light_blue_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_light_blue_terracotta_bricks_stairs"
       },
@@ -14335,6 +14683,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_light_gray_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_light_gray_terracotta_bricks_stairs"
       },
       {
@@ -14387,6 +14738,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_lime_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_lime_terracotta_bricks_stairs"
       },
@@ -14441,6 +14795,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_magenta_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_magenta_terracotta_bricks_stairs"
       },
       {
@@ -14493,6 +14850,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_orange_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_orange_terracotta_bricks_stairs"
       },
@@ -14547,6 +14907,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_pink_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_pink_terracotta_bricks_stairs"
       },
       {
@@ -14599,6 +14962,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_purple_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_purple_terracotta_bricks_stairs"
       },
@@ -14653,6 +15019,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_red_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_red_terracotta_bricks_stairs"
       },
       {
@@ -14705,6 +15074,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_white_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_white_terracotta_bricks_stairs"
       },
@@ -14759,6 +15131,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_yellow_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_yellow_terracotta_bricks_stairs"
       },
       {
@@ -14812,6 +15187,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_black_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_black_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -14846,6 +15224,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_blue_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_blue_glazed_terracotta_pillar_sides_stairs"
       },
@@ -14882,6 +15263,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_brown_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_brown_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -14916,6 +15300,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_cyan_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_cyan_glazed_terracotta_pillar_sides_stairs"
       },
@@ -14952,6 +15339,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_gray_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_gray_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -14986,6 +15376,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_green_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_green_glazed_terracotta_pillar_sides_stairs"
       },
@@ -15022,6 +15415,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_light_blue_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_light_blue_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -15056,6 +15452,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_light_gray_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_light_gray_glazed_terracotta_pillar_sides_stairs"
       },
@@ -15092,6 +15491,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_lime_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_lime_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -15126,6 +15528,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_magenta_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_magenta_glazed_terracotta_pillar_sides_stairs"
       },
@@ -15162,6 +15567,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_orange_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_orange_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -15196,6 +15604,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_pink_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_pink_glazed_terracotta_pillar_sides_stairs"
       },
@@ -15232,6 +15643,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_purple_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_purple_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -15266,6 +15680,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_red_glazed_terracotta_stairs"
+      },
       {
         "item": "chipped_variants:chipped_red_glazed_terracotta_pillar_sides_stairs"
       },
@@ -15302,6 +15719,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_white_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_white_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -15337,6 +15757,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_yellow_glazed_terracotta_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_yellow_glazed_terracotta_pillar_sides_stairs"
       },
       {
@@ -15371,6 +15794,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_black_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_black_concrete_bricks_stairs"
       },
@@ -15434,6 +15860,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_blue_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_blue_concrete_bricks_stairs"
       },
       {
@@ -15495,6 +15924,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_brown_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_brown_concrete_bricks_stairs"
       },
@@ -15558,6 +15990,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_cyan_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_cyan_concrete_bricks_stairs"
       },
       {
@@ -15619,6 +16054,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_gray_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_gray_concrete_bricks_stairs"
       },
@@ -15682,6 +16120,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_green_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_green_concrete_bricks_stairs"
       },
       {
@@ -15743,6 +16184,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_light_blue_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_light_blue_concrete_bricks_stairs"
       },
@@ -15806,6 +16250,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_light_gray_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_light_gray_concrete_bricks_stairs"
       },
       {
@@ -15867,6 +16314,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_lime_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_lime_concrete_bricks_stairs"
       },
@@ -15930,6 +16380,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_magenta_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_magenta_concrete_bricks_stairs"
       },
       {
@@ -15991,6 +16444,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_orange_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_orange_concrete_bricks_stairs"
       },
@@ -16054,6 +16510,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_pink_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_pink_concrete_bricks_stairs"
       },
       {
@@ -16115,6 +16574,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_purple_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_purple_concrete_bricks_stairs"
       },
@@ -16178,6 +16640,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_red_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_red_concrete_bricks_stairs"
       },
       {
@@ -16240,6 +16705,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_white_concrete_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_white_concrete_bricks_stairs"
       },
       {
@@ -16301,6 +16769,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_yellow_concrete_stairs"
+      },
       {
         "item": "chipped_variants:chipped_yellow_concrete_bricks_stairs"
       },
@@ -17003,6 +17474,9 @@
     ],
     [
       {
+        "item": "chipped_variants:minecraft_sea_lantern_stairs"
+      },
+      {
         "item": "chipped_variants:chipped_broken_sea_lantern_stairs"
       },
       {
@@ -17055,6 +17529,9 @@
       }
     ],
     [
+      {
+        "item": "chipped_variants:minecraft_redstone_block_stairs"
+      },
       {
         "item": "chipped_variants:chipped_redstone_block_bricks_stairs"
       },

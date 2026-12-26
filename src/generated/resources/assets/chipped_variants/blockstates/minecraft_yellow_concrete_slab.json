@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/minecraft_yellow_concrete_slab"
+    }
+  }
+}

@@ -8,6 +8,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
@@ -42,14 +44,21 @@ public class VariantItemTagsProvider extends net.minecraft.data.tags.ItemTagsPro
         copy(VariantBlockTagsProvider.WOODEN_VERTICAL_SLABS,
                 ItemTags.create(VariantBlockTagsProvider.WOODEN_VERTICAL_SLABS.location()));
 
-        int nonFlammable = 0;
+        copyFromParentItem(ItemTags.NON_FLAMMABLE_WOOD);
+        // Piglins pick up plain gold, raw gold and gilded blackstone.
+        copyFromParentItem(ItemTags.PIGLIN_LOVED);
+    }
+
+    /** For tags that only exist for items: a variant gets it if its parent's item has it. */
+    private void copyFromParentItem(TagKey<Item> tag) {
+        int count = 0;
         for (VariantRegistry.Registered v : VariantRegistry.variants()) {
             // A block's item has the same ID as the block, so the parent's block ID works here.
-            if (parentItemTags.contains(ItemTags.NON_FLAMMABLE_WOOD.location(), v.entry().parent())) {
-                tag(ItemTags.NON_FLAMMABLE_WOOD).add(v.item().get());
-                nonFlammable++;
+            if (parentItemTags.contains(tag.location(), v.entry().parent())) {
+                tag(tag).add(v.item().get());
+                count++;
             }
         }
-        ChippedVariants.LOGGER.info("Item tags: {} variants in minecraft:non_flammable_wood", nonFlammable);
+        ChippedVariants.LOGGER.info("Item tags: {} variants in {}", count, tag.location());
     }
 }

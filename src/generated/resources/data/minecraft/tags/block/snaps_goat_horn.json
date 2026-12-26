@@ -1,0 +1,31 @@
+{
+  "values": [
+    "chipped_variants:minecraft_acacia_log_slab",
+    "chipped_variants:minecraft_acacia_log_stairs",
+    "chipped_variants:minecraft_acacia_log_vertical_slab",
+    "chipped_variants:minecraft_birch_log_slab",
+    "chipped_variants:minecraft_birch_log_stairs",
+    "chipped_variants:minecraft_birch_log_vertical_slab",
+    "chipped_variants:minecraft_cherry_log_slab",
+    "chipped_variants:minecraft_cherry_log_stairs",
+    "chipped_variants:minecraft_cherry_log_vertical_slab",
+    "chipped_variants:minecraft_dark_oak_log_slab",
+    "chipped_variants:minecraft_dark_oak_log_stairs",
+    "chipped_variants:minecraft_dark_oak_log_vertical_slab",
+    "chipped_variants:minecraft_jungle_log_slab",
+    "chipped_variants:minecraft_jungle_log_stairs",
+    "chipped_variants:minecraft_jungle_log_vertical_slab",
+    "chipped_variants:minecraft_mangrove_log_slab",
+    "chipped_variants:minecraft_mangrove_log_stairs",
+    "chipped_variants:minecraft_mangrove_log_vertical_slab",
+    "chipped_variants:minecraft_oak_log_slab",
+    "chipped_variants:minecraft_oak_log_stairs",
+    "chipped_variants:minecraft_oak_log_vertical_slab",
+    "chipped_variants:minecraft_packed_ice_slab",
+    "chipped_variants:minecraft_packed_ice_stairs",
+    "chipped_variants:minecraft_packed_ice_vertical_slab",
+    "chipped_variants:minecraft_spruce_log_slab",
+    "chipped_variants:minecraft_spruce_log_stairs",
+    "chipped_variants:minecraft_spruce_log_vertical_slab"
+  ]
+}

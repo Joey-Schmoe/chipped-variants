@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:minecraft_magenta_stained_glass_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:magenta_stained_glass"
+  }
+}

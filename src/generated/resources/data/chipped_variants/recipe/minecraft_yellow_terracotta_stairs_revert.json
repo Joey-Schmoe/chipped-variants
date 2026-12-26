@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "chipped_variants:minecraft_yellow_terracotta_stairs"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:yellow_terracotta"
+  }
+}

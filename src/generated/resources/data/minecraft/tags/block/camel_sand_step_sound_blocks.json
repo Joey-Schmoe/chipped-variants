@@ -1,5 +1,8 @@
 {
   "values": [
+    "chipped_variants:minecraft_sand_slab",
+    "chipped_variants:minecraft_sand_stairs",
+    "chipped_variants:minecraft_sand_vertical_slab",
     "chipped_variants:chipped_ash_sand_slab",
     "chipped_variants:chipped_ash_sand_stairs",
     "chipped_variants:chipped_ash_sand_vertical_slab",

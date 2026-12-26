@@ -1,0 +1,16 @@
+{
+  "values": [
+    "chipped_variants:minecraft_diamond_block_slab",
+    "chipped_variants:minecraft_diamond_block_stairs",
+    "chipped_variants:minecraft_diamond_block_vertical_slab",
+    "chipped_variants:minecraft_emerald_block_slab",
+    "chipped_variants:minecraft_emerald_block_stairs",
+    "chipped_variants:minecraft_emerald_block_vertical_slab",
+    "chipped_variants:minecraft_gold_block_slab",
+    "chipped_variants:minecraft_gold_block_stairs",
+    "chipped_variants:minecraft_gold_block_vertical_slab",
+    "chipped_variants:minecraft_raw_gold_block_slab",
+    "chipped_variants:minecraft_raw_gold_block_stairs",
+    "chipped_variants:minecraft_raw_gold_block_vertical_slab"
+  ]
+}

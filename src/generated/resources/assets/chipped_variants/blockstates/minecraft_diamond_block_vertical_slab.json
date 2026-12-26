@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/minecraft_diamond_block_vertical_slab"
+    }
+  }
+}

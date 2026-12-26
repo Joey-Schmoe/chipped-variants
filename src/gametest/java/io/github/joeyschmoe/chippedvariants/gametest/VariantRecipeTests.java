@@ -32,6 +32,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.StonecutterRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -53,8 +54,14 @@ public class VariantRecipeTests {
             Block parent = ((VariantBlock) variant).parent();
             switch (v.shape()) {
                 case SLAB -> {
-                    checkCrafting(helper, problems, recipes, parent, variant, 6, "###");
-                    // This one is Quark's, not ours. It reads our slab recipes.
+                    if (parent == Blocks.SNOW_BLOCK) {
+                        // Three in a row must still make vanilla's snow layers.
+                        checkCrafting(helper, problems, recipes, parent, Blocks.SNOW, 6, "###");
+                        checkCrafting(helper, problems, recipes, parent, variant, 2, "#");
+                    } else {
+                        checkCrafting(helper, problems, recipes, parent, variant, 6, "###");
+                    }
+                    // This one is Quark's, except for snow. It reads our slab recipes.
                     checkCrafting(helper, problems, recipes, variant, parent, 1, "#", "#");
                 }
                 case STAIRS -> {
@@ -143,6 +150,12 @@ public class VariantRecipeTests {
             List<Set<Block>> groups = ourGroups.getOrDefault(shape, List.of());
             problems.check(groups.size() == chippedGroups.size(),
                     shape + " has " + groups.size() + " groups, Chipped has " + chippedGroups.size());
+            // Exactly one plain item: vanilla's or Quark's, or our variant of a vanilla block.
+            for (Set<Block> group : groups) {
+                List<Block> plain = group.stream().filter(b -> !(b instanceof VariantBlock v
+                        && BuiltInRegistries.BLOCK.getKey(v.parent()).getNamespace().equals("chipped"))).toList();
+                problems.check(plain.size() == 1, shape + " group with " + group.iterator().next() + " has plain items " + plain);
+            }
             Set<Block> covered = new HashSet<>();
             for (Set<Block> chippedGroup : chippedGroups) {
                 Set<Block> expected = new HashSet<>();

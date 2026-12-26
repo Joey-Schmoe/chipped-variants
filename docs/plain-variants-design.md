@@ -83,6 +83,22 @@ With rule A the code asks the parent, so patterned variants keep their behavior 
 
 **Another limit, found Dec 21 while building step 2:** a redstone variant does nothing at the **side** input of a comparator. There the game checks for the real redstone block by name (`SignalGetter.getControlInputSignal`), so fixing it needs a mixin. From code, other redstone uses go through calls we pass on.
 
+## Tags, drops and recipes (decided Dec 25)
+
+Plain variants should look and feel like **vanilla's** slabs, not like Chipped's blocks.
+
+**Tags.** Vanilla's own slabs have only slab and tool tags, so ours stay close to that.
+- **Copied from the full block, besides what patterned variants already get:** `crystal_sound_blocks`, `vibration_resonators` (amethyst), `guarded_by_piglins` and the item tag `piglin_loved` (gold, raw gold, gilded blackstone), `snaps_goat_horn` (overworld logs, packed ice), `snow_layer_cannot_survive_on` (ice, packed ice). Chipped's blocks have none of these, so nothing changes for patterned variants.
+- **Left out:** everything else. Above all the tags for what a block is made of: a slab in `minecraft:logs` could be crafted into 4 planks. The full list with reasons is `NOT_SHARED` in `VariantDataTests`. A magma slab doesn't heat Create's boilers, because that would be the full effect for half the material.
+- Checked against vanilla, NeoForge, Quark, Create and Chipped, not the pack's other mods.
+
+**Drops.** 32 of the 159 blocks don't simply drop themselves:
+- **21 give nothing without Silk Touch, and neither do their variants:** 17 kinds of glass, 3 of ice, and mushroom stem. Quark makes full glass drop shards; the variants don't (developer, Dec 25).
+- **11 drop something else** (bookshelf, clay, glowstone, sea lantern, melon, snow block, deepslate, gravel, gilded blackstone, brown and red mushroom block). Their variants drop themselves, as vanilla's stone slab does although stone drops cobblestone.
+- Patterned glass and ice keep dropping themselves: they're live.
+
+**Snow slabs have their own recipe,** the only clash among our crafting recipes: three snow blocks in a row make vanilla's snow layers. So 1 snow block → 2 slabs, and 2 slabs → 1 block. The second one is ours because Quark's "Slabs To Blocks" only knows slabs made from three in a row.
+
 ## Plan
 
 | # | Step | Check |
@@ -94,34 +110,36 @@ With rule A the code asks the parent, so patterned variants keep their behavior 
 | 5 | In game | Logs and stems (bark and wood), mushrooms, glass, ice, magma, mud, glazed terracotta; connections to plain and patterned neighbors; Distant Horizons |
 | 6 | Release, together with the tidy keys | `releasing.md`: the expected block and loot counts change to 17,245 |
 
-## Progress (Dec 23, 2026)
+## Progress (Dec 26, 2026)
 
-Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21). The version there is `1.1.0`, so test builds can't be mistaken for the released 1.0.1 jar. The branch is on GitHub since Dec 23; step 2 is only on the developer's PC until it's committed.
+Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21). The version there is `1.1.0`, so test builds can't be mistaken for the released 1.0.1 jar. Steps 2 and 3 are committed on the developer's PC but not pushed: GitHub's tests only pass from step 4 on.
 
 **Step 1: done, committed (`236144cb8`).** All 33 tests pass, with and without Create. Six planted bugs, one per run, were all caught by the new tests `patternInsides` and `patternCutGrain`. Not checked: what's drawn on screen (step 5).
 
-**Step 2: built and tested (Dec 23), not committed.** Never tried in game.
+**Step 2: done, committed (`8207f3496`).** Never tried in game.
 - Code: `variant/ParentBehavior.java` (new) and the same block of methods in the three variant block classes. Waterlogged variants don't burn, like vanilla's.
 - Tests: `BehaviorTests.java` (new). `behavesLikeFullBlock` does the same things to a full block and its variants and compares. `behaviorOfAll` asks every variant, and checks that variants of Chipped's blocks still do nothing special.
 - **Result in a copy with ten plain blocks added** (magma, soul sand, redstone block, white wool, oak log, hay, bookshelf, crimson stem, red stained glass, amethyst): both tests pass. Eight other tests fail there, because the ten have no generated files, aren't in `released_ids.txt`, and add two logs to a fixed count.
 - **Planted bugs, 12 of 12 caught, one per run:** no damage, also for stairs only; bubbles the wrong way; no bubbles after placing, and none when water arrives; no power; waterlogged variants burn; vertical slabs never burn; mobs ignore magma; no chime; no beacon color; patterned magma hurts.
 - **The test itself had one mistake,** fixed on Dec 23: Chipped's 13 patterned soul sands set a timer that then does nothing, and the test wanted our variants to do the same.
-- **On the real project `behavesLikeFullBlock` must fail until step 3,** because the plain blocks don't exist there yet. So commit step 2 together with step 3, or GitHub's tests fail too.
+- On the real blocks both tests pass since step 3.
 
-**Next: step 3.** Known work for steps 3 and 4, from reading the code on Dec 23:
-- **Smooth stone gets stairs only,** and several places assume that every parent has all three shapes:
-  - `DiscoveryProvider`: `SHAPES` is written for every parent, and the report counts "parents x 3";
-  - `VariantDataTests.registration` expects three IDs per parent;
-  - `VariantRecipeTests.workbenchGroups` looks up all three shapes of every parent, and must fall back to the vanilla slab;
-  - `CreateTests` divides the number of variants by 3, which only works by rounding.
-- `PatternTests.patternProperties` counts 83 logs with bark. With the 10 plain logs and stems it's 93.
-- **Tags need decisions.** Plain blocks are in tags that Chipped's aren't. The test `tags` will list them, to be copied or added to `NOT_SHARED`. Seen so far: `minecraft:crystal_sound_blocks` and `minecraft:vibration_resonators` (amethyst), `c:dyed` and `c:glass_blocks` (wool, glass), `c:bookshelves`, `c:storage_blocks` and the animal food tags (hay). There will be more, for logs among others.
-- `released_ids.txt` gets the 475 new lines in step 4, because its test fails without them. They become permanent when 1.1.0 goes live, not before.
-- `VariantBlock`'s comment says parents are always Chipped's.
-- In game (step 5), also look at **netherrack and mud stairs.** Vanilla picks one of several random models for some blocks, and our model asks again for each direction of the cut faces, so these can be turned differently from the outside. From code; probably invisible on such textures.
+**Step 3: done, committed (`997dbd5ae`).** `variants.json` got 159 lines, and none was removed or changed. The plain block comes first in its family, also in the creative tab. Which plain shapes exist already is decided in one place, `discovery/PlainShapes.java`; the workbench recipes use it too.
+
+**Step 4: built and tested (Dec 26).**
+- **Generated files:** 2,943 new. Only existing lists got longer (tags, names, workbench groups and the like); no existing name, recipe or drop changed.
+- **All 35 tests pass,** with and without Create. 17,245 blocks and loot tables. Every workbench group has exactly one plain item per shape. The jar builds.
+- **The tests found two things that reading files had missed:** the snow recipe clash, and Quark's glass shards.
+- **Planted bugs, 14 of 14 caught,** in two runs (`tools/planted-bugs.mjs`). One was missed at first because another bug in the same run cancelled it out; it moved to the other run.
+- The 475 lines in `released_ids.txt` become permanent when 1.1.0 goes live, not before.
+- Three names appear twice: Chipped has a patterned obsidian called "Crying Obsidian", like vanilla's block, so their variants share names too. The full blocks do as well; left alone.
+
+**Next: step 5, in game.** Besides the list in the plan:
+- **Netherrack and mud stairs.** Vanilla picks one of several random models for some blocks, and our model asks again for each direction of the cut faces, so these can be turned differently from the outside. From code; probably invisible on such textures.
+- Snow slab recipes, mining glass and ice slabs with and without Silk Touch, piglins near gold.
 
 **Practical notes:**
-- One test run takes about 3 minutes and 5 GB of memory. On Dec 23 it ran beside an open Minecraft, one at a time, with 14 GB free. Never two Gradle builds in the same folder.
+- One test run takes about 3 minutes and 5 GB of memory, and 4 minutes more whenever a generated file changed: Gradle then copies all of them again. It runs beside an open Minecraft, one at a time, with 10 GB free. Never two Gradle builds in the same folder.
 - Copy the project with `git clone --local -c core.longpaths=true`. Without that setting some recipe file names are too long and the copy is left empty. Check `git status` in the copy before using it.
-- The copy `c1` (`%TEMP%\claude\s\601949605206\scratchpad`) is set up for the behavior tests, and `%TEMP%\claude\s\692037369959\scratchpad\behavior-bugs.sh` refreshes it and plants the bugs. `c1` still contains the last bug (`patterned-magma-hurts`); running the script with `none` cleans it. Both folders are temporary and may be gone.
+- `tools/planted-bugs.mjs` makes such a copy itself and plants the bugs for steps 3 and 4. Step 2's twelve bugs were planted with an older script that isn't in the project; two of them are in the new one.
 - After a version change, the next build copies all generated files again and takes a few minutes.

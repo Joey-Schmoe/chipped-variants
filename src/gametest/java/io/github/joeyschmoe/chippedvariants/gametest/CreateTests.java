@@ -11,6 +11,7 @@ import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.ModList;
@@ -31,6 +32,7 @@ public class CreateTests {
         }
         Problems problems = new Problems();
         BlockPos pos = helper.absolutePos(BlockPos.ZERO);
+        ItemStack silkTouch = VariantDataTests.silkTouch(helper);
         int doubles = 0;
         for (Registered v : VariantRegistry.variants()) {
             for (BlockState state : v.block().get().getStateDefinition().getPossibleStates()) {
@@ -39,7 +41,8 @@ public class CreateTests {
                 if (text.contains("waterlogged=true") || text.contains("pattern_axis=x") || text.contains("pattern_axis=z")
                         || text.contains("bark=true") || (text.contains("pattern_facing=") && !text.contains("pattern_facing=north"))
                         || (text.contains("shape=") && state != v.block().get().defaultBlockState())) continue;
-                List<String> drops = Block.getDrops(state, helper.getLevel(), pos, null).stream().map(Object::toString).toList();
+                // With Silk Touch, because plain glass and ice give nothing back without it.
+                List<String> drops = Block.getDrops(state, helper.getLevel(), pos, null, null, silkTouch).stream().map(Object::toString).toList();
                 List<String> cost = Schematics.costOf(state);
                 if (text.contains("type=double")) {
                     doubles++;

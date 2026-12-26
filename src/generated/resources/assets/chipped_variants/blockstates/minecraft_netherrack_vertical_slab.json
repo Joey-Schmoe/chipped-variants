@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/minecraft_netherrack_vertical_slab"
+    }
+  }
+}

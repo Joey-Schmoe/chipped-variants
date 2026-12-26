@@ -44,7 +44,15 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
      *  - dampens_vibrations (wool): sculk sensors don't notice footsteps on it. Vanilla's carpets do this too;
      *  - soul_speed_blocks (soul sand): the Soul Speed enchantment works on it;
      *  - camel_sand_step_sound_blocks (sand): how camels sound walking on it.
-     * Left out on purpose: minecraft:ice (ice-specific mob and melting rules) and
+     * And the ones only plain vanilla parents have:
+     *  - crystal_sound_blocks and vibration_resonators (amethyst): it chimes when walked on, and passes on
+     *    what a sculk sensor beside it hears;
+     *  - guarded_by_piglins (gold): piglins get angry when it's mined;
+     *  - snaps_goat_horn (logs, packed ice): a goat that rams it loses a horn;
+     *  - snow_layer_cannot_survive_on (ice): no snow layers on top.
+     * Left out on purpose: tags that say what a block is made of, such as minecraft:logs or c:storage_blocks
+     * (recipes would count a slab as a whole block: 4 planks from half a log). The whole list, with reasons,
+     * is NOT_SHARED in VariantDataTests. Also minecraft:ice (ice-specific mob and melting rules) and
      * minecraft:wool (it would also make thin slabs stop vibrations like a full block of wool),
      * minecraft:sand (recipes would count a slab as a whole block of sand), soul_fire_base_blocks (fire
      * would float above a bottom slab) and wither_summon_base_blocks (half the soul sand for a wither).
@@ -55,7 +63,9 @@ public class VariantBlockTagsProvider extends BlockTagsProvider {
             BlockTags.NEEDS_STONE_TOOL, BlockTags.NEEDS_IRON_TOOL, BlockTags.NEEDS_DIAMOND_TOOL,
             BlockTags.SWORD_EFFICIENT,
             BlockTags.DRAGON_IMMUNE, BlockTags.INFINIBURN_OVERWORLD, BlockTags.IMPERMEABLE,
-            BlockTags.DAMPENS_VIBRATIONS, BlockTags.SOUL_SPEED_BLOCKS, BlockTags.CAMEL_SAND_STEP_SOUND_BLOCKS);
+            BlockTags.DAMPENS_VIBRATIONS, BlockTags.SOUL_SPEED_BLOCKS, BlockTags.CAMEL_SAND_STEP_SOUND_BLOCKS,
+            BlockTags.CRYSTAL_SOUND_BLOCKS, BlockTags.VIBRATION_RESONATORS, BlockTags.GUARDED_BY_PIGLINS,
+            BlockTags.SNAPS_GOAT_HORN, BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON);
 
     /** Quark's tag for every vertical slab. Its quark:vertical_slabs tag includes this one. */
     static final TagKey<Block> VERTICAL_SLABS = BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", "vertical_slab"));

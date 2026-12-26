@@ -1,5 +1,11 @@
 {
   "values": [
+    "chipped_variants:minecraft_magma_block_slab",
+    "chipped_variants:minecraft_magma_block_stairs",
+    "chipped_variants:minecraft_magma_block_vertical_slab",
+    "chipped_variants:minecraft_netherrack_slab",
+    "chipped_variants:minecraft_netherrack_stairs",
+    "chipped_variants:minecraft_netherrack_vertical_slab",
     "chipped_variants:chipped_angry_netherrack_slab",
     "chipped_variants:chipped_angry_netherrack_stairs",
     "chipped_variants:chipped_angry_netherrack_vertical_slab",

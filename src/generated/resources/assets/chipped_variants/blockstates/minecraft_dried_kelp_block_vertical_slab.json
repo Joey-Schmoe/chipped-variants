@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/minecraft_dried_kelp_block_vertical_slab"
+    }
+  }
+}

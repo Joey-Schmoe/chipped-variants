@@ -1,0 +1,28 @@
+{
+  "values": [
+    "chipped_variants:minecraft_iron_block_slab",
+    "chipped_variants:minecraft_iron_block_stairs",
+    "chipped_variants:minecraft_iron_block_vertical_slab",
+    "chipped_variants:minecraft_lapis_block_slab",
+    "chipped_variants:minecraft_lapis_block_stairs",
+    "chipped_variants:minecraft_lapis_block_vertical_slab",
+    "chipped_variants:minecraft_raw_copper_block_slab",
+    "chipped_variants:minecraft_raw_copper_block_stairs",
+    "chipped_variants:minecraft_raw_copper_block_vertical_slab",
+    "chipped_variants:minecraft_raw_iron_block_slab",
+    "chipped_variants:minecraft_raw_iron_block_stairs",
+    "chipped_variants:minecraft_raw_iron_block_vertical_slab",
+    "chipped_variants:minecraft_waxed_copper_block_slab",
+    "chipped_variants:minecraft_waxed_copper_block_stairs",
+    "chipped_variants:minecraft_waxed_copper_block_vertical_slab",
+    "chipped_variants:minecraft_waxed_exposed_copper_slab",
+    "chipped_variants:minecraft_waxed_exposed_copper_stairs",
+    "chipped_variants:minecraft_waxed_exposed_copper_vertical_slab",
+    "chipped_variants:minecraft_waxed_oxidized_copper_slab",
+    "chipped_variants:minecraft_waxed_oxidized_copper_stairs",
+    "chipped_variants:minecraft_waxed_oxidized_copper_vertical_slab",
+    "chipped_variants:minecraft_waxed_weathered_copper_slab",
+    "chipped_variants:minecraft_waxed_weathered_copper_stairs",
+    "chipped_variants:minecraft_waxed_weathered_copper_vertical_slab"
+  ]
+}

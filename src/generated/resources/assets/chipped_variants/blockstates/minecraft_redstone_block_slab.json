@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "chipped_variants:block/minecraft_redstone_block_slab"
+    }
+  }
+}

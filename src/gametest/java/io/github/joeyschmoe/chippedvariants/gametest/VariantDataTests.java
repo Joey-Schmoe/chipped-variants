@@ -15,6 +15,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
@@ -25,6 +26,7 @@ import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -37,6 +39,7 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -80,7 +83,41 @@ public class VariantDataTests {
             "minecraft:nether_carver_replaceables", "minecraft:overworld_carver_replaceables",
             "minecraft:sculk_replaceable", "minecraft:sculk_replaceable_world_gen", "quark:fallen_log_can_spawn_on",
             // Endermen pick up blocks, bookshelves help enchanting tables, and nether trees finish a tutorial step.
-            "minecraft:enderman_holdable", "minecraft:enchantment_power_provider", "minecraft:completes_find_tree_tutorial");
+            "minecraft:enderman_holdable", "minecraft:enchantment_power_provider", "minecraft:completes_find_tree_tutorial",
+
+            // The rest only concerns plain vanilla parents (decided Dec 25, 2026).
+            // What they're made of. Recipes would count a slab as a whole block: 4 planks from half a log.
+            "minecraft:logs", "minecraft:logs_that_burn", "minecraft:oak_logs", "minecraft:spruce_logs", "minecraft:birch_logs",
+            "minecraft:jungle_logs", "minecraft:acacia_logs", "minecraft:dark_oak_logs", "minecraft:mangrove_logs",
+            "minecraft:cherry_logs", "minecraft:crimson_stems", "minecraft:warped_stems", "c:stripped_logs",
+            "minecraft:terracotta", "minecraft:smelts_to_glass", "quark:stone_tool_materials", "create:stone_types/deepslate",
+            "c:storage_blocks", "c:glass_blocks", "c:dyed", "c:concretes", "c:glazed_terracottas", "c:obsidians", "c:sands",
+            "c:gravels", "c:netherracks", "c:end_stones", "c:stones", "c:ores", "c:ore_rates", "c:ore_bearing_ground",
+            "c:pumpkins", "c:crops", "c:bookshelves",
+            // Hay: a full meal for half the hay.
+            "c:animal_foods", "minecraft:horse_food", "minecraft:llama_food", "minecraft:llama_tempt_items",
+            // A whole block's effect for half the material: beacons, heating Create's boilers, hatching sniffer eggs.
+            "minecraft:beacon_base_blocks", "create:passive_boiler_heaters", "minecraft:sniffer_egg_hatch_boost",
+            // Where mobs spawn in nature.
+            "minecraft:armadillo_spawnable_on", "minecraft:axolotls_spawnable_on", "minecraft:foxes_spawnable_on",
+            "minecraft:frogs_spawnable_on", "minecraft:goats_spawnable_on", "minecraft:parrots_spawnable_on",
+            "minecraft:polar_bears_spawnable_on_alternate", "minecraft:rabbits_spawnable_on", "minecraft:wolves_spawnable_on",
+            "quark:crab_spawnable", "quark:foxhound_spawnable", "quark:wraith_spawnable",
+            // Plants and snow that would float above a bottom slab, or belong to natural trees and caves.
+            "minecraft:small_dripleaf_placeable", "minecraft:snow_layer_can_survive_on",
+            "minecraft:mangrove_logs_can_grow_through", "minecraft:mangrove_roots_can_grow_through",
+            "quark:glow_shroom_grow_block", "quark:glow_shroom_may_place_on", "create:tree_attachments",
+            // Natural terrain.
+            "minecraft:ancient_city_replaceable", "minecraft:badlands_terracotta", "minecraft:base_stone_nether",
+            "minecraft:base_stone_overworld", "minecraft:deepslate_ore_replaceables", "minecraft:dripstone_replaceable_blocks",
+            "minecraft:geode_invalid_blocks", "minecraft:lava_pool_stone_cannot_replace", "minecraft:overworld_natural_logs",
+            "minecraft:trail_ruins_replaceable", "quark:underground_biome_replaceable", "minecraft:sniffer_diggable_block",
+            "minecraft:convertable_to_mud");
+
+    /** Also covers the finer tags below one that's left out: c:dyed/black belongs to c:dyed. */
+    private static boolean isLeftOut(String tag) {
+        return NOT_SHARED.contains(tag) || (tag.startsWith("c:") && NOT_SHARED.contains(tag.replaceFirst("/.*", "")));
+    }
 
     /** Tags that say what shape a block is. Parents aren't in these. */
     private static final Set<String> SHAPE_TAGS = Set.of(
@@ -97,27 +134,58 @@ public class VariantDataTests {
         return BlockTags.create(ResourceLocation.fromNamespaceAndPath("quark", name));
     }
 
-    /** One item of itself, or two from a double slab. */
+    /**
+     * One item of itself, or two from a double slab. If the plain vanilla block never drops anything
+     * without Silk Touch (glass, ice), its variants don't either, not even Quark's glass shards.
+     * Chipped's glass and ice always drop.
+     */
     @GameTest(template = "empty")
     public static void drops(GameTestHelper helper) {
         Problems problems = new Problems();
+        ItemStack silkTouch = silkTouch(helper);
+        Map<Block, Boolean> dropsNothing = new HashMap<>();
         for (Registered v : VariantRegistry.variants()) {
+            boolean onlySilkTouch = !v.entry().parent().getNamespace().equals("chipped") && dropsNothing.computeIfAbsent(parentOf(v),
+                    // Mushroom blocks drop nothing most of the time, so once isn't enough. Quark's glass shards
+                    // don't count: in vanilla, glass drops nothing.
+                    parent -> IntStream.range(0, 200).allMatch(i -> dropsOf(helper, parent.defaultBlockState(), ItemStack.EMPTY).stream()
+                            .allMatch(drop -> BuiltInRegistries.ITEM.getKey(drop.getItem()).getNamespace().equals("quark"))));
             BlockState state = v.block().get().defaultBlockState();
-            checkDrop(helper, problems, v, state, 1);
-            switch (v.shape()) {
-                case SLAB -> checkDrop(helper, problems, v, state.setValue(SlabBlock.TYPE, SlabType.DOUBLE), 2);
-                case VERTICAL_SLAB -> checkDrop(helper, problems, v,
-                        state.setValue(VerticalSlabBlock.TYPE, VerticalSlabType.DOUBLE), 2);
-                case STAIRS -> {}
-            }
+            BlockState twice = switch (v.shape()) {
+                case SLAB -> state.setValue(SlabBlock.TYPE, SlabType.DOUBLE);
+                case VERTICAL_SLAB -> state.setValue(VerticalSlabBlock.TYPE, VerticalSlabType.DOUBLE);
+                case STAIRS -> null;
+            };
+            checkDrop(helper, problems, v, state, ItemStack.EMPTY, onlySilkTouch ? 0 : 1);
+            checkDrop(helper, problems, v, state, silkTouch, 1);
+            if (twice == null) continue;
+            checkDrop(helper, problems, v, twice, ItemStack.EMPTY, onlySilkTouch ? 0 : 2);
+            checkDrop(helper, problems, v, twice, silkTouch, 2);
         }
+        // 17 kinds of glass, 3 of ice, and mushroom stem.
+        long silkTouchOnly = dropsNothing.values().stream().filter(nothing -> nothing).count();
+        problems.check(dropsNothing.size() == 159 && silkTouchOnly == 21, "Test setup: " + silkTouchOnly + " of " + dropsNothing.size()
+                + " plain blocks need Silk Touch, not 21 of 159");
         problems.finish(helper);
     }
 
-    private static void checkDrop(GameTestHelper helper, Problems problems, Registered v, BlockState state, int count) {
-        List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null);
-        boolean ok = drops.size() == 1 && drops.getFirst().is(v.item().get()) && drops.getFirst().getCount() == count;
-        problems.check(ok, state + " drops " + drops);
+    /** A tool with Silk Touch. */
+    static ItemStack silkTouch(GameTestHelper helper) {
+        ItemStack tool = new ItemStack(Items.DIAMOND_PICKAXE);
+        tool.enchant(helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SILK_TOUCH), 1);
+        return tool;
+    }
+
+    private static List<ItemStack> dropsOf(GameTestHelper helper, BlockState state, ItemStack tool) {
+        return Block.getDrops(state, helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null, null, tool);
+    }
+
+    /** Expects this many of the variant itself. */
+    private static void checkDrop(GameTestHelper helper, Problems problems, Registered v, BlockState state, ItemStack tool, int count) {
+        List<ItemStack> drops = dropsOf(helper, state, tool);
+        boolean ok = count == 0 ? drops.isEmpty()
+                : drops.size() == 1 && drops.getFirst().is(v.item().get()) && drops.getFirst().getCount() == count;
+        problems.check(ok, state + " mined with " + tool + " drops " + drops + ", not " + count);
     }
 
     @GameTest(template = "empty")
@@ -146,7 +214,7 @@ public class VariantDataTests {
         Set<String> actual = variantTags.map(ResourceLocation::toString).filter(tag -> !tag.startsWith("sable:"))
                 .filter(tag -> !SHAPE_TAGS.contains(tag) && !tag.equals("chipped_variants:wool")).collect(Collectors.toCollection(TreeSet::new));
         Set<String> expected = parentTags.map(ResourceLocation::toString).filter(tag -> !tag.startsWith("sable:"))
-                .filter(tag -> !NOT_SHARED.contains(tag) && !tag.startsWith("chipped:")) // Chipped's lists of its own families
+                .filter(tag -> !isLeftOut(tag) && !tag.startsWith("chipped:")) // Chipped's lists of its own families
                 .filter(tag -> !tag.startsWith("create:runtime_generated/")) // made by Create for its own recipes, one per kind of log
                 .collect(Collectors.toCollection(TreeSet::new));
         problems.check(actual.equals(expected), name + " has tags " + actual + ", its parent " + expected);
