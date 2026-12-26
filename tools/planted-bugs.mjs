@@ -122,6 +122,31 @@ const RUNS = [
             () => replace(JAVA + 'tidy/PlainForms.java', 'plainForms.keySet().removeAll(unclear);', ''),
             { plainformsunclear: 'has one clear plain form' }],
     ],
+    [
+        ['Tidying empties barrels and removes names',
+            () => replace(JAVA + 'tidy/Tidy.java', ' && stack.isComponentsPatchEmpty()', ''),
+            { tidyeverything: 'extra data', tidyrefused: 'chest, renamed' }],
+        ['Tidying works while Chipped\'s workbench is open',
+            () => replace(JAVA + 'tidy/TidyNetwork.java', '&& !(player.containerMenu instanceof WorkbenchMenu)', ''),
+            { tidyrefused: 'workbench open' }],
+        ['Tidying reaches armor and offhand',
+            () => replace(JAVA + 'tidy/Tidy.java', 'slot >= Inventory.INVENTORY_SIZE) continue;', 'slot > Inventory.SLOT_OFFHAND) continue;'),
+            { tidyrefused: 'wrong slot 40' }],
+        ['Tidying a chest stack converts only part of it',
+            () => replace(JAVA + 'tidy/TidyNetwork.java', 'WorkbenchNetwork.moveToInventory(player, message.slot()))', 'WorkbenchNetwork.moveToInventory(player, message.slot()).stream().limit(1).toList())'),
+            { tidystack: 'arrives in two stacks' }],
+    ],
+    [
+        ['Joining stacks loses what doesn\'t fit',
+            () => replace(JAVA + 'tidy/Tidy.java', 'stack.shrink(moved);', 'stack.setCount(0);'),
+            { tidyeverything: 'two patterns, over 64', tidyrandom: 'items before' }],
+        ['Tidying makes stacks that are too big',
+            () => replace(JAVA + 'tidy/Tidy.java', '\n                && stack.getCount() <= new ItemStack(plain).getMaxStackSize()', ''),
+            { tidyrefused: 'plain form with smaller stacks' }],
+        ['The workbench opens with the smaller part of a chest stack',
+            () => replace(JAVA + 'workbench/WorkbenchNetwork.java', '-gained[i]', 'gained[i]'),
+            { hotkey: 'arrives in two stacks' }],
+    ],
 ];
 
 const git = (folder, ...args) => execFileSync('git', ['-C', folder, ...args], { encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] });

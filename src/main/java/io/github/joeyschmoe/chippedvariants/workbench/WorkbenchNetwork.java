@@ -1,6 +1,8 @@
 package io.github.joeyschmoe.chippedvariants.workbench;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import earth.terrarium.chipped.common.menus.WorkbenchMenu;
 import earth.terrarium.chipped.common.menus.WorkbenchMenuProvider;
@@ -95,7 +97,9 @@ public final class WorkbenchNetwork {
         int slot = message.slot();
         if (!message.inInventory()) {
             if (player.containerMenu.containerId != message.containerId()) return;
-            slot = moveToInventory(player, slot);
+            List<Integer> landed = moveToInventory(player, slot);
+            if (landed.isEmpty()) return;
+            slot = landed.getFirst();
         }
         // Main inventory and hotbar only. Chipped's workbench doesn't show armor or the offhand.
         if (slot < 0 || slot >= Inventory.INVENTORY_SIZE) return;
@@ -116,32 +120,27 @@ public final class WorkbenchNetwork {
     }
 
     /**
-     * Brings a stack from the open container into the inventory and returns the slot it landed
-     * in, or -1. It performs a normal shift-click, so the container's own rules apply.
+     * Brings a stack from the open container into the inventory and returns the slots it landed in,
+     * the one that received the most first. Empty if nothing moved. It performs a normal
+     * shift-click, so the container's own rules apply.
      */
-    private static int moveToInventory(Player player, int menuSlot) {
+    public static List<Integer> moveToInventory(Player player, int menuSlot) {
         AbstractContainerMenu menu = player.containerMenu;
-        if (menuSlot < 0 || menuSlot >= menu.slots.size() || !menu.stillValid(player)) return -1;
+        if (menuSlot < 0 || menuSlot >= menu.slots.size() || !menu.stillValid(player)) return List.of();
         Slot slot = menu.getSlot(menuSlot);
         ItemStack stack = slot.getItem().copy();
         // mayPlace is false for output slots. Shift-clicking those would craft as much as possible.
-        if (!isSupported(player.level(), stack) || !slot.mayPickup(player) || !slot.mayPlace(stack)) return -1;
+        if (!isSupported(player.level(), stack) || !slot.mayPickup(player) || !slot.mayPlace(stack)) return List.of();
 
         Inventory inventory = player.getInventory();
         int[] before = new int[Inventory.INVENTORY_SIZE];
         for (int i = 0; i < before.length; i++) before[i] = count(inventory.getItem(i), stack);
         menu.clicked(menuSlot, 0, ClickType.QUICK_MOVE, player);
 
-        int landed = -1;
-        int most = 0;
-        for (int i = 0; i < before.length; i++) {
-            int gained = count(inventory.getItem(i), stack) - before[i];
-            if (gained > most) {
-                most = gained;
-                landed = i;
-            }
-        }
-        return landed;
+        int[] gained = new int[before.length];
+        for (int i = 0; i < before.length; i++) gained[i] = count(inventory.getItem(i), stack) - before[i];
+        return IntStream.range(0, gained.length).filter(i -> gained[i] > 0).boxed()
+                .sorted(Comparator.comparingInt((Integer i) -> -gained[i])).toList();
     }
 
     private static int count(ItemStack stack, ItemStack wanted) {

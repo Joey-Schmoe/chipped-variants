@@ -1,6 +1,6 @@
 # Design: the tidy keys (convert back to plain)
 
-Written Dec 21, 2026. **Status: being built on the branch `tidy-keys`, which starts from `plain-variants`; step 1 is built (section 8).** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
+Written Dec 21, 2026. **Status: being built on the branch `tidy-keys`, which starts from `plain-variants`; steps 1 and 2 are built (section 8).** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
 
 "From code" means read in the source or the compiled jar at the pack's versions, not tried in game.
 
@@ -117,3 +117,10 @@ Small: two or three new classes, two keys, one message. No mixins, no Create cod
 **Step 1: built (Dec 26, 2026).** `tidy/PlainForms`, not connected to any key yet. Tests in `TidyTests`:
 - `plainForms` compares all 23,730 patterned items in the workbench with their base block in `variants.json` and what that block is crafted into, or with Chipped's own groups for doors, carpets and the like. Every one has exactly one plain form, of the same shape.
 - `plainFormsUnclear` uses made-up groups, because Chipped has no item with two different plain forms.
+
+**Step 2: built (Dec 26, 2026).** `tidy/Tidy` converts and joins stacks, `tidy/TidyNetwork` has the two messages. No key sends them yet, and their texts get their names in step 3. Details that weren't in the design:
+- **From a chest,** a stack is only moved if it can be converted. If it arrives in several stacks, all of them are converted, also the part that was already in your inventory.
+- **Converted stacks join plain ones in any slot,** so the held stack can move out of your hand. Try in game whether that's annoying.
+- Every message about a menu that isn't open anymore is refused, also for your own inventory.
+- Tests in `TidyInventoryTests`: 42 cases that say exactly what must be in every slot afterwards, and 500 random inventories. The simulated player moved to `Scene`, shared with `HotkeyTests`.
+- `moveToInventory`, which the live V key uses, now returns all slots a stack arrived in. V still uses the one that received the most; that has its own test case now.

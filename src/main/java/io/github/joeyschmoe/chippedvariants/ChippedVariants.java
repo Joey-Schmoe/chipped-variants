@@ -7,6 +7,7 @@ import com.mojang.logging.LogUtils;
 import io.github.joeyschmoe.chippedvariants.compat.CreateCompat;
 import io.github.joeyschmoe.chippedvariants.datagen.DataGenerators;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
+import io.github.joeyschmoe.chippedvariants.tidy.TidyNetwork;
 import io.github.joeyschmoe.chippedvariants.workbench.WorkbenchNetwork;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -32,6 +33,8 @@ public class ChippedVariants {
 
         // The messages behind the hotkey that opens Chipped's workbench.
         modEventBus.addListener(WorkbenchNetwork::register);
+        // The messages behind the tidy keys, which turn patterned items back into plain ones.
+        modEventBus.addListener(TidyNetwork::register);
 
         // Schematic costs, only if Create is installed. CreateCompat can't even be loaded without it.
         modEventBus.addListener((FMLCommonSetupEvent event) -> {
