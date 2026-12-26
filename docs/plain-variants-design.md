@@ -134,9 +134,11 @@ Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21)
 - The 475 lines in `released_ids.txt` become permanent when 1.1.0 goes live, not before.
 - Three names appear twice: Chipped has a patterned obsidian called "Crying Obsidian", like vanilla's block, so their variants share names too. The full blocks do as well; left alone.
 
-**Next: step 5, in game.** Besides the list in the plan:
-- **Netherrack and mud stairs.** Vanilla picks one of several random models for some blocks, and our model asks again for each direction of the cut faces, so these can be turned differently from the outside. From code; probably invisible on such textures.
-- Snow slab recipes, mining glass and ice slabs with and without Silk Touch, piglins near gold.
+**Step 5: tried in game by the developer (Dec 26).** Good: logs, mushrooms, connections, Distant Horizons, magma, drops, snow recipes, hotkey. Two findings:
+- **Glass:** the part of a face that a slab covers stayed visible through the glass, for patterned glass too. Fixed (`how-it-works.md`, section 3), and confirmed by `TempGlassCheck` and by the developer in game.
+- **Glazed terracotta stairs** can't be turned separately from their pattern. Being discussed.
+
+Netherrack and mud stairs look normal too. Not reported on: piglins near gold variants.
 
 **Practical notes:**
 - One test run takes about 3 minutes and 5 GB of memory, and 4 minutes more whenever a generated file changed: Gradle then copies all of them again. It runs beside an open Minecraft, one at a time, with 10 GB free. Never two Gradle builds in the same folder.

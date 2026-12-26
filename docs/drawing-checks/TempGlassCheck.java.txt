@@ -1,0 +1,169 @@
+package io.github.joeyschmoe.chippedvariants.client.model;
+
+import java.util.*;
+import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
+import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.lighting.LevelLightEngine;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.model.data.ModelData;
+
+/**
+ * TEMPORARY. Puts two blocks of the same glass or ice side by side, in every pair of shapes, and looks at each
+ * quarter of the border between them. It must be drawn exactly once where one block has glass and the other
+ * doesn't, and not at all where both have glass or neither. It doesn't matter which block's model draws it.
+ */
+@EventBusSubscriber(modid = ChippedVariants.MOD_ID, value = Dist.CLIENT)
+public final class TempGlassCheck {
+    private static boolean done;
+    private static int checks, wrong, drawn, parents;
+    private static final Map<String, String> EXAMPLE = new TreeMap<>();
+
+    private record World(Map<BlockPos, BlockState> blocks) implements BlockAndTintGetter {
+        public float getShade(Direction d, boolean s) { return 1; }
+        public LevelLightEngine getLightEngine() { return null; }
+        public int getBlockTint(BlockPos p, ColorResolver c) { return -1; }
+        public BlockEntity getBlockEntity(BlockPos p) { return null; }
+        public BlockState getBlockState(BlockPos p) { return blocks.getOrDefault(p, Blocks.AIR.defaultBlockState()); }
+        public FluidState getFluidState(BlockPos p) { return getBlockState(p).getFluidState(); }
+        public int getHeight() { return 256; }
+        public int getMinBuildHeight() { return -64; }
+    }
+
+    @SubscribeEvent
+    static void tick(ClientTickEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (done || mc.screen == null || mc.getOverlay() != null) return;
+        done = true;
+        try {
+            run();
+            EXAMPLE.forEach((k, e) -> System.out.println("GLASSCHECK WRONG " + k + ", e.g. " + e));
+            System.out.println("GLASSCHECK " + parents + " parents, " + checks + " quarters, " + drawn + " should be drawn, " + wrong + " wrong");
+        } catch (Throwable t) {
+            System.out.println("GLASSCHECK crashed: " + t);
+            t.printStackTrace();
+        }
+        System.out.println("GLASSCHECK finished");
+        mc.stop();
+    }
+
+    private static void run() {
+        Map<Block, List<BlockState>> shapes = new LinkedHashMap<>();
+        for (VariantRegistry.Registered v : VariantRegistry.variants()) {
+            Block block = v.block().get(), parent = ((VariantBlock) block).parent();
+            BlockState full = parent.defaultBlockState();
+            if (!full.skipRendering(full, Direction.UP)) continue;
+            List<BlockState> states = shapes.computeIfAbsent(parent, p -> new ArrayList<>(List.of(full)));
+            // One state per shape: water and the pattern's direction don't matter here.
+            Set<List<Boolean>> seen = new HashSet<>();
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                if (!state.getValue(BlockStateProperties.WATERLOGGED) && seen.add(filled(state))) states.add(state);
+            }
+        }
+        parents = shapes.size();
+        shapes.forEach((parent, states) -> {
+            for (BlockState a : states) for (BlockState b : states) {
+                for (Direction side : List.of(Direction.EAST, Direction.UP, Direction.SOUTH)) check(parent, a, b, side);
+            }
+        });
+    }
+
+    private static void check(Block parent, BlockState a, BlockState b, Direction side) {
+        BlockPos posB = BlockPos.ZERO.relative(side);
+        World world = new World(Map.of(BlockPos.ZERO, a, posB, b));
+        List<BakedQuad> quadsA = quads(world, BlockPos.ZERO, a), quadsB = quads(world, posB, b);
+        for (int quarter = 0; quarter < 4; quarter++) {
+            // Not the middle of the quarter: some models have an edge there.
+            double p = (quarter & 1) * 0.5 + 0.2, q = (quarter >> 1) * 0.5 + 0.3;
+            boolean inA = touches(a, side, p, q), inB = touches(b, side.getOpposite(), p, q);
+            expect(parent, a, b, side, quarter, inA && !inB, count(quadsA, quadsB, side, side, p, q), "first block's face");
+            expect(parent, a, b, side, quarter, inB && !inA, count(quadsA, quadsB, side, side.getOpposite(), p, q), "second block's face");
+        }
+    }
+
+    private static void expect(Block parent, BlockState a, BlockState b, Direction side, int quarter, boolean visible, int count, String what) {
+        // Blue ice is solid: the game keeps drawing a covered face of the full block, but nobody can see it.
+        if (!visible && !parent.defaultBlockState().supportsExternalFaceHiding()
+                && (what.startsWith("first") ? a : b).getBlock() == parent) return;
+        checks++;
+        if (visible) drawn++;
+        if (count == (visible ? 1 : 0)) return;
+        wrong++;
+        String kind = what + ", " + (a.getBlock() == parent ? "full" : "variant") + " beside " + (b.getBlock() == parent ? "full" : "variant")
+                + ", drawn " + count + " times instead of " + (visible ? 1 : 0);
+        EXAMPLE.putIfAbsent(kind, a + " with " + b + " to its " + side + ", quarter " + quarter);
+    }
+
+    /** How many quads lie on the border, look in this direction and cover this point? */
+    private static int count(List<BakedQuad> quadsA, List<BakedQuad> quadsB, Direction side, Direction facing, double p, double q) {
+        int found = 0;
+        for (int block = 0; block < 2; block++) {
+            for (BakedQuad quad : block == 0 ? quadsA : quadsB) {
+                if (quad.getDirection() != facing) continue;
+                float[] min = {9, 9, 9}, max = {-9, -9, -9};
+                int stride = quad.getVertices().length / 4;
+                for (int v = 0; v < 4; v++) for (int axis = 0; axis < 3; axis++) {
+                    float value = Float.intBitsToFloat(quad.getVertices()[v * stride + axis]);
+                    if (block == 1 && axis == side.getAxis().ordinal()) value += 1;
+                    min[axis] = Math.min(min[axis], value);
+                    max[axis] = Math.max(max[axis], value);
+                }
+                int depth = side.getAxis().ordinal(), x = (depth + 1) % 3, y = (depth + 2) % 3;
+                if (Math.abs(min[depth] - 1) < 0.001 && Math.abs(max[depth] - 1) < 0.001 && min[x] < p && p < max[x] && min[y] < q && q < max[y]) found++;
+            }
+        }
+        return found;
+    }
+
+    /** What the game would draw for this block: every side that isn't hidden, and what's always drawn. */
+    private static List<BakedQuad> quads(World world, BlockPos pos, BlockState state) {
+        BakedModel model = Minecraft.getInstance().getBlockRenderer().getBlockModel(state);
+        RandomSource rand = RandomSource.create(42);
+        ModelData data = model.getModelData(world, pos, state, ModelData.EMPTY);
+        List<BakedQuad> result = new ArrayList<>();
+        for (RenderType type : model.getRenderTypes(state, rand, data)) {
+            for (Direction d : Direction.values()) {
+                if (Block.shouldRenderFace(state, world, pos, d, pos.relative(d))) result.addAll(model.getQuads(state, d, rand, data, type));
+            }
+            result.addAll(model.getQuads(state, null, rand, data, type));
+        }
+        return result;
+    }
+
+    private static boolean touches(BlockState state, Direction side, double p, double q) {
+        double[] point = new double[3];
+        int depth = side.getAxis().ordinal();
+        point[depth] = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 0.99 : 0.01;
+        point[(depth + 1) % 3] = p;
+        point[(depth + 2) % 3] = q;
+        return contains(state, point[0], point[1], point[2]);
+    }
+
+    private static List<Boolean> filled(BlockState state) {
+        List<Boolean> result = new ArrayList<>();
+        for (int i = 0; i < 8; i++) result.add(contains(state, (i & 1) * 0.5 + 0.25, (i >> 1 & 1) * 0.5 + 0.25, (i >> 2) * 0.5 + 0.25));
+        return result;
+    }
+
+    private static boolean contains(BlockState state, double x, double y, double z) {
+        for (AABB box : state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).toAabbs()) if (box.contains(x, y, z)) return true;
+        return false;
+    }
+}

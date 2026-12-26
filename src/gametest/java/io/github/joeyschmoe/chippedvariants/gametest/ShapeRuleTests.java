@@ -158,6 +158,9 @@ public class ShapeRuleTests {
      * A face may only disappear if the neighbor covers all of it, or players see a hole. It should
      * disappear if it's covered by something solid, or by the same glass. Vanilla's ice hides its
      * own faces like glass, but Chipped's patterned ice doesn't, so variants must do the same.
+     *
+     * One exception: a full block of glass loses its whole face to a variant that covers only a part.
+     * The variant's model draws the rest. This test can't see that: docs/drawing-checks/TempGlassCheck.
      */
     @GameTest(template = "empty")
     public static void hiddenFaces(GameTestHelper helper) {
@@ -190,7 +193,9 @@ public class ShapeRuleTests {
                     boolean covered = (face & ~quarters.get(neighbor)[side.getOpposite().ordinal()]) == 0;
                     Block parent = states.get(state), neighborParent = states.get(neighbor);
                     boolean sameGlass = parent == neighborParent && (parent == glass || parent == otherGlass || parent == plainIce);
-                    boolean expected = covered && (neighborParent == stone || sameGlass);
+                    boolean touched = (face & quarters.get(neighbor)[side.getOpposite().ordinal()]) != 0;
+                    boolean drawnByVariant = sameGlass && touched && state.getBlock() == parent && neighbor.getBlock() != parent;
+                    boolean expected = covered && (neighborParent == stone || sameGlass) || drawnByVariant;
                     boolean actual = !Block.shouldRenderFace(state, world, BlockPos.ZERO, side, BlockPos.ZERO.relative(side));
                     problems.check(actual == expected, side + " face of " + state + " beside " + neighbor + " hidden: " + actual);
                     if (expected) hidden++;

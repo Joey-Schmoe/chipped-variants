@@ -3,6 +3,7 @@ package io.github.joeyschmoe.chippedvariants.client.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.joeyschmoe.chippedvariants.variant.FaceHiding;
 import io.github.joeyschmoe.chippedvariants.variant.PatternState;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.client.Minecraft;
@@ -22,6 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
 import net.neoforged.neoforge.client.model.IDynamicBakedModel;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.client.model.data.ModelProperty;
 import net.neoforged.neoforge.common.util.TriState;
 import org.jetbrains.annotations.Nullable;
 
@@ -37,6 +39,25 @@ import org.jetbrains.annotations.Nullable;
  * Chunk-building threads call this at the same time, so it must not store anything that changes.
  */
 final class VariantBakedModel implements IDynamicBakedModel {
+    /**
+     * What our glass has to know about the same glass around it.
+     *
+     * @param covered for each side (by its ordinal), the quarters that the neighbor covers
+     * @param taken   faces of full blocks that we draw a part of
+     */
+    private record Glass(int[] covered, List<TakenFace> taken) {}
+
+    /**
+     * A full block's face that we cover only a part of. The game can't hide a part, so it hides the whole
+     * face (FaceHiding.hidesFaceOf) and we draw the rest, from the full block's own model.
+     *
+     * @param side the side of our block where the full block is
+     */
+    private record TakenFace(Direction side, List<Octants.Rect> rects, BlockState fullBlock, ModelData data) {}
+
+    private static final ModelProperty<Glass> GLASS = new ModelProperty<>();
+    private static final int ALL_QUARTERS = 0b1111;
+
     private final Block parent;
     @Nullable
     private final BlockState inside;
@@ -82,7 +103,33 @@ final class VariantBakedModel implements IDynamicBakedModel {
      */
     @Override
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
-        return modelOf(parentState(state)).getModelData(level, pos, state, data);
+        ModelData parentData = modelOf(parentState(state)).getModelData(level, pos, state, data);
+        Glass glass = lookAround(level, pos, state);
+        return glass == null ? parentData : parentData.derive().with(GLASS, glass).build();
+    }
+
+    /** Returns null if there's nothing to cut: no neighbor of the same glass, or the parent isn't glass. */
+    @Nullable
+    private static Glass lookAround(BlockAndTintGetter level, BlockPos pos, BlockState state) {
+        Glass glass = null;
+        for (Direction side : Direction.values()) {
+            // For all but glass and ice this is false for every neighbor, so it costs little.
+            if (!FaceHiding.isSameGlass(state, state, side)) continue;
+            BlockPos neighborPos = pos.relative(side);
+            BlockState neighbor = level.getBlockState(neighborPos);
+            if (!FaceHiding.isSameGlass(state, neighbor, side)) continue;
+            if (glass == null) glass = new Glass(new int[6], new ArrayList<>());
+            glass.covered[side.ordinal()] = Octants.outerQuarters(Octants.of(neighbor), side.getOpposite());
+
+            int ours = Octants.outerQuarters(Octants.of(state), side);
+            // The game never hides faces of solid blocks this way, such as blue ice. It draws those itself.
+            boolean gameHidesIt = FaceHiding.isFullBlock(neighbor) && neighbor.supportsExternalFaceHiding();
+            if (gameHidesIt && ours != 0 && ours != ALL_QUARTERS) {
+                ModelData neighborData = modelOf(neighbor).getModelData(level, neighborPos, neighbor, ModelData.EMPTY);
+                glass.taken.add(new TakenFace(side, Octants.rects(ALL_QUARTERS & ~ours), neighbor, neighborData));
+            }
+        }
+        return glass;
     }
 
     /**
@@ -96,8 +143,11 @@ final class VariantBakedModel implements IDynamicBakedModel {
         BlockState parentState = parentState(state);
         BakedModel model = state == null ? parentItemModel() : modelOf(parentState);
         List<BakedQuad> result = new ArrayList<>();
+        Glass glass = data.get(GLASS);
         if (side != null) {
-            addFaces(result, model, parentState, side, Octants.outerFaces(filled, side), 0, rand, data, renderType);
+            int quarters = Octants.outerQuarters(filled, side);
+            if (glass != null) quarters &= ~glass.covered[side.ordinal()];
+            addFaces(result, model, parentState, side, Octants.rects(quarters), 0, rand, data, renderType);
         } else {
             for (Direction direction : Direction.values()) {
                 List<Octants.Rect> rects = Octants.innerFaces(filled, direction);
@@ -109,6 +159,12 @@ final class VariantBakedModel implements IDynamicBakedModel {
                     // textures. Without a render type it returns its faces in whichever layer the parent
                     // is drawn in (these parents all have exactly one).
                     addFaces(result, modelOf(cut), cut, direction, rects, 0.5F, rand, ModelData.EMPTY, null);
+                }
+            }
+            if (glass != null) {
+                for (TakenFace face : glass.taken) {
+                    // The face looks toward us and lies on the far side of our block: a whole block "inward".
+                    addFaces(result, modelOf(face.fullBlock), face.fullBlock, face.side.getOpposite(), face.rects, 1, rand, face.data, renderType);
                 }
             }
         }

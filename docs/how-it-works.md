@@ -45,7 +45,12 @@ Always answering "I look like my parent" would delete visible faces, such as tho
 
 ## 3. Glass (`variant/FaceHiding.java`)
 
-`skipRendering` hides our face, and NeoForge's `hidesNeighborFace` hides the face of the full Chipped block beside us. A face is hidden completely or not at all, and only if the neighbor covers all of it.
+`skipRendering` hides our face, and NeoForge's `hidesNeighborFace` hides the face of the full block beside us. The game can only hide a face completely or not at all, so a face that is covered **in part** needs more (since 1.1.0; until then the covered part stayed visible through the glass):
+
+- **Our own face:** the model cuts the covered quarters away. It looks at the neighbors in `getModelData` (`VariantBakedModel.lookAround`).
+- **A full block's face:** we can't change that block's model. The game hides the whole face, and **our** model draws the uncovered part, with the full block's own model and connections.
+- **Except blue ice:** it's solid, and the game doesn't hide solid blocks' faces this way (`supportsExternalFaceHiding`). It draws them itself, so we must not, or they'd be drawn twice.
+- Something that draws the full block but not our model's part of its face would show a hole there.
 
 The rule asks whether the parent hides faces between two of itself, not whether it is glass. Chipped's ice doesn't, so its variants don't either.
 
@@ -95,4 +100,4 @@ Principle (developer, Dec 19): variants behave like their full block wherever po
 
 ## 8. Testing what's drawn
 
-No committed test covers drawing. `docs/drawing-checks/` has the two checks used on Dec 19. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check`, look for `DIRCHECK` or `INCHECK` in the output, and delete the copy. Do this after any change in `client/model/` or `Appearance`, and then look in game.
+No committed test covers drawing. `docs/drawing-checks/` has two checks from Dec 19, and `TempGlassCheck` from Dec 26: every pair of shapes of all 216 glass and ice parents, looking for faces between them that are missing, doubled or should be hidden. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check` (it closes by itself after about 90 seconds), look for `DIRCHECK`, `INCHECK` or `GLASSCHECK` in the output, and delete the copy. Do this after any change in `client/model/` or `Appearance`, and then look in game.

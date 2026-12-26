@@ -79,17 +79,22 @@ final class Octants {
         return filled;
     }
 
-    /** The visible parts of the faces that lie on the block's outer surface on this side. */
-    static List<Rect> outerFaces(int filled, Direction side) {
-        return faces(filled, side, true);
+    /** The quarters of this side that the shape touches, one bit each. Opposite sides use the same bits. */
+    static int outerQuarters(int filled, Direction side) {
+        return quarters(filled, side, true);
+    }
+
+    /** The rectangles that make up a set of quarters. */
+    static List<Rect> rects(int quarters) {
+        return RECTS.get(quarters);
     }
 
     /** The visible parts of the faces inside the block that look toward this side, e.g. a bottom slab's top. */
     static List<Rect> innerFaces(int filled, Direction side) {
-        return faces(filled, side, false);
+        return RECTS.get(quarters(filled, side, false));
     }
 
-    private static List<Rect> faces(int filled, Direction side, boolean outer) {
+    private static int quarters(int filled, Direction side, boolean outer) {
         int axis = side.getAxis().ordinal();
         int a = firstAxis(side), b = secondAxis(side);
         int outerHalf = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
@@ -103,7 +108,7 @@ final class Octants {
                 if (outer ? outerFilled : innerFilled && !outerFilled) quarters |= 1 << (i + 2 * j);
             }
         }
-        return RECTS.get(quarters);
+        return quarters;
     }
 
     /** The two axes a face spans, as Direction.Axis ordinals (x = 0, y = 1, z = 2). */

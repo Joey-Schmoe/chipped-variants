@@ -210,10 +210,10 @@ public class VariantVerticalSlabBlock extends VerticalSlabBlock implements Varia
         return FaceHiding.isHidden(state, neighborState, side) || super.skipRendering(state, neighborState, side);
     }
 
-    /** The same the other way around: hides the neighbor's face, which may belong to Chipped's full block. */
+    /** The same the other way around: hides the neighbor's face, which may belong to the full block. */
     @Override
     public boolean hidesNeighborFace(BlockGetter level, BlockPos pos, BlockState state, BlockState neighborState, Direction side) {
-        return FaceHiding.isHidden(neighborState, state, side.getOpposite());
+        return FaceHiding.hidesFaceOf(neighborState, state, side.getOpposite());
     }
 
     // Glass parents only; see VariantBlock.isGlass. A waterlogged variant still
