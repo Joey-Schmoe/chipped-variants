@@ -4,6 +4,13 @@ How 1.0.1 went out (Dec 21, 2026), written so the next release can repeat it. Th
 
 Every released block ID and stored value is permanent (CLAUDE.md, section 7). A fix is always a new version; a released jar is never replaced.
 
+**The order, since 1.1.0: test on the server copy before publishing.** 1.0.1 was published first, so a problem on the test server would have needed a 1.0.2.
+1. Push the feature branch and wait for GitHub's 4 jobs. Build and test locally (section 1, step 5).
+2. Test server with the **local jar** (sections 3 and 4).
+3. Docs, merge, tag and GitHub release (section 1), with the same jar that was tested. Compare the SHA-256.
+4. The pack branch (section 2), its checks, and one more start of the test server installed from it.
+5. Go-live (section 5).
+
 ---
 
 ## 1. In this repo
@@ -28,7 +35,9 @@ Every released block ID and stored value is permanent (CLAUDE.md, section 7). A 
 
 ## 3. Test server with a copy of the world
 
-The developer stops the live server and saves a copy of the world folder (1.0.1: a `.7z` of `schmoecraft/` on the Desktop). Test that archive with `7z t` before relying on it. Everything else goes in a temporary folder and is deleted afterwards.
+The developer stops the live server and saves a copy of the world folder (1.0.1: a `.7z` of `schmoecraft/` on the Desktop; 1.1.0: a plain folder). Test an archive with `7z t` before relying on it. Everything else goes in a temporary folder and is deleted afterwards.
+
+**Stop the live server with `docker stop -t 120 <container>` in Unraid's terminal,** and check that its log says "All dimensions are saved". Unraid's own Stop button kills a container after 10 seconds, unless "Docker Stop Timeout" (Settings, Docker) is higher. On Dec 26 the button left a log without that line and a half-saved copy: `level.dat` was 4 minutes older than the newest chunks. Copies made that way before may have the same flaw.
 
 1. **NeoForge server** at the pack's version (`[versions] neoforge` in `pack.toml`; 21.1.265 for 1.0.1): download `neoforge-<version>-installer.jar` from `https://maven.neoforged.net/releases/net/neoforged/neoforge/<version>/` and run `java -jar <installer> --install-server .` in the server folder. Java 21: `C:/Program Files/Java/jdk-21.0.12.1/bin/java`.
 2. **The pack's server side:** copy `packwiz-installer-bootstrap.jar` and `packwiz-installer.jar` from the test instance (below), then in the server folder: `java -jar packwiz-installer-bootstrap.jar -g -s server <branch pack.toml URL>`. 1.0.1: 98 mods.
@@ -39,6 +48,10 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 7. **Start it so that it can be stopped cleanly:** run Java directly, not `run.bat` (it ends in `pause`), with its console fed from a file:
    `tail -f console-in.txt | java @user_jvm_args.txt @libraries/net/neoforged/neoforge/<version>/win_args.txt nogui > console-out.log`
    `echo stop >> console-in.txt` saves and stops it; one more line into the file lets `tail` exit. Use a new file for the next start.
+
+**To compare with the live version** (1.1.0): install the pack's `main`, start with the live jar, and let the developer join and place samples. Then stop, swap the jar in the server's and the test client's `mods` folders, and start the same world. That's also the real upgrade. Put the test client's old jar back afterwards, so the pack branch updates a normal installation.
+
+**Measuring memory:** `jcmd <pid> GC.class_histogram`, the total on the last line, repeated until two readings differ by less than 1%. It freezes the server for seconds, which causes "Can't keep up!". Totals vary by tens of MB between runs. **Only compare runs on the same world copy:** on one copy the game's data converter held 51 MB in every run, and on another copy, where the developer had played, 5 to 7 MB. Single classes such as `BlockState` can always be compared.
 
 **Test client:** Prism's instance "SchmoeCraft - Test" (`%APPDATA%/PrismLauncher/instances/SchmoeCraft - Test/minecraft`, 8 GB). Update it, with Prism closed: in that folder, `java -jar packwiz-installer-bootstrap.jar -g -s client <branch pack.toml URL>`. It replaces any config whose pack copy changed since its last update. The developer joins `localhost`.
 
@@ -57,14 +70,11 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 
 **In game (the developer):** existing variants from the live world look right; the new feature works; place sample blocks. Then `stop`, start again, check the log lines again, and the developer checks that the samples survived.
 
-**Extra for 1.1.0:**
-- **Memory,** on the server and in the full pack: 475 more blocks, and 69,120 more block states for the turnable stairs. So far only the states were measured, on a client at the title screen (17 MB).
-- Glazed terracotta and concrete stairs that were placed with 1.0.x look the same as before.
-- Shift+V and Alt+V while connected to the server, in the inventory and in a chest. So far they were only tried in a single-player world.
+**A chest with test items:** the command in `tools/test-kit.txt`, typed into the server's console with the player's name instead of `@p`. No command block needed.
 
 ## 5. Go-live
 
-1. Back up the live world with the server stopped (1.0.1: the archive from step 3, kept on a second backup server).
+1. Back up the live world with the server stopped the safe way (section 3). It must be from right before go-live, not the copy the tests ran on.
 2. The developer merges the pack branch into `main` and pushes. **Pushing is the go-live:** the server and players follow GitHub's `main`.
    - The pack repo has `merge.ff=false`, so a merge always makes a merge commit and opens an editor for its message. `git merge <branch> -m "..."` skips the editor.
 3. After the live server starts: the same log checks as in section 4.

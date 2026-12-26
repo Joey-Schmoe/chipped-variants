@@ -145,4 +145,5 @@ Small: two or three new classes, two keys, one message. No mixins, no Create cod
 **Step 4: checks and documentation, done (Dec 26, 2026).**
 - All 46 tests pass, with and without Create, and the jar builds.
 - **Planted bugs, 15 of 15 caught** (`tools/planted-bugs.mjs`, runs 4 to 6). Two counted as missed at first: they shared a run with too many others, and a test only shows 8 examples. Regrouped and run again.
-- **Not tried in game:** ender chests, other mods' chests, Right Alt near a toolbox, and the keys on a dedicated server.
+- **Tried on a dedicated server by the developer (Dec 26),** with the full pack: both keys in the inventory, a chest, an ender chest and the hand.
+- **Not tried in game:** other mods' chests, and Right Alt near a toolbox.

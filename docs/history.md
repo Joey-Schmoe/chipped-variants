@@ -181,6 +181,28 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
   - Tests on the branch `plain-variants`, with and without Create: 34 of 35 pass. `behavesLikeFullBlock` fails because its plain blocks come in step 3. In a copy with ten of them added it passes, and 12 of 12 planted bugs were caught (`plain-variants-design.md`, "Progress"). `./gradlew build` passed.
   - The local `chipped_variants-1.0.0.jar` and `-1.0.1.jar` in `build/libs` turned out to be later builds, not the released files. The pack uses the right one: its SHA-256 matches GitHub's.
   - Not checked: nothing was started in game, and the live server wasn't looked at.
+- [x] Version 1.1.0, plain variants and tidy keys: built Dec 21-26, 2026, tested for release Dec 26. Not live yet when this was written.
+  - **What changed:** 475 plain slabs, stairs and vertical slabs for vanilla blocks (`plain-variants-design.md`); covered parts of glass faces are hidden; sneaking turns the pattern of glazed terracotta and concrete stairs; Shift+V and Alt+V turn patterned stacks into plain ones (`tidy-design.md`). How each part was tested is in those two notes.
+  - **World safety:** compared with 1.0.1, `released_ids.txt` has no removed or changed line. New: 475 blocks, and the stored value `pattern_turn`, also on 272 stairs that existed already.
+  - **Checks:** GitHub's 4 jobs passed on `933a2d6d4`; local build and 46 of 46 tests with and without Create. Reading the main changes again found no bugs. The tested jar: 44,763,227 bytes, SHA-256 `6e4b2c7345029f73114feefde4d457d1f010e48e9fcf2986e338ea9ed59e1fe1`.
+  - **Test server before publishing (Dec 26), passed:** NeoForge 21.1.265, the live pack (98 server mods), 12 GB, a copy of the live world. It ran 1.0.1 first; then the jar was swapped and the same world started with 1.1.0.
+    - Every start with 1.1.0: 17,245 blocks and loot tables, 140 from Vertical Slabs Everywhere, no "is corrupted", nothing from our mod, and the same 19 error lines as with 1.0.1.
+    - The developer joined with "SchmoeCraft - Test": stairs placed with 1.0.1 look the same. The keys work on a server: inventory, chest, ender chest, held stack. Samples of the new blocks, turned stairs and converted items survived a restart.
+    - The world copy wasn't saved cleanly: Unraid probably killed the live server while it was saving (`docs/releasing.md`, section 3). No damage showed up in the tests.
+  - **Memory** (objects in use; pack mods included):
+
+    | | 1.0.1 | 1.1.0 |
+    |---|---|---|
+    | Server, empty, same world copy, two starts each | 1,140 and 1,138 MB | 1,160 and 1,184 MB |
+    | Server, one player | 1,434 MB | 1,374 MB |
+    | Client on the server | 2,078 MB | 1,990 MB |
+
+    - The empty server is the fair comparison: about 20 to 45 MB more. The other two rows are single readings, and other mods' data varies by more than our change. They only show that nothing grew much.
+    - 93,200 more block states: 9 MB on each side.
+  - **Falling behind after a start ("Can't keep up!"):** both versions do, for 6 to 10 seconds with nobody online. Joining 12 to 16 seconds after a start adds more: 5.2 s with 1.0.1, 8.2 s and once 14.8 s with 1.1.0, one join each.
+    - During the 8.2 s join, the server's work was recorded about once a second. Our code was in none of the 57 recordings; animals and monsters, Create, Aeronautics and chunk loading were. A minute later it ran at 20 ticks per second, 21 ms per tick.
+    - **Not explained:** the 14.8 s, which was on another world copy and not recorded. Look at it again on the test server installed from the pack branch.
+  - **Not tested:** several players at once, exploring new terrain, other mods' chests, Right Alt near a toolbox.
 
 ---
 

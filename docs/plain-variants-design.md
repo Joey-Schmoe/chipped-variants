@@ -141,7 +141,7 @@ Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21)
 Netherrack and mud stairs look normal too. Not reported on: piglins near gold variants.
 
 **Left for the release (step 6):**
-- Measure memory on the server and in the full pack: the 475 blocks and the 69,120 block states of the turnable stairs. Only a client at the title screen was measured (17 MB for the stairs).
+- Memory on the server and in the full pack: measured Dec 26, about 20 to 45 MB more on an empty server (`history.md`, version 1.1.0).
 - New numbers in `releasing.md` and the README: done on the branch `tidy-keys` (Dec 26).
 - Vertical Slabs Everywhere must still register 140.
 

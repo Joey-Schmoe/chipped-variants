@@ -195,6 +195,7 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 - Never test on the live world. Use the dev world, then a **copy** of the server world.
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
+- **Stop the live server with `docker stop -t 120 <container>`** before copying the world, and check its log for "All dimensions are saved". Unraid's Stop button kills it after 10 seconds by default (found Dec 26; `docs/releasing.md`, section 3).
 - The mod ID and variant ID scheme are frozen: the mod is on the server since Dec 20, 2026. Never rename or remove a registered block without an explicit migration plan agreed with the developer.
 - **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. 1.0.1 is on the server, so only add lines.
 - **What worlds store** (reviewed Dec 19, 2026): the ID, the property names and their values. Tests guard all three (`releasedBlocksStillExist`, `storedValues`). The vertical slabs' `type` and its values come from Quark.
@@ -244,9 +245,8 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 | State | What | Where to read |
 |---|---|---|
 | **Live** | 1.0.1: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
-| **Finished, not released** | 1.1.0, part 1: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs. Tried in game. Branch `plain-variants` | "Progress" in `docs/plain-variants-design.md` |
-| **Finished, not released** | 1.1.0, part 2: the tidy keys (Shift+V and Alt+V), also inside chests. Tried in game. Branch `tidy-keys`, which contains part 1 | Section 8 of `docs/tidy-design.md` |
-| **Next** | Release 1.1.0 from `tidy-keys`. Still to do for it: measure memory on the server and in the full pack, and write its `docs/history.md` entry | `docs/releasing.md` |
+| **Tested for release, not live** | 1.1.0: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs, the tidy keys (Shift+V and Alt+V). Tested on a copy of the live world | `docs/plain-variants-design.md`, `docs/tidy-design.md`, results in `docs/history.md` |
+| **Next** | Publish 1.1.0: tag, GitHub release, pack branch, one more start of the test server from it, go-live | `docs/releasing.md`, "The order" |
 | **Planned, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Designed, not started; its mod ID and name are undecided | `docs/placement-design.md`, section 9 |
 | **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
 | **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
@@ -254,7 +254,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Current numbers
 
-The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. 1.1.0, on the branch `tidy-keys`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 46 tests, 69,120 more block states for the turnable stairs.
+1.1.0 (`main`): 5,590 Chipped parents in 191 families and 159 plain vanilla parents → 17,245 blocks, 773,744 block states, 40,429 recipes, 192 workbench groups per shape, 109,446 generated files, 46 automatic tests. The live 1.0.1: 16,770 blocks, 680,544 block states, about 39,400 recipes.
 
 ### Working on the code
 
@@ -303,7 +303,7 @@ The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 68
 
 - **Chipped Chisel** (pattern swapper): paused on Dec 19. It turned out bigger than its low priority justifies. The server side is on the branch `chipped-chisel`, with nothing usable in game. Don't merge that branch as it is. To continue, read "Before continuing" in `docs/swapper-design.md` **on that branch**. Adding it later is safe for worlds.
 - **Less inventory clutter** (developer, Dec 20, after hours of play on the live server). Its own feature: design, plan and build it separately.
-  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). Both are built and wait for the release of 1.1.0. Never develop on `main`.
+  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). Both are in 1.1.0. Never develop on `main`.
   - The problem, the options it was chosen from and what they would cost: `docs/clutter-control.md`. A toolbox-like item was the developer's first wish; reconsider it only if play with the tidy keys shows what's missing.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
 
@@ -318,7 +318,7 @@ Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (
 
 `1.0.1` runs on the live server and is on the pack's `main` (since Dec 21; `1.0.0` from Dec 20). **Every block ID and stored value is permanent** (section 7). Never replace a released jar; a fix becomes `1.0.2`. How Phase 5 and 1.0.1 went is in `docs/history.md`.
 
-- **Releasing an update:** follow `docs/releasing.md` step by step: build and test, GitHub release, pack branch, a local test server with a copy of the world, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
+- **Releasing an update:** follow `docs/releasing.md` step by step: build and test, a local test server with a copy of the world, GitHub release, pack branch, one more start of the test server from it, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
 - **The pack repo (SchmoeCraft) is the developer's own learning project:** they make the pack changes themselves. Read and check it, never edit it.
 - **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". From 1.1.0 on, both 16770 are 17245. If the 140 goes down, placed slabs were deleted.
 - **Distant Horizons is pinned at 3.3.3.** 3.5.0 is out and changes how LODs are kept in video memory and how glass is drawn; our mod was tested on 3.3.3 and 3.4.1 only. Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
