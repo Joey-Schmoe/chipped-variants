@@ -24,7 +24,7 @@ import net.neoforged.neoforge.event.RegisterGameTestsEvent;
 @EventBusSubscriber(modid = ChippedVariants.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public class ChosenTests {
     private static final List<Class<?>> CLASSES = List.of(BehaviorTests.class, CreateTests.class, HotkeyTests.class, PatternTests.class,
-            PlacementTests.class, ShapeRuleTests.class, VariantDataTests.class, VariantRecipeTests.class);
+            PlacementTests.class, ShapeRuleTests.class, TidyTests.class, VariantDataTests.class, VariantRecipeTests.class);
 
     @SubscribeEvent
     @SuppressWarnings("deprecation") // the event itself would drop them again, because of the namespace

@@ -110,6 +110,18 @@ const RUNS = [
             () => replace(JAVA + 'variant/FaceHiding.java', 'return isFullBlock(neighbor) && isSameGlass', 'return !isFullBlock(neighbor) && isSameGlass'),
             { hiddenfaces: 'glass' }],
     ],
+    [
+        ['Tidying turns patterned amethyst slabs into full blocks',
+            () => editJson(OURS + 'recipe/workbench/slab.json', r => {
+                for (const group of r.ingredients) for (const entry of group) {
+                    if (entry.item === 'chipped_variants:minecraft_amethyst_block_slab') entry.item = 'minecraft:amethyst_block';
+                }
+            }),
+            { plainforms: 'becomes minecraft:amethyst_block, not chipped_variants:minecraft_amethyst_block_slab', workbenchgroups: 'amethyst' }],
+        ['Tidying picks one of two different plain forms',
+            () => replace(JAVA + 'tidy/PlainForms.java', 'plainForms.keySet().removeAll(unclear);', ''),
+            { plainformsunclear: 'has one clear plain form' }],
+    ],
 ];
 
 const git = (folder, ...args) => execFileSync('git', ['-C', folder, ...args], { encoding: 'utf8', maxBuffer: 1 << 30, stdio: ['ignore', 'pipe', 'ignore'] });

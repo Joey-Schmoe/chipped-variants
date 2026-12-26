@@ -1,6 +1,6 @@
 # Design: the tidy keys (convert back to plain)
 
-Written Dec 21, 2026. **Status: designed, not built. Build `plain-variants-design.md` first.** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
+Written Dec 21, 2026. **Status: being built on the branch `tidy-keys`, which starts from `plain-variants`; step 1 is built (section 8).** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
 
 "From code" means read in the source or the compiled jar at the pack's versions, not tried in game.
 
@@ -45,6 +45,8 @@ Checked against all 277 groups of Chipped 4.0.2 (full blocks and other items; ou
 If a data pack ever gives an item two targets, leave that item alone.
 
 **Not using `PatternGroups` from the branch `chipped-chisel`.** It skips groups without variants and merges lists for the palette. This lookup is smaller, and copying from a paused branch would tie the two features together. Only the server needs it.
+
+**No cache.** The lookup runs at every key press and only looks at groups that contain a wanted item. That takes 1 to 4 ms for 36 different stacks, and about 33 ms the first time after a start (measured Dec 26 on the dev machine). Remembering the answers would risk converting into the wrong item after `/reload`.
 
 ## 4. Converting safely (server side)
 
@@ -109,3 +111,9 @@ Small: two or three new classes, two keys, one message. No mixins, no Create cod
 
 1. **Shift+V** converts one stack, aimed the same way as V.
 2. **Alt+V** converts everything Chipped, doors, trapdoors, carpets and lanterns included.
+
+## 8. Progress
+
+**Step 1: built (Dec 26, 2026).** `tidy/PlainForms`, not connected to any key yet. Tests in `TidyTests`:
+- `plainForms` compares all 23,730 patterned items in the workbench with their base block in `variants.json` and what that block is crafted into, or with Chipped's own groups for doors, carpets and the like. Every one has exactly one plain form, of the same shape.
+- `plainFormsUnclear` uses made-up groups, because Chipped has no item with two different plain forms.
