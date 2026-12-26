@@ -109,7 +109,10 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // All tests, or only some while working on something: -Ptests=drops,tags (see ChosenTests).
+            def chosenTests = providers.gradleProperty('tests')
+            systemProperty 'neoforge.enabledGameTestNamespaces', chosenTests.present ? 'only_chosen_tests' : project.mod_id
+            if (chosenTests.present) systemProperty 'chipped_variants.tests', chosenTests.get()
             // Loads only the mods we compile against. Distant Horizons would crash this kind of server.
             sourceSet = sourceSets.gametest
             // A throwaway world, away from the dev worlds in run/.
