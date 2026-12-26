@@ -3,22 +3,31 @@ package io.github.joeyschmoe.chippedvariants.variant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.enums.BubbleColumnDirection;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -85,6 +94,83 @@ public class VariantSlabBlock extends SlabBlock implements VariantBlock {
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
         parent.fallOn(level, parent.defaultBlockState(), pos, entity, fallDistance);
     }
+
+    // ---- What the parent does. See ParentBehavior. ----
+
+    /** Magma hurts. */
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        parent.stepOn(level, pos, parent.defaultBlockState(), entity);
+    }
+
+    /** Amethyst chimes. */
+    @Override
+    protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        BlockState full = parent.defaultBlockState();
+        full.onProjectileHit(level, full, hit, projectile);
+    }
+
+    /** Redstone blocks give power. */
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        return parent.defaultBlockState().isSignalSource();
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+        return parent.defaultBlockState().getSignal(level, pos, side);
+    }
+
+    /** Wool, logs and hay burn. */
+    @Override
+    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+        return ParentBehavior.isWet(state) ? 0 : parent.defaultBlockState().getFlammability(level, pos, side);
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+        return ParentBehavior.isWet(state) ? 0 : parent.defaultBlockState().getFireSpreadSpeed(level, pos, side);
+    }
+
+    /** Stained glass colors a beacon's beam. */
+    @Nullable
+    @Override
+    public Integer getBeaconColorMultiplier(BlockState state, LevelReader level, BlockPos pos, BlockPos beacon) {
+        return parent.defaultBlockState().getBeaconColorMultiplier(level, pos, beacon);
+    }
+
+    /** Mobs avoid magma. */
+    @Nullable
+    @Override
+    public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return ParentBehavior.pathType(parent);
+    }
+
+    // Magma and soul sand make bubble columns.
+    @Override
+    public BubbleColumnDirection getBubbleColumnDirection(BlockState state) {
+        return ParentBehavior.bubbles(parent);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+        super.onPlace(state, level, pos, oldState, moving);
+        ParentBehavior.scheduleBubbles(this, parent, level, pos);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction side, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        ParentBehavior.scheduleBubbles(this, parent, level, pos, side, neighbor);
+        return super.updateShape(state, side, neighbor, level, pos, neighborPos);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        super.tick(state, level, pos, random);
+        ParentBehavior.makeBubbles(parent, state, level, pos);
+    }
+
+    // ---- How the parent looks ----
 
     /** Makes connected textures treat this block like its parent. The rules are in {@link Appearance}. */
     @Override
