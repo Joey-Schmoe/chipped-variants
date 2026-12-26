@@ -1,6 +1,6 @@
 # Design: plain slabs, stairs and vertical slabs
 
-Written Dec 21, 2026. **Status: being built on the branch `plain-variants`; see "Progress" at the end. Build it before the tidy keys (`tidy-design.md`).** The design comes from reading code and data files; nothing was tried in game.
+Written Dec 21, 2026. **Status: built on the branch `plain-variants`; see "Progress" at the end. Steps 1 to 5 are finished; the release waits for the tidy keys (`tidy-design.md`).** The design comes from reading code and data files; nothing was tried in game.
 
 ## What and why
 
@@ -112,7 +112,7 @@ Plain variants should look and feel like **vanilla's** slabs, not like Chipped's
 
 ## Progress (Dec 26, 2026)
 
-Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21). The version there is `1.1.0`, so test builds can't be mistaken for the released 1.0.1 jar. Steps 2 and 3 are committed on the developer's PC but not pushed: GitHub's tests only pass from step 4 on.
+Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21). The version there is `1.1.0`, so test builds can't be mistaken for the released 1.0.1 jar. Everything is on GitHub since Dec 26.
 
 **Step 1: done, committed (`236144cb8`).** All 33 tests pass, with and without Create. Six planted bugs, one per run, were all caught by the new tests `patternInsides` and `patternCutGrain`. Not checked: what's drawn on screen (step 5).
 
@@ -139,6 +139,15 @@ Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21)
 - **Glazed terracotta and concrete stairs** couldn't be turned separately from their pattern. Sneaking while placing now does that, for all 288 (developer, Dec 26, after comparing the cost with a version that reaches only two directions). It adds the stored value `pattern_turn`; see `how-it-works.md`, section 5. Tried in game by the developer the same day: 2x2 designs, click zones, older stairs and Distant Horizons are all fine.
 
 Netherrack and mud stairs look normal too. Not reported on: piglins near gold variants.
+
+**Left for the release (step 6):**
+- Measure memory on the server and in the full pack: the 475 blocks and the 69,120 block states of the turnable stairs. Only a client at the title screen was measured (17 MB for the stairs).
+- New numbers in `releasing.md` (17,245 in both log lines) and in the README: blocks, recipes, version, and what's new.
+- Vertical Slabs Everywhere must still register 140.
+
+**Ideas for faster testing, not started** (without testing less, developer, Dec 25):
+- Gradle copies all 110,000 generated files again whenever one changes, about 4 minutes. The game could probably read them from `src/generated` directly.
+- The planted bugs as a GitHub job that's started by hand. Not on the developer's Unraid server: it runs the live game.
 
 **Practical notes:**
 - One test run takes about 3 minutes and 5 GB of memory, and 4 minutes more whenever a generated file changed: Gradle then copies all of them again. It runs beside an open Minecraft, one at a time, with 10 GB free. Never two Gradle builds in the same folder.

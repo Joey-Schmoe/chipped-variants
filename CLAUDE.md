@@ -238,13 +238,13 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
 
-### Overview (checked against the code and GitHub on Dec 23, 2026)
+### Overview (updated Dec 26, 2026)
 
 | State | What | Where to read |
 |---|---|---|
 | **Live** | 1.0.1: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
-| **Being built** | 1.1.0, part 1: 475 plain variants. Branch `plain-variants` | "Progress" in `docs/plain-variants-design.md` |
-| **Next** | 1.1.0, part 2: the tidy keys. Designed, all decisions made, nothing built. Released together with part 1 | `docs/tidy-design.md` |
+| **Finished, not released** | 1.1.0, part 1: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs. Tried in game. Branch `plain-variants` | "Progress" in `docs/plain-variants-design.md` |
+| **Next** | 1.1.0, part 2: the tidy keys. Designed, all decisions made, nothing built. Start with step 1 of its plan. Released together with part 1 | `docs/tidy-design.md` |
 | **Planned, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Designed, not started; its mod ID and name are undecided | `docs/placement-design.md`, section 9 |
 | **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
 | **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
@@ -252,7 +252,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Current numbers
 
-The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 37 tests.
+The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 37 tests, 69,120 more block states for the turnable stairs.
 
 ### Working on the code
 
