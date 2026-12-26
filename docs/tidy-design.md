@@ -1,6 +1,6 @@
 # Design: the tidy keys (convert back to plain)
 
-Written Dec 21, 2026. **Status: being built on the branch `tidy-keys`, which starts from `plain-variants`; steps 1 and 2 are built (section 8).** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
+Written Dec 21, 2026. **Status: being built on the branch `tidy-keys`, which starts from `plain-variants`; steps 1 to 3 are built, converting inside chests is next (section 8).** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
 
 "From code" means read in the source or the compiled jar at the pack's versions, not tried in game.
 
@@ -57,11 +57,12 @@ For each selected slot (0 to 35):
 2. **Skip** it if the target's stack limit is below the stack's count.
 3. **Replace the stack in its own slot,** with the same count. This never needs a free slot, so a full inventory works and nothing drops on the ground.
 
-Then move the converted stacks into other stacks of the same item, up to the stack limit, lowest slot first (the hotbar is 0 to 8). Stacks that weren't converted may be filled up, but never move.
+**Alt+V only:** then move the converted stacks into other stacks of the same item, up to the stack limit, lowest slot first (the hotbar is 0 to 8). Stacks that weren't converted may be filled up, but never move. The held stack never moves either; it's filled up first. **With Shift+V every stack stays in its slot** (developer, Dec 26, after trying it: a stack that jumps out of your hand is jarring).
 
 **Refused:**
 - Spectators, wrong slot numbers, and messages about a menu that's no longer open.
-- **While Chipped's workbench is open.** From code: it remembers a slot number and a list of results, and crafting replaces whatever is in that slot by then. Changing the inventory underneath could turn an unrelated stack into the chosen pattern.
+
+**In Chipped's workbench** both keys work, but the selected stack is left alone, so the preview and the patterns on screen stay right (developer, Dec 26). It may still be filled up if it's plain. This note first said that the keys must be refused there, because crafting could then overwrite an unrelated stack. That was wrong: converting only ever leaves the plain form or an empty slot behind.
 
 **Left alone:** armor, offhand, the cursor, the 2x2 grid, and the contents of chests, backpacks and toolboxes. In a chest screen, Alt+V works on your own rows only, and Shift+V brings a chest stack to you first (section 5). Converting inside containers would mean following every mod's own slot rules, so it isn't in this version.
 
@@ -120,7 +121,16 @@ Small: two or three new classes, two keys, one message. No mixins, no Create cod
 
 **Step 2: built (Dec 26, 2026).** `tidy/Tidy` converts and joins stacks, `tidy/TidyNetwork` has the two messages. No key sends them yet, and their texts get their names in step 3. Details that weren't in the design:
 - **From a chest,** a stack is only moved if it can be converted. If it arrives in several stacks, all of them are converted, also the part that was already in your inventory.
-- **Converted stacks join plain ones in any slot,** so the held stack can move out of your hand. Try in game whether that's annoying.
 - Every message about a menu that isn't open anymore is refused, also for your own inventory.
 - Tests in `TidyInventoryTests`: 42 cases that say exactly what must be in every slot afterwards, and 500 random inventories. The simulated player moved to `Scene`, shared with `HotkeyTests`.
 - `moveToInventory`, which the live V key uses, now returns all slots a stack arrived in. V still uses the one that received the most; that has its own test case now.
+
+**Step 3: built and tried in game by the developer (Dec 26, 2026).** All three keys are in `client/Hotkeys`; `WorkbenchHotkey` only selects the stack in the workbench now.
+- **Good in game:** both keys in the inventory, from a chest and in the hand; V as before; the creative inventory; swapped key bindings.
+- **Changed afterwards,** not tried in game yet: stacks that stay in place, and the keys in the workbench (both in section 4).
+- **Creative mode:** with an item tab open, the client ignores normal updates for the main inventory. The server sends creative players those slots directly.
+- **Most specific key first:** in screens, a key without a modifier also counts as pressed while Shift is held. `Hotkeys.find` prefers the key that asks for the modifier.
+- **Known limits, accepted by the developer:** the message is drawn under an open screen. Left Alt is also Create's "Access Nearby Toolboxes", so near a toolbox Left Alt+V opens Create's wheel instead. From code, it works with Right Alt or with the inventory open.
+- **Easier testing:** a command block that gives a chest with test items. EMI finds the variants with "Index Source: Creative + Registered".
+
+**Next, step 3b: converting inside chests** (developer, Dec 26, for 1.1.0). With the mouse over a chest's slots, Alt+V converts the chest's contents, and they stay in the chest; otherwise it converts your own inventory, never both. Shift+V converts a chest stack in place. Only for chests, double chests, barrels, ender chests and shulker boxes; other mods' storage keeps today's behavior.

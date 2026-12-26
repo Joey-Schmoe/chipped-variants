@@ -18,14 +18,17 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.GameType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -66,10 +69,15 @@ public class TidyInventoryTests {
                 put(s, 20, 30, CARVED_SLAB); // only the chosen stack changes
             }, s -> one(s, true, slot), 1, Map.of("slot " + slot, "40 " + SLAB));
         }
-        run(helper, problems, "joins a plain stack", s -> {
+        run(helper, problems, "stays in its slot, next to plain stacks", s -> {
             put(s, 0, 10, ANGRY_SLAB);
-            put(s, 20, 30, SLAB);
-        }, s -> one(s, true, 0), 1, Map.of("slot 0", "", "slot 20", "40 " + SLAB));
+            put(s, 9, 10, ANGRY_SLAB);
+            put(s, 1, 30, SLAB);
+        }, s -> {
+            one(s, true, 9);
+            s.channel.outboundMessages().clear();
+            one(s, true, 0);
+        }, 1, Map.of("slot 0", "10 " + SLAB, "slot 9", "10 " + SLAB));
         run(helper, problems, "chest open, slot of the inventory", s -> {
             put(s, 0, 10, ANGRY_SLAB);
             s.chest(4, item(ANGRY_SLAB), 64);
@@ -112,12 +120,25 @@ public class TidyInventoryTests {
             for (int slot : new int[] {2, 9, 17, 35}) put(s, slot, 16, slot == 9 ? CARVED_SLAB : ANGRY_SLAB);
         }, TidyInventoryTests::all, 4, Map.of("slot 2", "64 " + SLAB, "slot 9", "", "slot 17", "", "slot 35", ""));
         run(helper, problems, "plain stacks are filled but don't move", s -> {
-            put(s, 0, 10, ANGRY_SLAB);
+            put(s, 5, 10, ANGRY_SLAB);
             put(s, 1, 20, SLAB);
             put(s, 20, 60, SLAB);
             put(s, 21, 5, PLAIN_AMETHYST_SLAB);
             put(s, 22, 5, PLAIN_AMETHYST_SLAB);
-        }, TidyInventoryTests::all, 1, Map.of("slot 0", "", "slot 1", "30 " + SLAB));
+        }, TidyInventoryTests::all, 1, Map.of("slot 5", "", "slot 1", "30 " + SLAB));
+        run(helper, problems, "the held stack stays and is filled first", s -> {
+            s.player.getInventory().selected = 3;
+            put(s, 1, 20, SLAB);
+            put(s, 2, 5, CARVED_SLAB);
+            put(s, 3, 10, ANGRY_SLAB);
+            put(s, 20, 30, CARVED_SLAB);
+        }, TidyInventoryTests::all, 3, Map.of("slot 2", "", "slot 3", "45 " + SLAB, "slot 20", ""));
+        run(helper, problems, "a held plain stack is filled, the rest goes on", s -> {
+            s.player.getInventory().selected = 8;
+            put(s, 1, 20, SLAB);
+            put(s, 4, 20, ANGRY_SLAB);
+            put(s, 8, 50, SLAB);
+        }, TidyInventoryTests::all, 1, Map.of("slot 1", "26 " + SLAB, "slot 4", "", "slot 8", "64 " + SLAB));
         Map<String, String> full = new HashMap<>();
         run(helper, problems, "full inventory", s -> {
             for (int slot = 0; slot < 36; slot++) {
@@ -146,6 +167,83 @@ public class TidyInventoryTests {
         problems.finish(helper);
     }
 
+    /**
+     * In Chipped's workbench the selected stack must stay as it is, or the screen shows the wrong thing.
+     * Crafting afterwards must still change that stack, and only that one.
+     */
+    @GameTest(template = "empty")
+    public static void tidyWorkbench(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Consumer<Scene> stacks = s -> {
+            put(s, 1, 10, ANGRY_SLAB);
+            put(s, 9, 20, ANGRY_SLAB);
+            put(s, 10, 5, CARVED_SLAB);
+        };
+        run(helper, problems, "nothing selected", stacks.andThen(s -> workbench(s, -1)), TidyInventoryTests::all, 3,
+                Map.of("slot 1", "35 " + SLAB, "slot 9", "", "slot 10", ""));
+        run(helper, problems, "selected, everything", stacks.andThen(s -> workbench(s, 1)), s -> {
+            all(s);
+            craft(problems, s, ANGRY_SLAB, CARVED_SLAB);
+        }, 2, Map.of("slot 1", "10 " + CARVED_SLAB, "slot 9", "25 " + SLAB, "slot 10", ""));
+        nothing(helper, problems, "selected, that stack", stacks.andThen(s -> workbench(s, 1)), s -> one(s, true, 1));
+        run(helper, problems, "selected, another stack", stacks.andThen(s -> workbench(s, 1)), s -> {
+            one(s, true, 9);
+            craft(problems, s, ANGRY_SLAB, CARVED_SLAB);
+        }, 1, Map.of("slot 1", "10 " + CARVED_SLAB, "slot 9", "20 " + SLAB));
+        run(helper, problems, "a plain stack is selected and filled", s -> {
+            put(s, 1, 10, SLAB);
+            put(s, 9, 20, ANGRY_SLAB);
+            workbench(s, 1);
+        }, s -> {
+            all(s);
+            craft(problems, s, SLAB, CARVED_SLAB);
+        }, 1, Map.of("slot 1", "30 " + CARVED_SLAB, "slot 9", ""));
+        problems.finish(helper);
+    }
+
+    /** Opens Chipped's workbench and clicks the stack in this inventory slot, unless it's -1. */
+    private static void workbench(Scene scene, int slot) {
+        scene.player.openMenu(new WorkbenchMenuProvider(Component.literal("Workbench")));
+        if (!(scene.player.containerMenu instanceof WorkbenchMenu menu)) throw new IllegalStateException("The workbench should be open");
+        if (slot < 0) return;
+        int menuSlot = menu.slots.stream().filter(s -> s.getContainerSlot() == slot).findFirst().orElseThrow().index;
+        menu.clicked(menuSlot, 0, ClickType.PICKUP, scene.player);
+    }
+
+    /** Checks that this item is still selected, then crafts the other one, as the button in the workbench does. */
+    private static void craft(Problems problems, Scene scene, String selected, String result) {
+        WorkbenchMenu menu = (WorkbenchMenu) scene.player.containerMenu;
+        problems.check(id(menu.selectedStack()).equals(selected), "Selected in the workbench: " + menu.selectedStack() + ", not " + selected);
+        menu.craft(new ItemStack(item(result)), false);
+    }
+
+    /** In creative mode the client must be told about every slot directly: see TidyNetwork.convert. */
+    @GameTest(template = "empty")
+    public static void tidyCreative(GameTestHelper helper) {
+        Problems problems = new Problems();
+        Scene scene = new Scene(helper);
+        try {
+            scene.player.setGameMode(GameType.CREATIVE);
+            put(scene, 0, 40, ANGRY_SLAB);
+            put(scene, 20, 40, CARVED_SLAB);
+            put(scene, 30, 40, AMETHYST_SLAB);
+            Map<Integer, String> client = new TreeMap<>(Map.of(0, "40 " + ANGRY_SLAB, 20, "40 " + CARVED_SLAB, 30, "40 " + AMETHYST_SLAB));
+            scene.channel.outboundMessages().clear();
+            all(scene);
+            for (Object packet : scene.channel.outboundMessages()) {
+                // -2 = a slot of the player's inventory, whatever screen is open.
+                if (!(packet instanceof ClientboundContainerSetSlotPacket slot) || slot.getContainerId() != -2) continue;
+                if (slot.getItem().isEmpty()) client.remove(slot.getSlot());
+                else client.put(slot.getSlot(), slot.getItem().getCount() + " " + id(slot.getItem()));
+            }
+            problems.check(client.equals(Map.of(0, "64 " + SLAB, 20, "16 " + SLAB, 30, "40 " + PLAIN_AMETHYST_SLAB)),
+                    "The client's inventory afterwards: " + client);
+        } finally {
+            scene.close();
+        }
+        problems.finish(helper);
+    }
+
     /** Everything that must do nothing at all. A modified client can send any numbers it likes. */
     @GameTest(template = "empty")
     public static void tidyRefused(GameTestHelper helper) {
@@ -170,10 +268,6 @@ public class TidyInventoryTests {
             Consumer<Scene> press = everything ? TidyInventoryTests::all : s -> one(s, true, 0);
             String key = everything ? ", everything" : ", one stack";
             nothing(helper, problems, "spectator" + key, slabs.andThen(s -> s.player.spectator = true), press);
-            nothing(helper, problems, "workbench open" + key, slabs.andThen(s -> {
-                s.player.openMenu(new WorkbenchMenuProvider(Component.literal("Workbench")));
-                problems.check(s.player.containerMenu instanceof WorkbenchMenu, "Test setup: the workbench should be open");
-            }), press);
             nothing(helper, problems, "message about an older screen" + key, slabs, s -> {
                 int old = s.player.containerMenu.containerId + 1;
                 s.send(everything ? new TidyNetwork.All(old) : new TidyNetwork.One(old, true, 0));
@@ -222,6 +316,7 @@ public class TidyInventoryTests {
             for (int round = 0; round < 500; round++) {
                 Inventory inventory = scene.player.getInventory();
                 inventory.clearContent();
+                inventory.selected = random.nextInt(9);
                 int kinds = 1 + random.nextInt(patterned.size()); // few kinds: many stacks that can join
                 boolean[] stays = new boolean[36];
                 for (int slot = 0; slot < 36; slot++) {
@@ -252,10 +347,11 @@ public class TidyInventoryTests {
                     } else {
                         problems.check(!PAIRS.containsKey(id(is)), change + ", still patterned");
                         problems.check(!was.isEmpty() || is.isEmpty(), change + ", in an empty slot");
+                        problems.check(slot != inventory.selected || is.getCount() >= was.getCount(), change + ", but the player holds it");
                     }
                     if (is.isEmpty() || !is.isComponentsPatchEmpty() || is.getCount() == is.getMaxStackSize()) continue;
                     notFull.merge(is.getItem(), 1, Integer::sum);
-                    if (!stays[slot]) leftOver.merge(is.getItem(), 1, Integer::sum);
+                    if (!stays[slot] && slot != inventory.selected) leftOver.merge(is.getItem(), 1, Integer::sum);
                 }
                 leftOver.forEach((item, count) -> problems.check(notFull.get(item) == 1, name + ": " + item + " could be joined further: " + after));
             }

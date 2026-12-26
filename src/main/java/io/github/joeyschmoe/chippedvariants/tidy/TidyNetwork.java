@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.SortedSet;
 import java.util.stream.IntStream;
 
 import earth.terrarium.chipped.common.menus.WorkbenchMenu;
@@ -15,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -78,7 +80,7 @@ public final class TidyNetwork {
     private static void one(One message, IPayloadContext context) {
         if (!(context.player() instanceof ServerPlayer player) || !isAllowed(player, message.containerId())) return;
         if (message.inInventory()) {
-            convert(player, List.of(message.slot()));
+            convert(player, List.of(message.slot()), false);
             return;
         }
         // From a chest: only bring over what can really be converted, so nothing moves for no reason.
@@ -87,27 +89,47 @@ public final class TidyNetwork {
         ItemStack stack = menu.getSlot(message.slot()).getItem();
         if (!Tidy.canConvert(stack, plainForms(player, List.of(stack)))) return;
         // It may have been spread over several stacks of the same item. Convert all of those.
-        convert(player, WorkbenchNetwork.moveToInventory(player, message.slot()));
+        convert(player, WorkbenchNetwork.moveToInventory(player, message.slot()), false);
     }
 
     private static void all(All message, IPayloadContext context) {
         if (!(context.player() instanceof ServerPlayer player) || !isAllowed(player, message.containerId())) return;
-        convert(player, IntStream.range(0, Inventory.INVENTORY_SIZE).boxed().toList());
+        convert(player, IntStream.range(0, Inventory.INVENTORY_SIZE).boxed().toList(), true);
+    }
+
+    private static boolean isAllowed(Player player, int containerId) {
+        return !player.isSpectator() && player.containerMenu.containerId == containerId;
     }
 
     /**
-     * Not in Chipped's workbench: it remembers the number of the selected slot, and crafting replaces
-     * whatever is in that slot by then. If stacks had moved, that could be something else entirely.
+     * The inventory slot of the stack that is selected in Chipped's workbench, or -1. The keys leave it
+     * alone: the workbench's screen would go on showing the old item and its patterns.
      */
-    private static boolean isAllowed(Player player, int containerId) {
-        return !player.isSpectator() && player.containerMenu.containerId == containerId
-                && !(player.containerMenu instanceof WorkbenchMenu);
+    private static int selectedInWorkbench(Player player) {
+        if (!(player.containerMenu instanceof WorkbenchMenu menu) || menu.selectedStack().isEmpty()) return -1;
+        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+            if (player.getInventory().getItem(slot) == menu.selectedStack()) return slot;
+        }
+        return -1;
     }
 
-    private static void convert(ServerPlayer player, Collection<Integer> slots) {
+    /** @param join true: the converted stacks also join others. false: every stack stays in its slot. */
+    private static void convert(ServerPlayer player, Collection<Integer> slots, boolean join) {
         Inventory inventory = player.getInventory();
-        int converted = Tidy.convert(inventory, slots, plainForms(player, inventory.items));
+        int selected = selectedInWorkbench(player);
+        List<Integer> free = slots.stream().filter(slot -> slot != selected).toList();
+        SortedSet<Integer> slotsConverted = Tidy.convert(inventory, free, plainForms(player, inventory.items));
+        int converted = slotsConverted.size();
         if (converted == 0) return;
+        if (join) Tidy.join(inventory, slotsConverted, inventory.selected);
+        // In creative mode, a client that has one of the item tabs open ignores the normal updates for the
+        // main inventory. It would keep showing the old stacks, and could send them back to the server.
+        if (player.isCreative()) {
+            for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+                player.connection.send(new ClientboundContainerSetSlotPacket(
+                        ClientboundContainerSetSlotPacket.PLAYER_INVENTORY, 0, slot, inventory.getItem(slot)));
+            }
+        }
         player.displayClientMessage(converted == 1 ? Component.translatable("message.chipped_variants.tidied_one")
                 : Component.translatable("message.chipped_variants.tidied", converted), true);
         player.playNotifySound(SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.PLAYERS, 0.5F, 1.0F);

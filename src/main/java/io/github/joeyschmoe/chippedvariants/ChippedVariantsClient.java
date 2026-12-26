@@ -1,13 +1,12 @@
 package io.github.joeyschmoe.chippedvariants;
 
+import io.github.joeyschmoe.chippedvariants.client.Hotkeys;
 import io.github.joeyschmoe.chippedvariants.client.model.VariantModelLoader;
-import io.github.joeyschmoe.chippedvariants.client.workbench.WorkbenchHotkey;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
@@ -18,18 +17,14 @@ import net.neoforged.neoforge.common.NeoForge;
 public class ChippedVariantsClient {
     public ChippedVariantsClient(IEventBus modEventBus, ModContainer container) {
         modEventBus.addListener(ChippedVariantsClient::registerModelLoaders);
-        modEventBus.addListener(ChippedVariantsClient::registerKeys);
+        modEventBus.addListener(Hotkeys::register);
         // Key presses happen while playing, so they're on NeoForge's game bus, not our mod bus.
-        NeoForge.EVENT_BUS.addListener(WorkbenchHotkey::onTick);
-        NeoForge.EVENT_BUS.addListener(WorkbenchHotkey::onKey);
-        NeoForge.EVENT_BUS.addListener(WorkbenchHotkey::onMouse);
+        NeoForge.EVENT_BUS.addListener(Hotkeys::onTick);
+        NeoForge.EVENT_BUS.addListener(Hotkeys::onKey);
+        NeoForge.EVENT_BUS.addListener(Hotkeys::onMouse);
     }
 
     private static void registerModelLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register(VariantModelLoader.ID, new VariantModelLoader());
-    }
-
-    private static void registerKeys(RegisterKeyMappingsEvent event) {
-        event.register(WorkbenchHotkey.KEY);
     }
 }
