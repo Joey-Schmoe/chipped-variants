@@ -188,7 +188,9 @@ public class VariantDataTests {
         Set<ResourceLocation> expected = new HashSet<>();
         for (Registered v : VariantRegistry.variants()) {
             ResourceLocation parent = v.entry().parent();
-            for (String suffix : List.of("_slab", "_stairs", "_vertical_slab")) {
+            // Vanilla has a smooth stone slab, and Quark its vertical slab.
+            boolean onlyStairs = parent.toString().equals("minecraft:smooth_stone");
+            for (String suffix : onlyStairs ? List.of("_stairs") : List.of("_slab", "_stairs", "_vertical_slab")) {
                 expected.add(ResourceLocation.parse("chipped_variants:" + parent.getNamespace() + "_" + parent.getPath() + suffix));
             }
             problems.check(BuiltInRegistries.BLOCK.getKey(parentOf(v)).equals(parent), v.block().getId() + " is made from " + parentOf(v));

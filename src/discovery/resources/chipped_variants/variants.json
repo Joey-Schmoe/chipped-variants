@@ -1,6 +1,7 @@
 {
   "families": {
     "minecraft:acacia_log": {
+      "minecraft:acacia_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_acacia_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_acacia_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_acacia_log": ["slab", "stairs", "vertical_slab"],
@@ -54,6 +55,7 @@
       "chipped:wickered_acacia_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:amethyst_block": {
+      "minecraft:amethyst_block": ["slab", "stairs", "vertical_slab"],
       "chipped:amethyst_block_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:amethyst_block_mini_tiles": ["slab", "stairs", "vertical_slab"],
       "chipped:amethyst_block_pillar": ["slab", "stairs", "vertical_slab"],
@@ -122,6 +124,7 @@
       "chipped:weathered_amethyst_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:ancient_debris": {
+      "minecraft:ancient_debris": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_debris_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_debris_mini_tiles": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_debris_pillar": ["slab", "stairs", "vertical_slab"],
@@ -298,6 +301,7 @@
       "chipped:wickered_bamboo_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:basalt": {
+      "minecraft:basalt": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_basalt": ["slab", "stairs", "vertical_slab"],
       "chipped:basalt_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:basalt_mini_tiles": ["slab", "stairs", "vertical_slab"],
@@ -364,6 +368,7 @@
       "chipped:weathered_basalt": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:birch_log": {
+      "minecraft:birch_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_birch_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_birch_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_birch_log": ["slab", "stairs", "vertical_slab"],
@@ -417,6 +422,7 @@
       "chipped:wickered_birch_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:black_concrete": {
+      "minecraft:black_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:black_concrete_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:black_concrete_panel": ["slab", "stairs", "vertical_slab"],
       "chipped:black_concrete_pillar": ["slab", "stairs", "vertical_slab"],
@@ -439,6 +445,7 @@
       "chipped:wired_black_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:black_glazed_terracotta": {
+      "minecraft:black_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:black_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
       "chipped:black_glazed_terracotta_pillar_top": ["slab", "stairs", "vertical_slab"],
       "chipped:black_glazed_terracotta_smooth_tiles": ["slab", "stairs", "vertical_slab"],
@@ -452,6 +459,7 @@
       "chipped:waved_black_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:black_stained_glass": {
+      "minecraft:black_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_black_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_black_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_black_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -465,6 +473,7 @@
       "chipped:woven_black_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:black_terracotta": {
+      "minecraft:black_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:black_terracotta_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:black_terracotta_column": ["slab", "stairs", "vertical_slab"],
       "chipped:black_terracotta_pillar": ["slab", "stairs", "vertical_slab"],
@@ -484,6 +493,7 @@
       "chipped:triangular_black_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:black_wool": {
+      "minecraft:black_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_black_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_black_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_black_wool": ["slab", "stairs", "vertical_slab"],
@@ -571,6 +581,7 @@
       "chipped:vertical_disordered_blackstone_bricks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:blue_concrete": {
+      "minecraft:blue_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_concrete_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_concrete_panel": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_concrete_pillar": ["slab", "stairs", "vertical_slab"],
@@ -593,6 +604,7 @@
       "chipped:wired_blue_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:blue_glazed_terracotta": {
+      "minecraft:blue_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_glazed_terracotta_pillar_top": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_glazed_terracotta_smooth_tiles": ["slab", "stairs", "vertical_slab"],
@@ -606,6 +618,7 @@
       "chipped:waved_blue_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:blue_ice": {
+      "minecraft:blue_ice": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_blue_ice": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_blue_ice_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_ice_bricks": ["slab", "stairs", "vertical_slab"],
@@ -674,6 +687,7 @@
       "chipped:weathered_blue_ice": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:blue_stained_glass": {
+      "minecraft:blue_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_blue_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_blue_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_blue_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -687,6 +701,7 @@
       "chipped:woven_blue_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:blue_terracotta": {
+      "minecraft:blue_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_terracotta_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_terracotta_column": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_terracotta_pillar": ["slab", "stairs", "vertical_slab"],
@@ -706,6 +721,7 @@
       "chipped:triangular_blue_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:blue_wool": {
+      "minecraft:blue_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_blue_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_blue_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_blue_wool": ["slab", "stairs", "vertical_slab"],
@@ -728,6 +744,7 @@
       "chipped:woved_blue_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:bone_block": {
+      "minecraft:bone_block": ["slab", "stairs", "vertical_slab"],
       "chipped:cracked_bone_block": ["slab", "stairs", "vertical_slab"],
       "chipped:crunched_bone_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_bone_block": ["slab", "stairs", "vertical_slab"],
@@ -741,6 +758,7 @@
       "chipped:weaved_bone_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:bookshelf": {
+      "minecraft:bookshelf": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_cubed_oak_bookshelf": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_oak_bookshelf": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_oak_large_bookshelf": ["slab", "stairs", "vertical_slab"],
@@ -908,6 +926,7 @@
       "chipped:weathered_bricks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:brown_concrete": {
+      "minecraft:brown_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_brown_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_concrete_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_concrete_panel": ["slab", "stairs", "vertical_slab"],
@@ -930,6 +949,7 @@
       "chipped:wired_brown_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:brown_glazed_terracotta": {
+      "minecraft:brown_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_glazed_terracotta_pillar_top": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_glazed_terracotta_smooth_tiles": ["slab", "stairs", "vertical_slab"],
@@ -943,6 +963,7 @@
       "chipped:waved_brown_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:brown_mushroom_block": {
+      "minecraft:brown_mushroom_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_dusted_brown_mushroom_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_freckled_brown_mushroom_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_scaled_brown_mushroom_block": ["slab", "stairs", "vertical_slab"],
@@ -967,6 +988,7 @@
       "chipped:white_sprinkled_brown_mushroom_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:brown_stained_glass": {
+      "minecraft:brown_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_brown_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_brown_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_brown_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -980,6 +1002,7 @@
       "chipped:woven_brown_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:brown_terracotta": {
+      "minecraft:brown_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_terracotta_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_terracotta_column": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_terracotta_pillar": ["slab", "stairs", "vertical_slab"],
@@ -999,6 +1022,7 @@
       "chipped:triangular_brown_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:brown_wool": {
+      "minecraft:brown_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_brown_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_brown_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_brown_wool": ["slab", "stairs", "vertical_slab"],
@@ -1089,6 +1113,7 @@
       "chipped:weathered_calcite": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:cherry_log": {
+      "minecraft:cherry_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_cherry_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_cherry_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_cherry_log": ["slab", "stairs", "vertical_slab"],
@@ -1142,6 +1167,7 @@
       "chipped:wickered_cherry_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:clay": {
+      "minecraft:clay": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_clay": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_clay_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_clay": ["slab", "stairs", "vertical_slab"],
@@ -1209,6 +1235,7 @@
       "chipped:weathered_clay": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:coal_block": {
+      "minecraft:coal_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_coal_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_coal_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_coal_block": ["slab", "stairs", "vertical_slab"],
@@ -1385,6 +1412,7 @@
       "chipped:wickered_crimson_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:crimson_stem": {
+      "minecraft:crimson_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_crimson_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_crimson_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:crying_crimson_stem": ["slab", "stairs", "vertical_slab"],
@@ -1401,6 +1429,7 @@
       "chipped:smooth_crimson_stem": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:crying_obsidian": {
+      "minecraft:crying_obsidian": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_crying_obsidian": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_crying_obsidian_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_crying_obsidian": ["slab", "stairs", "vertical_slab"],
@@ -1469,6 +1498,7 @@
       "chipped:weathered_crying_obsidian": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:cyan_concrete": {
+      "minecraft:cyan_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_cyan_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_cyan_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:cyan_concrete_bricks": ["slab", "stairs", "vertical_slab"],
@@ -1491,6 +1521,7 @@
       "chipped:wired_cyan_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:cyan_glazed_terracotta": {
+      "minecraft:cyan_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:cyan_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
       "chipped:cyan_glazed_terracotta_pillar_top": ["slab", "stairs", "vertical_slab"],
       "chipped:cyan_glazed_terracotta_smooth_tiles": ["slab", "stairs", "vertical_slab"],
@@ -1504,6 +1535,7 @@
       "chipped:waved_cyan_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:cyan_stained_glass": {
+      "minecraft:cyan_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_cyan_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_cyan_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_cyan_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -1517,6 +1549,7 @@
       "chipped:woven_cyan_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:cyan_terracotta": {
+      "minecraft:cyan_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_cyan_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_cyan_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_cyan_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -1536,6 +1569,7 @@
       "chipped:triangular_cyan_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:cyan_wool": {
+      "minecraft:cyan_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_cyan_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_cyan_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_cyan_wool": ["slab", "stairs", "vertical_slab"],
@@ -1558,6 +1592,7 @@
       "chipped:woved_cyan_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:dark_oak_log": {
+      "minecraft:dark_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_dark_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_dark_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_dark_oak_log": ["slab", "stairs", "vertical_slab"],
@@ -1678,6 +1713,7 @@
       "chipped:weathered_dark_prismarine": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:deepslate": {
+      "minecraft:deepslate": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_deepslate": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_deepslate_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_deepslate": ["slab", "stairs", "vertical_slab"],
@@ -1739,6 +1775,7 @@
       "chipped:weathered_deepslate": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:diamond_block": {
+      "minecraft:diamond_block": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_diamond_block": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_diamond_block": ["slab", "stairs", "vertical_slab"],
       "chipped:diamond_block_panels": ["slab", "stairs", "vertical_slab"],
@@ -1821,6 +1858,7 @@
       "chipped:weathered_diorite": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:dirt": {
+      "minecraft:dirt": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_dirt": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_dirt_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_dirt": ["slab", "stairs", "vertical_slab"],
@@ -1889,6 +1927,7 @@
       "chipped:weathered_dirt": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:dried_kelp_block": {
+      "minecraft:dried_kelp_block": ["slab", "stairs", "vertical_slab"],
       "chipped:bamboo_dried_kelp_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_dried_kelp_block": ["slab", "stairs", "vertical_slab"],
       "chipped:brown_dried_kelp_block": ["slab", "stairs", "vertical_slab"],
@@ -1971,6 +2010,7 @@
       "chipped:weathered_dripstone_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:emerald_block": {
+      "minecraft:emerald_block": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_emerald_block": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_emerald_block": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_emerald_block": ["slab", "stairs", "vertical_slab"],
@@ -1985,6 +2025,7 @@
       "chipped:stacked_emerald_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:end_stone": {
+      "minecraft:end_stone": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_end_stone": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_end_stone_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_end_stone": ["slab", "stairs", "vertical_slab"],
@@ -2053,6 +2094,7 @@
       "chipped:weathered_end_stone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gilded_blackstone": {
+      "minecraft:gilded_blackstone": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_gilded_blackstone": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_gilded_blackstone_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_gilded_blackstone": ["slab", "stairs", "vertical_slab"],
@@ -2124,6 +2166,7 @@
       "chipped:weathered_gilded_blackstone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:glass": {
+      "minecraft:glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_leaded_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circle_oak_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:clear_leaded_glass": ["slab", "stairs", "vertical_slab"],
@@ -2147,6 +2190,7 @@
       "chipped:vertical_leaded_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:glowstone": {
+      "minecraft:glowstone": ["slab", "stairs", "vertical_slab"],
       "chipped:broken_glowstone": ["slab", "stairs", "vertical_slab"],
       "chipped:bulbed_glowstone": ["slab", "stairs", "vertical_slab"],
       "chipped:cracked_glowstone": ["slab", "stairs", "vertical_slab"],
@@ -2169,6 +2213,7 @@
       "chipped:wither_engraved_glowstone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gold_block": {
+      "minecraft:gold_block": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_gold_block": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_gold_block": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_gold_block": ["slab", "stairs", "vertical_slab"],
@@ -2251,6 +2296,7 @@
       "chipped:weathered_granite": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gravel": {
+      "minecraft:gravel": ["slab", "stairs", "vertical_slab"],
       "chipped:andesite_gravel": ["slab", "stairs", "vertical_slab"],
       "chipped:dirty_gravel": ["slab", "stairs", "vertical_slab"],
       "chipped:dusty_gravel": ["slab", "stairs", "vertical_slab"],
@@ -2260,6 +2306,7 @@
       "chipped:sifted_gravel": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gray_concrete": {
+      "minecraft:gray_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_gray_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_gray_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:gray_concrete_bricks": ["slab", "stairs", "vertical_slab"],
@@ -2282,6 +2329,7 @@
       "chipped:wired_gray_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gray_glazed_terracotta": {
+      "minecraft:gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:gray_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
       "chipped:gray_glazed_terracotta_pillar_top": ["slab", "stairs", "vertical_slab"],
@@ -2295,6 +2343,7 @@
       "chipped:waved_gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gray_stained_glass": {
+      "minecraft:gray_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_gray_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_gray_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_gray_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -2308,6 +2357,7 @@
       "chipped:woven_gray_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gray_terracotta": {
+      "minecraft:gray_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_gray_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_gray_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_gray_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -2327,6 +2377,7 @@
       "chipped:triangular_gray_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:gray_wool": {
+      "minecraft:gray_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_gray_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_gray_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_gray_wool": ["slab", "stairs", "vertical_slab"],
@@ -2349,6 +2400,7 @@
       "chipped:woved_gray_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:green_concrete": {
+      "minecraft:green_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_green_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_green_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:green_concrete_bricks": ["slab", "stairs", "vertical_slab"],
@@ -2371,6 +2423,7 @@
       "chipped:wired_green_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:green_glazed_terracotta": {
+      "minecraft:green_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_green_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:green_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
       "chipped:green_glazed_terracotta_pillar_top": ["slab", "stairs", "vertical_slab"],
@@ -2384,6 +2437,7 @@
       "chipped:waved_green_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:green_stained_glass": {
+      "minecraft:green_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_green_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_green_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_green_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -2397,6 +2451,7 @@
       "chipped:woven_green_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:green_terracotta": {
+      "minecraft:green_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_green_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_green_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_green_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -2416,6 +2471,7 @@
       "chipped:triangular_green_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:green_wool": {
+      "minecraft:green_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_green_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_green_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_green_wool": ["slab", "stairs", "vertical_slab"],
@@ -2438,6 +2494,7 @@
       "chipped:woved_green_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:hay_block": {
+      "minecraft:hay_block": ["slab", "stairs", "vertical_slab"],
       "chipped:antique_hay_block": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_hay_block": ["slab", "stairs", "vertical_slab"],
       "chipped:detailed_hay_block": ["slab", "stairs", "vertical_slab"],
@@ -2448,6 +2505,7 @@
       "chipped:swampy_hay_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:ice": {
+      "minecraft:ice": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_ice": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_ice_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_ice": ["slab", "stairs", "vertical_slab"],
@@ -2516,6 +2574,7 @@
       "chipped:weathered_ice": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:iron_block": {
+      "minecraft:iron_block": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_iron_block": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_iron_block": ["slab", "stairs", "vertical_slab"],
       "chipped:engraved_iron_block": ["slab", "stairs", "vertical_slab"],
@@ -2530,6 +2589,7 @@
       "chipped:stacked_iron_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:jungle_log": {
+      "minecraft:jungle_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_jungle_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_jungle_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_jungle_log": ["slab", "stairs", "vertical_slab"],
@@ -2583,6 +2643,7 @@
       "chipped:wickered_jungle_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lapis_block": {
+      "minecraft:lapis_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_lapis_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_lapis_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_lapis_block": ["slab", "stairs", "vertical_slab"],
@@ -2651,6 +2712,7 @@
       "chipped:weathered_lapis_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_blue_concrete": {
+      "minecraft:light_blue_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_light_blue_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_light_blue_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_light_blue_concrete": ["slab", "stairs", "vertical_slab"],
@@ -2673,6 +2735,7 @@
       "chipped:wired_light_blue_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_blue_glazed_terracotta": {
+      "minecraft:light_blue_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_light_blue_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_light_blue_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:light_blue_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
@@ -2686,6 +2749,7 @@
       "chipped:waved_light_blue_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_blue_stained_glass": {
+      "minecraft:light_blue_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_light_blue_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_light_blue_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_light_blue_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -2699,6 +2763,7 @@
       "chipped:woven_light_blue_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_blue_terracotta": {
+      "minecraft:light_blue_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_light_blue_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_light_blue_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_light_blue_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -2718,6 +2783,7 @@
       "chipped:triangular_light_blue_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_blue_wool": {
+      "minecraft:light_blue_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_light_blue_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_light_blue_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_light_blue_wool": ["slab", "stairs", "vertical_slab"],
@@ -2740,6 +2806,7 @@
       "chipped:woved_light_blue_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_gray_concrete": {
+      "minecraft:light_gray_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_light_gray_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_light_gray_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_light_gray_concrete": ["slab", "stairs", "vertical_slab"],
@@ -2762,6 +2829,7 @@
       "chipped:wired_light_gray_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_gray_glazed_terracotta": {
+      "minecraft:light_gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_light_gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_light_gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:light_gray_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
@@ -2775,6 +2843,7 @@
       "chipped:waved_light_gray_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_gray_stained_glass": {
+      "minecraft:light_gray_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_light_gray_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_light_gray_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_light_gray_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -2788,6 +2857,7 @@
       "chipped:woven_light_gray_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_gray_terracotta": {
+      "minecraft:light_gray_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_light_gray_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_light_gray_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_light_gray_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -2807,6 +2877,7 @@
       "chipped:triangular_light_gray_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:light_gray_wool": {
+      "minecraft:light_gray_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_light_gray_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_light_gray_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_light_gray_wool": ["slab", "stairs", "vertical_slab"],
@@ -2829,6 +2900,7 @@
       "chipped:woved_light_gray_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lime_concrete": {
+      "minecraft:lime_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_lime_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_lime_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_lime_concrete": ["slab", "stairs", "vertical_slab"],
@@ -2851,6 +2923,7 @@
       "chipped:wired_lime_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lime_glazed_terracotta": {
+      "minecraft:lime_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_lime_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_lime_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:lime_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
@@ -2864,6 +2937,7 @@
       "chipped:waved_lime_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lime_stained_glass": {
+      "minecraft:lime_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_lime_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_lime_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_lime_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -2877,6 +2951,7 @@
       "chipped:woven_lime_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lime_terracotta": {
+      "minecraft:lime_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_lime_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_lime_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_lime_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -2896,6 +2971,7 @@
       "chipped:triangular_lime_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lime_wool": {
+      "minecraft:lime_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_lime_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_lime_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_lime_wool": ["slab", "stairs", "vertical_slab"],
@@ -2918,6 +2994,7 @@
       "chipped:woved_lime_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:lodestone": {
+      "minecraft:lodestone": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_lodestone": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_lodestone_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_lodestone_side": ["slab", "stairs", "vertical_slab"],
@@ -2994,6 +3071,7 @@
       "chipped:wider_watching_lodestone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:magenta_concrete": {
+      "minecraft:magenta_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_magenta_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_magenta_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_magenta_concrete": ["slab", "stairs", "vertical_slab"],
@@ -3016,6 +3094,7 @@
       "chipped:wired_magenta_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:magenta_glazed_terracotta": {
+      "minecraft:magenta_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_magenta_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_magenta_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:magenta_glazed_terracotta_pillar_sides": ["slab", "stairs", "vertical_slab"],
@@ -3029,6 +3108,7 @@
       "chipped:waved_magenta_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:magenta_stained_glass": {
+      "minecraft:magenta_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_magenta_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_magenta_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_magenta_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -3042,6 +3122,7 @@
       "chipped:woven_magenta_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:magenta_terracotta": {
+      "minecraft:magenta_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_magenta_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_magenta_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_magenta_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -3061,6 +3142,7 @@
       "chipped:triangular_magenta_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:magenta_wool": {
+      "minecraft:magenta_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_magenta_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_magenta_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_magenta_wool": ["slab", "stairs", "vertical_slab"],
@@ -3083,6 +3165,7 @@
       "chipped:woved_magenta_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:magma_block": {
+      "minecraft:magma_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_magma_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_magma_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_magma_block": ["slab", "stairs", "vertical_slab"],
@@ -3151,6 +3234,7 @@
       "chipped:weathered_magma_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:mangrove_log": {
+      "minecraft:mangrove_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_mangrove_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_mangrove_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_mangrove_log": ["slab", "stairs", "vertical_slab"],
@@ -3209,6 +3293,7 @@
       "chipped:vertically_railed_mangrove_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:melon": {
+      "minecraft:melon": ["slab", "stairs", "vertical_slab"],
       "chipped:bright_melon": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_melon": ["slab", "stairs", "vertical_slab"],
       "chipped:golden_melon": ["slab", "stairs", "vertical_slab"],
@@ -3221,6 +3306,7 @@
       "chipped:tropics_melon": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:moss_block": {
+      "minecraft:moss_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blobby_moss_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blue_moss_block": ["slab", "stairs", "vertical_slab"],
       "chipped:crunchy_moss_block": ["slab", "stairs", "vertical_slab"],
@@ -3368,6 +3454,7 @@
       "chipped:weathered_mossy_stone_bricks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:mud": {
+      "minecraft:mud": ["slab", "stairs", "vertical_slab"],
       "chipped:angled_mud_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_mud": ["slab", "stairs", "vertical_slab"],
       "chipped:arrow_mud": ["slab", "stairs", "vertical_slab"],
@@ -3528,6 +3615,7 @@
       "chipped:vertical_disordered_mud_bricks_bricks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:mushroom_stem": {
+      "minecraft:mushroom_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:blooming_mushroom_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:broken_mushroom_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:grimy_mushroom_stem": ["slab", "stairs", "vertical_slab"],
@@ -3605,6 +3693,7 @@
       "chipped:weathered_nether_bricks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:nether_wart_block": {
+      "minecraft:nether_wart_block": ["slab", "stairs", "vertical_slab"],
       "chipped:bubbling_nether_wart_block": ["slab", "stairs", "vertical_slab"],
       "chipped:crumbled_nether_wart_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dried_nether_wart_block": ["slab", "stairs", "vertical_slab"],
@@ -3621,6 +3710,7 @@
       "chipped:spongy_nether_wart_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:netherite_block": {
+      "minecraft:netherite_block": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_netherite_block": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_netherite_block": ["slab", "stairs", "vertical_slab"],
       "chipped:engraved_netherite_block": ["slab", "stairs", "vertical_slab"],
@@ -3635,6 +3725,7 @@
       "chipped:stacked_netherite_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:netherrack": {
+      "minecraft:netherrack": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_netherrack": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_netherrack_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_netherrack": ["slab", "stairs", "vertical_slab"],
@@ -3703,6 +3794,7 @@
       "chipped:weathered_netherrack": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:oak_log": {
+      "minecraft:oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_oak_log": ["slab", "stairs", "vertical_slab"],
@@ -3756,6 +3848,7 @@
       "chipped:wickered_oak_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:obsidian": {
+      "minecraft:obsidian": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_obsidian": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_obsidian_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_obsidian": ["slab", "stairs", "vertical_slab"],
@@ -3824,6 +3917,7 @@
       "chipped:weathered_obsidian": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:ochre_froglight": {
+      "minecraft:ochre_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:ad_astra_ochre_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_ochre_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:barred_ochre_froglight": ["slab", "stairs", "vertical_slab"],
@@ -3834,6 +3928,7 @@
       "chipped:round_ochre_froglight": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:orange_concrete": {
+      "minecraft:orange_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_orange_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_orange_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_orange_concrete": ["slab", "stairs", "vertical_slab"],
@@ -3856,6 +3951,7 @@
       "chipped:wired_orange_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:orange_glazed_terracotta": {
+      "minecraft:orange_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_orange_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_orange_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:minimized_orange_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -3869,6 +3965,7 @@
       "chipped:waved_orange_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:orange_stained_glass": {
+      "minecraft:orange_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_orange_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_orange_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_orange_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -3882,6 +3979,7 @@
       "chipped:woven_orange_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:orange_terracotta": {
+      "minecraft:orange_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_orange_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_orange_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_orange_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -3901,6 +3999,7 @@
       "chipped:triangular_orange_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:orange_wool": {
+      "minecraft:orange_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_orange_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_orange_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_orange_wool": ["slab", "stairs", "vertical_slab"],
@@ -3923,6 +4022,7 @@
       "chipped:woved_orange_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:packed_ice": {
+      "minecraft:packed_ice": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_packed_ice": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_packed_ice_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_packed_ice": ["slab", "stairs", "vertical_slab"],
@@ -3991,6 +4091,7 @@
       "chipped:weathered_packed_ice": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:packed_mud": {
+      "minecraft:packed_mud": ["slab", "stairs", "vertical_slab"],
       "chipped:angled_packed_mud_bricks": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_packed_mud": ["slab", "stairs", "vertical_slab"],
       "chipped:arrow_packed_mud": ["slab", "stairs", "vertical_slab"],
@@ -4071,6 +4172,7 @@
       "chipped:vertical_disordered_packed_mud_bricks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pearlescent_froglight": {
+      "minecraft:pearlescent_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:ad_astra_pearlescent_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_pearlescent_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:barred_pearlescent_froglight": ["slab", "stairs", "vertical_slab"],
@@ -4081,6 +4183,7 @@
       "chipped:round_pearlescent_froglight": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pink_concrete": {
+      "minecraft:pink_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_pink_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_pink_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_pink_concrete": ["slab", "stairs", "vertical_slab"],
@@ -4103,6 +4206,7 @@
       "chipped:wired_pink_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pink_glazed_terracotta": {
+      "minecraft:pink_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_pink_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_pink_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:minimized_pink_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -4116,6 +4220,7 @@
       "chipped:waved_pink_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pink_stained_glass": {
+      "minecraft:pink_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_pink_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_pink_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_pink_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -4129,6 +4234,7 @@
       "chipped:woven_pink_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pink_terracotta": {
+      "minecraft:pink_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_pink_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_pink_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_pink_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -4148,6 +4254,7 @@
       "chipped:triangular_pink_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pink_wool": {
+      "minecraft:pink_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_pink_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_pink_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_pink_wool": ["slab", "stairs", "vertical_slab"],
@@ -4238,6 +4345,7 @@
       "chipped:weathered_prismarine": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:pumpkin": {
+      "minecraft:pumpkin": ["slab", "stairs", "vertical_slab"],
       "chipped:autumnkin": ["slab", "stairs", "vertical_slab"],
       "chipped:dewkin": ["slab", "stairs", "vertical_slab"],
       "chipped:dirty_dewkin": ["slab", "stairs", "vertical_slab"],
@@ -4256,6 +4364,7 @@
       "chipped:rosekin": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:purple_concrete": {
+      "minecraft:purple_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_purple_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_purple_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_purple_concrete": ["slab", "stairs", "vertical_slab"],
@@ -4278,6 +4387,7 @@
       "chipped:wired_purple_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:purple_glazed_terracotta": {
+      "minecraft:purple_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_purple_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_purple_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:minimized_purple_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -4291,6 +4401,7 @@
       "chipped:waved_purple_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:purple_stained_glass": {
+      "minecraft:purple_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_purple_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_purple_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_purple_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -4304,6 +4415,7 @@
       "chipped:woven_purple_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:purple_terracotta": {
+      "minecraft:purple_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_purple_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_purple_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_purple_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -4323,6 +4435,7 @@
       "chipped:triangular_purple_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:purple_wool": {
+      "minecraft:purple_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_purple_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_purple_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_purple_wool": ["slab", "stairs", "vertical_slab"],
@@ -4476,6 +4589,7 @@
       "chipped:weathered_quartz_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:raw_copper_block": {
+      "minecraft:raw_copper_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_raw_copper_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_raw_copper_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_raw_copper_block": ["slab", "stairs", "vertical_slab"],
@@ -4544,6 +4658,7 @@
       "chipped:weathered_raw_copper_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:raw_gold_block": {
+      "minecraft:raw_gold_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_raw_gold_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_raw_gold_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_raw_gold_block": ["slab", "stairs", "vertical_slab"],
@@ -4612,6 +4727,7 @@
       "chipped:weathered_raw_gold_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:raw_iron_block": {
+      "minecraft:raw_iron_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_raw_iron_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_raw_iron_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_raw_iron_block": ["slab", "stairs", "vertical_slab"],
@@ -4680,6 +4796,7 @@
       "chipped:weathered_raw_iron_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:red_concrete": {
+      "minecraft:red_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_red_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_red_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_red_concrete": ["slab", "stairs", "vertical_slab"],
@@ -4702,6 +4819,7 @@
       "chipped:wired_red_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:red_glazed_terracotta": {
+      "minecraft:red_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_red_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_red_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:minimized_red_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -4715,6 +4833,7 @@
       "chipped:waved_red_glazed_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:red_mushroom_block": {
+      "minecraft:red_mushroom_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_dotted_red_mushroom_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_dusted_red_mushroom_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dark_freckled_red_mushroom_block": ["slab", "stairs", "vertical_slab"],
@@ -4868,6 +4987,7 @@
       "chipped:weathered_red_sandstone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:red_stained_glass": {
+      "minecraft:red_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_red_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_red_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_red_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -4881,6 +5001,7 @@
       "chipped:woven_red_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:red_terracotta": {
+      "minecraft:red_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_red_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_red_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_red_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -4900,6 +5021,7 @@
       "chipped:triangular_red_terracotta": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:red_wool": {
+      "minecraft:red_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_red_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_red_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_red_wool": ["slab", "stairs", "vertical_slab"],
@@ -4922,6 +5044,7 @@
       "chipped:woved_red_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:redstone_block": {
+      "minecraft:redstone_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_redstone_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_redstone_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_redstone_block": ["slab", "stairs", "vertical_slab"],
@@ -4990,6 +5113,7 @@
       "chipped:weathered_redstone_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:sand": {
+      "minecraft:sand": ["slab", "stairs", "vertical_slab"],
       "chipped:ash_sand": ["slab", "stairs", "vertical_slab"],
       "chipped:coarse_sand": ["slab", "stairs", "vertical_slab"],
       "chipped:desert_sand": ["slab", "stairs", "vertical_slab"],
@@ -5072,6 +5196,7 @@
       "chipped:weathered_sandstone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:sea_lantern": {
+      "minecraft:sea_lantern": ["slab", "stairs", "vertical_slab"],
       "chipped:broken_sea_lantern": ["slab", "stairs", "vertical_slab"],
       "chipped:bulbed_sea_lantern": ["slab", "stairs", "vertical_slab"],
       "chipped:cracked_sea_lantern": ["slab", "stairs", "vertical_slab"],
@@ -5091,6 +5216,7 @@
       "chipped:tiled_sea_lantern_pillar": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:shroomlight": {
+      "minecraft:shroomlight": ["slab", "stairs", "vertical_slab"],
       "chipped:broken_shroomlight": ["slab", "stairs", "vertical_slab"],
       "chipped:cracked_shroomlight": ["slab", "stairs", "vertical_slab"],
       "chipped:double_inlayed_shroomlight": ["slab", "stairs", "vertical_slab"],
@@ -5110,6 +5236,7 @@
       "chipped:tiled_shroomlight_pillar": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:smooth_stone": {
+      "minecraft:smooth_stone": ["stairs"],
       "chipped:angry_smooth_stone": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_smooth_stone_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_smooth_stone": ["slab", "stairs", "vertical_slab"],
@@ -5178,6 +5305,7 @@
       "chipped:weathered_smooth_stone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:snow_block": {
+      "minecraft:snow_block": ["slab", "stairs", "vertical_slab"],
       "chipped:angry_snow_block": ["slab", "stairs", "vertical_slab"],
       "chipped:blank_snow_block_carving": ["slab", "stairs", "vertical_slab"],
       "chipped:bordered_snow_block": ["slab", "stairs", "vertical_slab"],
@@ -5246,6 +5374,7 @@
       "chipped:weathered_snow_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:soul_sand": {
+      "minecraft:soul_sand": ["slab", "stairs", "vertical_slab"],
       "chipped:faded_soul_sand": ["slab", "stairs", "vertical_slab"],
       "chipped:fine_soul_sand": ["slab", "stairs", "vertical_slab"],
       "chipped:glowing_soul_sand": ["slab", "stairs", "vertical_slab"],
@@ -5261,6 +5390,7 @@
       "chipped:trampled_soul_sand": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:sponge": {
+      "minecraft:sponge": ["slab", "stairs", "vertical_slab"],
       "chipped:bulby_sponge": ["slab", "stairs", "vertical_slab"],
       "chipped:fine_sponge": ["slab", "stairs", "vertical_slab"],
       "chipped:giant_sponge": ["slab", "stairs", "vertical_slab"],
@@ -5270,6 +5400,7 @@
       "chipped:soft_sponge": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:spruce_log": {
+      "minecraft:spruce_log": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_spruce_log": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_spruce_log": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_spruce_log": ["slab", "stairs", "vertical_slab"],
@@ -5387,6 +5518,7 @@
       "chipped:weathered_stone": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_acacia_log": {
+      "minecraft:stripped_acacia_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_acacia_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_acacia_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_acacia_log": ["slab", "stairs", "vertical_slab"],
@@ -5406,6 +5538,7 @@
       "chipped:wise_stripped_acacia_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_birch_log": {
+      "minecraft:stripped_birch_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_birch_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_birch_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_birch_log": ["slab", "stairs", "vertical_slab"],
@@ -5425,6 +5558,7 @@
       "chipped:wise_stripped_birch_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_cherry_log": {
+      "minecraft:stripped_cherry_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_cherry_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_cherry_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_cherry_log": ["slab", "stairs", "vertical_slab"],
@@ -5444,6 +5578,7 @@
       "chipped:wise_stripped_cherry_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_crimson_stem": {
+      "minecraft:stripped_crimson_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_crimson_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_crimson_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_crimson_stem": ["slab", "stairs", "vertical_slab"],
@@ -5463,6 +5598,7 @@
       "chipped:wise_stripped_crimson_stem": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_dark_oak_log": {
+      "minecraft:stripped_dark_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_dark_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_dark_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_dark_oak_log": ["slab", "stairs", "vertical_slab"],
@@ -5482,6 +5618,7 @@
       "chipped:wise_stripped_dark_oak_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_jungle_log": {
+      "minecraft:stripped_jungle_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_jungle_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_jungle_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_jungle_log": ["slab", "stairs", "vertical_slab"],
@@ -5501,6 +5638,7 @@
       "chipped:wise_stripped_jungle_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_mangrove_log": {
+      "minecraft:stripped_mangrove_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_mangrove_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_mangrove_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_stripped_mangrove_log": ["slab", "stairs", "vertical_slab"],
@@ -5521,6 +5659,7 @@
       "chipped:wise_stripped_mangrove_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_oak_log": {
+      "minecraft:stripped_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_oak_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_oak_log": ["slab", "stairs", "vertical_slab"],
@@ -5540,6 +5679,7 @@
       "chipped:wise_stripped_oak_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_spruce_log": {
+      "minecraft:stripped_spruce_log": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_spruce_log": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_spruce_log": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_spruce_log": ["slab", "stairs", "vertical_slab"],
@@ -5559,6 +5699,7 @@
       "chipped:wise_stripped_spruce_log": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:stripped_warped_stem": {
+      "minecraft:stripped_warped_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:carved_stripped_warped_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_stripped_warped_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:d_sign_stripped_warped_stem": ["slab", "stairs", "vertical_slab"],
@@ -5578,6 +5719,7 @@
       "chipped:wise_stripped_warped_stem": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:terracotta": {
+      "minecraft:terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -5665,6 +5807,7 @@
       "chipped:weathered_tuff": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:verdant_froglight": {
+      "minecraft:verdant_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:ad_astra_verdant_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_verdant_froglight": ["slab", "stairs", "vertical_slab"],
       "chipped:barred_verdant_froglight": ["slab", "stairs", "vertical_slab"],
@@ -5715,6 +5858,7 @@
       "chipped:wickered_warped_planks": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:warped_stem": {
+      "minecraft:warped_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_warped_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:center_cut_warped_stem": ["slab", "stairs", "vertical_slab"],
       "chipped:damaged_warped_stem": ["slab", "stairs", "vertical_slab"],
@@ -5727,6 +5871,7 @@
       "chipped:smooth_warped_stem": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:warped_wart_block": {
+      "minecraft:warped_wart_block": ["slab", "stairs", "vertical_slab"],
       "chipped:bubbling_warped_wart_block": ["slab", "stairs", "vertical_slab"],
       "chipped:crumbled_warped_wart_block": ["slab", "stairs", "vertical_slab"],
       "chipped:dried_warped_wart_block": ["slab", "stairs", "vertical_slab"],
@@ -5743,6 +5888,7 @@
       "chipped:spongy_warped_wart_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:waxed_copper_block": {
+      "minecraft:waxed_copper_block": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_waxed_copper_block": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_waxed_copper_block": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_waxed_copper_block": ["slab", "stairs", "vertical_slab"],
@@ -5756,6 +5902,7 @@
       "chipped:stacked_waxed_copper_block": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:waxed_exposed_copper": {
+      "minecraft:waxed_exposed_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_waxed_exposed_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_waxed_exposed_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_waxed_exposed_copper": ["slab", "stairs", "vertical_slab"],
@@ -5769,6 +5916,7 @@
       "chipped:stacked_waxed_exposed_copper": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:waxed_oxidized_copper": {
+      "minecraft:waxed_oxidized_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_waxed_oxidized_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_waxed_oxidized_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_waxed_oxidized_copper": ["slab", "stairs", "vertical_slab"],
@@ -5782,6 +5930,7 @@
       "chipped:stacked_waxed_oxidized_copper": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:waxed_weathered_copper": {
+      "minecraft:waxed_weathered_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:ancient_waxed_weathered_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:chipped_waxed_weathered_copper": ["slab", "stairs", "vertical_slab"],
       "chipped:embossed_waxed_weathered_copper": ["slab", "stairs", "vertical_slab"],
@@ -5795,6 +5944,7 @@
       "chipped:stacked_waxed_weathered_copper": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:white_concrete": {
+      "minecraft:white_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_white_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_white_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_white_concrete": ["slab", "stairs", "vertical_slab"],
@@ -5817,6 +5967,7 @@
       "chipped:wired_white_concrete": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:white_glazed_terracotta": {
+      "minecraft:white_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_white_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_white_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:minimized_white_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -5830,6 +5981,7 @@
       "chipped:white_glazed_terracotta_tiles": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:white_stained_glass": {
+      "minecraft:white_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_white_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_white_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_white_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -5843,6 +5995,7 @@
       "chipped:woven_white_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:white_terracotta": {
+      "minecraft:white_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_white_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_white_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_white_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -5862,6 +6015,7 @@
       "chipped:white_terracotta_tiles": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:white_wool": {
+      "minecraft:white_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_white_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_white_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_white_wool": ["slab", "stairs", "vertical_slab"],
@@ -5884,6 +6038,7 @@
       "chipped:woved_white_wool": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:yellow_concrete": {
+      "minecraft:yellow_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:bolted_yellow_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:creeper_yellow_concrete": ["slab", "stairs", "vertical_slab"],
       "chipped:grid_yellow_concrete": ["slab", "stairs", "vertical_slab"],
@@ -5906,6 +6061,7 @@
       "chipped:yellow_concrete_tiles": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:yellow_glazed_terracotta": {
+      "minecraft:yellow_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:decorated_yellow_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:hexagonical_yellow_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:minimized_yellow_glazed_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -5919,6 +6075,7 @@
       "chipped:yellow_glazed_terracotta_tiles": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:yellow_stained_glass": {
+      "minecraft:yellow_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:arched_yellow_stained_glass_pillar": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_yellow_stained_glass": ["slab", "stairs", "vertical_slab"],
       "chipped:fancy_yellow_stained_glass": ["slab", "stairs", "vertical_slab"],
@@ -5932,6 +6089,7 @@
       "chipped:woven_yellow_stained_glass": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:yellow_terracotta": {
+      "minecraft:yellow_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:chiseled_yellow_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:circular_yellow_terracotta": ["slab", "stairs", "vertical_slab"],
       "chipped:crossed_yellow_terracotta": ["slab", "stairs", "vertical_slab"],
@@ -5951,6 +6109,7 @@
       "chipped:yellow_terracotta_tiles": ["slab", "stairs", "vertical_slab"]
     },
     "minecraft:yellow_wool": {
+      "minecraft:yellow_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:barky_yellow_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:blocky_yellow_wool": ["slab", "stairs", "vertical_slab"],
       "chipped:bundled_yellow_wool": ["slab", "stairs", "vertical_slab"],

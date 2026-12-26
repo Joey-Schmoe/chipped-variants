@@ -147,14 +147,17 @@ public class VariantRecipeTests {
             for (Set<Block> chippedGroup : chippedGroups) {
                 Set<Block> expected = new HashSet<>();
                 for (Block block : chippedGroup) {
-                    Block shaped = variants.containsKey(block) ? variants.get(block).get(shape) : vanillaShape(helper, recipes, block, shape);
+                    // Smooth stone has our stairs, but vanilla's slab.
+                    Block ours = variants.getOrDefault(block, Map.of()).get(shape);
+                    Block shaped = ours != null ? ours : vanillaShape(helper, recipes, block, shape);
                     if (shaped != null) expected.add(shaped);
                 }
                 covered.addAll(expected);
                 problems.check(groups.contains(expected), shape + " group: " + difference(expected, groups));
             }
             for (Map<VariantShape, Block> shapes : variants.values()) {
-                problems.check(covered.contains(shapes.get(shape)), shapes.get(shape) + " is in no group");
+                Block ours = shapes.get(shape);
+                problems.check(ours == null || covered.contains(ours), ours + " is in no group");
             }
         }
         problems.finish(helper);

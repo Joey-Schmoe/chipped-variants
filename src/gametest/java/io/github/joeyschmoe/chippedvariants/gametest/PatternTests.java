@@ -64,8 +64,9 @@ public class PatternTests {
     private static List<Registered> samples() {
         List<Registered> samples = new ArrayList<>();
         for (Class<?> kind : List.of(RotatedPillarBlock.class, HayBlock.class, DirectionBlock.class, GlazedTerracottaBlock.class)) {
-            Block parent = VariantRegistry.variants().stream().map(PatternTests::parentOf)
-                    .filter(b -> b.getClass() == kind).findFirst().orElseThrow();
+            // One of Chipped's. The first pillar in the list is a plain acacia log, which can show bark.
+            Block parent = VariantRegistry.variants().stream().filter(v -> v.entry().parent().getNamespace().equals("chipped"))
+                    .map(PatternTests::parentOf).filter(b -> b.getClass() == kind).findFirst().orElseThrow();
             VariantRegistry.variants().stream().filter(v -> parentOf(v) == parent).forEach(samples::add);
         }
         VariantRegistry.variants().stream().filter(v -> parentOf(v).toString().contains("chipped:nailed_oak_log")).forEach(samples::add);
@@ -120,8 +121,8 @@ public class PatternTests {
             if (facing && !stairs) problems.check(value(state, "pattern_facing").equals("north"), state + " doesn't face north");
             if (bark) problems.check(value(state, "bark").equals("false"), state + " shows bark");
         }
-        // Ten kinds of logs, without the stripped ones and the bundles of sticks.
-        problems.check(cutLogs.size() == 83, cutLogs.size() + " logs have a bark property, not 83");
+        // Ten kinds of logs, without the stripped ones and the bundles of sticks: 83 of Chipped's and the 10 plain ones.
+        problems.check(cutLogs.size() == 93, cutLogs.size() + " logs have a bark property, not 93");
         for (Block log : cutLogs) {
             String name = log.toString();
             problems.check((name.contains("_log") || name.contains("_stem")) && !name.contains("stripped") && !name.contains("bundled")

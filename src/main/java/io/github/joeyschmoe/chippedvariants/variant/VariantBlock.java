@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.TransparentBlock;
  * tab, the model datagen) can ask any variant what it was made from.
  */
 public interface VariantBlock {
-    /** The Chipped block this variant copies. */
+    /** The full block this variant copies: one of Chipped's, or the vanilla block Chipped's patterns are based on. */
     Block parent();
 
     VariantShape shape();

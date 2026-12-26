@@ -22,6 +22,7 @@ import com.google.gson.JsonParser;
 
 import earth.terrarium.chipped.common.recipes.ChippedRecipe;
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
+import io.github.joeyschmoe.chippedvariants.discovery.PlainShapes;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import io.github.joeyschmoe.chippedvariants.variant.VariantBlock;
 import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
@@ -29,8 +30,6 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.BlockFamilies;
-import net.minecraft.data.BlockFamily;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -44,7 +43,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.conditions.ICondition;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -148,7 +146,7 @@ public class VariantRecipeProvider extends RecipeProvider {
         for (ResourceLocation tag : blockGroups) {
             List<Block> group = new ArrayList<>();
             for (ResourceLocation member : parentItemTags.members(tag)) {
-                Block block = variants.containsKey(member) ? variants.get(member) : plainShape(member, shape);
+                Block block = variants.containsKey(member) ? variants.get(member) : PlainShapes.find(member, shape);
                 if (block != null) group.add(block);
             }
             // Groups without our shapes (doors, lanterns) end up with at most a vanilla item.
@@ -181,36 +179,6 @@ public class VariantRecipeProvider extends RecipeProvider {
             throw new UncheckedIOException("Can't read Chipped's workbench recipes", e);
         }
         return tags;
-    }
-
-    /**
-     * The plain slab, stairs or vertical slab of a vanilla block. Vanilla makes most slabs and stairs,
-     * Quark adds a few (calcite, dripstone) and all vertical slabs. Null if there is none.
-     */
-    @Nullable
-    private static Block plainShape(ResourceLocation base, VariantShape shape) {
-        Block block = BuiltInRegistries.BLOCK.getOptional(base).orElse(null);
-        if (block == null) return null;
-        // Vanilla's own table of which slab and stairs belong to which block.
-        BlockFamily family = BlockFamilies.getAllFamilies()
-                .filter(f -> f.getBaseBlock() == block).findFirst().orElse(null);
-        if (shape == VariantShape.STAIRS) {
-            Block stairs = family == null ? null : family.get(BlockFamily.Variant.STAIRS);
-            return stairs != null ? stairs : quarkBlock(base.getPath() + "_stairs");
-        }
-        // Smooth stone has a slab, but it isn't in that table.
-        Block slab = block == Blocks.SMOOTH_STONE ? Blocks.SMOOTH_STONE_SLAB
-                : family == null ? null : family.get(BlockFamily.Variant.SLAB);
-        if (slab == null) slab = quarkBlock(base.getPath() + "_slab");
-        if (shape == VariantShape.SLAB || slab == null) return slab;
-        // Quark names them after the slab: stone_slab -> quark:stone_vertical_slab.
-        String name = BuiltInRegistries.BLOCK.getKey(slab).getPath().replaceFirst("_slab$", "_vertical_slab");
-        return quarkBlock(name);
-    }
-
-    @Nullable
-    private static Block quarkBlock(String name) {
-        return BuiltInRegistries.BLOCK.getOptional(ResourceLocation.fromNamespaceAndPath("quark", name)).orElse(null);
     }
 
     /**

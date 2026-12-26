@@ -153,22 +153,23 @@ public class ShapeRuleTests {
 
     /**
      * Asks the game whether to draw the face between two blocks, for every pair of states of a
-     * stone, an ice and two glass parents and their variants.
+     * stone, two ice and two glass parents and their variants.
      *
      * A face may only disappear if the neighbor covers all of it, or players see a hole. It should
-     * disappear if it's covered by something solid, or by the same glass. Chipped's ice doesn't
-     * hide its own faces, so neither should ours.
+     * disappear if it's covered by something solid, or by the same glass. Vanilla's ice hides its
+     * own faces like glass, but Chipped's patterned ice doesn't, so variants must do the same.
      */
     @GameTest(template = "empty")
     public static void hiddenFaces(GameTestHelper helper) {
         Problems problems = new Problems();
         Block glass = parent(b -> b instanceof TransparentBlock);
         Block otherGlass = parent(b -> b instanceof TransparentBlock && b != glass);
-        Block ice = parent(b -> b.defaultBlockState().is(BlockTags.ICE) && !b.defaultBlockState().canOcclude());
+        Block plainIce = parent(b -> b == Blocks.ICE);
+        Block ice = parent(b -> b != plainIce && b.defaultBlockState().is(BlockTags.ICE) && !b.defaultBlockState().canOcclude());
         Block stone = block("angry_stone");
 
         Map<BlockState, Block> states = new HashMap<>(); // each state and its parent
-        for (Block parent : List.of(stone, ice, glass, otherGlass)) {
+        for (Block parent : List.of(stone, ice, plainIce, glass, otherGlass)) {
             states.put(parent.defaultBlockState(), parent);
             for (VariantShape shape : VariantShape.values()) {
                 for (BlockState state : variant(parent, shape).getStateDefinition().getPossibleStates()) {
@@ -188,7 +189,7 @@ public class ShapeRuleTests {
                     if (face == 0) continue; // nothing to draw on this side
                     boolean covered = (face & ~quarters.get(neighbor)[side.getOpposite().ordinal()]) == 0;
                     Block parent = states.get(state), neighborParent = states.get(neighbor);
-                    boolean sameGlass = parent == neighborParent && (parent == glass || parent == otherGlass);
+                    boolean sameGlass = parent == neighborParent && (parent == glass || parent == otherGlass || parent == plainIce);
                     boolean expected = covered && (neighborParent == stone || sameGlass);
                     boolean actual = !Block.shouldRenderFace(state, world, BlockPos.ZERO, side, BlockPos.ZERO.relative(side));
                     problems.check(actual == expected, side + " face of " + state + " beside " + neighbor + " hidden: " + actual);

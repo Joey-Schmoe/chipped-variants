@@ -3,6 +3,7 @@ package io.github.joeyschmoe.chippedvariants.discovery;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.TreeMap;
 
 import earth.terrarium.chipped.common.registry.ModBlocks;
 import earth.terrarium.chipped.common.registry.base.ChippedPaletteRegistry;
+import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -29,12 +31,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * each knowing its base block and its entries. We find those fields with
  * reflection, so new families are picked up without a hand-written list.
  * We only call Chipped's public API; no Chipped code is copied.
+ *
+ * The base block of a family (plain amethyst, white wool) gets variants too, but only if the family
+ * has some, and only the shapes that neither vanilla nor Quark has.
  */
 final class ChippedDiscovery {
     private ChippedDiscovery() {}
 
-    /** One accepted parent block. */
-    record Accepted(ResourceLocation id, DiscoveryRules.Kind kind) {}
+    /** One accepted parent block and the shapes it gets. */
+    record Accepted(ResourceLocation id, DiscoveryRules.Kind kind, List<VariantShape> shapes) {}
 
     /** One rejected block and why. */
     record Rejected(ResourceLocation id, String family, String reason) {}
@@ -42,6 +47,7 @@ final class ChippedDiscovery {
     /** Everything the provider needs to write the list and the report. */
     record Result(
             Map<String, List<Accepted>> acceptedByFamily, // family (base block ID) -> accepted parents
+            Map<String, Accepted> plainByFamily,          // family -> its base block, if that lacks a shape
             Map<String, Integer> totalByFamily,           // family -> all Chipped blocks in it
             List<Rejected> rejected) {}
 
@@ -65,7 +71,8 @@ final class ChippedDiscovery {
                 if (reason == null) {
                     DiscoveryRules.Kind kind = DiscoveryRules.kindOf(block);
                     // An INCLUDE override has no supported class; treat it as a plain block.
-                    accepted.get(family).add(new Accepted(id, kind != null ? kind : DiscoveryRules.Kind.PLAIN));
+                    accepted.get(family).add(new Accepted(id, kind != null ? kind : DiscoveryRules.Kind.PLAIN,
+                            List.of(VariantShape.values())));
                 } else {
                     rejected.add(new Rejected(id, family, reason));
                 }
@@ -81,9 +88,27 @@ final class ChippedDiscovery {
             }
         }
 
+        Map<String, Accepted> plain = findPlain(accepted, rejected);
         accepted.values().forEach(list -> list.sort((a, b) -> a.id().compareTo(b.id())));
         rejected.sort((a, b) -> a.id().compareTo(b.id()));
-        return new Result(accepted, totals, rejected);
+        return new Result(accepted, plain, totals, rejected);
+    }
+
+    /** The base blocks that need variants of their own. A base block we can't wrap is reported like any other. */
+    private static Map<String, Accepted> findPlain(Map<String, List<Accepted>> accepted, List<Rejected> rejected) {
+        Map<String, Accepted> plain = new TreeMap<>();
+        accepted.forEach((family, parents) -> {
+            if (parents.isEmpty()) return;
+            ResourceLocation id = ResourceLocation.parse(family);
+            List<VariantShape> missing = Arrays.stream(VariantShape.values())
+                    .filter(shape -> PlainShapes.find(id, shape) == null).toList();
+            if (missing.isEmpty()) return;
+            Block block = BuiltInRegistries.BLOCK.get(id);
+            String reason = rejectReason(id, block);
+            if (reason == null) plain.put(family, new Accepted(id, DiscoveryRules.kindOf(block), missing));
+            else rejected.add(new Rejected(id, family, "base block: " + reason));
+        });
+        return plain;
     }
 
     /** Returns null if the block is accepted, otherwise a short reason. */
@@ -132,7 +157,7 @@ final class ChippedDiscovery {
         return palettes;
     }
 
-    /** Counts accepted parents by kind, for the report. */
+    /** Counts Chipped's accepted parents by kind, for the report. */
     static Map<DiscoveryRules.Kind, Integer> countKinds(Result result) {
         Map<DiscoveryRules.Kind, Integer> counts = new EnumMap<>(DiscoveryRules.Kind.class);
         result.acceptedByFamily().values().forEach(list ->

@@ -7,6 +7,7 @@ import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import io.github.joeyschmoe.chippedvariants.ChippedVariants;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry;
 import io.github.joeyschmoe.chippedvariants.registry.VariantRegistry.Registered;
+import io.github.joeyschmoe.chippedvariants.variant.VariantShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -47,7 +48,8 @@ public class CreateTests {
                 problems.check(cost.equals(drops), state + " costs " + cost + " in a schematic, but drops " + drops);
             }
         }
-        problems.check(doubles == VariantRegistry.variants().size() / 3 * 2, "Test setup: checked " + doubles + " double slabs");
+        long slabs = VariantRegistry.variants().stream().filter(v -> v.shape() != VariantShape.STAIRS).count();
+        problems.check(doubles == slabs, "Test setup: checked " + doubles + " double slabs of " + slabs);
         problems.finish(helper);
     }
 
