@@ -1,6 +1,6 @@
 # Inventory clutter: the options that were compared
 
-Written Dec 21, 2026, from a brainstorming session; cleaned up on Dec 23 (the unedited session text is in git: `git show 526429b36:docs/clutter-control.md`). **Outcome: option B, the tidy keys (`tidy-design.md`), after adding plain variants (`plain-variants-design.md`).** Both were built by Dec 26 and will be released as 1.1.0; the keys also convert inside chests. This file records why, and what the other options would cost.
+Written Dec 21, 2026, from a brainstorming session; cleaned up on Dec 23 (the unedited session text is in git: `git show 526429b36:docs/clutter-control.md`). **Outcome: option B, the tidy keys (`tidy-design.md`), after adding plain variants (`plain-variants-design.md`).** Both are live since Dec 26 in 1.1.0; the keys also convert inside chests. This file records why, and what the other options would cost.
 
 "From code" means read in Create 6.0.10's or our own code, not tried in game. Sizes are estimates.
 

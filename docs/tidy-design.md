@@ -1,6 +1,6 @@
 # Design: the tidy keys (convert back to plain)
 
-Written Dec 21, 2026. **Status: finished on the branch `tidy-keys`, which starts from `plain-variants`; not released yet. Section 8 says what was built, and wins where the plan in section 6 differs.** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
+Written Dec 21, 2026. **Status: live in 1.1.0 since Dec 26. Section 8 says what was built, and wins where the plan in section 6 differs.** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
 
 "From code" means read in the source or the compiled jar at the pack's versions, not tried in game.
 

@@ -93,7 +93,7 @@ Principle (developer, Dec 19): variants behave like their full block wherever po
 ## 6. What variants don't take over from their parent
 
 - They don't fall, soak up water, spread with bone meal, make bubble columns or turn into carved pumpkins. Soul sand variants don't let you sink in.
-- **From 1.1.0 on (finished, not live):** variants pass some actions on to their parent: damage, bubble columns, redstone power, catching fire, beacon color, amethyst's chime (`variant/ParentBehavior.java`). Chipped's own blocks do almost none of this, so only plain variants change. The rule and its limits: `plain-variants-design.md`, "Special behavior".
+- **Since 1.1.0:** variants pass some actions on to their parent: damage, bubble columns, redstone power, catching fire, beacon color, amethyst's chime (`variant/ParentBehavior.java`). Chipped's own blocks do almost none of this, so only plain variants change. The rule and its limits: `plain-variants-design.md`, "Special behavior".
 - Partial shapes don't suffocate, block the view, conduct redstone or let mobs spawn where stone's shapes don't.
 - They do take over mining speed, fall damage (hay), Soul Speed and the tags in `VariantBlockTagsProvider`. The tags left out on purpose, with reasons, are `NOT_SHARED` in `VariantDataTests`.
 
@@ -109,7 +109,7 @@ No committed test covers drawing. `docs/drawing-checks/` has two checks from Dec
 
 ## 9. The keys (`client/Hotkeys.java`)
 
-V opens Chipped's workbench (`workbench/WorkbenchNetwork`). Shift+V and Alt+V turn stacks into their plain form (`tidy/`; from 1.1.0 on, not live). Design, limits and decisions for those two: `docs/tidy-design.md`.
+V opens Chipped's workbench (`workbench/WorkbenchNetwork`). Shift+V and Alt+V turn stacks into their plain form (`tidy/`; since 1.1.0). Design, limits and decisions for those two: `docs/tidy-design.md`.
 
 - **The client only says which key was pressed and where.** The server checks that this menu is still open and does the rest.
 - **The plain form is looked up in the loaded `chipped:workbench` recipes** at every key press, without a list or cache of our own. So the keys do nothing that the workbench doesn't allow, and stay right after `/reload`.

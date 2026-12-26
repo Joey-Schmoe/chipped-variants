@@ -197,7 +197,7 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 - Before any build goes on the server: confirm Simple Backups ran and download a manual backup.
 - **Stop the live server with `docker stop -t 120 <container>`** before copying the world, and check its log for "All dimensions are saved". Unraid's Stop button kills it after 10 seconds by default (found Dec 26; `docs/releasing.md`, section 3).
 - The mod ID and variant ID scheme are frozen: the mod is on the server since Dec 20, 2026. Never rename or remove a registered block without an explicit migration plan agreed with the developer.
-- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. 1.0.1 is on the server, so only add lines.
+- **The block list is frozen at the first release** (decided Dec 18, 2026). `src/gametest/resources/released_ids.txt` lists every block and the names of what it stores. The test `releasedBlocksStillExist` fails if one is gone, or if a new block isn't listed yet; it then writes the lines to add to `build/gametest/released_ids_to_add.txt`. 1.1.0 is on the server, so only add lines.
 - **What worlds store** (reviewed Dec 19, 2026): the ID, the property names and their values. Tests guard all three (`releasedBlocksStillExist`, `storedValues`). The vertical slabs' `type` and its values come from Quark.
 - **If a rename is ever unavoidable,** use NeoForge's `addAlias(old, new)` on both `BLOCKS` and `ITEMS`. Tested Dec 19 with a saved block and item, also from another mod ID: both loaded as the new one, with everything they stored. Keep the alias forever. `releasedBlocksStillExist` doesn't follow aliases on purpose, so it will ask for a decision.
 - **If Chipped removes a parent block,** the game stops at startup with "Parent block ... doesn't exist" instead of deleting variants. Don't work around that by removing lines from the list.
@@ -238,15 +238,14 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 ## 10. Status
 
-Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
+Version 1.1.0 is live on the server since Dec 26, 2026 (1.0.0 since Dec 20, 1.0.1 since Dec 21). Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
 
 ### Overview (updated Dec 26, 2026)
 
 | State | What | Where to read |
 |---|---|---|
-| **Live** | 1.0.1: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
-| **Tested for release, not live** | 1.1.0: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs, the tidy keys (Shift+V and Alt+V). Tested on a copy of the live world | `docs/plain-variants-design.md`, `docs/tidy-design.md`, results in `docs/history.md` |
-| **Next** | Publish 1.1.0: tag, GitHub release, pack branch, one more start of the test server from it, go-live | `docs/releasing.md`, "The order" |
+| **Live** | 1.0.x: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
+| **Live** | New in 1.1.0: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs, the tidy keys (Shift+V and Alt+V) | `docs/plain-variants-design.md`, `docs/tidy-design.md`, results in `docs/history.md` |
 | **Planned, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Designed, not started; its mod ID and name are undecided | `docs/placement-design.md`, section 9 |
 | **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
 | **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
@@ -254,7 +253,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Current numbers
 
-1.1.0 (`main`): 5,590 Chipped parents in 191 families and 159 plain vanilla parents → 17,245 blocks, 773,744 block states, 40,429 recipes, 192 workbench groups per shape, 109,446 generated files, 46 automatic tests. The live 1.0.1: 16,770 blocks, 680,544 block states, about 39,400 recipes.
+1.1.0, live and on `main`: 5,590 Chipped parents in 191 families and 159 plain vanilla parents → 17,245 blocks, 773,744 block states, 40,429 recipes, 192 workbench groups per shape, 109,446 generated files, 46 automatic tests.
 
 ### Working on the code
 
@@ -275,7 +274,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Rules that protect worlds and items
 
-- **Frozen since Dec 20, 2026:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7). `pattern_turn` joins them when 1.1.0 goes live.
+- **Frozen since Dec 20, 2026:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7). Since Dec 26 also `pattern_turn` and the 475 plain variants.
 - **Hotkey:** from a chest slot it does a normal shift-click first. Output slots are ignored, since shift-clicking them would craft. The menu opens after `doCloseContainer()`, or items on the cursor or in the 2x2 grid stay behind.
 - **Tidy keys:** contents are only converted in place in exactly two vanilla menu classes (`TidyNetwork.isChest`). Don't widen that to their subclasses: Quark's shulker box opened inside the inventory is one, and it's stored in an item.
 - **Only `compat/CreateCompat` may use Create's code,** and only `ChippedVariants` may call it, after checking that Create is installed.
@@ -316,11 +315,11 @@ Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (
 
 ### Live since Dec 20, 2026
 
-`1.0.1` runs on the live server and is on the pack's `main` (since Dec 21; `1.0.0` from Dec 20). **Every block ID and stored value is permanent** (section 7). Never replace a released jar; a fix becomes `1.0.2`. How Phase 5 and 1.0.1 went is in `docs/history.md`.
+`1.1.0` runs on the live server and is on the pack's `main` (since Dec 26). **Every block ID and stored value is permanent** (section 7), and going back to 1.0.1 would delete the new blocks. Never replace a released jar; a fix becomes `1.1.1`. Raise `mod_version` before the next build. How the releases went is in `docs/history.md`.
 
 - **Releasing an update:** follow `docs/releasing.md` step by step: build and test, a local test server with a copy of the world, GitHub release, pack branch, one more start of the test server from it, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
 - **The pack repo (SchmoeCraft) is the developer's own learning project:** they make the pack changes themselves. Read and check it, never edit it.
-- **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". From 1.1.0 on, both 16770 are 17245. If the 140 goes down, placed slabs were deleted.
+- **After every start following a mod update,** compare these log lines: "Registering 17245 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 17245 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted.
 - **Distant Horizons is pinned at 3.3.3.** 3.5.0 is out and changes how LODs are kept in video memory and how glass is drawn; our mod was tested on 3.3.3 and 3.4.1 only. Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
 - **packwiz replaces a config only when the pack's copy changes,** and then replaces the whole file, with the player's own settings.
 

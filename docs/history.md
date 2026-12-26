@@ -181,7 +181,7 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
   - Tests on the branch `plain-variants`, with and without Create: 34 of 35 pass. `behavesLikeFullBlock` fails because its plain blocks come in step 3. In a copy with ten of them added it passes, and 12 of 12 planted bugs were caught (`plain-variants-design.md`, "Progress"). `./gradlew build` passed.
   - The local `chipped_variants-1.0.0.jar` and `-1.0.1.jar` in `build/libs` turned out to be later builds, not the released files. The pack uses the right one: its SHA-256 matches GitHub's.
   - Not checked: nothing was started in game, and the live server wasn't looked at.
-- [x] Version 1.1.0, plain variants and tidy keys: built Dec 21-26, 2026, tested for release Dec 26. Not live yet when this was written.
+- [x] Version 1.1.0, plain variants and tidy keys: built Dec 21-26, 2026, live since Dec 26, 2026.
   - **What changed:** 475 plain slabs, stairs and vertical slabs for vanilla blocks (`plain-variants-design.md`); covered parts of glass faces are hidden; sneaking turns the pattern of glazed terracotta and concrete stairs; Shift+V and Alt+V turn patterned stacks into plain ones (`tidy-design.md`). How each part was tested is in those two notes.
   - **World safety:** compared with 1.0.1, `released_ids.txt` has no removed or changed line. New: 475 blocks, and the stored value `pattern_turn`, also on 272 stairs that existed already.
   - **Checks:** GitHub's 4 jobs passed on `933a2d6d4`; local build and 46 of 46 tests with and without Create. Reading the main changes again found no bugs. The tested jar: 44,763,227 bytes, SHA-256 `6e4b2c7345029f73114feefde4d457d1f010e48e9fcf2986e338ea9ed59e1fe1`.
@@ -201,7 +201,10 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
     - 93,200 more block states: 9 MB on each side.
   - **Falling behind after a start ("Can't keep up!"):** both versions do, for 6 to 10 seconds with nobody online. Joining 12 to 16 seconds after a start adds more: 5.2 s with 1.0.1, 8.2 s and once 14.8 s with 1.1.0, one join each.
     - During the 8.2 s join, the server's work was recorded about once a second. Our code was in none of the 57 recordings; animals and monsters, Create, Aeronautics and chunk loading were. A minute later it ran at 20 ticks per second, 21 ms per tick.
-    - **Not explained:** the 14.8 s, which was on another world copy and not recorded. Look at it again on the test server installed from the pack branch.
+    - The 14.8 s was on another world copy. A second join there, recorded, fell 12.0 s behind, again with our code in none of 57 recordings (Create, Sable, animals and monsters, Traveler's Backpack). So the longer pause seems to belong to that copy. Not proven: 1.0.1 was never joined quickly there, because it would have deleted the samples.
+  - **Release (Dec 26):** tag `v1.1.0` on `205104e43`, after GitHub's 4 jobs passed there. The jar on GitHub is the tested one (same SHA-256). It was missing from the release at first and was added afterwards.
+  - **Second rehearsal, from the pack branch `variants-1.1.0-update`, passed:** packwiz updated the server (99 mods, Chroma Studio was new) and "SchmoeCraft - Test" from 1.0.1. Same log lines; the samples were still right, and both keys worked.
+  - **Live since Dec 26, 2026.** The developer merged the pack branch and pushed. The live server's log had the three expected lines and no "is corrupted", and the developer joined without problems.
   - **Not tested:** several players at once, exploring new terrain, other mods' chests, Right Alt near a toolbox.
 
 ---

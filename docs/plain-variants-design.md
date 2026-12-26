@@ -1,6 +1,6 @@
 # Design: plain slabs, stairs and vertical slabs
 
-Written Dec 21, 2026. **Status: built on the branch `plain-variants`; see "Progress" at the end. Steps 1 to 5 are finished. The tidy keys (`tidy-design.md`) are finished too, on the branch `tidy-keys`, so the release is next.** The design comes from reading code and data files; nothing was tried in game.
+Written Dec 21, 2026. **Status: live in 1.1.0 since Dec 26, together with the tidy keys (`tidy-design.md`). "Progress" at the end says what was built.** The design comes from reading code and data files; nothing was tried in game.
 
 ## What and why
 
@@ -131,7 +131,7 @@ Work happens on the branch `plain-variants`, never on `main` (developer, Dec 21)
 - **All 35 tests pass,** with and without Create. 17,245 blocks and loot tables. Every workbench group has exactly one plain item per shape. The jar builds.
 - **The tests found two things that reading files had missed:** the snow recipe clash, and Quark's glass shards.
 - **Planted bugs, 14 of 14 caught,** in two runs (`tools/planted-bugs.mjs`). One was missed at first because another bug in the same run cancelled it out; it moved to the other run.
-- The 475 lines in `released_ids.txt` become permanent when 1.1.0 goes live, not before.
+- The 475 lines in `released_ids.txt` are permanent since 1.1.0 went live (Dec 26).
 - Three names appear twice: Chipped has a patterned obsidian called "Crying Obsidian", like vanilla's block, so their variants share names too. The full blocks do as well; left alone.
 
 **Step 5: tried in game by the developer (Dec 26).** Good: logs, mushrooms, connections, Distant Horizons, magma, drops, snow recipes, hotkey. Two findings:
