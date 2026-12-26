@@ -93,7 +93,7 @@ Principle (developer, Dec 19): variants behave like their full block wherever po
 ## 6. What variants don't take over from their parent
 
 - They don't fall, soak up water, spread with bone meal, make bubble columns or turn into carved pumpkins. Soul sand variants don't let you sink in.
-- **From 1.1.0 on (being built, not live):** variants pass some actions on to their parent: damage, bubble columns, redstone power, catching fire, beacon color, amethyst's chime (`variant/ParentBehavior.java`). Chipped's own blocks do almost none of this, so only plain variants change. The rule and its limits: `plain-variants-design.md`, "Special behavior".
+- **From 1.1.0 on (finished, not live):** variants pass some actions on to their parent: damage, bubble columns, redstone power, catching fire, beacon color, amethyst's chime (`variant/ParentBehavior.java`). Chipped's own blocks do almost none of this, so only plain variants change. The rule and its limits: `plain-variants-design.md`, "Special behavior".
 - Partial shapes don't suffocate, block the view, conduct redstone or let mobs spawn where stone's shapes don't.
 - They do take over mining speed, fall damage (hay), Soul Speed and the tags in `VariantBlockTagsProvider`. The tags left out on purpose, with reasons, are `NOT_SHARED` in `VariantDataTests`.
 
@@ -106,3 +106,14 @@ Principle (developer, Dec 19): variants behave like their full block wherever po
 ## 8. Testing what's drawn
 
 No committed test covers drawing. `docs/drawing-checks/` has two checks from Dec 19, and `TempGlassCheck` from Dec 26: every pair of shapes of all 216 glass and ice parents, looking for faces between them that are missing, doubled or should be hidden. To run one, copy it to `client/model/` without `.txt`, start `./gradlew runClient -PtestDir=../build/check` (it closes by itself after about 90 seconds), look for `DIRCHECK`, `INCHECK` or `GLASSCHECK` in the output, and delete the copy. Do this after any change in `client/model/` or `Appearance`, and then look in game.
+
+## 9. The keys (`client/Hotkeys.java`)
+
+V opens Chipped's workbench (`workbench/WorkbenchNetwork`). Shift+V and Alt+V turn stacks into their plain form (`tidy/`; from 1.1.0 on, not live). Design, limits and decisions for those two: `docs/tidy-design.md`.
+
+- **The client only says which key was pressed and where.** The server checks that this menu is still open and does the rest.
+- **The plain form is looked up in the loaded `chipped:workbench` recipes** at every key press, without a list or cache of our own. So the keys do nothing that the workbench doesn't allow, and stay right after `/reload`.
+- **A key with a modifier goes first.** In screens, NeoForge also counts plain V as pressed while Shift or Alt is held.
+- **Only chests, barrels, ender chests and shulker boxes are converted in place** (`TidyNetwork.isChest`: exactly two vanilla menu classes). Other containers can have their own slot rules, so a stack there is first moved to the inventory with a normal shift-click.
+- **The stack selected in Chipped's workbench is left alone.** Otherwise its screen would go on showing the old item and patterns.
+- **Creative mode:** with an item tab open, the client ignores normal updates for the main inventory, so the server sends those slots directly.

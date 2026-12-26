@@ -1,6 +1,6 @@
 # Design: the tidy keys (convert back to plain)
 
-Written Dec 21, 2026. **Status: being built on the branch `tidy-keys`, which starts from `plain-variants`; steps 1 to 3b are built (section 8).** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
+Written Dec 21, 2026. **Status: finished on the branch `tidy-keys`, which starts from `plain-variants`; not released yet. Section 8 says what was built, and wins where the plan in section 6 differs.** It's option B of `clutter-control.md`. The Chipped Chisel is a separate feature and isn't needed for this one.
 
 "From code" means read in the source or the compiled jar at the pack's versions, not tried in game.
 
@@ -131,7 +131,7 @@ Small: two or three new classes, two keys, one message. No mixins, no Create cod
 - **Creative mode:** with an item tab open, the client ignores normal updates for the main inventory. The server sends creative players those slots directly.
 - **Most specific key first:** in screens, a key without a modifier also counts as pressed while Shift is held. `Hotkeys.find` prefers the key that asks for the modifier.
 - **Known limits, accepted by the developer:** the message is drawn under an open screen. Left Alt is also Create's "Access Nearby Toolboxes", so near a toolbox Left Alt+V opens Create's wheel instead. From code, it works with Right Alt or with the inventory open.
-- **Easier testing:** a command block that gives a chest with test items. EMI finds the variants with "Index Source: Creative + Registered".
+- **Easier testing:** a command block that gives a chest with test items (`tools/test-kit.txt`). EMI finds the variants with "Index Source: Creative + Registered".
 
 **Step 3b: converting inside chests, built and tried in game by the developer (Dec 26, 2026).** They expected it when trying step 3 and want it in 1.1.0.
 - **Good in game:** both keys in a chest, double chest, barrel and shulker box; still plain after reopening the world; the held stack; the workbench's preview and patterns; both keys with a toolbox open. Ender chests are only covered by the menu check, not tried.
@@ -141,3 +141,8 @@ Small: two or three new classes, two keys, one message. No mixins, no Create cod
 - **Everything else** (machines, backpacks, toolboxes) keeps the old behavior: Shift+V brings the stack to you first, and Alt+V converts your own inventory.
 - Tests: `tidyChest`, with a double chest and a real barrel that must be marked for saving; half of the random rounds use a chest.
 - **On a server,** anyone who can open a chest can convert its contents. There's no undo.
+
+**Step 4: checks and documentation, done (Dec 26, 2026).**
+- All 46 tests pass, with and without Create, and the jar builds.
+- **Planted bugs, 15 of 15 caught** (`tools/planted-bugs.mjs`, runs 4 to 6). Two counted as missed at first: they shared a run with too many others, and a test only shows 8 examples. Regrouped and run again.
+- **Not tried in game:** ender chests, other mods' chests, Right Alt near a toolbox, and the keys on a dedicated server.

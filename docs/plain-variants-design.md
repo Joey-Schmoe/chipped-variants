@@ -1,6 +1,6 @@
 # Design: plain slabs, stairs and vertical slabs
 
-Written Dec 21, 2026. **Status: built on the branch `plain-variants`; see "Progress" at the end. Steps 1 to 5 are finished; the release waits for the tidy keys (`tidy-design.md`).** The design comes from reading code and data files; nothing was tried in game.
+Written Dec 21, 2026. **Status: built on the branch `plain-variants`; see "Progress" at the end. Steps 1 to 5 are finished. The tidy keys (`tidy-design.md`) are finished too, on the branch `tidy-keys`, so the release is next.** The design comes from reading code and data files; nothing was tried in game.
 
 ## What and why
 
@@ -142,7 +142,7 @@ Netherrack and mud stairs look normal too. Not reported on: piglins near gold va
 
 **Left for the release (step 6):**
 - Measure memory on the server and in the full pack: the 475 blocks and the 69,120 block states of the turnable stairs. Only a client at the title screen was measured (17 MB for the stairs).
-- New numbers in `releasing.md` (17,245 in both log lines) and in the README: blocks, recipes, version, and what's new.
+- New numbers in `releasing.md` and the README: done on the branch `tidy-keys` (Dec 26).
 - Vertical Slabs Everywhere must still register 140.
 
 **Ideas for faster testing, not started** (without testing less, developer, Dec 25):

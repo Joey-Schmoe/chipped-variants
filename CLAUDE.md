@@ -181,6 +181,7 @@ Decided Dec 18, 2026, after trying a menu of our own that also converted shapes 
 - **Patterns only:** the workbench changes the pattern within one shape, always 1:1. Stairs show stairs, slabs show slabs. Our variants are added to it with three `chipped:workbench` recipe files, so Chipped's own workbenches and Saw handle them too.
 - **Changing shape** is done with crafting table and stonecutter recipes (5.4).
 - **The hotkey is free:** no workbench or Saw needed.
+- **Tidy keys** (from 1.1.0 on): Shift+V turns the stack into its plain form, Alt+V the whole inventory or the open chest. Always 1:1, within one shape (`docs/tidy-design.md`).
 
 ---
 
@@ -244,7 +245,8 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 |---|---|---|
 | **Live** | 1.0.1: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
 | **Finished, not released** | 1.1.0, part 1: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs. Tried in game. Branch `plain-variants` | "Progress" in `docs/plain-variants-design.md` |
-| **Next** | 1.1.0, part 2: the tidy keys. Designed, all decisions made, nothing built. Start with step 1 of its plan. Released together with part 1 | `docs/tidy-design.md` |
+| **Finished, not released** | 1.1.0, part 2: the tidy keys (Shift+V and Alt+V), also inside chests. Tried in game. Branch `tidy-keys`, which contains part 1 | Section 8 of `docs/tidy-design.md` |
+| **Next** | Release 1.1.0 from `tidy-keys`. Still to do for it: measure memory on the server and in the full pack, and write its `docs/history.md` entry | `docs/releasing.md` |
 | **Planned, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Designed, not started; its mod ID and name are undecided | `docs/placement-design.md`, section 9 |
 | **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
 | **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
@@ -252,7 +254,7 @@ Version 1.0.1 is live on the server since Dec 21, 2026 (1.0.0 since Dec 20). Fin
 
 ### Current numbers
 
-The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. The branch `plain-variants`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 37 tests, 69,120 more block states for the turnable stairs.
+The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 680,544 block states, about 39,400 recipes, 192 workbench groups per shape, about 106,500 generated files, 31 automatic tests. 1.1.0, on the branch `tidy-keys`: 159 plain vanilla parents more → 17,245 blocks, 40,429 recipes, 109,446 generated files, 46 tests, 69,120 more block states for the turnable stairs.
 
 ### Working on the code
 
@@ -264,6 +266,7 @@ The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 68
 - **Athena isn't on the server.** Server-side code must never reference its classes.
 - **Sodium is held at 0.8.13** until Sable ships a release with a newer Veil. **Sable 2.0.7 (Dec 20) does: it has Veil 4.6.0.** Whether that ends the crash with Sodium 0.8.15 isn't known: Veil's changelogs don't mention it, and nobody has tried. The pack has Sable 2.0.6. Test it in the pack first, then update here. In dev runs, "Loaded configuration file for Sodium" in the log shows that it's really active.
 - **Test switches:** `-Piris` adds Iris; `-Pcreate` adds Create to the dev client (the game-test server always has it, unless `-PwithoutCreate`); `-PtestDir=<name>` uses the game folder `run/<name>`. A new game folder opens on Distant Horizons' update screen.
+- **Test items:** `tools/test-kit.txt` is a command that gives a chest with 22 stacks for trying the keys. Copy it with `Get-Content tools\test-kit.txt | Set-Clipboard` and paste it into a command block (`/give @s command_block`), because it's too long for the chat. It needs Create (`-Pcreate`), because of the toolbox in it. A server also needs `enable-command-block=true` in `server.properties`.
 - **`runServer` takes no typed commands** unless `programArgument '--nogui'` in `build.gradle` is commented out.
 - **Keep `zip64 = true`:** the jar has more files than the classic zip format allows.
 - **Adding a shape:** the compiler doesn't point out a missing case in the block tag, item tag, loot, recipe and fuel providers. Check their output by counting.
@@ -274,6 +277,7 @@ The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 68
 
 - **Frozen since Dec 20, 2026:** the mod ID, all block IDs, and the property names `pattern_axis`, `pattern_facing` and `bark` (section 7). `pattern_turn` joins them when 1.1.0 goes live.
 - **Hotkey:** from a chest slot it does a normal shift-click first. Output slots are ignored, since shift-clicking them would craft. The menu opens after `doCloseContainer()`, or items on the cursor or in the 2x2 grid stay behind.
+- **Tidy keys:** contents are only converted in place in exactly two vanilla menu classes (`TidyNetwork.isChest`). Don't widen that to their subclasses: Quark's shulker box opened inside the inventory is one, and it's stored in an item.
 - **Only `compat/CreateCompat` may use Create's code,** and only `ChippedVariants` may call it, after checking that Create is installed.
 
 ### Decided; don't reopen without a new reason
@@ -299,7 +303,7 @@ The live version and `main`: 5,590 parents in 191 families → 16,770 blocks, 68
 
 - **Chipped Chisel** (pattern swapper): paused on Dec 19. It turned out bigger than its low priority justifies. The server side is on the branch `chipped-chisel`, with nothing usable in game. Don't merge that branch as it is. To continue, read "Before continuing" in `docs/swapper-design.md` **on that branch**. Adding it later is safe for worlds.
 - **Less inventory clutter** (developer, Dec 20, after hours of play on the live server). Its own feature: design, plan and build it separately.
-  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). All decisions are made. Never develop on `main`.
+  - **Chosen Dec 21: tidy keys** that convert one stack or the whole inventory back to the plain form. Before them, **475 plain slabs, stairs and vertical slabs** for vanilla blocks that have none (amethyst, concrete, wool, logs...). Both are built and wait for the release of 1.1.0. Never develop on `main`.
   - The problem, the options it was chosen from and what they would cost: `docs/clutter-control.md`. A toolbox-like item was the developer's first wish; reconsider it only if play with the tidy keys shows what's missing.
 - **Our own vertical slab instead of Quark's,** so the mod doesn't require Quark if it's ever published. World-safe if the IDs and the `type` and `waterlogged` properties stay the same. Quark's tags and its slabs → block recipe would need replacing.
 
@@ -316,7 +320,7 @@ Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (
 
 - **Releasing an update:** follow `docs/releasing.md` step by step: build and test, GitHub release, pack branch, a local test server with a copy of the world, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
 - **The pack repo (SchmoeCraft) is the developer's own learning project:** they make the pack changes themselves. Read and check it, never edit it.
-- **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted.
+- **After every start following a mod update,** compare these log lines: "Registering 16770 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 16770 variant loot tables are loaded". From 1.1.0 on, both 16770 are 17245. If the 140 goes down, placed slabs were deleted.
 - **Distant Horizons is pinned at 3.3.3.** 3.5.0 is out and changes how LODs are kept in video memory and how glass is drawn; our mod was tested on 3.3.3 and 3.4.1 only. Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
 - **packwiz replaces a config only when the pack's copy changes,** and then replaces the whole file, with the player's own settings.
 

@@ -8,6 +8,7 @@ Every released block ID and stored value is permanent (CLAUDE.md, section 7). A 
 
 ## 1. In this repo
 
+0. **Merge the feature branch into `main`.** For 1.1.0 that's `tidy-keys`, which contains `plain-variants`.
 1. **Bump `mod_version`** in `gradle.properties`, and update the README's status line. Without the bump the jar gets the old version's name and number.
 2. **Update the docs in the same commit:** a `docs/history.md` entry (what changed, test results), and CLAUDE.md section 10. The tag fixes this commit forever, so its docs should be right.
 3. **Pull before pushing.** The developer sometimes fixes small things on GitHub's website (1.0.1: a README typo). If the push is rejected, `git fetch`, look at what's new, then `git rebase origin/main` for unpushed commits. Never force-push.
@@ -44,9 +45,9 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 ## 4. What to check
 
 **In the server log, every start:**
-- "Registering 16770 variant blocks";
+- "Registering 17245 variant blocks" (1.0.1 had 16770);
 - "Registered 140 vertical slab variants" (Vertical Slabs Everywhere): if it goes down, placed slabs were deleted;
-- "All 16770 variant loot tables are loaded";
+- "All 17245 variant loot tables are loaded" (1.0.1 had 16770);
 - no "is corrupted", and no WARN or ERROR line from `chippedvariants`.
 
 **Known errors from other mods, harmless** (19 ERROR lines with 1.0.1, the same on every start). Anything beyond these deserves a look:
@@ -55,6 +56,11 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 - one `RuntimeDistCleaner` error: some mod tried to load client code (`ClientLevel`) on the server and was blocked. Not ours: the game-test server, which runs our mod without the rest of the pack, has none.
 
 **In game (the developer):** existing variants from the live world look right; the new feature works; place sample blocks. Then `stop`, start again, check the log lines again, and the developer checks that the samples survived.
+
+**Extra for 1.1.0:**
+- **Memory,** on the server and in the full pack: 475 more blocks, and 69,120 more block states for the turnable stairs. So far only the states were measured, on a client at the title screen (17 MB).
+- Glazed terracotta and concrete stairs that were placed with 1.0.x look the same as before.
+- Shift+V and Alt+V while connected to the server, in the inventory and in a chest. So far they were only tried in a single-player world.
 
 ## 5. Go-live
 
