@@ -56,9 +56,12 @@ It replaces Copycats+ in the SchmoeCraft modpack. Copycats+ was removed (Dec 17,
 - Backups: Simple Backups (3 rotating) plus manual downloads. There's no permanent test server; each release uses a temporary one on the dev machine (`docs/releasing.md`).
 - The pack's `decisions.md` direction applies: Vanilla+ around Create, and mods that do one specific thing.
 
-### Companion mod (separate jar, unmodified, in the pack since Dec 20, 2026)
+### Companion mods (separate jars)
 
-- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (added to the pack together with it), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register: 140 in the pack. **It stays, reluctantly** (developer, Dec 23): it covers non-Chipped slabs, which this mod can't without pinning other mods, but it has issues of its own. Removing it would delete every placed one. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
+- **Vertical Slab Zones** (our own, https://github.com/Joey-Schmoe/vertical-slab-zones, in the pack since Jan 1, 2027): gives Quark's and Vertical Slabs Everywhere's vertical slabs the same wall zones as ours. It has its own folder (`vertical_slab_zones`, next to this one), `CLAUDE.md` and release guide.
+  - The two mods don't need each other. Both have a copy of `WallZones.java`: **a change to the zones has to be made in both.**
+  - It registers nothing, so removing it never changes a world.
+- **Vertical Slabs Everywhere** (`jim7061/vertical-slabs-everywhere`, unmodified, in the pack since Dec 20, 2026): NeoForge 1.21.1, MIT. Requires **Moonlight Lib** (added to the pack together with it), Quark and Zeta. It adds Quark vertical slabs for every slab other mods register: 140 in the pack. **It stays, reluctantly** (developer, Dec 23): it covers non-Chipped slabs, which this mod can't without pinning other mods, but it has issues of its own. Removing it would delete every placed one. It **does not** fix Athena connected textures (section 4.3), so this mod makes its own vertical slabs for Chipped variants.
   - VSE skips any material that already has a block ending in `_vertical_slab`. **Name our vertical slabs `<base>_vertical_slab`** so VSE skips them, with the same `<base>` as our normal slab (ID scheme: section 5.1). No VSE config should be needed.
 
 ### Rejected alternatives (don't re-propose without a new reason)
@@ -240,13 +243,13 @@ Phases 0 to 4 and the version 1 features are finished: `docs/history.md` has the
 
 Version 1.1.0 is live on the server since Dec 26, 2026 (1.0.0 since Dec 20, 1.0.1 since Dec 21). Finished work, with test results and measurements, is in `docs/history.md`. The design and its reasons are in `docs/how-it-works.md`: **read it before changing anything in `client/model/` or `variant/`.**
 
-### Overview (updated Dec 26, 2026)
+### Overview (updated Jan 1, 2027)
 
 | State | What | Where to read |
 |---|---|---|
 | **Live** | 1.0.x: slabs, stairs, vertical slabs, connected textures, LODs, hotkey, stored grain, wall zones | `docs/how-it-works.md`, `docs/history.md` |
 | **Live** | New in 1.1.0: 475 plain variants, covered glass faces hidden, sneaking turns the pattern of terracotta and concrete stairs, the tidy keys (Shift+V and Alt+V) | `docs/plain-variants-design.md`, `docs/tidy-design.md`, results in `docs/history.md` |
-| **In progress, separate mod** | Quark patch: wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs. Started Dec 26 as Vertical Slab Zones, in the folder `vertical_slab_zones` next to this one | `docs/placement-design.md`, section 9 |
+| **Live, separate mod** | Vertical Slab Zones 1.0.0 (the Quark patch): wall zones for Quark's and Vertical Slabs Everywhere's vertical slabs, since Jan 1, 2027 | Section 3; that project's own `CLAUDE.md` |
 | **Paused** | Chipped Chisel. Server side only, on the branch `chipped-chisel`; its newest tests were never proven with planted bugs | `docs/swapper-design.md` **on that branch** |
 | **Ideas** | Converting inside Create's "Return items", our own toolbox-like item, our own vertical slab without Quark | `docs/clutter-control.md`; "Later" below |
 | **Dropped** | Steps, walls, mixed slab stacking, variants for other mods' blocks | Section 1 |
@@ -295,6 +298,7 @@ Version 1.1.0 is live on the server since Dec 26, 2026 (1.0.0 since Dec 20, 1.0.
 
 - Memory: the live server has 14 GB with ZGC (checked by the developer, Dec 19), far more than needed.
 - Our mod on the server **and** every client, or NeoForge refuses the connection.
+- Vertical Slab Zones on both sides too. Without it a player can still join, but Quark's and Vertical Slabs Everywhere's fins flicker when placed (tested Jan 1, 2027).
 - Quark's "Automatic Recipe Unlock" must stay off (it is, since Dec 19). With our recipes it adds 6 MB to every player's file.
 - Distant Horizons' `ignoredRenderBlockCsv` must list all 17 copycat blocks (it does, since Dec 20).
 
@@ -311,7 +315,8 @@ Version 1.1.0 is live on the server since Dec 26, 2026 (1.0.0 since Dec 20, 1.0.
 Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (`variant/WallZones.java`); sneaking turns a log or pillar variant's grain lengthwise; placing never sets `bark`. Results in `docs/history.md`. Design, reasons and limits: `docs/placement-design.md`.
 - **Zones are for people only.** Create deployers and other fake players keep Quark's placement: a deployer on a moving contraption "clicks" near a block's edge and made fins (found in game, Dec 20; the fix confirmed in game on a gantry, Dec 21).
 - **Not tested automatically:** clicking the thin side of a vertical slab to continue a row (tried in game).
-- **Open, for later:** Quark's own and Vertical Slabs Everywhere's vertical slabs still place the old way (decided Dec 21: a separate Quark patch mod; the plan is in the design note, section 9). Sneaking does nothing on fins; revisit only if it turns out to matter.
+- **Quark's own and Vertical Slabs Everywhere's vertical slabs** have the same zones since Jan 1, 2027, through our separate mod Vertical Slab Zones (section 3).
+- **Open, for later:** sneaking does nothing on fins; revisit only if it turns out to matter.
 
 ### Live since Dec 20, 2026
 
@@ -319,7 +324,7 @@ Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (
 
 - **Releasing an update:** follow `docs/releasing.md` step by step: build and test, a local test server with a copy of the world, GitHub release, pack branch, one more start of the test server from it, backup with the server stopped, merge into the pack's `main`. Pushing that merge is the go-live: server and players follow it.
 - **The pack repo (SchmoeCraft) is the developer's own learning project:** they make the pack changes themselves. Read and check it, never edit it.
-- **After every start following a mod update,** compare these log lines: "Registering 17245 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 17245 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted.
+- **After every start following a mod update,** compare these log lines: "Registering 17245 variant blocks", "Registered 140 vertical slab variants" (Vertical Slabs Everywhere), "All 17245 variant loot tables are loaded". If the 140 goes down, placed slabs were deleted. Vertical Slab Zones logs "The Quark patch is active"; if it says "NOT active", Quark has probably changed, and only placement is affected.
 - **Distant Horizons is pinned at 3.3.3.** 3.5.0 is out and changes how LODs are kept in video memory and how glass is drawn; our mod was tested on 3.3.3 and 3.4.1 only. Updating to 3.4.1 resets its whole config, on the server and for every player (tested Dec 20). Rebuild the pack's config, copycat list included, from the new version's file.
 - **packwiz replaces a config only when the pack's copy changes,** and then replaces the whole file, with the player's own settings.
 
@@ -335,5 +340,6 @@ Vertical slabs make a fin when a wall is clicked on its left or right 5 pixels (
 - Athena: https://github.com/terrarium-earth/Athena (`common/.../api/client/utils/CtmUtils.java`)
 - Create (copycats): https://github.com/Creators-of-Create/Create, branch `mc1.21.1/dev`, `src/main/java/com/simibubi/create/content/decoration/copycat/`
 - Vertical Slabs Everywhere: https://github.com/jim7061/vertical-slabs-everywhere · https://modrinth.com/mod/vertical-slabs-everywhere
+- Vertical Slab Zones (ours): https://github.com/Joey-Schmoe/vertical-slab-zones
 - Chipped: https://modrinth.com/mod/chipped
 - SchmoeCraft pack: https://github.com/Joey-Schmoe/SchmoeCraft

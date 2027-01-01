@@ -32,7 +32,9 @@ Keep this in mind before you use the mod in a world you care about, or reuse its
 - Adds the same shapes for the plain vanilla blocks behind them, where neither vanilla nor Quark
   has them: 475 slabs, stairs and vertical slabs, for example of amethyst, concrete, wool and logs.
 - Vertical slabs place like Quark's, plus one addition: click near the left or right edge of a
-  wall to place the slab on that side, sticking out from the wall.
+  wall to place the slab on that side, sticking out from the wall. A separate mod,
+  [Vertical Slab Zones](https://github.com/Joey-Schmoe/vertical-slab-zones), does the same for
+  Quark's own.
 - Sneak while placing a log or pillar variant to turn its grain lengthwise along the piece.
 - Sneak while placing glazed terracotta or concrete stairs to turn their pattern. Clicking near
   the left or right edge, or in the middle, chooses the direction.

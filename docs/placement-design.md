@@ -100,9 +100,9 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
 | **Doubling:** clicking the open face of a single vertical slab | Still doubles, anywhere on that face | From code: Quark's `canBeReplaced` decides with its own private `getDirectionForPlacement`, which our override doesn't change. Our rule must skip a click that doubles; Quark's placement returns `double` first |
 | **Continuing a row:** clicking the thin side of a flush slab | The half nearer the wall continues the row; the rest makes a fin | Better than today (always a fin). Tried in game with 5-pixel zones: kept as it is |
 | **Quark's Lock Rotation (K)** | Overrides the side after us, so zones do nothing while locked | Expected |
-| **Create deployers** (a fake player clicking) | **Zones are for people only** (fake players and placing without a player keep Quark's result) | Found Dec 20: a stationary deployer clicks the middle and placed flush, but one on a moving contraption fires as it enters a block and so clicks near the edge. Tried in game on a gantry: fins on the side it came from, flush only sometimes at 256 RPM; Quark's placed flush. Any later Quark patch (section 6) needs the same rule |
+| **Create deployers** (a fake player clicking) | **Zones are for people only** (fake players and placing without a player keep Quark's result) | Found Dec 20: a stationary deployer clicks the middle and placed flush, but one on a moving contraption fires as it enters a block and so clicks near the edge. Tried in game on a gantry: fins on the side it came from, flush only sometimes at 256 RPM; Quark's placed flush. Vertical Slab Zones (section 9) has the same rule |
 | **Schematics, contraptions** | Don't place by clicking | Unaffected |
-| **Quark's and Vertical Slabs Everywhere's vertical slabs** | Keep Quark's placement | **Inconsistent:** same-shaped blocks placing differently. Section 6 |
+| **Quark's and Vertical Slabs Everywhere's vertical slabs** | Keep Quark's placement with this mod alone | Was inconsistent: same-shaped blocks placing differently. **Solved Jan 1, 2027** by Vertical Slab Zones (section 9) |
 | **`PlacementTests.placeVerticalSlab`** | Clicks with a fake player, so ours must still match Quark's everywhere | Done: people's wall clicks are checked against hand-written results in `verticalSlabZones` and `verticalSlabDoubling` |
 
 ## 5. How it's built
@@ -114,7 +114,7 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
   - calls Quark's placement first, so doubling and water stay Quark's;
   - then, for a wall click by a person that didn't double, replaces the side with the zone rule's answer;
   - then sets the grain.
-- **Applying the rule to a block that already has it changes nothing.** So if a later fix applies it to every vertical slab inside Quark, our own call can stay until that fix has been tried, and then be removed.
+- **Applying the rule to a block that already has it changes nothing.** So our own call stays, although Vertical Slab Zones now applies the rule to every vertical slab inside Quark (section 9.3).
 - **The grain rule stays in `PatternState.place`,** which already serves all three shapes. Sneaking only changes the axis; bark is no longer touched.
 
 **Tests:**
@@ -127,6 +127,8 @@ The 272 `pattern_facing` parents: every state, as before; zones change only wher
 - Then plant bugs to check that the tests catch them, as before.
 
 ## 6. Quark's own vertical slabs
+
+**Done: option B is live since Jan 1, 2027, as the mod Vertical Slab Zones** (section 9). The rest of this section is how it was decided.
 
 Zones only on our blocks leave Quark's vertical slabs, and the 140 from Vertical Slabs Everywhere, placing the old way. Options:
 
@@ -152,7 +154,7 @@ Zones only on our blocks leave Quark's vertical slabs, and the 140 from Vertical
   - log a warning and do nothing, instead of crashing, if Quark's method changes.
 - **Version risk, checked Dec 21:** `VerticalSlabBlock.java` on Quark's `master` (the 1.21.1 branch) was last changed on Jan 10, 2025, in a porting cleanup. A mixin needs the method to exist, not one exact Quark version. Our own variants already extend this class, so a rewrite in Quark would affect this mod anyway.
 - **Our own call in `VariantVerticalSlabBlock`:** stays, also after the patch ships. Applying the rule twice changes nothing (section 5), and the two mods then don't depend on each other (section 9.3).
-- **Not tested:** whether players also need the patch, so their game doesn't briefly show Quark's placement before the server corrects it.
+- **Players need the patch too** (tested Jan 1, 2027): without it they can join, but every fin lies flat for a moment before the server corrects it. Ours don't flicker, because this mod has its own call.
 - **Considered and set aside: E, our own generated vertical slabs replacing Vertical Slabs Everywhere.**
   - Our build-time list would need every covered mod pinned as a dependency for the build, and a new release whenever the pack's slab mods change. The developer ruled that out.
   - It would also gain little rendering: connected textures are the main reason for our wrapper model, and most non-Chipped slabs probably don't use them.
@@ -173,12 +175,19 @@ Not allowed: asking Quark to change it upstream (no issues or PRs on other peopl
 
 1. **Zone width:** a quarter on each side to start with; widened to 5 pixels of 16 after the first in-game test.
 2. **Bridging while sneaking:** crosswise pieces are acceptable.
-3. **Zones only on our blocks for now** (option A). Our rule is that the same shape places the same way, so Quark's slabs placing differently is a known gap. Closing it with B was decided on Dec 21 (section 6).
+3. **Zones only on our blocks for now** (option A). Our rule is that the same shape places the same way, so Quark's slabs placing differently is a known gap. Closing it with B was decided on Dec 21 (section 6) and done on Jan 1, 2027.
 4. Screenshots aren't kept in the repository.
 
 **In-game test (developer, Dec 20, dev client without Create):** zones, sneak grain, doubling, bridging and Distant Horizons LODs all fine. Edge zones widened from 4 to 5 pixels, then confirmed. Create deployers were tried later the same day (section 4) and led to zones for people only.
 
 ## 9. Plan: the Quark patch (option B)
+
+**Status: built and live since Jan 1, 2027, as Vertical Slab Zones 1.0.0** (https://github.com/Joey-Schmoe/vertical-slab-zones). This section is the original plan and isn't updated any more; that project's `CLAUDE.md` is newer and wins where they differ. What the plan left open:
+- **Mod ID:** `vertical_slab_zones`. It isn't frozen, because the mod registers nothing.
+- **Is the patch active?** Checked once when the first world loads, by asking Quark's own slab where it would go, not with a mixin plugin's `postApply` (9.3).
+- **Lock Rotation** runs after the patch and wins while locked (read in code and tried in game).
+- **Players without the jar** can join, but see fins flicker. The pack has it on both sides.
+- **The in-game list in 9.6** passed completely, Vertical Slabs Everywhere and a moving Create deployer included.
 
 Written Dec 21, 2026, for a new session in its own project directory. That session starts with this section and section 2 ("Position: zones on walls") as its brief.
 

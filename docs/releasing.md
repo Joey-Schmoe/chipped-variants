@@ -24,6 +24,9 @@ Every released block ID and stored value is permanent (CLAUDE.md, section 7). A 
 6. **Tag** the tested commit as `vX.Y.Z` (a lightweight tag, like `v1.0.0` and `v1.0.1`) and push the tag.
 7. **GitHub release** (the developer, on the website, as long as `gh` isn't installed): pick the tag, upload the jar from `build/libs` (not an older one from the same folder), paste the release notes.
 8. **Bump `mod_version` again before the next build.** Every build overwrites the jar with the current version's name. After 1.0.1 this happened: the `chipped_variants-1.0.1.jar` left in `build/libs` is not the released file (43,583,325 bytes instead of 43,583,304). For a released jar, always download it from GitHub.
+9. **If a rebuilt jar differs from the tested one,** compare the two file by file before tagging. With Vertical Slab Zones (Jan 1, 2027) the cause was line endings: Git on Windows had rewritten a file that goes into the jar when branches were switched.
+   - The same can happen here. `.gitattributes` fixes the line endings of generated files only, not of the three files in `src/main/resources` and `src/main/templates`. They were all right on Jan 1. Vertical Slab Zones' `.gitattributes` has a rule that prevents it.
+   - Keep a copy of the tested jar outside `build/libs`, so there is something to compare with.
 
 ## 2. The pack branch (the developer)
 
@@ -53,7 +56,7 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 
 **Measuring memory:** `jcmd <pid> GC.class_histogram`, the total on the last line, repeated until two readings differ by less than 1%. It freezes the server for seconds, which causes "Can't keep up!". Totals vary by tens of MB between runs. **Only compare runs on the same world copy:** on one copy the game's data converter held 51 MB in every run, and on another copy, where the developer had played, 5 to 7 MB. Single classes such as `BlockState` can always be compared.
 
-**Test client:** Prism's instance "SchmoeCraft - Test" (`%APPDATA%/PrismLauncher/instances/SchmoeCraft - Test/minecraft`, 8 GB). Update it, with Prism closed: in that folder, `java -jar packwiz-installer-bootstrap.jar -g -s client <branch pack.toml URL>`. It replaces any config whose pack copy changed since its last update. The developer joins `localhost`.
+**Test client:** Prism's instance "SchmoeCraft - Test" (`%APPDATA%/PrismLauncher/instances/SchmoeCraft - Test/minecraft`, 8 GB). Update it, with Prism closed: in that folder, `java -jar packwiz-installer-bootstrap.jar -g -s client <branch pack.toml URL>`. It replaces any config whose pack copy changed since its last update. The developer joins `localhost`, or `127.0.0.1` if `server.properties` has `server-ip=127.0.0.1` (only this computer can connect then, and `localhost` is refused).
 
 ## 4. What to check
 
@@ -61,9 +64,10 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 - "Registering 17245 variant blocks" (1.0.1 had 16770);
 - "Registered 140 vertical slab variants" (Vertical Slabs Everywhere): if it goes down, placed slabs were deleted;
 - "All 17245 variant loot tables are loaded" (1.0.1 had 16770);
+- "The Quark patch is active" (Vertical Slab Zones, in the pack since Jan 1, 2027);
 - no "is corrupted", and no WARN or ERROR line from `chippedvariants`.
 
-**Known errors from other mods, harmless** (19 ERROR lines with 1.0.1, the same on every start). Anything beyond these deserves a look:
+**Known errors from other mods, harmless** (19 ERROR lines with 1.0.1, the same on every start; 18 in a new world, which has no `copycats:copycat_slab`). Anything beyond these deserves a look:
 - an unknown block `copycats:copycat_slab` (a leftover of Copycats+, removed Dec 17; the game uses air in its place);
 - 16 loot tables of Create: Connected's dye depot items, and one Create Deco recipe (`placard`);
 - one `RuntimeDistCleaner` error: some mod tried to load client code (`ClientLevel`) on the server and was blocked. Not ours: the game-test server, which runs our mod without the rest of the pack, has none.
@@ -76,7 +80,8 @@ The developer stops the live server and saves a copy of the world folder (1.0.1:
 
 1. Back up the live world with the server stopped the safe way (section 3). It must be from right before go-live, not the copy the tests ran on.
 2. The developer merges the pack branch into `main` and pushes. **Pushing is the go-live:** the server and players follow GitHub's `main`.
-   - The pack repo has `merge.ff=false`, so a merge always makes a merge commit and opens an editor for its message. `git merge <branch> -m "..."` skips the editor.
+   - `merge.ff` isn't set in the pack repo (checked Jan 1, 2027; an earlier version of this guide said `false`). If `main` hasn't changed since the branch was made, `git merge <branch>` just moves `main` forward, without a merge commit or an editor.
+   - Wait about 5 minutes before starting the server: GitHub may hand out the old files for a while (from memory, not tested).
 3. After the live server starts: the same log checks as in section 4.
 4. In this repo: the go-live commit (CLAUDE.md section 10 and section 7, `docs/history.md`).
 5. Delete the temporary test server.

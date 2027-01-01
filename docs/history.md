@@ -206,6 +206,11 @@ Moved out of `CLAUDE.md` on Dec 19, 2026, word for word. It records what was don
   - **Second rehearsal, from the pack branch `variants-1.1.0-update`, passed:** packwiz updated the server (99 mods, Chroma Studio was new) and "SchmoeCraft - Test" from 1.0.1. Same log lines; the samples were still right, and both keys worked.
   - **Live since Dec 26, 2026.** The developer merged the pack branch and pushed. The live server's log had the three expected lines and no "is corrupted", and the developer joined without problems.
   - **Not tested:** several players at once, exploring new terrain, other mods' chests, Right Alt near a toolbox.
+- [x] Vertical Slab Zones 1.0.0, the separate Quark patch mod: built Dec 26, 2026, live since Jan 1, 2027. **This mod's code didn't change, apart from a comment in `WallZones.java`.**
+  - **What it does:** Quark's and Vertical Slabs Everywhere's vertical slabs follow the same wall zones as ours. Plan: `docs/placement-design.md`, section 9. Its tests and results are in its own repo.
+  - **Together with Chipped Variants 1.1.0 (developer, Jan 1):** the same clicks give the same result on both mods' slabs. Tested in single player and on a temporary server with the full pack.
+  - **A player without the new mod** can join. Quark's and Vertical Slabs Everywhere's fins flicker for them; ours don't.
+  - **Our log lines on that server were as expected:** 17,245 loot tables and 140 from Vertical Slabs Everywhere. 18 error lines, all known (`docs/releasing.md`, section 4).
 
 ---
 
